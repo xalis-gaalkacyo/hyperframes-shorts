@@ -1141,15 +1141,20 @@
       window.__timelines["al-ixsaan"] = hfTl;
     }
 
-    // Hide interactive controls bar during headless HyperFrames capture
+    // Scale 405x720 mobile layout cleanly to 1080x1920 during headless HyperFrames capture
     if (navigator.webdriver || window.__HYPERFRAMES_STUDIO__) {
       const ctrlBar = playPauseBtn.parentElement.parentElement;
       if (ctrlBar) ctrlBar.style.display = "none";
+      const sw = document.querySelector(".stage-wrapper");
+      if (sw) { sw.style.padding = "0"; sw.style.display = "block"; }
       const pf = document.getElementById("phoneFrame");
-      pf.style.height = "100vh";
+      pf.style.width = "405px";
+      pf.style.height = "720px";
+      pf.style.maxWidth = "none";
       pf.style.maxHeight = "none";
       pf.style.borderRadius = "0";
       pf.style.border = "none";
+      pf.style.zoom = "2.6667";
     }
 
     renderScene(0, false);
