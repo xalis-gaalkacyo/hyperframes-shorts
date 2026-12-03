@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Al-Ixsaan — Modern 9:16 Islamic Motion Graphic (60s)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet" />
@@ -162,7 +163,7 @@
 </head>
 <body>
   <div class="stage-wrapper">
-    <div class="phone-frame" id="phoneFrame">
+    <div class="phone-frame" id="phoneFrame" data-composition-id="al-ixsaan" data-width="1080" data-height="1920" data-fps="30" data-duration="60">
       <div class="mesh-grid"></div>
       <div class="ambient-orb" id="ambientOrb"></div>
 
@@ -1120,6 +1121,36 @@
       copyToast.classList.remove("hidden");
       setTimeout(() => copyToast.classList.add("hidden"), 2000);
     });
+
+    function syncToTime(t) {
+      currentTime = Math.max(0, Math.min(TOTAL_DURATION, t));
+      const idx = Math.min(SCENES.length - 1, Math.floor(currentTime / SCENE_DURATION));
+      renderScene(idx, false);
+      updateProgressUI();
+      updateActiveCaptionWord();
+    }
+
+    // Register deterministic 60s timeline for HyperFrames / GitHub Actions render
+    if (typeof gsap !== "undefined") {
+      const hfTl = gsap.timeline({
+        paused: true,
+        onUpdate: () => syncToTime(hfTl.time())
+      });
+      hfTl.to({}, { duration: 60 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["al-ixsaan"] = hfTl;
+    }
+
+    // Hide interactive controls bar during headless HyperFrames capture
+    if (navigator.webdriver || window.__HYPERFRAMES_STUDIO__) {
+      const ctrlBar = playPauseBtn.parentElement.parentElement;
+      if (ctrlBar) ctrlBar.style.display = "none";
+      const pf = document.getElementById("phoneFrame");
+      pf.style.height = "100vh";
+      pf.style.maxHeight = "none";
+      pf.style.borderRadius = "0";
+      pf.style.border = "none";
+    }
 
     renderScene(0, false);
     updateProgressUI();
