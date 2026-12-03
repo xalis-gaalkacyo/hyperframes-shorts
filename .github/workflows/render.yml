@@ -12,6 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: npx -y hyperframes browser ensure
       - run: npx -y hyperframes render --quality high -o out.mp4
       - uses: actions/upload-artifact@v4
