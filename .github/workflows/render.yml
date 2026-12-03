@@ -1,0 +1,20 @@
+name: Render HyperFrames MP4
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx -y hyperframes browser ensure
+      - run: npx -y hyperframes render --quality high -o out.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rendered-short-mp4
+          path: out.mp4
