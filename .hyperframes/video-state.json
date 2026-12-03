@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "historyId": "2884138f-5000-4ba1-ad73-86b1c0b3dbba",
+  "currentRevision": "453694bf-bf16-4a3b-9a30-32f13f2594b3",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c",
+      "content": "/data/data/com.termux/files/home/.cache/hyperframes/history/2884138f-5000-4ba1-ad73-86b1c0b3dbba/blobs/89/89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c"
+    },
+    "CLAUDE.md": {
+      "hash": "89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c",
+      "content": "/data/data/com.termux/files/home/.cache/hyperframes/history/2884138f-5000-4ba1-ad73-86b1c0b3dbba/blobs/89/89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/data/data/com.termux/files/home/.cache/hyperframes/history/2884138f-5000-4ba1-ad73-86b1c0b3dbba/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "dd63cb2949cbd68acc17febdd46533f76ebb01555d2cdf73c87c9db86848ab0d",
+      "content": "/data/data/com.termux/files/home/.cache/hyperframes/history/2884138f-5000-4ba1-ad73-86b1c0b3dbba/blobs/dd/dd63cb2949cbd68acc17febdd46533f76ebb01555d2cdf73c87c9db86848ab0d"
+    },
+    "meta.json": {
+      "hash": "c31dd35ba666e93b1cb4bb583d1e55c8b6a4691d078647e09880931a7ef7c23f",
+      "content": "/data/data/com.termux/files/home/.cache/hyperframes/history/2884138f-5000-4ba1-ad73-86b1c0b3dbba/blobs/c3/c31dd35ba666e93b1cb4bb583d1e55c8b6a4691d078647e09880931a7ef7c23f"
+    },
+    "package.json": {
+      "hash": "75121130159e04f0ef876be21a8b9e42e949ab2cd4c25081aabf52e97dc82a55",
+      "content": "/data/data/com.termux/files/home/.cache/hyperframes/history/2884138f-5000-4ba1-ad73-86b1c0b3dbba/blobs/75/75121130159e04f0ef876be21a8b9e42e949ab2cd4c25081aabf52e97dc82a55"
+    }
+  },
+  "revisions": {
+    "453694bf-bf16-4a3b-9a30-32f13f2594b3": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796276266685,
+      "endedAt": 1796276268693,
+      "files": {
+        "index.html": {
+          "before": "/data/data/com.termux/files/home/.cache/hyperframes/history/2884138f-5000-4ba1-ad73-86b1c0b3dbba/blobs/bb/bb26a8f483c4b8ed34f95e1a3fd8bd97e06440351dcb1c24c71d2abdbb1a1d15",
+          "after": "/data/data/com.termux/files/home/.cache/hyperframes/history/2884138f-5000-4ba1-ad73-86b1c0b3dbba/blobs/dd/dd63cb2949cbd68acc17febdd46533f76ebb01555d2cdf73c87c9db86848ab0d"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  }
+}
