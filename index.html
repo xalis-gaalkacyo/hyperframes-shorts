@@ -2,1163 +2,897 @@
 <html lang="so">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Al-Ixsaan — Modern 9:16 Islamic Motion Graphic (60s)</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet" />
+  <title>Motion Graphic Bilaash Ah — Tallaabooyinka</title>
+  <script src="gsap.min.js"></script>
   <style>
-    * { box-sizing: border-box; user-select: none; }
-    html, body {
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #040711;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      color: #f8fafc;
     }
 
-    .stage-wrapper {
-      width: 100vw;
-      height: 100vh;
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #f6f4ef;
+      font-family: 'DejaVu Sans', 'Segoe UI', system-ui, sans-serif;
+      color: #141824;
+    }
+
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background-color: #f6f4ef;
+      background-image: radial-gradient(#d5d1c7 2px, transparent 2px);
+      background-size: 36px 36px;
+    }
+
+    .bg-orb-top {
+      position: absolute;
+      top: -140px;
+      right: -140px;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, rgba(37, 99, 235, 0) 70%);
+      pointer-events: none;
+    }
+
+    .bg-orb-bottom {
+      position: absolute;
+      bottom: -160px;
+      left: -160px;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0) 70%);
+      pointer-events: none;
+    }
+
+    .caption-banner {
+      position: absolute;
+      top: 130px;
+      left: 56px;
+      right: 56px;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 24px 32px 28px 32px;
+      box-shadow: 0 18px 45px rgba(20, 24, 36, 0.10), 0 2px 8px rgba(20, 24, 36, 0.05);
+      border: 2px solid #ebe8e0;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .caption-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .caption-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .caption-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .caption-step-tag {
+      font-size: 20px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    #captionText {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #141824;
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+    }
+
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 8px;
+      background: #e9e6de;
+    }
+
+    #progressBar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+    }
+
+    .clip {
+      position: absolute;
+      inset: 0;
+      padding: 360px 60px 320px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 28px;
+    }
+
+    .scene-pill {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: #e0ecff;
+      color: #1d4ed8;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .scene-pill.green {
+      background: #dcfce7;
+      color: #047857;
+    }
+
+    .scene-pill.amber {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .scene-title {
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.12;
+      color: #0f172a;
+      letter-spacing: -1px;
+    }
+
+    .scene-subtitle {
+      font-size: 30px;
+      line-height: 1.4;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 34px;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.09), 0 4px 12px rgba(15, 23, 42, 0.04);
+      border: 2px solid #eae6dc;
+    }
+
+    .shot-window {
+      background: #ffffff;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 24px 55px rgba(15, 23, 42, 0.12);
+      border: 2px solid #e2e8f0;
+    }
+
+    .shot-window.dark {
+      background: #0f172a;
+      border-color: #1e293b;
+      color: #e2e8f0;
+    }
+
+    .shot-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 28px;
+      background: #f8fafc;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .shot-window.dark .shot-topbar {
+      background: #1e293b;
+      border-bottom-color: #334155;
+    }
+
+    .win-dots {
+      display: flex;
+      gap: 10px;
+    }
+
+    .win-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+    }
+
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #10b981; }
+
+    .win-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .shot-window.dark .win-title {
+      color: #94a3b8;
+    }
+
+    .shot-body {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .compare-row {
+      display: flex;
+      gap: 24px;
+    }
+
+    .price-box {
+      flex: 1;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 28px;
+      border: 2px solid #eae6dc;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .price-box.highlight {
+      background: linear-gradient(145deg, #2563eb, #10b981);
+      color: #ffffff;
+      border: none;
+    }
+
+    .price-label {
+      font-size: 24px;
+      font-weight: 700;
+      opacity: 0.8;
+    }
+
+    .price-val {
+      font-size: 64px;
+      font-weight: 800;
+    }
+
+    .mini-preview-card {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .phone-mini {
+      width: 190px;
+      height: 310px;
+      border-radius: 28px;
+      background: #0f172a;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+      border: 5px solid #334155;
+    }
+
+    .phone-bar-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 150px;
+      padding-top: 16px;
+    }
+
+    .p-bar {
+      flex: 1;
+      border-radius: 8px;
+      background: #38bdf8;
+    }
+
+    .p-bar.g { background: #10b981; }
+    .p-bar.b { background: #3b82f6; }
+
+    .step-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .step-mini-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 27px;
+      font-weight: 700;
+      color: #1e293b;
+      background: #f8fafc;
+      padding: 16px 20px;
+      border-radius: 18px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .step-num-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #2563eb;
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px;
-      background: radial-gradient(circle at 50% 30%, #0f172a 0%, #040711 78%);
+      font-size: 22px;
+      font-weight: 800;
+      flex-shrink: 0;
     }
 
-    .phone-frame {
-      position: relative;
-      height: calc(100vh - 20px);
-      max-height: 930px;
-      aspect-ratio: 9 / 16;
-      max-width: calc(100vw - 20px);
-      background: linear-gradient(165deg, #0b1120 0%, #070b16 55%, #0d1526 100%);
-      border-radius: 28px;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.9), 0 0 50px rgba(16, 185, 129, 0.10);
-      overflow: hidden;
+    .chat-bubble {
+      padding: 24px 28px;
+      border-radius: 24px;
+      font-size: 27px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    .chat-user {
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 2px solid #bfdbfe;
+      align-self: flex-end;
+      width: 92%;
+    }
+
+    .chat-ai {
+      background: #f0fdf4;
+      color: #065f46;
+      border: 2px solid #bbf7d0;
+      align-self: flex-start;
+      width: 92%;
+    }
+
+    .tag-row {
       display: flex;
-      flex-direction: column;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
-    .mesh-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
-        linear-gradient(to right, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
-      background-size: 24px 24px, 48px 48px;
-      pointer-events: none;
-    }
-
-    .ambient-orb {
-      position: absolute;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      top: 26%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      filter: blur(36px);
-      opacity: 0.45;
-      transition: background 0.9s ease;
-      pointer-events: none;
-    }
-
-    /* Modern Glassmorphic Hadith / Ayah Banner with Shimmer */
-    @keyframes borderShimmer {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    .hadith-banner-wrap {
-      padding: 1.5px;
+    .chip {
+      padding: 12px 22px;
       border-radius: 16px;
-      background: linear-gradient(120deg, rgba(251, 191, 36, 0.7), rgba(52, 211, 153, 0.55), rgba(56, 189, 248, 0.7), rgba(251, 191, 36, 0.7));
-      background-size: 250% 250%;
-      animation: borderShimmer 5s ease infinite;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(251, 191, 36, 0.12);
-      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .hadith-banner-inner {
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(9, 14, 28, 0.96));
-      border-radius: 14.5px;
-      padding: 10px 14px;
-      backdrop-filter: blur(12px);
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 23px;
+      font-weight: 700;
+      border: 2px solid #cbd5e1;
     }
 
-    .arabic-font {
-      font-family: 'Amiri', serif;
-      direction: rtl;
+    .code-line {
+      font-family: 'DejaVu Sans Mono', monospace;
+      font-size: 24px;
+      line-height: 1.55;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: #1e293b;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
     }
 
-    /* Motion Card Spring Entrance */
-    @keyframes cardSpring {
-      0% { opacity: 0; transform: translateY(18px) scale(0.92); }
-      65% { opacity: 1; transform: translateY(-3px) scale(1.015); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .card-spring {
-      animation: cardSpring 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .c-kw { color: #38bdf8; }
+    .c-fn { color: #34d399; }
+    .c-str { color: #fbbf24; }
+
+    .timeline-ruler {
+      display: flex;
+      justify-content: space-between;
+      font-size: 21px;
+      font-weight: 700;
+      color: #64748b;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e2e8f0;
     }
 
-    @keyframes floatSoft {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(1deg); }
-    }
-    .float-soft {
-      animation: floatSoft 4s ease-in-out infinite;
-    }
-
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .spin-slow {
-      transform-origin: center;
-      animation: spinSlow 24s linear infinite;
-    }
-
-    /* Interactive Kinetic Caption Words */
-    .cap-word {
-      display: inline-block;
-      margin: 0 2.5px;
-      transition: color 0.2s ease, transform 0.2s ease, text-shadow 0.2s ease;
-      cursor: pointer;
-    }
-    .cap-word.active {
-      color: #FBBF24;
-      transform: translateY(-1.5px) scale(1.05);
-      text-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
-    }
-    .cap-word.spoken {
-      color: #F8FAFC;
-    }
-    .cap-word.upcoming {
-      color: #64748B;
-    }
-
-    .drawer-panel {
-      position: absolute;
-      inset: 0;
-      background: rgba(6, 10, 22, 0.96);
-      backdrop-filter: blur(16px);
-      z-index: 40;
+    .track-area {
+      position: relative;
       display: flex;
       flex-direction: column;
-      padding: 18px;
-      transform: translateY(100%);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      gap: 18px;
+      padding: 14px 0;
     }
-    .drawer-panel.open {
-      transform: translateY(0);
+
+    .track-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .track-label {
+      width: 145px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #334155;
+      flex-shrink: 0;
+    }
+
+    .track-lane {
+      flex: 1;
+      height: 48px;
+      background: #f1f5f9;
+      border-radius: 14px;
+      padding: 6px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .track-block {
+      height: 100%;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .track-block.green { background: #10b981; }
+    .track-block.amber { background: #f59e0b; }
+
+    .playhead-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 165px;
+      width: 4px;
+      background: #ef4444;
+      border-radius: 4px;
+    }
+
+    .term-line {
+      font-family: 'DejaVu Sans Mono', monospace;
+      font-size: 25px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .term-ok {
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    .render-bar-wrap {
+      width: 100%;
+      height: 28px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+      border: 2px solid #334155;
+    }
+
+    .render-bar-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .bento-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 30px;
+      border: 2px solid #eae6dc;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bento-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: #eff6ff;
+      color: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bento-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .bento-desc {
+      font-size: 24px;
+      line-height: 1.35;
+      color: #475569;
+    }
+
+    .cta-banner {
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      border-radius: 28px;
+      padding: 32px 36px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 20px 44px rgba(37, 99, 235, 0.25);
+    }
+
+    .cta-text {
+      font-size: 36px;
+      font-weight: 800;
+    }
+
+    .cta-pill {
+      background: #ffffff;
+      color: #1d4ed8;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 26px;
+      font-weight: 800;
     }
   </style>
 </head>
 <body>
-  <div class="stage-wrapper">
-    <div class="phone-frame" id="phoneFrame" data-composition-id="al-ixsaan" data-width="1080" data-height="1920" data-fps="30" data-duration="60">
-      <div class="mesh-grid"></div>
-      <div class="ambient-orb" id="ambientOrb"></div>
+  <div id="stage"
+       data-composition-id="main"
+       data-start="0"
+       data-duration="60"
+       data-width="1080"
+       data-height="1920"
+       data-fps="30"
+       data-layout-allow-overlap>
 
-      <!-- Hidden 720x1280 9:16 Canvas for MediaRecorder Export -->
-      <canvas id="exportCanvas" width="720" height="1280" style="position:fixed;left:-9999px;top:0;width:720px;height:1280px;opacity:0.01;pointer-events:none;"></canvas>
+    <div class="bg-orb-top" data-layout-allow-overlap></div>
+    <div class="bg-orb-bottom" data-layout-allow-overlap></div>
 
-      <!-- Top Segmented Progress Bar (6 x 10s = 60s) -->
-      <div class="relative z-20 px-4 pt-3.5 pb-1.5">
-        <div class="grid grid-cols-6 gap-1.5" id="progressSegments"></div>
-        <div class="mt-2 flex items-center justify-between text-[11px] font-semibold text-slate-300">
-          <div class="flex items-center gap-1.5">
-            <span id="statusDot" class="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="statusTitle" class="uppercase tracking-wider text-emerald-300">Al-Ixsaan</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span id="timerLabel" class="font-mono text-slate-300">00:00 / 01:00</span>
-            <span id="sceneBadge" class="rounded-full bg-slate-800/90 border border-slate-700 px-2 py-0.5 text-[10px] text-amber-300">1/6</span>
-          </div>
+    <div class="caption-banner" data-layout-allow-overlap>
+      <div class="caption-header">
+        <div class="caption-badge">
+          <span class="caption-dot"></span>
+          <span>TILMAAME</span>
         </div>
+        <div class="caption-step-tag">9:16 • 60s</div>
       </div>
-
-      <!-- Main Modern Motion Graphic Stage -->
-      <div class="relative z-10 flex-1 flex flex-col items-center justify-between px-4 py-1.5 overflow-hidden">
-        <!-- Top Floating Illustrator Vector Icons -->
-        <div id="motionCard" class="w-full h-[126px] flex flex-col items-center justify-center relative overflow-visible">
-          <svg id="illustratorSvg" viewBox="0 0 320 230" class="w-[155px] h-[116px] overflow-visible float-soft">
-            <defs>
-              <linearGradient id="gradGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#FDE68A" />
-                <stop offset="100%" stop-color="#F59E0B" />
-              </linearGradient>
-              <linearGradient id="gradEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#6EE7B7" />
-                <stop offset="100%" stop-color="#10B981" />
-              </linearGradient>
-              <linearGradient id="gradCyan" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#7DD3FC" />
-                <stop offset="100%" stop-color="#0284C7" />
-              </linearGradient>
-              <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="5" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-            <!-- Geometric Islamic Star Ring -->
-            <g class="spin-slow" opacity="0.22">
-              <circle cx="160" cy="115" r="88" fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="5 7" />
-              <rect x="98" y="53" width="124" height="124" rx="14" fill="none" stroke="#FBBF24" stroke-width="1" />
-              <rect x="98" y="53" width="124" height="124" rx="14" fill="none" stroke="#34D399" stroke-width="1" transform="rotate(45 160 115)" />
-            </g>
-            <g id="vectorArtLayer" filter="url(#softGlow)"></g>
-          </svg>
-        </div>
-
-        <!-- Main Center Hadith / Quran Banner Card (Large Arabic Naska + Small Source) -->
-        <div id="bannerSlot" class="w-full flex-1 my-1.5 flex items-center justify-center transition-all duration-500">
-          <div id="hadithBanner" class="hadith-banner-wrap w-full h-full flex flex-col card-spring">
-            <div class="hadith-banner-inner flex-1 flex flex-col justify-between text-center py-3.5 px-4">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5">
-                  <span id="cardIconBadge" class="h-6 w-6 rounded-lg bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-xs text-cyan-300">✦</span>
-                  <span id="cardLabel" class="text-[10px] font-bold uppercase tracking-wider text-slate-300"></span>
-                </div>
-                <span id="cardStepTag" class="text-[10px] font-mono text-amber-300/90"></span>
-              </div>
-
-              <div class="my-auto py-2">
-                <div id="bannerTag" class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-300 mb-2"></div>
-                <p id="bannerArabic" class="arabic-font text-[22px] leading-[1.75] text-amber-100 drop-shadow-[0_2px_10px_rgba(251,191,36,0.22)]"></p>
-              </div>
-
-              <!-- Small neat source & authenticity grade (far yar) -->
-              <p id="bannerSource" class="text-[9.5px] font-medium tracking-wide text-slate-400 border-t border-slate-800/80 pt-2"></p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Interactive Kinetic Somali Caption Card -->
-        <div id="captionCard" class="w-full rounded-2xl border border-slate-700/70 bg-slate-900/90 backdrop-blur-md px-3.5 py-3 text-center shadow-lg">
-          <div id="captionTitle" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400 mb-1"></div>
-          <p id="captionWordsBox" class="text-[14px] leading-snug font-bold"></p>
-        </div>
-      </div>
-
-      <!-- Compact Controls Bar -->
-      <div class="relative z-20 px-4 pb-3 pt-1 flex items-center justify-between gap-1.5">
-        <div class="flex items-center gap-1">
-          <button id="prevBtn" title="Ka hore" class="h-9 w-8 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-slate-200 text-xs transition">&#9664;</button>
-          <button id="playPauseBtn" class="h-9 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1 transition shadow-md shadow-emerald-500/20">
-            <span id="playIcon">&#9654;</span>
-            <span id="playLabel">Daar</span>
-          </button>
-          <button id="nextBtn" title="Ka xiga" class="h-9 w-8 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-slate-200 text-xs transition">&#9654;</button>
-        </div>
-
-        <div class="flex items-center gap-1">
-          <button id="recordBtn" title="Duub 60s Video (MediaRecorder)" class="h-9 px-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/50 text-[11px] font-bold text-rose-300 flex items-center gap-1 transition">
-            <span id="recDot" class="inline-block h-2 w-2 rounded-full bg-rose-400"></span>
-            <span id="recLabel">Duub</span>
-          </button>
-          <button id="ttsBtn" title="Codka TTS" class="h-9 px-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-semibold text-slate-200 transition">
-            TTS:<span id="ttsState" class="text-emerald-400">ON</span>
-          </button>
-          <button id="soundBtn" title="Dhawaaqa" class="h-9 w-8 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-xs text-slate-200 transition">&#128266;</button>
-          <button id="scriptBtn" class="h-9 px-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-[11px] font-bold text-amber-300 transition">Qoraal</button>
-        </div>
-      </div>
-
-      <!-- Full 60s Somali Script & Verified Sources Drawer -->
-      <div id="scriptDrawer" class="drawer-panel">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
-          <div>
-            <h2 class="text-sm font-bold text-white">Qoraalka 1-Daqiiqo (Al-Ixsaan)</h2>
-            <p class="text-[11px] text-slate-400">9:16 Shorts · 60s · Axaadiis Saxiix ah & Qur'aan</p>
-          </div>
-          <button id="closeDrawerBtn" class="h-8 w-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold">&times;</button>
-        </div>
-        <div id="scriptList" class="flex-1 overflow-y-auto space-y-2.5 pr-1 text-xs"></div>
-        <div class="pt-3 border-t border-slate-800 flex items-center gap-2">
-          <button id="copyScriptBtn" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">Koobiyee Qoraalka</button>
-          <span id="copyToast" class="hidden text-[11px] font-semibold text-emerald-400">La koobiyeeyey!</span>
-        </div>
-      </div>
-
-      <!-- Export / Download Drawer -->
-      <div id="exportDrawer" class="drawer-panel">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
-          <div>
-            <h2 class="text-sm font-bold text-white">Video-gaaga 60s Waa Diyaar!</h2>
-            <p class="text-[11px] text-slate-400">MediaRecorder · 720×1280 (9:16) WebM</p>
-          </div>
-          <button id="closeExportBtn" class="h-8 w-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold">&times;</button>
-        </div>
-        <div class="flex-1 flex flex-col justify-center gap-2.5">
-          <video id="previewVideo" controls playsinline class="w-full max-h-[290px] rounded-xl border border-slate-700 bg-black"></video>
-          <div id="exportMeta" class="text-center text-[11px] font-mono text-cyan-300"></div>
-          <div class="grid grid-cols-2 gap-2">
-            <button id="downloadBtn" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs text-center transition">Soo Degso (.webm)</button>
-            <button id="shareBtn" class="py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs text-center transition">La Wadaag / Save</button>
-          </div>
-          <div id="exportNote" class="hidden text-center text-[10px] text-amber-300"></div>
-          <div class="rounded-xl border border-slate-800 bg-slate-900/90 p-2.5 text-[11px] text-slate-300">
-            <div class="font-bold text-amber-300 mb-1">Termux MP4 Conversion:</div>
-            <code class="block select-all font-mono text-[10px] text-cyan-300 break-all">ffmpeg -i al-ixsaan-60s.webm -c:v libx264 -pix_fmt yuv420p out.mp4</code>
-          </div>
-        </div>
+      <div id="captionText">Maanta waxaad bilaash ku samayn kartaa motion graphic.</div>
+      <div class="progress-track">
+        <div id="progressBar"></div>
       </div>
     </div>
+
+    <section class="clip" id="scene1" data-start="0" data-duration="10.25" data-layout-allow-overlap>
+      <div class="scene-pill s1-el">HORUDHAC</div>
+      <h1 class="scene-title s1-el">Motion Graphic<br>Si Bilaash Ah</h1>
+      <p class="scene-subtitle s1-el">Tallaabooyinkii aan u maray iyo sawirrada qaab-dhismeedka.</p>
+
+      <div class="compare-row s1-el">
+        <div class="price-box">
+          <div class="price-label">Qiimaha Suuqa</div>
+          <div class="price-val" style="color:#64748b;">$300+</div>
+        </div>
+        <div class="price-box highlight">
+          <div class="price-label">Qaabkan Cusub</div>
+          <div class="price-val">$0</div>
+        </div>
+      </div>
+
+      <div class="card mini-preview-card s1-el">
+        <div class="phone-mini">
+          <div style="height:12px;width:70px;background:#334155;border-radius:99px;margin:0 auto;"></div>
+          <div class="phone-bar-row">
+            <div class="p-bar b s1-bar" style="height:65px;" data-layout-allow-overlap></div>
+            <div class="p-bar g s1-bar" style="height:105px;" data-layout-allow-overlap></div>
+            <div class="p-bar b s1-bar" style="height:135px;" data-layout-allow-overlap></div>
+            <div class="p-bar g s1-bar" style="height:90px;" data-layout-allow-overlap></div>
+          </div>
+          <div style="height:14px;width:100%;background:#1e293b;border-radius:8px;"></div>
+        </div>
+        <div class="step-mini-list">
+          <div class="step-mini-item s1-step" data-layout-allow-overlap><span class="step-num-badge">1</span> Qor Fikradda</div>
+          <div class="step-mini-item s1-step" data-layout-allow-overlap><span class="step-num-badge">2</span> Diyaari Koodhka</div>
+          <div class="step-mini-item s1-step" data-layout-allow-overlap><span class="step-num-badge">3</span> Isku-xir Waqtiga</div>
+          <div class="step-mini-item s1-step" data-layout-allow-overlap><span class="step-num-badge">4</span> Soo-saar MP4</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="clip" id="scene2" data-start="9.75" data-duration="10.5" data-layout-allow-overlap>
+      <div class="scene-pill s2-el">TALLAABADA 1</div>
+      <h2 class="scene-title s2-el">Qor Fikradda &amp;<br>Prompt-ka</h2>
+      <p class="scene-subtitle s2-el">Sawirka #1: Sida aad AI ugu sharaxdo muuqaalka aad rabto.</p>
+
+      <div class="shot-window s2-el">
+        <div class="shot-topbar">
+          <div class="win-dots">
+            <span class="win-dot dot-r"></span>
+            <span class="win-dot dot-y"></span>
+            <span class="win-dot dot-g"></span>
+          </div>
+          <div class="win-title">Screenshot — Prompt Window</div>
+        </div>
+        <div class="shot-body">
+          <div class="chat-bubble chat-user s2-chat" data-layout-allow-overlap>
+            "Samee motion graphic 9:16 ah oo 1 daqiiqo ah, sharaxaya tallaabooyinka sawirro leh."
+          </div>
+          <div class="chat-bubble chat-ai s2-chat" data-layout-allow-overlap>
+            Waa diyaar! Waxaan dhisay 6 qaybood, qoraal kore oo la socda, iyo qaab nadiif ah.
+          </div>
+          <div class="tag-row s2-chat" data-layout-allow-overlap>
+            <span class="chip">9:16 Vertical</span>
+            <span class="chip">60 Ilbiriqsi</span>
+            <span class="chip">Af-Soomaali</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="clip" id="scene3" data-start="19.75" data-duration="10.5" data-layout-allow-overlap>
+      <div class="scene-pill green s3-el">TALLAABADA 2</div>
+      <h2 class="scene-title s3-el">Diyaarinta Koodhka<br>HTML &amp; GSAP</h2>
+      <p class="scene-subtitle s3-el">Sawirka #2: Koodhka fudud ee dhaqaajiya muuqaalka.</p>
+
+      <div class="shot-window dark s3-el">
+        <div class="shot-topbar">
+          <div class="win-dots">
+            <span class="win-dot dot-r"></span>
+            <span class="win-dot dot-y"></span>
+            <span class="win-dot dot-g"></span>
+          </div>
+          <div class="win-title">Screenshot — index.html</div>
+        </div>
+        <div class="shot-body">
+          <div class="code-line s3-code" data-layout-allow-overlap><span class="c-kw">&lt;script</span> src=<span class="c-str">"gsap.min.js"</span><span class="c-kw">&gt;&lt;/script&gt;</span></div>
+          <div class="code-line s3-code" data-layout-allow-overlap><span class="c-kw">const</span> master = <span class="c-fn">gsap.timeline</span>({ paused: <span class="c-str">true</span> });</div>
+          <div class="code-line s3-code" data-layout-allow-overlap>master.<span class="c-fn">fromTo</span>(<span class="c-str">'.card'</span>, { y: 40, opacity: 0 }, { y: 0, opacity: 1 });</div>
+          <div class="code-line s3-code" data-layout-allow-overlap>master.<span class="c-fn">set</span>(<span class="c-str">'#captionText'</span>, { textContent: cap }, t);</div>
+          <div class="tag-row" style="margin-top:8px;">
+            <span class="chip" style="background:#1e293b;color:#38bdf8;border-color:#334155;">1080 x 1920 px</span>
+            <span class="chip" style="background:#1e293b;color:#34d399;border-color:#334155;">30 FPS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="clip" id="scene4" data-start="29.75" data-duration="10.5" data-layout-allow-overlap>
+      <div class="scene-pill amber s4-el">TALLAABADA 3</div>
+      <h2 class="scene-title s4-el">Isku-Xirka Waqtiga<br>&amp; Codka</h2>
+      <p class="scene-subtitle s4-el">Sawirka #3: Qoraal kasta iyo muuqaal kasta way isla socdaan.</p>
+
+      <div class="shot-window s4-el">
+        <div class="shot-topbar">
+          <div class="win-dots">
+            <span class="win-dot dot-r"></span>
+            <span class="win-dot dot-y"></span>
+            <span class="win-dot dot-g"></span>
+          </div>
+          <div class="win-title">Screenshot — Timeline Sync</div>
+        </div>
+        <div class="shot-body">
+          <div class="timeline-ruler">
+            <span>0s</span>
+            <span>15s</span>
+            <span>30s</span>
+            <span>45s</span>
+            <span>60s</span>
+          </div>
+          <div class="track-area">
+            <div class="playhead-line" id="s4Playhead" data-layout-allow-overlap></div>
+            <div class="track-row">
+              <div class="track-label">Muuqaalka</div>
+              <div class="track-lane">
+                <div class="track-block" style="flex:1;">S1</div>
+                <div class="track-block" style="flex:1;">S2</div>
+                <div class="track-block" style="flex:1;">S3</div>
+                <div class="track-block" style="flex:1;">S4</div>
+                <div class="track-block" style="flex:1;">S5</div>
+                <div class="track-block" style="flex:1;">S6</div>
+              </div>
+            </div>
+            <div class="track-row">
+              <div class="track-label">Qoraalka</div>
+              <div class="track-lane">
+                <div class="track-block green" style="flex:1;">5s</div>
+                <div class="track-block green" style="flex:1;">5s</div>
+                <div class="track-block green" style="flex:1;">5s</div>
+                <div class="track-block green" style="flex:1;">5s</div>
+              </div>
+            </div>
+            <div class="track-row">
+              <div class="track-label">Codka</div>
+              <div class="track-lane">
+                <div class="track-block amber" style="flex:1;">Somali Voice-Over (60s)</div>
+              </div>
+            </div>
+          </div>
+          <svg viewBox="0 0 800 90" width="100%" height="90">
+            <path id="wavePath" d="M 10 45 Q 60 10, 110 45 T 210 45 T 310 45 T 410 45 T 510 45 T 610 45 T 710 45 T 790 45"
+                  fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="clip" id="scene5" data-start="39.75" data-duration="10.5" data-layout-allow-overlap>
+      <div class="scene-pill s5-el">TALLAABADA 4</div>
+      <h2 class="scene-title s5-el">Hubinta &amp;<br>Soo-Saarista</h2>
+      <p class="scene-subtitle s5-el">Sawirka #4: Hal amar ayaa ka dhigaya fiidiyow diyaar ah.</p>
+
+      <div class="shot-window dark s5-el">
+        <div class="shot-topbar">
+          <div class="win-dots">
+            <span class="win-dot dot-r"></span>
+            <span class="win-dot dot-y"></span>
+            <span class="win-dot dot-g"></span>
+          </div>
+          <div class="win-title">Screenshot — Terminal Render</div>
+        </div>
+        <div class="shot-body">
+          <div class="term-line s5-term" data-layout-allow-overlap>$ hyperframes render index.html -o motion.mp4</div>
+          <div class="term-line term-ok s5-term" data-layout-allow-overlap>[OK] Cabirka: 1080 x 1920 (9:16)</div>
+          <div class="term-line term-ok s5-term" data-layout-allow-overlap>[OK] Xawaaraha: 30 FPS • 1,800 Frames</div>
+          <div class="term-line term-ok s5-term" data-layout-allow-overlap>[OK] Waqtiga: 60.0 Ilbiriqsi</div>
+          <div class="render-bar-wrap">
+            <div class="render-bar-fill" id="s5RenderBar" data-layout-allow-overlap></div>
+          </div>
+          <div class="term-line s5-term" style="color:#38bdf8;" data-layout-allow-overlap>Diyaar: motion.mp4 (100% Bilaash)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="clip" id="scene6" data-start="49.75" data-duration="10.25" data-layout-allow-overlap>
+      <div class="scene-pill green s6-el">NATIIJADA</div>
+      <h2 class="scene-title s6-el">Tayo Sare,<br>Qiimo Eber Ah</h2>
+
+      <div class="bento-grid">
+        <div class="bento-card s6-card" data-layout-allow-overlap>
+          <div class="bento-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+          </div>
+          <div class="bento-title">1. Fikrad</div>
+          <div class="bento-desc">Qor mawduuca &amp; qaabka aad rabto.</div>
+        </div>
+
+        <div class="bento-card s6-card" data-layout-allow-overlap>
+          <div class="bento-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <div class="bento-title">2. Koodh</div>
+          <div class="bento-desc">HTML + GSAP dhaqaajiya kaararka.</div>
+        </div>
+
+        <div class="bento-card s6-card" data-layout-allow-overlap>
+          <div class="bento-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="bento-title">3. Waqti</div>
+          <div class="bento-desc">Isku-xir qoraalka kore iyo codka.</div>
+        </div>
+
+        <div class="bento-card s6-card" data-layout-allow-overlap>
+          <div class="bento-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+          </div>
+          <div class="bento-title">4. Soo-saar</div>
+          <div class="bento-desc">U beddel MP4 nadiif ah bilaash.</div>
+        </div>
+      </div>
+
+      <div class="cta-banner s6-el">
+        <div class="cta-text">Bilow Maanta</div>
+        <div class="cta-pill">$0 Bilaash</div>
+      </div>
+    </section>
+
   </div>
 
   <script>
-    const SCENES = [
-      {
-        id: 1,
-        time: "0:00 - 0:10",
-        cardLabel: "Mawduuca Maanta",
-        icon: "✦",
-        bannerTag: "Hordhac · Al-Ixsaan (الإحسان)",
-        arabic: "هَلْ تَعْرِفُ أَعْلَى مَرَاتِبِ الدِّينِ؟",
-        source: "Su'aasha Qalbiga · Darajada Ugu Sarreysa Diinta",
-        title: "Waa Maxay Al-Ixsaan?",
-        caption: "Ma ogtahay darajada ugu sarreysa diinta Islaamka? Waa Al-Ixsaan — inaad wanaagga iyo qurxinta ku dhisto nolol maalmeedkaaga oo dhan.",
-        orb: "radial-gradient(circle, #10B981, transparent 70%)",
-        accent: "#34D399",
-        artType: "star",
-        svg: `
-          <circle cx="160" cy="115" r="54" fill="rgba(16,185,129,0.14)" stroke="url(#gradEmerald)" stroke-width="2.5"/>
-          <path d="M160,65 L173,98 L208,100 L180,122 L189,156 L160,136 L131,156 L140,122 L112,100 L147,98 Z" fill="url(#gradGold)" opacity="0.92"/>
-          <circle cx="160" cy="115" r="14" fill="#0b1120" stroke="#FDE68A" stroke-width="2"/>
-        `
-      },
-      {
-        id: 2,
-        time: "0:10 - 0:20",
-        cardLabel: "Xadiiska Jibriil",
-        icon: "◈",
-        bannerTag: "Naska Xadiiska · Muraaqabah",
-        arabic: "أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ، فَإِنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ",
-        source: "Saxiix Al-Bukhaari (50) · Saxiix Muslim (8) — Saxiix (Muttafaqun 'alayh)",
-        title: "Ilaahay Ayaa Ku Arkaaya",
-        caption: "Nebi Muxammad ﷺ wuxuu yidhi: Al-Ixsaan waa inaad Ilaahay u caabuddo sidii adigoo arkaaya; haddii aadan arkaynna, isaga ayaa ku arkaaya.",
-        orb: "radial-gradient(circle, #38BDF8, transparent 70%)",
-        accent: "#38BDF8",
-        artType: "muraqabah",
-        svg: `
-          <path d="M85,115 Q160,48 235,115 Q160,182 85,115 Z" fill="rgba(56,189,248,0.12)" stroke="url(#gradCyan)" stroke-width="2.5"/>
-          <circle cx="160" cy="115" r="28" fill="rgba(251,191,36,0.18)" stroke="url(#gradGold)" stroke-width="2.5"/>
-          <circle cx="160" cy="115" r="10" fill="#FBBF24"/>
-          <line x1="160" y1="40" x2="160" y2="62" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"/>
-          <line x1="115" y1="54" x2="128" y2="72" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"/>
-          <line x1="205" y1="54" x2="192" y2="72" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"/>
-        `
-      },
-      {
-        id: 3,
-        time: "0:20 - 0:30",
-        cardLabel: "Qurxinta Shay Kasta",
-        icon: "❖",
-        bannerTag: "Naska Xadiiska · Al-Ixsaan",
-        arabic: "إِنَّ اللَّهَ كَتَبَ الإِحْسَانَ عَلَى كُلِّ شَيْءٍ",
-        source: "Saxiix Muslim (1955) — Saxiix",
-        title: "Wanaag Ku Samee Wax Kasta",
-        caption: "Xadiis saxiix ah ayaa sheegaya in Ilaahay waajibiyey Al-Ixsaan shay kasta: shaqadaada huf, hadalkaaga qurxi, xataa xayawaankana u naxariiso.",
-        orb: "radial-gradient(circle, #F59E0B, transparent 70%)",
-        accent: "#FBBF24",
-        artType: "nodes",
-        svg: `
-          <rect x="70" y="65" width="76" height="44" rx="12" fill="rgba(56,189,248,0.16)" stroke="#38BDF8" stroke-width="2"/>
-          <text x="108" y="92" text-anchor="middle" fill="#BAE6FD" font-size="11" font-weight="700">Shaqada</text>
-          <rect x="174" y="65" width="76" height="44" rx="12" fill="rgba(52,211,153,0.16)" stroke="#34D399" stroke-width="2"/>
-          <text x="212" y="92" text-anchor="middle" fill="#A7F3D0" font-size="11" font-weight="700">Hadalka</text>
-          <rect x="122" y="132" width="76" height="44" rx="12" fill="rgba(251,191,36,0.18)" stroke="#FBBF24" stroke-width="2"/>
-          <text x="160" y="159" text-anchor="middle" fill="#FDE68A" font-size="11" font-weight="700">Naxariis</text>
-          <line x1="146" y1="87" x2="174" y2="87" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3"/>
-          <line x1="120" y1="109" x2="144" y2="132" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3"/>
-          <line x1="200" y1="109" x2="176" y2="132" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3"/>
-        `
-      },
-      {
-        id: 4,
-        time: "0:30 - 0:40",
-        cardLabel: "Caddaalad & Samafal",
-        icon: "⚖",
-        bannerTag: "Aayadda Qur'aanka · Al-Ixsaan",
-        arabic: "إِنَّ ٱللَّهَ يَأْمُرُ بِٱلْعَدْلِ وَٱلْإِحْسَـٰنِ",
-        source: "Qur'aanka Kariimka · Suuradda An-Naxl (16:90)",
-        title: "Caddaaladda & Ixsaanka",
-        caption: "Caddaaladdu waa inaad qofka siiso xaqiisa, laakiin Al-Ixsaan waa inaad wax ka badan siiso, adigoo cafiya oo u gargaara markay adag tahay.",
-        orb: "radial-gradient(circle, #10B981, transparent 70%)",
-        accent: "#34D399",
-        artType: "scales",
-        svg: `
-          <line x1="160" y1="54" x2="160" y2="168" stroke="url(#gradGold)" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="126" y1="168" x2="194" y2="168" stroke="url(#gradGold)" stroke-width="4" stroke-linecap="round"/>
-          <line x1="94" y1="82" x2="226" y2="82" stroke="#6EE7B7" stroke-width="3" stroke-linecap="round"/>
-          <path d="M74,126 Q94,148 114,126 Z" fill="rgba(56,189,248,0.28)" stroke="#38BDF8" stroke-width="2"/>
-          <line x1="94" y1="82" x2="78" y2="126" stroke="#94A3B8" stroke-width="1.5"/>
-          <line x1="94" y1="82" x2="110" y2="126" stroke="#94A3B8" stroke-width="1.5"/>
-          <path d="M206,126 Q226,148 246,126 Z" fill="rgba(52,211,153,0.28)" stroke="#34D399" stroke-width="2"/>
-          <line x1="226" y1="82" x2="210" y2="126" stroke="#94A3B8" stroke-width="1.5"/>
-          <line x1="226" y1="82" x2="242" y2="126" stroke="#94A3B8" stroke-width="1.5"/>
-        `
-      },
-      {
-        id: 5,
-        time: "0:40 - 0:50",
-        cardLabel: "Jacaylka Eebbe",
-        icon: "♥",
-        bannerTag: "Aayadda Qur'aanka · Abaalmarinta",
-        arabic: "وَأَحْسِنُوٓا۟ ۛ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُحْسِنِينَ",
-        source: "Qur'aanka Kariimka · Suuradda Al-Baqarah (2:195)",
-        title: "Ilaahay Wuu Jecel Yahay Muxsiniinta",
-        caption: "Markaad qalbigaaga ka samayso Al-Ixsaan, waxaad helaysaa sharafta ugu weyn adduun iyo aakhiro — jacaylka Ilaahay Subxaanahu wa Tacaalaa.",
-        orb: "radial-gradient(circle, #FB7185, transparent 70%)",
-        accent: "#FB7185",
-        artType: "heart",
-        svg: `
-          <circle cx="160" cy="115" r="62" fill="rgba(251,113,133,0.12)" stroke="rgba(251,113,133,0.4)" stroke-width="1.8"/>
-          <path d="M160,152 C160,152 108,120 108,88 C108,71 122,58 138,58 C149,58 156,64 160,72 C164,64 171,58 182,58 C198,58 212,71 212,88 C212,120 160,152 160,152 Z" fill="rgba(251,113,133,0.28)" stroke="#FB7185" stroke-width="3"/>
-          <text x="160" y="109" text-anchor="middle" fill="#FFE4E6" font-size="13" font-weight="800">IXSAAN</text>
-        `
-      },
-      {
-        id: 6,
-        time: "0:50 - 1:00",
-        cardLabel: "Tallaabada Maanta",
-        icon: "★",
-        bannerTag: "Aayadda Qur'aanka · Gabagabo",
-        arabic: "هَلْ جَزَآءُ ٱلْإِحْسَـٰنِ إِلَّا ٱلْإِحْسَـٰنُ",
-        source: "Qur'aanka Kariimka · Suuradda Ar-Raxmaan (55:60)",
-        title: "Wanaag Wanaag Baa Lagu Gudaa",
-        caption: "Ma jirto abaalmarin wanaag lagu gudo oo aan ka ahayn wanaag. Maanta billow hal camal oo Ixsaan leh — Ilaahayna wuu kuu barakaynayaa.",
-        orb: "radial-gradient(circle, #FBBF24, transparent 70%)",
-        accent: "#FBBF24",
-        artType: "crown",
-        svg: `
-          <circle cx="160" cy="115" r="56" fill="rgba(251,191,36,0.14)" stroke="url(#gradGold)" stroke-width="2"/>
-          <path d="M118,140 L126,90 L146,112 L160,76 L174,112 L194,90 L202,140 Z" fill="rgba(251,191,36,0.28)" stroke="#FBBF24" stroke-width="2.5" stroke-linejoin="round"/>
-          <rect x="116" y="144" width="88" height="10" rx="5" fill="#FBBF24"/>
-        `
-      }
+    const TOTAL_DURATION = 60;
+
+    const CAPTIONS = [
+      { start: 0,  text: "Maanta waxaad bilaash ku samayn kartaa motion graphic." },
+      { start: 5,  text: "Halkan waxaa ku jira tallaabooyinka aan u maray." },
+      { start: 10, text: "Tallaabada koowaad waa qorista fikradda iyo prompt-ka." },
+      { start: 15, text: "Sawirkan wuxuu muujinayaa sida AI loogu sharaxo muuqaalka." },
+      { start: 20, text: "Tallaabada labaad waa diyaarinta koodhka muuqaalka." },
+      { start: 25, text: "Koodhkan fudud wuxuu xakameeyaa dhaqdhaqaaqa iyo qoraalka kore." },
+      { start: 30, text: "Tallaabada saddexaad waa isku-xirka waqtiga iyo codka." },
+      { start: 35, text: "Qoraal kasta wuxuu leeyahay waqti u gaar ah." },
+      { start: 40, text: "Tallaabada afraad waa hubinta iyo soo-saarista muuqaalka." },
+      { start: 45, text: "Hal amar ayaa muuqaalka u beddela fayl MP4 ah." },
+      { start: 50, text: "Sidaas ayaad ku heshaa motion tayo sare leh." },
+      { start: 55, text: "Bilow maanta adigoon wax lacag ah bixinin." }
     ];
 
-    const TOTAL_DURATION = 60.0;
-    const SCENE_DURATION = 10.0;
+    const master = gsap.timeline({ paused: true });
+    window.__timelines = window.__timelines || {};
+    window.__timelines['main'] = master;
 
-    let currentTime = 0;
-    let isPlaying = false;
-    let isRecording = false;
-    let lastTick = null;
-    let activeSceneIdx = -1;
-    let soundEnabled = true;
-    let ttsEnabled = true;
-    let audioCtx = null;
-    let mediaDest = null;
-    let mediaRecorder = null;
-    let recordedChunks = [];
-    let lastRecordedBlob = null;
-    let lastRecordedUrl = null;
+    gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
+    gsap.set(['#scene2', '#scene3', '#scene4', '#scene5', '#scene6'], { opacity: 0, y: 40 });
+    gsap.set('#s5RenderBar', { scaleX: 0, transformOrigin: 'left center' });
 
-    const progressSegmentsEl = document.getElementById("progressSegments");
-    const timerLabel = document.getElementById("timerLabel");
-    const sceneBadge = document.getElementById("sceneBadge");
-    const statusDot = document.getElementById("statusDot");
-    const statusTitle = document.getElementById("statusTitle");
-    const ambientOrb = document.getElementById("ambientOrb");
+    master.to('#progressBar', { scaleX: 1, duration: TOTAL_DURATION, ease: 'none' }, 0);
 
-    const hadithBanner = document.getElementById("hadithBanner");
-    const bannerTag = document.getElementById("bannerTag");
-    const bannerArabic = document.getElementById("bannerArabic");
-    const bannerSource = document.getElementById("bannerSource");
-
-    const motionCard = document.getElementById("motionCard");
-    const cardIconBadge = document.getElementById("cardIconBadge");
-    const cardLabel = document.getElementById("cardLabel");
-    const cardStepTag = document.getElementById("cardStepTag");
-    const vectorArtLayer = document.getElementById("vectorArtLayer");
-
-    const captionTitle = document.getElementById("captionTitle");
-    const captionWordsBox = document.getElementById("captionWordsBox");
-
-    const playPauseBtn = document.getElementById("playPauseBtn");
-    const playIcon = document.getElementById("playIcon");
-    const playLabel = document.getElementById("playLabel");
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
-    const soundBtn = document.getElementById("soundBtn");
-    const ttsBtn = document.getElementById("ttsBtn");
-    const ttsState = document.getElementById("ttsState");
-    const scriptBtn = document.getElementById("scriptBtn");
-    const scriptDrawer = document.getElementById("scriptDrawer");
-    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
-    const scriptList = document.getElementById("scriptList");
-    const copyScriptBtn = document.getElementById("copyScriptBtn");
-    const copyToast = document.getElementById("copyToast");
-
-    const recordBtn = document.getElementById("recordBtn");
-    const recDot = document.getElementById("recDot");
-    const recLabel = document.getElementById("recLabel");
-    const exportCanvas = document.getElementById("exportCanvas");
-    const exportCtx = exportCanvas.getContext("2d");
-    const exportDrawer = document.getElementById("exportDrawer");
-    const closeExportBtn = document.getElementById("closeExportBtn");
-    const previewVideo = document.getElementById("previewVideo");
-    const downloadBtn = document.getElementById("downloadBtn");
-    const shareBtn = document.getElementById("shareBtn");
-    const exportMeta = document.getElementById("exportMeta");
-    const exportNote = document.getElementById("exportNote");
-
-    SCENES.forEach((_, idx) => {
-      const track = document.createElement("div");
-      track.className = "h-1.5 rounded-full bg-slate-800 overflow-hidden cursor-pointer";
-      const fill = document.createElement("div");
-      fill.id = `seg-${idx}`;
-      fill.className = "h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-400 w-0";
-      track.appendChild(fill);
-      track.addEventListener("click", () => { if (!isRecording) jumpToScene(idx); });
-      progressSegmentsEl.appendChild(track);
+    CAPTIONS.forEach((cap, i) => {
+      if (i > 0) {
+        master.set('#captionText', { textContent: cap.text }, cap.start);
+        master.fromTo(
+          '#captionText',
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out', immediateRender: false },
+          cap.start
+        );
+      }
     });
 
-    SCENES.forEach((s, idx) => {
-      const card = document.createElement("div");
-      card.className = "rounded-xl border border-slate-800 bg-slate-900/80 p-3 cursor-pointer hover:border-emerald-500/40 transition";
-      card.innerHTML = `
-        <div class="flex items-center justify-between mb-1">
-          <span class="font-mono text-[10px] text-emerald-400 font-bold">${s.time}</span>
-          <span class="text-[10px] text-amber-300 font-semibold">${s.title}</span>
-        </div>
-        <p class="arabic-font text-[13px] text-amber-100/90 mb-1">${s.arabic}</p>
-        <p class="text-[9.5px] text-slate-400 mb-1.5">${s.source}</p>
-        <p class="text-slate-100 leading-relaxed">${s.caption}</p>
-      `;
-      card.addEventListener("click", () => {
-        scriptDrawer.classList.remove("open");
-        if (!isRecording) jumpToScene(idx);
-      });
-      scriptList.appendChild(card);
-    });
+    master.from('.s1-el', { y: 36, opacity: 0, duration: 0.65, stagger: 0.14, ease: 'back.out(1.4)' }, 0.15);
+    master.from('.s1-bar', { scaleY: 0, transformOrigin: 'bottom center', duration: 0.7, stagger: 0.12, ease: 'back.out(1.5)' }, 0.9);
+    master.from('.s1-step', { x: 30, opacity: 0, duration: 0.5, stagger: 0.15, ease: 'power2.out' }, 1.4);
+    master.to('#scene1', { opacity: 0, y: -36, duration: 0.45, ease: 'power2.in' }, 9.75);
 
-    function ensureAudio() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        mediaDest = audioCtx.createMediaStreamDestination();
-      }
-      if (audioCtx.state === "suspended") audioCtx.resume();
-    }
+    master.to('#scene2', { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 9.75);
+    master.from('.s2-el', { y: 32, opacity: 0, duration: 0.55, stagger: 0.14, ease: 'back.out(1.3)' }, 10.0);
+    master.from('.s2-chat', { y: 26, opacity: 0, duration: 0.55, stagger: 0.45, ease: 'power2.out' }, 11.0);
+    master.to('#scene2', { opacity: 0, y: -36, duration: 0.45, ease: 'power2.in' }, 19.75);
 
-    function playChime(freq = 528) {
-      if (!soundEnabled) return;
-      try {
-        ensureAudio();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.055, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.55);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        if (mediaDest) gain.connect(mediaDest);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.56);
-      } catch (e) {}
-    }
+    master.to('#scene3', { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 19.75);
+    master.from('.s3-el', { y: 32, opacity: 0, duration: 0.55, stagger: 0.14, ease: 'back.out(1.3)' }, 20.0);
+    master.from('.s3-code', { x: -28, opacity: 0, duration: 0.45, stagger: 0.35, ease: 'power2.out' }, 21.0);
+    master.to('#scene3', { opacity: 0, y: -36, duration: 0.45, ease: 'power2.in' }, 29.75);
 
-    function speakSomali(text) {
-      if (!ttsEnabled || isRecording || !("speechSynthesis" in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "so-SO";
-        utter.rate = 0.98;
-        window.speechSynthesis.speak(utter);
-      } catch (e) {}
-    }
+    master.to('#scene4', { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 29.75);
+    master.from('.s4-el', { y: 32, opacity: 0, duration: 0.55, stagger: 0.14, ease: 'back.out(1.3)' }, 30.0);
+    master.to('#s4Playhead', { x: 640, duration: 7.5, ease: 'none' }, 31.2);
+    master.from('#wavePath', { strokeDasharray: 1200, strokeDashoffset: 1200, duration: 2.2, ease: 'power2.out' }, 31.2);
+    master.to('#scene4', { opacity: 0, y: -36, duration: 0.45, ease: 'power2.in' }, 39.75);
 
-    function buildInteractiveCaption(text, sceneIdx) {
-      const words = text.split(" ");
-      captionWordsBox.innerHTML = "";
-      words.forEach((w, wIdx) => {
-        const span = document.createElement("span");
-        span.className = "cap-word upcoming";
-        span.textContent = w;
-        span.addEventListener("click", () => {
-          if (isRecording) return;
-          const targetT = sceneIdx * SCENE_DURATION + (wIdx / words.length) * (SCENE_DURATION * 0.9);
-          currentTime = targetT;
-          updateProgressUI();
-          updateActiveCaptionWord();
-        });
-        captionWordsBox.appendChild(span);
-      });
-    }
+    master.to('#scene5', { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 39.75);
+    master.from('.s5-el', { y: 32, opacity: 0, duration: 0.55, stagger: 0.14, ease: 'back.out(1.3)' }, 40.0);
+    master.from('.s5-term', { y: 18, opacity: 0, duration: 0.4, stagger: 0.45, ease: 'power2.out' }, 41.0);
+    master.to('#s5RenderBar', { scaleX: 1, duration: 3.5, ease: 'power1.inOut' }, 43.2);
+    master.to('#scene5', { opacity: 0, y: -36, duration: 0.45, ease: 'power2.in' }, 49.75);
 
-    function updateActiveCaptionWord() {
-      const idx = Math.min(SCENES.length - 1, Math.floor(currentTime / SCENE_DURATION));
-      const localT = currentTime - idx * SCENE_DURATION;
-      const spans = captionWordsBox.querySelectorAll(".cap-word");
-      if (!spans.length) return;
-      const progress = Math.min(0.999, localT / (SCENE_DURATION * 0.88));
-      const activeWordIdx = Math.floor(progress * spans.length);
-      spans.forEach((sp, i) => {
-        sp.classList.remove("active", "spoken", "upcoming");
-        if (i < activeWordIdx) sp.classList.add("spoken");
-        else if (i === activeWordIdx) sp.classList.add("active");
-        else sp.classList.add("upcoming");
-      });
-    }
-
-    function renderScene(idx, triggerAudio = false) {
-      if (idx === activeSceneIdx) return;
-      activeSceneIdx = idx;
-      const s = SCENES[idx];
-
-      sceneBadge.textContent = `${idx + 1}/${SCENES.length}`;
-      ambientOrb.style.background = s.orb;
-
-      bannerTag.textContent = s.bannerTag;
-      bannerArabic.textContent = s.arabic;
-      bannerSource.textContent = s.source;
-      hadithBanner.classList.remove("card-spring");
-      void hadithBanner.offsetWidth;
-      hadithBanner.classList.add("card-spring");
-
-      cardIconBadge.textContent = s.icon;
-      cardLabel.textContent = s.cardLabel;
-      cardStepTag.textContent = s.time;
-      vectorArtLayer.innerHTML = s.svg;
-      motionCard.classList.remove("card-spring");
-      void motionCard.offsetWidth;
-      motionCard.classList.add("card-spring");
-
-      captionTitle.textContent = s.title;
-      buildInteractiveCaption(s.caption, idx);
-      updateActiveCaptionWord();
-
-      if (triggerAudio) {
-        playChime(432 + idx * 44);
-        speakSomali(s.caption);
-      }
-    }
-
-    function updateProgressUI() {
-      const sec = Math.min(60, Math.floor(currentTime));
-      const mm = String(Math.floor(sec / 60)).padStart(2, "0");
-      const ss = String(sec % 60).padStart(2, "0");
-      timerLabel.textContent = `${mm}:${ss} / 01:00`;
-
-      SCENES.forEach((_, idx) => {
-        const start = idx * SCENE_DURATION;
-        const pct = Math.max(0, Math.min(100, ((currentTime - start) / SCENE_DURATION) * 100));
-        document.getElementById(`seg-${idx}`).style.width = `${pct}%`;
-      });
-    }
-
-    /* Draw 720x1280 9:16 frame onto exportCanvas for MediaRecorder */
-    function drawExportVectorArt(ctx, type, cx, cy, t) {
-      ctx.save();
-      const pulse = 1 + Math.sin(t * 2.5) * 0.04;
-      ctx.translate(cx, cy);
-      ctx.scale(pulse, pulse);
-
-      if (type === "star") {
-        ctx.fillStyle = "rgba(16, 185, 129, 0.16)";
-        ctx.strokeStyle = "#34D399";
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.arc(0, 0, 96, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = "#FBBF24";
-        ctx.beginPath();
-        for (let i = 0; i < 10; i++) {
-          const r = i % 2 === 0 ? 74 : 32;
-          const a = (i * Math.PI) / 5 - Math.PI / 2;
-          if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
-          else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-        }
-        ctx.closePath();
-        ctx.fill();
-      } else if (type === "muraqabah") {
-        ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
-        ctx.strokeStyle = "#38BDF8";
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(-125, 0);
-        ctx.quadraticCurveTo(0, -105, 125, 0);
-        ctx.quadraticCurveTo(0, 105, -125, 0);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = "rgba(251, 191, 36, 0.22)";
-        ctx.strokeStyle = "#FBBF24";
-        ctx.beginPath();
-        ctx.arc(0, 0, 44, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = "#FBBF24";
-        ctx.beginPath();
-        ctx.arc(0, 0, 16, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (type === "nodes") {
-        const boxes = [
-          { x: -130, y: -60, label: "Shaqada", c: "#38BDF8" },
-          { x: 10, y: -60, label: "Hadalka", c: "#34D399" },
-          { x: -60, y: 30, label: "Naxariis", c: "#FBBF24" }
-        ];
-        boxes.forEach(b => {
-          ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
-          ctx.strokeStyle = b.c;
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.roundRect(b.x, b.y, 120, 62, 16);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = "#F8FAFC";
-          ctx.font = "bold 20px Plus Jakarta Sans, sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText(b.label, b.x + 60, b.y + 38);
-        });
-      } else if (type === "scales") {
-        ctx.strokeStyle = "#FBBF24";
-        ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.moveTo(0, -90); ctx.lineTo(0, 80);
-        ctx.moveTo(-55, 80); ctx.lineTo(55, 80);
-        ctx.stroke();
-        ctx.strokeStyle = "#34D399";
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.moveTo(-105, -45); ctx.lineTo(105, -45);
-        ctx.stroke();
-        ctx.fillStyle = "rgba(56, 189, 248, 0.35)";
-        ctx.beginPath(); ctx.arc(-105, 18, 28, 0, Math.PI); ctx.fill();
-        ctx.fillStyle = "rgba(52, 211, 153, 0.35)";
-        ctx.beginPath(); ctx.arc(105, 18, 28, 0, Math.PI); ctx.fill();
-      } else if (type === "heart") {
-        ctx.fillStyle = "rgba(251, 113, 133, 0.28)";
-        ctx.strokeStyle = "#FB7185";
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.moveTo(0, 62);
-        ctx.bezierCurveTo(-90, 10, -90, -70, 0, -32);
-        ctx.bezierCurveTo(90, -70, 90, 10, 0, 62);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = "#FFE4E6";
-        ctx.font = "800 22px Plus Jakarta Sans, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("IXSAAN", 0, 8);
-      } else {
-        ctx.fillStyle = "rgba(251, 191, 36, 0.25)";
-        ctx.strokeStyle = "#FBBF24";
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.moveTo(-75, 45);
-        ctx.lineTo(-60, -45);
-        ctx.lineTo(-22, -5);
-        ctx.lineTo(0, -68);
-        ctx.lineTo(22, -5);
-        ctx.lineTo(60, -45);
-        ctx.lineTo(75, 45);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    function drawExportFrame(t) {
-      const W = 720, H = 1280;
-      const ctx = exportCtx;
-      const idx = Math.min(SCENES.length - 1, Math.floor(t / SCENE_DURATION));
-      const s = SCENES[idx];
-      const localT = t - idx * SCENE_DURATION;
-
-      ctx.fillStyle = "#070b16";
-      ctx.fillRect(0, 0, W, H);
-
-      ctx.fillStyle = "rgba(148, 163, 184, 0.14)";
-      for (let gx = 24; gx < W; gx += 32) {
-        for (let gy = 24; gy < H; gy += 32) ctx.fillRect(gx, gy, 2, 2);
-      }
-
-      // Top segmented progress bar
-      const pad = 36, barY = 44, barH = 10, gap = 10;
-      const segW = (W - pad * 2 - gap * 5) / 6;
-      for (let i = 0; i < 6; i++) {
-        const bx = pad + i * (segW + gap);
-        ctx.fillStyle = "#1e293b";
-        ctx.beginPath();
-        ctx.roundRect(bx, barY, segW, barH, 5);
-        ctx.fill();
-        const pct = Math.max(0, Math.min(1, (t - i * SCENE_DURATION) / SCENE_DURATION));
-        if (pct > 0) {
-          const g = ctx.createLinearGradient(bx, 0, bx + segW, 0);
-          g.addColorStop(0, "#34D399"); g.addColorStop(0.5, "#38BDF8"); g.addColorStop(1, "#FBBF24");
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.roundRect(bx, barY, segW * pct, barH, 5);
-          ctx.fill();
-        }
-      }
-
-      ctx.fillStyle = "#6EE7B7";
-      ctx.font = "800 20px Plus Jakarta Sans, sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillText("AL-IXSAAN", pad, 90);
-      const sec = Math.min(60, Math.floor(t));
-      ctx.fillStyle = "#CBD5E1";
-      ctx.font = "600 20px monospace";
-      ctx.textAlign = "right";
-      ctx.fillText(`${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")} / 01:00`, W - pad, 90);
-
-      // Top Floating Vector Icon
-      ctx.save();
-      ctx.translate(W / 2, 225);
-      ctx.scale(0.82, 0.82);
-      drawExportVectorArt(ctx, s.artType, 0, 0, t);
-      ctx.restore();
-
-      // Main Center Hadith / Ayah Card (Large Arabic Naska + Small Source)
-      ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
-      ctx.strokeStyle = "#FBBF24";
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.roundRect(36, 355, W - 72, 520, 30);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = "#CBD5E1";
-      ctx.font = "700 18px Plus Jakarta Sans, sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillText(`${s.icon}  ${s.cardLabel.toUpperCase()}`, 64, 400);
-      ctx.textAlign = "right";
-      ctx.fillStyle = "#FBBF24";
-      ctx.fillText(s.time, W - 64, 400);
-
-      ctx.fillStyle = "#6EE7B7";
-      ctx.font = "800 18px Plus Jakarta Sans, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(s.bannerTag.toUpperCase(), W / 2, 470);
-
-      // Large wrapped Arabic Naska
-      ctx.fillStyle = "#FEF3C7";
-      ctx.font = "bold 38px Amiri, serif";
-      const arWords = s.arabic.split(" ");
-      let arLines = [], arCur = "";
-      arWords.forEach(w => {
-        const test = arCur ? arCur + " " + w : w;
-        if (ctx.measureText(test).width > W - 130 && arCur) {
-          arLines.push(arCur);
-          arCur = w;
-        } else arCur = test;
-      });
-      if (arCur) arLines.push(arCur);
-      const arStartY = 605 - ((arLines.length - 1) * 58) / 2;
-      arLines.forEach((ln, li) => ctx.fillText(ln, W / 2, arStartY + li * 58));
-
-      ctx.fillStyle = "#94A3B8";
-      ctx.font = "500 16px Plus Jakarta Sans, sans-serif";
-      ctx.fillText(s.source, W / 2, 836);
-
-      // Kinetic Caption Card
-      ctx.fillStyle = "rgba(15, 23, 42, 0.94)";
-      ctx.strokeStyle = "rgba(100, 116, 139, 0.55)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(36, 912, W - 72, 290, 28);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = "#FBBF24";
-      ctx.font = "800 21px Plus Jakarta Sans, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(s.title.toUpperCase(), W / 2, 956);
-
-      // Word-by-word highlighted Somali caption
-      const words = s.caption.split(" ");
-      const activeIdx = Math.floor(Math.min(0.999, localT / (SCENE_DURATION * 0.88)) * words.length);
-      ctx.font = "700 27px Plus Jakarta Sans, sans-serif";
-      const maxW = W - 120;
-      let lines = [], cur = [];
-      words.forEach((w, wi) => {
-        const test = [...cur, { w, wi }].map(o => o.w).join(" ");
-        if (ctx.measureText(test).width > maxW && cur.length) {
-          lines.push(cur);
-          cur = [{ w, wi }];
-        } else {
-          cur.push({ w, wi });
-        }
-      });
-      if (cur.length) lines.push(cur);
-
-      lines.forEach((lineArr, li) => {
-        const totalLineW = ctx.measureText(lineArr.map(o => o.w).join(" ")).width;
-        let xCursor = W / 2 - totalLineW / 2;
-        const yPos = 1012 + li * 40;
-        ctx.textAlign = "left";
-        lineArr.forEach(item => {
-          ctx.fillStyle = item.wi === activeIdx ? "#FBBF24" : (item.wi < activeIdx ? "#F8FAFC" : "#64748B");
-          ctx.fillText(item.w, xCursor, yPos);
-          xCursor += ctx.measureText(item.w + " ").width;
-        });
-      });
-    }
-
-    function jumpToScene(idx) {
-      const clamped = Math.max(0, Math.min(SCENES.length - 1, idx));
-      currentTime = clamped * SCENE_DURATION;
-      activeSceneIdx = -1;
-      renderScene(clamped, isPlaying);
-      updateProgressUI();
-    }
-
-    function stopRecordingIfActive() {
-      if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
-      isRecording = false;
-      recDot.classList.remove("animate-ping");
-      recLabel.textContent = "Duub";
-      statusTitle.textContent = "Al-Ixsaan";
-      statusDot.className = "inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse";
-    }
-
-    function loop(ts) {
-      if (!isPlaying) return;
-      if (lastTick === null) lastTick = ts;
-      const dt = (ts - lastTick) / 1000;
-      lastTick = ts;
-      currentTime += dt;
-
-      if (currentTime >= TOTAL_DURATION) {
-        currentTime = TOTAL_DURATION;
-        updateProgressUI();
-        updateActiveCaptionWord();
-        if (isRecording) {
-          drawExportFrame(TOTAL_DURATION);
-          stopRecordingIfActive();
-        }
-        isPlaying = false;
-        playIcon.innerHTML = "&#8635;";
-        playLabel.textContent = "Ku celi";
-        return;
-      }
-
-      const idx = Math.min(SCENES.length - 1, Math.floor(currentTime / SCENE_DURATION));
-      renderScene(idx, true);
-      updateProgressUI();
-      updateActiveCaptionWord();
-      if (isRecording) drawExportFrame(currentTime);
-      requestAnimationFrame(loop);
-    }
-
-    function togglePlay() {
-      if (isRecording) return;
-      if (currentTime >= TOTAL_DURATION) {
-        currentTime = 0;
-        activeSceneIdx = -1;
-      }
-      isPlaying = !isPlaying;
-      if (isPlaying) {
-        lastTick = null;
-        playIcon.innerHTML = "&#10074;&#10074;";
-        playLabel.textContent = "Jooji";
-        const idx = Math.min(SCENES.length - 1, Math.floor(currentTime / SCENE_DURATION));
-        activeSceneIdx = -1;
-        renderScene(idx, true);
-        requestAnimationFrame(loop);
-      } else {
-        playIcon.innerHTML = "&#9654;";
-        playLabel.textContent = "Daar";
-        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      }
-    }
-
-    function triggerDownloadBlob() {
-      if (!lastRecordedBlob) return;
-      exportNote.classList.add("hidden");
-      try {
-        const a = document.createElement("a");
-        a.style.display = "none";
-        a.href = lastRecordedUrl;
-        a.download = "al-ixsaan-60s.webm";
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => document.body.removeChild(a), 500);
-        exportNote.textContent = "Haddii app-ku xannibo download-ka, ku fur Chrome si toos loogu soo dejiyo.";
-        exportNote.classList.remove("hidden");
-      } catch (e) {
-        exportNote.textContent = "Download-ku halkan wuu xanniban yahay — ku fur Chrome.";
-        exportNote.classList.remove("hidden");
-      }
-    }
-
-    async function shareRecordedVideo() {
-      if (!lastRecordedBlob) return;
-      const file = new File([lastRecordedBlob], "al-ixsaan-60s.webm", { type: lastRecordedBlob.type || "video/webm" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title: "Al-Ixsaan (60s)" });
-          return;
-        } catch (err) {}
-      }
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        const win = window.open(reader.result, "_blank");
-        if (!win) {
-          exportNote.textContent = "Fadlan faylka .html ku fur Chrome si aad u soo degsato video-ga.";
-          exportNote.classList.remove("hidden");
-        }
-      };
-      reader.readAsDataURL(lastRecordedBlob);
-    }
-
-    function startOrStopRecording() {
-      if (isRecording) {
-        isPlaying = false;
-        playIcon.innerHTML = "&#9654;";
-        playLabel.textContent = "Daar";
-        stopRecordingIfActive();
-        return;
-      }
-
-      if (typeof MediaRecorder === "undefined" || !exportCanvas.captureStream) {
-        statusTitle.textContent = "MediaRecorder lama helin";
-        return;
-      }
-
-      try { ensureAudio(); } catch (e) {}
-      recordedChunks = [];
-      currentTime = 0;
-      activeSceneIdx = -1;
-      drawExportFrame(0);
-
-      const videoStream = exportCanvas.captureStream(30);
-      const tracks = [...videoStream.getVideoTracks()];
-      if (mediaDest && mediaDest.stream.getAudioTracks().length > 0) {
-        tracks.push(...mediaDest.stream.getAudioTracks());
-      }
-      let combinedStream = new MediaStream(tracks);
-      const mimeCandidates = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm;codecs=vp8", "video/webm", "video/mp4"];
-      const mimeType = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || "";
-
-      try {
-        mediaRecorder = mimeType ? new MediaRecorder(combinedStream, { mimeType }) : new MediaRecorder(combinedStream);
-      } catch (err) {
-        mediaRecorder = new MediaRecorder(videoStream);
-      }
-
-      mediaRecorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) recordedChunks.push(e.data);
-      };
-      mediaRecorder.onstop = () => {
-        lastRecordedBlob = new Blob(recordedChunks, { type: mimeType || "video/webm" });
-        if (lastRecordedUrl) URL.revokeObjectURL(lastRecordedUrl);
-        lastRecordedUrl = URL.createObjectURL(lastRecordedBlob);
-        previewVideo.src = lastRecordedUrl;
-        const mb = (lastRecordedBlob.size / (1024 * 1024)).toFixed(2);
-        exportMeta.textContent = `Size: ${mb} MB · ${recordedChunks.length} chunks`;
-        exportDrawer.classList.add("open");
-      };
-
-      isRecording = true;
-      isPlaying = true;
-      lastTick = null;
-      recDot.classList.add("animate-ping");
-      recLabel.textContent = "Jooji";
-      statusTitle.textContent = "Waa la duubayaa (REC)";
-      statusDot.className = "inline-block h-2 w-2 rounded-full bg-rose-500 animate-ping";
-      playIcon.innerHTML = "&#10074;&#10074;";
-      playLabel.textContent = "REC";
-
-      mediaRecorder.start(250);
-      renderScene(0, true);
-      requestAnimationFrame(loop);
-    }
-
-    playPauseBtn.addEventListener("click", togglePlay);
-    recordBtn.addEventListener("click", startOrStopRecording);
-    downloadBtn.addEventListener("click", triggerDownloadBlob);
-    shareBtn.addEventListener("click", shareRecordedVideo);
-    prevBtn.addEventListener("click", () => { if (!isRecording) jumpToScene(Math.max(0, activeSceneIdx - 1)); });
-    nextBtn.addEventListener("click", () => { if (!isRecording) jumpToScene(Math.min(SCENES.length - 1, activeSceneIdx + 1)); });
-
-    soundBtn.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      soundBtn.innerHTML = soundEnabled ? "&#128266;" : "&#128263;";
-    });
-
-    ttsBtn.addEventListener("click", () => {
-      ttsEnabled = !ttsEnabled;
-      ttsState.textContent = ttsEnabled ? "ON" : "OFF";
-      ttsState.className = ttsEnabled ? "text-emerald-400" : "text-slate-500";
-      if (!ttsEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
-    });
-
-    scriptBtn.addEventListener("click", () => scriptDrawer.classList.add("open"));
-    closeDrawerBtn.addEventListener("click", () => scriptDrawer.classList.remove("open"));
-    closeExportBtn.addEventListener("click", () => exportDrawer.classList.remove("open"));
-
-    copyScriptBtn.addEventListener("click", () => {
-      const fullText = SCENES.map(s => `[${s.time}] ${s.title}\n${s.arabic}\n(${s.source})\n${s.caption}`).join("\n\n");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(fullText).catch(() => {});
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = fullText;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-      }
-      copyToast.classList.remove("hidden");
-      setTimeout(() => copyToast.classList.add("hidden"), 2000);
-    });
-
-    function syncToTime(t) {
-      currentTime = Math.max(0, Math.min(TOTAL_DURATION, t));
-      const idx = Math.min(SCENES.length - 1, Math.floor(currentTime / SCENE_DURATION));
-      renderScene(idx, false);
-      updateProgressUI();
-      updateActiveCaptionWord();
-    }
-
-    // Register deterministic 60s timeline for HyperFrames / GitHub Actions render
-    if (typeof gsap !== "undefined") {
-      const hfTl = gsap.timeline({
-        paused: true,
-        onUpdate: () => syncToTime(hfTl.time())
-      });
-      hfTl.to({}, { duration: 60 }, 0);
-      window.__timelines = window.__timelines || {};
-      window.__timelines["al-ixsaan"] = hfTl;
-    }
-
-    // Scale 405x720 mobile layout cleanly to 1080x1920 during headless HyperFrames capture
-    if (navigator.webdriver || window.__HYPERFRAMES_STUDIO__) {
-      const ctrlBar = playPauseBtn.parentElement.parentElement;
-      if (ctrlBar) ctrlBar.style.display = "none";
-      const sw = document.querySelector(".stage-wrapper");
-      if (sw) { sw.style.padding = "0"; sw.style.display = "block"; }
-      const pf = document.getElementById("phoneFrame");
-      pf.style.width = "405px";
-      pf.style.height = "720px";
-      pf.style.maxWidth = "none";
-      pf.style.maxHeight = "none";
-      pf.style.borderRadius = "0";
-      pf.style.border = "none";
-      pf.style.zoom = "2.6667";
-    }
-
-    renderScene(0, false);
-    updateProgressUI();
+    master.to('#scene6', { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 49.75);
+    master.from('.s6-el', { y: 32, opacity: 0, duration: 0.55, stagger: 0.15, ease: 'back.out(1.3)' }, 50.0);
+    master.from('.s6-card', { scale: 0.88, y: 24, opacity: 0, duration: 0.55, stagger: 0.2, ease: 'back.out(1.5)' }, 50.8);
   </script>
 </body>
 </html>
