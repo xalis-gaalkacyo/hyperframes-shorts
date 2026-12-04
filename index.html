@@ -355,6 +355,26 @@
       justify-content: space-between;
       gap: 24px;
     }
+
+    .caption-stage {
+      position: relative;
+      flex: 1;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+    }
+    .caption-clip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      opacity: 0;
+      visibility: hidden;
+      font-size: 33px;
+      line-height: 1.35;
+      font-weight: 600;
+      letter-spacing: 0.005em;
+    }
+
     .caption-text {
       font-size: 33px;
       line-height: 1.35;
@@ -779,12 +799,38 @@
           </div>
         </section>
 
-        <!-- Synced Somali Caption Bar -->
-        <div class="caption-bar">
-          <div class="caption-text" id="captionText">Ku dhowaad 295,000 qoys oo ku nool Gaza ayaa u baahan gargaar hoy, balse 10% keliya ayaa la gaarsiiyey.</div>
+        <!-- Optional Audio Track (place voiceover.mp3 in same folder) -->
+        <audio id="voiceover" src="voiceover.mp3" preload="auto"></audio>
+
+        <!-- Dedicated Caption Timeline Bar -->
+        <div class="caption-bar" id="captionBar">
+          <div class="caption-stage">
+            <div class="caption-clip" data-start="0" data-duration="6">Ku dhowaad 295,000 qoys oo ku nool Gaza ayaa u baahan gargaar hoy, balse 10% keliya ayaa la gaarsiiyey.</div>
+            <div class="caption-clip" data-start="6" data-duration="5">Sidee buu roob caadi ah ugu beddelaa teendho yar halis nololeed marka aanu jirin guri lagu noqdo?</div>
+            <div class="caption-clip" data-start="11" data-duration="6">Bal qiyaas inaad habeenkii ku seexanayso teendho yar, carruurtaaduna ay agtaada hurdaan.</div>
+            <div class="caption-clip" data-start="17" data-duration="6">Ma haysatid guri adag, ma haysatid sariir qalalan, mana haysatid meel aad uga cararto roobka.</div>
+            <div class="caption-clip" data-start="23" data-duration="8">Dabayaaqadii 2026, ku dhowaad 1.4 milyan oo qof oo ku nool Gaza ayaa weli ku jiray teendhooyin iyo hoy ku-meel-gaar ah.</div>
+            <div class="caption-clip" data-start="31" data-duration="6">Dhibaatadu ma bilaaban roobka keliya.</div>
+            <div class="caption-clip" data-start="37" data-duration="9">Sanado badan oo burbur ah ayaa dhaawacay waddooyinka, dhuumaha biyaha, iyo nidaamyada bulaacadaha.</div>
+            <div class="caption-clip" data-start="46" data-duration="8">Marka roob xooggan da'o, biyuhu meel ay maraan ma helaan, waxayna ku ururaan goobaha barakacayaasha.</div>
+            <div class="caption-clip" data-start="54" data-duration="8">Siddeeddii November 2026, OCHA ayaa soo saaray warbixin digniin ah.</div>
+            <div class="caption-clip" data-start="62" data-duration="9">In ka badan 26,000 oo qoys ayaa soo sheegay in roobabku ay waxyeelleeyeen hoygooda ama alaabtooda.</div>
+            <div class="caption-clip" data-start="71" data-duration="8">Kumannaan teendhooyin ah ayaa burburay, boqollaal qoysna waxaa lagu qasbay inay mar kale barakacaan.</div>
+            <div class="caption-clip" data-start="79" data-duration="8">Labaadkii December, duufaan wata roobab xooggan, dabaylo, iyo onkod ayaa ku dhuftay Gaza.</div>
+            <div class="caption-clip" data-start="87" data-duration="9">Sida ay sheegeen mas'uuliyiinta maxalliga ah, ku dhowaad 20,000 oo teendho ayaa daadku galay ama waxyeello gaartay.</div>
+            <div class="caption-clip" data-start="96" data-duration="8">Saqda dhexe, biyaha ayaa dhulka ka soo kacaya, teendhooyinkuna waxay bilaabaan inay daataan.</div>
+            <div class="caption-clip" data-start="104" data-duration="10">Carruurta ayaa ka mid ah kuwa ugu nugul marka dharkoodu qoyaan, biyaha wasakhaysanina kordhiyaan khatarta cudurrada.</div>
+            <div class="caption-clip" data-start="114" data-duration="8">Saddexdii December, warbixintii ugu dambaysay ee OCHA waxay muujisay farqiga weyn ee taagan.</div>
+            <div class="caption-clip" data-start="122" data-duration="10">295,000 qoys ayaa u baahan hoy jiilaal, balse gargaarka la gaarsiiyey wuxuu daboolay 10% oo keliya.</div>
+            <div class="caption-clip" data-start="132" data-duration="10">In ka badan 150,000 oo teendho ayaa diyaar u ah inay galaan Gaza, balse xannibaadaha ayaa hor istaagaya.</div>
+            <div class="caption-clip" data-start="142" data-duration="12">Roobku meel kasta wuxuu noqon karaa nimco, laakiin meel aanay ka jirin hoy adag, roobku wuxuu noqdaa cabsi cusub.</div>
+            <div class="caption-clip" data-start="154" data-duration="11">Badbaadada dadka Gaza waxay ku xiran tahay hoy waara, biyo nadiif ah, iyo gargaar buuxa ka hor duufaanta xigta.</div>
+          </div>
           <div class="caption-tag" id="captionTime">00:00</div>
         </div>
       </div>
+    </div>
+  </div>
     </div>
   </div>
 
@@ -893,27 +939,52 @@
         }
       });
 
+      // Dedicated Caption Timeline (independent of visual scenes)
+      const captionTl = gsap.timeline();
+      const captionClips = Array.from(document.querySelectorAll('.caption-clip'));
+      captionClips.forEach((el, i) => {
+        const cStart = parseFloat(el.dataset.start);
+        const cDur = parseFloat(el.dataset.duration);
+        if (i === 0) {
+          captionTl.set(el, { autoAlpha: 1, y: 0 }, 0);
+        } else {
+          captionTl.fromTo(el, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: 'power2.out' }, cStart);
+        }
+        if (i < captionClips.length - 1) {
+          captionTl.to(el, { autoAlpha: 0, y: -10, duration: 0.2, ease: 'power2.in' }, cStart + cDur - 0.2);
+        }
+      });
+      master.add(captionTl, 0);
+      window.__timelines['captions'] = captionTl;
+
+      // Audio sync (works automatically if voiceover.mp3 is in the same folder)
+      const audioEl = document.getElementById('voiceover');
+      function syncAudio() {
+        if (!audioEl || audioEl.readyState < 1) return;
+        if (Math.abs(audioEl.currentTime - master.time()) > 0.18) {
+          audioEl.currentTime = master.time();
+        }
+      }
+
       function syncUI() {
         const t = master.time();
         captionTimeEl.textContent = fmt(t);
-
         let activeIdx = 0;
         for (let i = 0; i < clips.length; i++) {
           const s = parseFloat(clips[i].dataset.start);
           const d = parseFloat(clips[i].dataset.duration);
-          if (t >= s && t < s + d) {
-            activeIdx = i;
-            break;
-          }
+          if (t >= s && t < s + d) { activeIdx = i; break; }
           if (i === clips.length - 1 && t >= s) activeIdx = i;
         }
-        captionEl.textContent = clips[activeIdx].dataset.caption;
         sceneCounterEl.textContent = `SCENE ${String(activeIdx + 1).padStart(2, '0')} / ${clips.length}`;
+        syncAudio();
       }
-
 
       // Start playback automatically
       master.play();
+      if (audioEl) {
+        audioEl.play().catch(() => {});
+      }
     })();
   </script>
 </body>
