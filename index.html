@@ -2,7 +2,7 @@
 <html lang="so">
 <head>
   <meta charset="UTF-8" />
-  <title>Salaadda — Motion Doctrine (30s 9:16 HyperFrames)</title>
+  <title>Maxaa Cirka Buluug Ka Dhigay? — Animated Science Explainer (30s 16:9)</title>
   <script src="gsap.min.js"></script>
   <style>
     * {
@@ -12,103 +12,84 @@
     }
 
     html, body {
-      width: 1080px;
-      height: 1920px;
+      width: 1920px;
+      height: 1080px;
       overflow: hidden;
-      background: #f6f4ef;
+      background: #0b1026;
       font-family: 'DejaVu Sans', 'Segoe UI', system-ui, sans-serif;
-      color: #141824;
+      color: #f8fafc;
     }
 
     #stage {
       position: relative;
-      width: 1080px;
-      height: 1920px;
+      width: 1920px;
+      height: 1080px;
       overflow: hidden;
-      background-color: #f6f4ef;
-      background-image: radial-gradient(#d5d1c7 2px, transparent 2px);
-      background-size: 36px 36px;
+      background: radial-gradient(circle at 75% 25%, #1e2a5a 0%, #0b1026 65%);
     }
 
-    .bg-orb-top {
+    /* Decorative Vector Stars (deterministic) */
+    .star {
       position: absolute;
-      top: -140px;
-      right: -140px;
-      width: 520px;
-      height: 520px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(4, 120, 87, 0.14) 0%, rgba(4, 120, 87, 0) 70%);
-      pointer-events: none;
-    }
-
-    .bg-orb-bottom {
-      position: absolute;
-      bottom: -160px;
-      left: -160px;
-      width: 560px;
-      height: 560px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(217, 119, 6, 0.13) 0%, rgba(217, 119, 6, 0) 70%);
+      background: #ffffff;
+      opacity: 0.45;
       pointer-events: none;
     }
 
     /* Fixed Top Caption Banner */
     .caption-banner {
       position: absolute;
-      top: 130px;
-      left: 56px;
-      right: 56px;
-      background: #ffffff;
-      border-radius: 28px;
-      padding: 24px 32px 28px 32px;
-      box-shadow: 0 18px 45px rgba(20, 24, 36, 0.10), 0 2px 8px rgba(20, 24, 36, 0.05);
-      border: 2px solid #ebe8e0;
+      top: 40px;
+      left: 80px;
+      right: 80px;
+      background: rgba(15, 23, 42, 0.88);
+      border-radius: 22px;
+      padding: 18px 30px 22px 30px;
+      border: 2px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
       z-index: 50;
       overflow: hidden;
-    }
-
-    .caption-header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
+      gap: 26px;
     }
 
     .caption-badge {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: linear-gradient(135deg, #047857, #d97706);
-      color: #ffffff;
-      font-size: 20px;
-      font-weight: 700;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #0b1026;
+      font-size: 19px;
+      font-weight: 800;
       letter-spacing: 1px;
-      padding: 8px 18px;
+      padding: 10px 20px;
       border-radius: 999px;
       text-transform: uppercase;
+      flex-shrink: 0;
     }
 
     .caption-dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: #ffffff;
-    }
-
-    .caption-step-tag {
-      font-size: 20px;
-      font-weight: 700;
-      color: #64748b;
+      background: #0b1026;
     }
 
     #captionText {
       font-size: 32px;
       font-weight: 700;
-      line-height: 1.35;
-      color: #141824;
-      min-height: 86px;
-      display: flex;
-      align-items: center;
+      line-height: 1.3;
+      color: #f8fafc;
+      flex: 1;
+    }
+
+    .caption-meta {
+      font-size: 19px;
+      font-weight: 700;
+      color: #94a3b8;
+      flex-shrink: 0;
     }
 
     .progress-track {
@@ -116,225 +97,97 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 8px;
-      background: #e9e6de;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.12);
     }
 
     #progressBar {
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, #047857, #d97706);
+      background: linear-gradient(90deg, #38bdf8, #fbbf24);
     }
 
     /* Clips (Scenes) */
     .clip {
       position: absolute;
       inset: 0;
-      padding: 360px 60px 320px 60px;
+      padding: 185px 80px 70px 80px;
       display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      gap: 28px;
+      align-items: center;
+      gap: 60px;
     }
 
-    .scene-pill {
-      align-self: flex-start;
-      display: inline-flex;
+    .col-left {
+      flex: 0.95;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .col-right {
+      flex: 1.25;
+      display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px 24px;
+      justify-content: center;
+    }
+
+    .sci-pill {
+      align-self: flex-start;
+      padding: 10px 22px;
       border-radius: 999px;
-      background: #dcfce7;
-      color: #047857;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      color: #38bdf8;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
     }
 
-    .scene-pill.gold {
-      background: #fef3c7;
-      color: #b45309;
+    .sci-pill.sun {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.5);
+      color: #fbbf24;
     }
 
-    .scene-title {
+    .sci-title {
       font-size: 64px;
       font-weight: 800;
-      line-height: 1.12;
-      color: #0f172a;
+      line-height: 1.1;
+      color: #ffffff;
       letter-spacing: -1px;
     }
 
-    .card {
-      background: #ffffff;
-      border-radius: 32px;
-      padding: 38px;
-      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.09), 0 4px 12px rgba(15, 23, 42, 0.04);
-      border: 2px solid #eae6dc;
+    .sci-desc {
+      font-size: 29px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .sci-card {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.72);
+      border: 2px solid rgba(148, 163, 184, 0.25);
+      border-radius: 34px;
+      padding: 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .tag-row {
       display: flex;
-      flex-direction: column;
-      gap: 24px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
-    .icon-badge {
-      width: 124px;
-      height: 124px;
-      border-radius: 32px;
-      background: linear-gradient(135deg, #047857, #10b981);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 16px 36px rgba(4, 120, 87, 0.25);
-    }
-
-    .icon-badge.gold {
-      background: linear-gradient(135deg, #d97706, #f59e0b);
-      box-shadow: 0 16px 36px rgba(217, 119, 6, 0.25);
-    }
-
-    .quote-text {
-      font-size: 34px;
-      font-weight: 700;
-      line-height: 1.4;
-      color: #0f172a;
-    }
-
-    .source-tag {
-      align-self: flex-start;
-      padding: 12px 24px;
+    .sci-chip {
+      padding: 12px 22px;
       border-radius: 16px;
-      background: #f0fdf4;
-      color: #047857;
-      border: 2px solid #bbf7d0;
-      font-size: 24px;
-      font-weight: 700;
-    }
-
-    .source-tag.gold {
-      background: #fffbeb;
-      color: #b45309;
-      border-color: #fde68a;
-    }
-
-    /* Scene 2: 5 Daily Prayers */
-    .prayer-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .prayer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #ffffff;
-      padding: 22px 28px;
-      border-radius: 24px;
-      border: 2px solid #eae6dc;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
-    }
-
-    .prayer-left {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .prayer-num {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #047857, #10b981);
-      color: #ffffff;
-      font-size: 24px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .prayer-name {
-      font-size: 30px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .prayer-rakat {
+      background: rgba(30, 41, 59, 0.9);
+      border: 2px solid rgba(56, 189, 248, 0.35);
+      color: #e2e8f0;
       font-size: 22px;
       font-weight: 700;
-      color: #047857;
-      background: #dcfce7;
-      padding: 8px 18px;
-      border-radius: 999px;
-    }
-
-    /* Scene 4: Impact Bars */
-    .bar-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .bar-item {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .bar-label-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 26px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .bar-track {
-      width: 100%;
-      height: 28px;
-      background: #f1f5f9;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      width: 100%;
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #047857, #10b981);
-    }
-
-    .bar-fill.gold {
-      background: linear-gradient(90deg, #d97706, #f59e0b);
-    }
-
-    /* Scene 5: Conclusion Elevation */
-    .cta-banner {
-      background: linear-gradient(135deg, #047857, #d97706);
-      border-radius: 32px;
-      padding: 40px 42px;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 22px 48px rgba(4, 120, 87, 0.25);
-    }
-
-    .cta-text {
-      font-size: 38px;
-      font-weight: 800;
-      line-height: 1.25;
-    }
-
-    .cta-pill {
-      background: #ffffff;
-      color: #047857;
-      padding: 16px 30px;
-      border-radius: 999px;
-      font-size: 26px;
-      font-weight: 800;
-      flex-shrink: 0;
     }
   </style>
 </head>
@@ -343,120 +196,153 @@
        data-composition-id="main"
        data-start="0"
        data-duration="30"
-       data-width="1080"
-       data-height="1920"
+       data-width="1920"
+       data-height="1080"
        data-fps="30"
        data-layout-allow-overlap>
 
-    <div class="bg-orb-top" data-layout-allow-overlap></div>
-    <div class="bg-orb-bottom" data-layout-allow-overlap></div>
+    <!-- Static Cosmic Stars -->
+    <div class="star" style="top:180px;left:140px;width:6px;height:6px;" data-layout-allow-overlap></div>
+    <div class="star" style="top:260px;left:520px;width:4px;height:4px;" data-layout-allow-overlap></div>
+    <div class="star" style="top:340px;right:180px;width:8px;height:8px;" data-layout-allow-overlap></div>
+    <div class="star" style="bottom:160px;left:320px;width:5px;height:5px;" data-layout-allow-overlap></div>
+    <div class="star" style="bottom:220px;right:420px;width:6px;height:6px;" data-layout-allow-overlap></div>
 
     <!-- Fixed Top Caption Banner -->
     <div class="caption-banner" data-layout-allow-overlap>
-      <div class="caption-header">
-        <div class="caption-badge">
-          <span class="caption-dot"></span>
-          <span>SALAADDA</span>
-        </div>
-        <div class="caption-step-tag">9:16 • 30s</div>
+      <div class="caption-badge">
+        <span class="caption-dot"></span>
+        <span>SAYNIS</span>
       </div>
-      <div id="captionText">Salaaddu waa tiirka labaad ee diinta Islaamka.</div>
+      <div id="captionText">Weligaa ma is weydiisay sababta cirku buluug u yahay?</div>
+      <div class="caption-meta">Animated Science • 30s</div>
       <div class="progress-track">
         <div id="progressBar"></div>
       </div>
     </div>
 
     <!-- SCENE 1 (0s - 6s) -->
-    <section class="clip" id="scene1" data-start="0" data-duration="6" data-layout-allow-overlap>
-      <div class="scene-pill s1-el">HORUDHAC</div>
-      <h1 class="scene-title s1-el">Tiirka Labaad<br>Ee Islaamka</h1>
-      <div class="card s1-el">
-        <div class="icon-badge">
-          <svg width="68" height="68" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path id="s1Path" d="M12 2L15 8l6 1-4.5 4.5L17.5 20 12 17l-5.5 3 1-6.5L3 9l6-1z" />
+    <section class="clip" id="scene1" data-start="0" data-duration="6.25" data-layout-allow-overlap>
+      <div class="col-left">
+        <div class="sci-pill sun s1-el">SU'AAL SAYNIS</div>
+        <h1 class="sci-title s1-el">Maxaa Cirka<br>Buluug Ka Dhigay?</h1>
+        <p class="sci-desc s1-el">Sirta waxay ku jirtaa sida iftiinka qorraxdu ula kulmo hawada dhulka.</p>
+      </div>
+      <div class="col-right">
+        <div class="sci-card s1-el">
+          <svg viewBox="0 0 760 440" width="100%" height="440">
+            <!-- Sun -->
+            <circle cx="150" cy="140" r="82" fill="#f59e0b" opacity="0.28" class="s1-sun-glow" />
+            <circle cx="150" cy="140" r="56" fill="#fbbf24" class="s1-sun" />
+            <!-- Light Ray -->
+            <line id="s1Ray" x1="220" y1="175" x2="480" y2="290" stroke="#fde047" stroke-width="10" stroke-linecap="round" stroke-dasharray="16 14" />
+            <!-- Earth -->
+            <circle cx="560" cy="310" r="105" fill="#38bdf8" opacity="0.22" />
+            <circle cx="560" cy="310" r="84" fill="#2563eb" class="s1-earth" />
+            <path d="M510 275 Q555 250 595 280 Q575 320 530 315 Z" fill="#10b981" />
+            <path d="M565 335 Q605 320 620 355 Q585 375 555 355 Z" fill="#10b981" />
           </svg>
         </div>
-        <div class="quote-text s1-climax">Salaaddu waa xiriirka tooska ah ee u dhexeeya addoonka iyo Eebbe.</div>
-        <div class="source-tag s1-climax">Iimaanka &amp; Daacadnimada</div>
       </div>
     </section>
 
     <!-- SCENE 2 (6s - 12s) -->
-    <section class="clip" id="scene2" data-start="6" data-duration="6" data-layout-allow-overlap>
-      <div class="scene-pill gold s2-el">SHANTA WAQTI</div>
-      <h2 class="scene-title s2-el">Shanta Salaadood<br>Ee Maalinta</h2>
-      <div class="prayer-list">
-        <div class="prayer-row s2-row" data-layout-allow-overlap>
-          <div class="prayer-left"><span class="prayer-num">1</span><span class="prayer-name">Subax (Fajr)</span></div>
-          <span class="prayer-rakat">2 Rakcadood</span>
-        </div>
-        <div class="prayer-row s2-row" data-layout-allow-overlap>
-          <div class="prayer-left"><span class="prayer-num">2</span><span class="prayer-name">Duhur</span></div>
-          <span class="prayer-rakat">4 Rakcadood</span>
-        </div>
-        <div class="prayer-row s2-row" data-layout-allow-overlap>
-          <div class="prayer-left"><span class="prayer-num">3</span><span class="prayer-name">Casar</span></div>
-          <span class="prayer-rakat">4 Rakcadood</span>
-        </div>
-        <div class="prayer-row s2-row" data-layout-allow-overlap>
-          <div class="prayer-left"><span class="prayer-num">4</span><span class="prayer-name">Maqrib</span></div>
-          <span class="prayer-rakat">3 Rakcadood</span>
-        </div>
-        <div class="prayer-row s2-row" data-layout-allow-overlap>
-          <div class="prayer-left"><span class="prayer-num">5</span><span class="prayer-name">Cishaa</span></div>
-          <span class="prayer-rakat">4 Rakcadood</span>
+    <section class="clip" id="scene2" data-start="5.75" data-duration="6.5" data-layout-allow-overlap>
+      <div class="col-left">
+        <div class="sci-pill sun s2-el">QAYBTA 1</div>
+        <h2 class="sci-title s2-el">Iftiinka Cad Waa<br>Midabo Badan</h2>
+        <p class="sci-desc s2-el">Iftiinka qorraxdu wuxuu u muuqdaa caddaan, laakiin wuxuu qariyaa 7 midab.</p>
+      </div>
+      <div class="col-right">
+        <div class="sci-card s2-el">
+          <svg viewBox="0 0 760 440" width="100%" height="440">
+            <!-- White incoming beam -->
+            <line x1="40" y1="220" x2="290" y2="220" stroke="#ffffff" stroke-width="14" stroke-linecap="round" class="s2-beam" />
+            <!-- Prism -->
+            <polygon points="350,110 250,330 450,330" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="6" />
+            <!-- Rainbow rays -->
+            <line x1="400" y1="205" x2="720" y2="115" stroke="#ef4444" stroke-width="14" stroke-linecap="round" class="s2-ray" />
+            <line x1="405" y1="215" x2="720" y2="165" stroke="#f97316" stroke-width="14" stroke-linecap="round" class="s2-ray" />
+            <line x1="410" y1="225" x2="720" y2="215" stroke="#eab308" stroke-width="14" stroke-linecap="round" class="s2-ray" />
+            <line x1="415" y1="235" x2="720" y2="265" stroke="#22c55e" stroke-width="14" stroke-linecap="round" class="s2-ray" />
+            <line x1="420" y1="245" x2="720" y2="315" stroke="#38bdf8" stroke-width="14" stroke-linecap="round" class="s2-ray" />
+            <line x1="425" y1="255" x2="720" y2="365" stroke="#8b5cf6" stroke-width="14" stroke-linecap="round" class="s2-ray" />
+          </svg>
         </div>
       </div>
     </section>
 
     <!-- SCENE 3 (12s - 18s) -->
-    <section class="clip" id="scene3" data-start="12" data-duration="6" data-layout-allow-overlap>
-      <div class="scene-pill s3-el">QURAANKA</div>
-      <h2 class="scene-title s3-el">Xuska Eebbe<br>Subxaana Watacaalaa</h2>
-      <div class="card s3-el">
-        <div class="icon-badge gold">
-          <svg width="68" height="68" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+    <section class="clip" id="scene3" data-start="11.75" data-duration="6.5" data-layout-allow-overlap>
+      <div class="col-left">
+        <div class="sci-pill s3-el">QAYBTA 2</div>
+        <h2 class="sci-title s3-el">Hir Dheer Vs<br>Hir Gaaban</h2>
+        <p class="sci-desc s3-el">Casanku wuxuu ku socdaa hirar dhaadheer; buluugguna hirar gaagaaban oo degdeg ah.</p>
+      </div>
+      <div class="col-right">
+        <div class="sci-card s3-el">
+          <svg viewBox="0 0 760 440" width="100%" height="440">
+            <text x="30" y="65" fill="#fca5a5" font-size="28" font-weight="700" font-family="DejaVu Sans">Casaan — Hir Dheer</text>
+            <path id="s3RedWave" d="M 30 130 Q 150 40, 270 130 T 510 130 T 730 130" fill="none" stroke="#ef4444" stroke-width="12" stroke-linecap="round" />
+            <text x="30" y="255" fill="#7dd3fc" font-size="28" font-weight="700" font-family="DejaVu Sans">Buluug — Hir Gaaban</text>
+            <path id="s3BlueWave" d="M 30 335 Q 65 265, 100 335 T 170 335 T 240 335 T 310 335 T 380 335 T 450 335 T 520 335 T 590 335 T 660 335 T 730 335" fill="none" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" />
           </svg>
         </div>
-        <div class="quote-text s3-climax">"U tuko salaadda si aad iigu xusto."</div>
-        <div class="source-tag gold s3-climax">Suuradda Daahaa • Aayadda 14</div>
       </div>
     </section>
 
     <!-- SCENE 4 (18s - 24s) -->
-    <section class="clip" id="scene4" data-start="18" data-duration="6" data-layout-allow-overlap>
-      <div class="scene-pill gold s4-el">FAA'IIDOOYINKA</div>
-      <h2 class="scene-title s4-el">Nabad &amp;<br>Xasilooni Qalbi</h2>
-      <div class="card s4-el">
-        <div class="bar-stack">
-          <div class="bar-item">
-            <div class="bar-label-row"><span>Xasilooni Qalbi</span><span>100%</span></div>
-            <div class="bar-track"><div class="bar-fill s4-bar" data-layout-allow-overlap></div></div>
-          </div>
-          <div class="bar-item">
-            <div class="bar-label-row"><span>Nadiifin Dambi</span><span>100%</span></div>
-            <div class="bar-track"><div class="bar-fill gold s4-bar" data-layout-allow-overlap></div></div>
-          </div>
-          <div class="bar-item">
-            <div class="bar-label-row"><span>Barako Waqti</span><span>100%</span></div>
-            <div class="bar-track"><div class="bar-fill s4-bar" data-layout-allow-overlap></div></div>
-          </div>
+    <section class="clip" id="scene4" data-start="17.75" data-duration="6.5" data-layout-allow-overlap>
+      <div class="col-left">
+        <div class="sci-pill s4-el">QAYBTA 3</div>
+        <h2 class="sci-title s4-el">Firdhinta<br>Hawada</h2>
+        <p class="sci-desc s4-el">Qurubka hawada (N2 iyo O2) wuxuu qabtaa hirka gaaban ee buluugga ah wuuna kala firdhiyaa.</p>
+      </div>
+      <div class="col-right">
+        <div class="sci-card s4-el">
+          <svg viewBox="0 0 760 440" width="100%" height="440">
+            <!-- Air Molecules -->
+            <circle cx="380" cy="220" r="46" fill="#6366f1" opacity="0.35" />
+            <circle cx="380" cy="220" r="28" fill="#818cf8" class="s4-mol" />
+            <circle cx="520" cy="120" r="22" fill="#818cf8" class="s4-mol" />
+            <circle cx="540" cy="330" r="24" fill="#818cf8" class="s4-mol" />
+            <!-- Red passes straight -->
+            <line x1="40" y1="110" x2="720" y2="110" stroke="#ef4444" stroke-width="10" stroke-linecap="round" class="s4-pass" />
+            <!-- Blue scatters everywhere -->
+            <line x1="40" y1="220" x2="350" y2="220" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" class="s4-hit" />
+            <line x1="380" y1="220" x2="640" y2="70" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" class="s4-scatter" />
+            <line x1="380" y1="220" x2="680" y2="240" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" class="s4-scatter" />
+            <line x1="380" y1="220" x2="610" y2="380" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" class="s4-scatter" />
+            <line x1="380" y1="220" x2="260" y2="380" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" class="s4-scatter" />
+          </svg>
         </div>
       </div>
     </section>
 
     <!-- SCENE 5 (24s - 30s) -->
-    <section class="clip" id="scene5" data-start="24" data-duration="6" data-layout-allow-overlap>
-      <div class="scene-pill s5-el">GABOGABO</div>
-      <h2 class="scene-title s5-el">Ha Ka Dib Dhicin<br>Salaadda</h2>
-      <div class="card s5-el">
-        <div class="quote-text">Salaaddu waa furaha guusha adduun iyo aakhiraba.</div>
-        <div class="source-tag">5 Waqti • Maalin Kasta</div>
+    <section class="clip" id="scene5" data-start="23.75" data-duration="6.25" data-layout-allow-overlap>
+      <div class="col-left">
+        <div class="sci-pill sun s5-el">GABOGABO</div>
+        <h2 class="sci-title s5-el">Cir Buluug Ah<br>Maalin Kasta</h2>
+        <p class="sci-desc s5-el">Iftiinka buluugga ah ee ku firdhay hawada ayaa indhaheenna soo gaara.</p>
+        <div class="tag-row s5-el">
+          <span class="sci-chip">Hir Gaaban</span>
+          <span class="sci-chip">Hawada N2/O2</span>
+          <span class="sci-chip">Rayleigh Scattering</span>
+        </div>
       </div>
-      <div class="cta-banner s5-climax">
-        <div class="cta-text">Ilaali Waqtiga<br>Salaadda</div>
-        <div class="cta-pill">Guul</div>
+      <div class="col-right">
+        <div class="sci-card s5-el" style="background:linear-gradient(180deg, #0284c7 0%, #38bdf8 70%, #10b981 100%); border-color:#7dd3fc;">
+          <svg viewBox="0 0 760 440" width="100%" height="440">
+            <circle cx="610" cy="110" r="64" fill="#fde047" class="s5-sun" />
+            <!-- Soft flat-vector clouds -->
+            <rect x="90" y="120" width="210" height="64" rx="32" fill="#ffffff" opacity="0.92" class="s5-cloud" />
+            <rect x="420" y="190" width="180" height="54" rx="27" fill="#ffffff" opacity="0.88" class="s5-cloud" />
+            <!-- Green rolling hills -->
+            <path d="M 0 370 Q 220 280 440 360 T 760 350 L 760 440 L 0 440 Z" fill="#059669" />
+            <path d="M 0 400 Q 300 330 560 390 T 760 385 L 760 440 L 0 440 Z" fill="#047857" />
+          </svg>
+        </div>
       </div>
     </section>
 
@@ -466,12 +352,12 @@
     const TOTAL_DURATION = 30;
 
     const CAPTIONS = [
-      { start: 0,  text: "Salaaddu waa tiirka labaad ee diinta Islaamka." },
-      { start: 5,  text: "Waa xiriirka tooska ah ee addoonka iyo Eebbe." },
-      { start: 10, text: "Maalin kasta waxaa ina saaran shan salaadood." },
-      { start: 15, text: "Quraanku wuxuu ina farayaa inaan ku xusno salaadda." },
-      { start: 20, text: "Salaaddu waxay qalbiga siisaa xasilooni iyo nadiifin dambi." },
-      { start: 25, text: "Ilaali waqtiga salaadda si noloshaadu u hagaagto." }
+      { start: 0,  text: "Weligaa ma is weydiisay sababta cirku buluug u yahay?" },
+      { start: 5,  text: "Iftiinka qorraxda wuxuu ka kooban yahay midabo badan." },
+      { start: 10, text: "Midabka cas wuxuu leeyahay hir dheer oo toos ah." },
+      { start: 15, text: "Buluuggu wuxuu leeyahay hir gaaban oo degdeg u socda." },
+      { start: 20, text: "Hawadu waxay kala firdhisaa hirka buluugga ah oo keliya." },
+      { start: 25, text: "Sidaas darteed ayaan cirka ugu aragnaa midab buluug ah." }
     ];
 
     const master = gsap.timeline({ paused: true });
@@ -479,7 +365,7 @@
     window.__timelines['main'] = master;
 
     gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
-    gsap.set('.s4-bar', { scaleX: 0, transformOrigin: 'left center' });
+    gsap.set(['#scene2', '#scene3', '#scene4', '#scene5'], { opacity: 0, y: 36 });
 
     master.to('#progressBar', { scaleX: 1, duration: TOTAL_DURATION, ease: 'none' }, 0);
 
@@ -489,38 +375,46 @@
         master.fromTo(
           '#captionText',
           { y: 12, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.35, ease: 'power4.out', immediateRender: false },
+          { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out', immediateRender: false },
           cap.start
         );
       }
     });
 
-    // Motion Doctrine: The Current = LEFT (exit x: -1080 power4.in 0.36s, entry x: 540 -> 0 power4.out 0.48s)
     // Scene 1 (0s - 6s)
-    master.from('.s1-el', { y: 36, opacity: 0, duration: 0.5, stagger: 0.12, ease: 'power4.out' }, 0.1);
-    master.from('#s1Path', { strokeDasharray: 140, strokeDashoffset: 140, duration: 0.9, ease: 'power3.inOut' }, 0.4);
-    // 0.35s stillness pause before climax reveal
-    master.from('.s1-climax', { y: 20, opacity: 0, duration: 0.45, stagger: 0.12, ease: 'power4.out' }, 1.65);
-    master.to('#scene1', { x: -1080, duration: 0.36, ease: 'power4.in' }, 5.64);
+    master.from('.s1-el', { y: 30, opacity: 0, duration: 0.6, stagger: 0.14, ease: 'back.out(1.4)' }, 0.15);
+    master.from('.s1-sun', { scale: 0.6, transformOrigin: 'center center', duration: 0.7, ease: 'back.out(1.6)' }, 0.4);
+    master.from('#s1Ray', { strokeDashoffset: 300, duration: 1.4, ease: 'power2.out' }, 0.8);
+    master.to('#scene1', { opacity: 0, y: -32, duration: 0.45, ease: 'power2.in' }, 5.75);
 
-    // Scene 2 (6s - 12s) — picks up >= 50% along LEFT vector
-    master.fromTo('#scene2', { x: 540 }, { x: 0, duration: 0.48, ease: 'power4.out' }, 6.0);
-    master.from('.s2-row', { x: 180, opacity: 0, duration: 0.42, stagger: 0.1, ease: 'back.out(1.4)' }, 6.35);
-    master.to('#scene2', { x: -1080, duration: 0.36, ease: 'power4.in' }, 11.64);
+    // Scene 2 (6s - 12s)
+    master.to('#scene2', { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 5.75);
+    master.from('.s2-el', { y: 30, opacity: 0, duration: 0.55, stagger: 0.14, ease: 'back.out(1.3)' }, 6.0);
+    master.from('.s2-beam', { scaleX: 0, transformOrigin: 'left center', duration: 0.6, ease: 'power2.out' }, 6.5);
+    master.from('.s2-ray', { scaleX: 0, transformOrigin: 'left center', duration: 0.5, stagger: 0.1, ease: 'power2.out' }, 7.0);
+    master.to('#scene2', { opacity: 0, y: -32, duration: 0.45, ease: 'power2.in' }, 11.75);
 
     // Scene 3 (12s - 18s)
-    master.fromTo('#scene3', { x: 540 }, { x: 0, duration: 0.48, ease: 'power4.out' }, 12.0);
-    master.from('.s3-climax', { y: 24, opacity: 0, duration: 0.5, stagger: 0.15, ease: 'power4.out' }, 12.85);
-    master.to('#scene3', { x: -1080, duration: 0.36, ease: 'power4.in' }, 17.64);
+    master.to('#scene3', { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 11.75);
+    master.from('.s3-el', { y: 30, opacity: 0, duration: 0.55, stagger: 0.14, ease: 'back.out(1.3)' }, 12.0);
+    master.from('#s3RedWave', { strokeDasharray: 1000, strokeDashoffset: 1000, duration: 1.5, ease: 'power2.out' }, 12.6);
+    master.from('#s3BlueWave', { strokeDasharray: 1500, strokeDashoffset: 1500, duration: 1.5, ease: 'power2.out' }, 13.6);
+    master.to('#scene3', { opacity: 0, y: -32, duration: 0.45, ease: 'power2.in' }, 17.75);
 
     // Scene 4 (18s - 24s)
-    master.fromTo('#scene4', { x: 540 }, { x: 0, duration: 0.48, ease: 'power4.out' }, 18.0);
-    master.to('.s4-bar', { scaleX: 1, duration: 1.4, stagger: 0.2, ease: 'power3.inOut' }, 18.55);
-    master.to('#scene4', { x: -1080, duration: 0.36, ease: 'power4.in' }, 23.64);
+    master.to('#scene4', { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 17.75);
+    master.from('.s4-el', { y: 30, opacity: 0, duration: 0.55, stagger: 0.14, ease: 'back.out(1.3)' }, 18.0);
+    master.from('.s4-mol', { scale: 0, transformOrigin: 'center center', duration: 0.5, stagger: 0.12, ease: 'back.out(1.6)' }, 18.4);
+    master.from('.s4-pass', { scaleX: 0, transformOrigin: 'left center', duration: 0.9, ease: 'power2.out' }, 18.8);
+    master.from('.s4-hit', { scaleX: 0, transformOrigin: 'left center', duration: 0.5, ease: 'power2.out' }, 19.2);
+    master.from('.s4-scatter', { scale: 0, transformOrigin: '380px 220px', duration: 0.5, stagger: 0.1, ease: 'back.out(1.5)' }, 19.7);
+    master.to('#scene4', { opacity: 0, y: -32, duration: 0.45, ease: 'power2.in' }, 23.75);
 
-    // Scene 5 (24s - 30s) — Upward elevation for conclusion
-    master.fromTo('#scene5', { x: 540 }, { x: 0, duration: 0.48, ease: 'power4.out' }, 24.0);
-    master.from('.s5-climax', { y: 120, opacity: 0, duration: 0.65, ease: 'back.out(1.5)' }, 24.85);
+    // Scene 5 (24s - 30s)
+    master.to('#scene5', { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 23.75);
+    master.from('.s5-el', { y: 30, opacity: 0, duration: 0.55, stagger: 0.14, ease: 'back.out(1.3)' }, 24.0);
+    master.from('.s5-sun', { scale: 0.5, opacity: 0, transformOrigin: 'center center', duration: 0.7, ease: 'back.out(1.6)' }, 24.5);
+    master.from('.s5-cloud', { x: -40, opacity: 0, duration: 0.7, stagger: 0.2, ease: 'power2.out' }, 24.8);
   </script>
 </body>
 </html>
