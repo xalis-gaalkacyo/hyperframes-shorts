@@ -12,9 +12,57 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install edge-tts
       - run: npx -y hyperframes browser ensure
       - run: npx -y hyperframes render --quality high -o out.mp4
+      - name: Generate Somali Edge-TTS and mux audio
+        run: |
+          python3 - << 'PYEOF'
+          import json, os, re, subprocess
+
+          voice = "so-SO-MuuseNeural"
+          lines = []
+
+          if os.path.exists("voice.json"):
+              with open("voice.json", "r", encoding="utf-8") as f:
+                  data = json.load(f)
+              voice = data.get("voice", voice)
+              lines = data.get("lines", [])
+          elif os.path.exists("index.html"):
+              with open("index.html", "r", encoding="utf-8") as f:
+                  html = f.read()
+              m = re.search(r"const\s+CAPTIONS\s*=\s*(\[[\s\S]*?\]);", html)
+              if m:
+                  for item in re.finditer(r'start\s*:\s*([0-9.]+)\s*,\s*text\s*:\s*"([^"]+)"', m.group(1)):
+                      lines.append({"start": float(item.group(1)), "text": item.group(2)})
+
+          if not lines:
+              print("No voice lines found; keeping silent out.mp4")
+              raise SystemExit(0)
+
+          segs = []
+          for i, item in enumerate(lines):
+              seg = f"seg_{i}.mp3"
+              subprocess.run(["edge-tts", "--voice", voice, "--text", item["text"], "--write-media", seg], check=True)
+              segs.append((int(float(item["start"]) * 1000), seg))
+
+          cmd = ["ffmpeg", "-y", "-i", "out.mp4"]
+          filters = []
+          mix_inputs = []
+          for idx, (delay_ms, seg) in enumerate(segs):
+              cmd.extend(["-i", seg])
+              filters.append(f"[{idx+1}:a]adelay={delay_ms}|{delay_ms}[a{idx}]")
+              mix_inputs.append(f"[a{idx}]")
+
+          filter_complex = ";".join(filters) + ";" + "".join(mix_inputs) + f"amix=inputs={len(segs)}:duration=longest:normalize=0[aout]"
+          cmd.extend(["-filter_complex", filter_complex, "-map", "0:v:0", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "out_voiced.mp4"])
+          subprocess.run(cmd, check=True)
+          os.replace("out_voiced.mp4", "out.mp4")
+          PYEOF
       - uses: actions/upload-artifact@v4
         with:
           name: rendered-short-mp4
