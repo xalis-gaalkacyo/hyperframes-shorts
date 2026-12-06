@@ -1,928 +1,806 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="so">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Why AI's Biggest Bottleneck Isn't Chips — It's Electricity | Vox-Style Explainer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magaaladan… Qofkii Degdega Wax Walba Way Barafowdaan</title>
+<style id="appStyles">
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-  <!-- Preload all 15 scene illustrations -->
-  <link rel="preload" as="image" href="images/s1_ninety_three_ai_factories.jpg" />
-  <link rel="preload" as="image" href="images/s2_microchip_vs_power_plug.jpg" />
-  <link rel="preload" as="image" href="images/s3_seven_hundred_billion_boom.jpg" />
-  <link rel="preload" as="image" href="images/s4_refrigerator_server_rack.jpg" />
-  <link rel="preload" as="image" href="images/s5_power_density_spike.jpg" />
-  <link rel="preload" as="image" href="images/s6_global_electricity_doubling.jpg" />
-  <link rel="preload" as="image" href="images/s7_us_china_eu_clusters.jpg" />
-  <link rel="preload" as="image" href="images/s8_aging_power_grid_lines.jpg" />
-  <link rel="preload" as="image" href="images/s9_stalled_grid_queue.jpg" />
-  <link rel="preload" as="image" href="images/s10_fifteen_year_permitting.jpg" />
-  <link rel="preload" as="image" href="images/s11_water_stress_cooling.jpg" />
-  <link rel="preload" as="image" href="images/s12_transformer_supply_shortage.jpg" />
-  <link rel="preload" as="image" href="images/s13_battery_and_onsite_power.jpg" />
-  <link rel="preload" as="image" href="images/s14_next_gen_nuclear_geothermal.jpg" />
-  <link rel="preload" as="image" href="images/s15_grid_decides_ai_future.jpg" />
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #faf6ee;
+    font-family: 'DejaVu Sans', system-ui, -apple-system, sans-serif;
+    color: #141418;
+  }
 
-  <style>
-    :root {
-      --paper: #F2EDE3;
-      --paper-dark: #E6DFD1;
-      --ink: #121824;
-      --navy: #14213D;
-      --red: #E63946;
-      --yellow: #FFD23F;
-      --muted: #525B6C;
-      --card-bg: #FFFDF9;
-      --stage-scale: 1;
-    }
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background-color: #faf6ee;
+    background-image: radial-gradient(#d5cbb8 2.4px, transparent 2.4px);
+    background-size: 40px 40px;
+  }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  /* Ambient pre-baked radial orbs (pre-baked radial gradients) */
+  .orb-top {
+    position: absolute;
+    top: -180px;
+    left: -140px;
+    width: 720px;
+    height: 720px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.14) 0%, rgba(14, 165, 233, 0) 70%);
+    pointer-events: none;
+  }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #0E1420;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--ink);
-      -webkit-font-smoothing: antialiased;
-    }
+  .orb-bottom {
+    position: absolute;
+    bottom: -200px;
+    right: -140px;
+    width: 780px;
+    height: 780px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.13) 0%, rgba(249, 115, 22, 0) 70%);
+    pointer-events: none;
+  }
 
-    /* Locked 16:9 1920x1080 Cinema Stage (dead-centered and scaled to fit any screen) */
-    #canvas-16x9 {
-      position: fixed;
-      left: 50%;
-      top: 50%;
-      width: 1920px;
-      height: 1080px;
-      overflow: hidden;
-      background: var(--paper);
-      transform-origin: center center;
-      transform: translate(-50%, -50%) scale(var(--stage-scale));
-    }
+  /* Top Synced Caption Banner (hfmg safe zone: top 136px, height 134px) */
+  #captionBanner {
+    position: absolute;
+    top: 136px;
+    left: 64px;
+    right: 64px;
+    height: 138px;
+    background: #ffffff;
+    border-radius: 36px;
+    border: 3px solid rgba(20, 20, 24, 0.08);
+    box-shadow: 0 24px 54px rgba(20, 20, 24, 0.09);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 18px 34px 22px 34px;
+    z-index: 50;
+    overflow: hidden;
+  }
 
-    /* ============================================================
-       LAYER 1: STATIC STAGE (NEVER ZOOMS, NEVER FADES)
-       ============================================================ */
-    #static-stage {
-      position: absolute;
-      inset: 0;
-      width: 1920px;
-      height: 1080px;
-      background-color: var(--paper);
-      background-image:
-        radial-gradient(rgba(20, 33, 61, 0.06) 1.2px, transparent 1.2px),
-        linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(230,223,209,0.18) 100%);
-      background-size: 22px 22px, 100% 100%;
-      z-index: 1;
-      pointer-events: none;
-    }
+  .caption-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
 
-    #static-stage::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      opacity: 0.045;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
+  .caption-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #eef2ff;
+    color: #4f46e5;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 999px;
+  }
 
-    #top-header {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 1920px;
-      height: 84px;
-      padding: 0 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 2px solid rgba(20, 33, 61, 0.14);
-      background: rgba(242, 237, 227, 0.92);
-      z-index: 30;
-    }
+  .clock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff7ed;
+    color: #ea580c;
+    border: 2px solid rgba(249, 115, 22, 0.25);
+    font-size: 22px;
+    font-weight: 800;
+    padding: 4px 16px;
+    border-radius: 999px;
+  }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
+  #captionText {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #141418;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
-    .vox-pill {
-      background: var(--yellow);
-      color: var(--ink);
-      font-family: 'Anton', sans-serif;
-      font-size: 26px;
-      letter-spacing: 1.5px;
-      padding: 4px 16px;
-      border: 2px solid var(--ink);
-      box-shadow: 3px 3px 0 var(--ink);
-      text-transform: uppercase;
-    }
+  .progress-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 10px;
+    background: rgba(20, 20, 24, 0.07);
+  }
 
-    .series-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--navy);
-      text-transform: uppercase;
-    }
+  #progressBar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #4f46e5, #0ea5e9, #10b981);
+  }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
+  /* Persistent Freeze Meter HUD below caption banner */
+  #meterHud {
+    position: absolute;
+    top: 294px;
+    left: 64px;
+    right: 64px;
+    height: 92px;
+    background: #ffffff;
+    border-radius: 28px;
+    border: 3px solid rgba(20, 20, 24, 0.08);
+    box-shadow: 0 16px 36px rgba(20, 20, 24, 0.07);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    z-index: 45;
+  }
 
-    .episode-title-top {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.4px;
-    }
+  .meter-label-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
 
-    #scene-counter {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 18px;
-      font-weight: 700;
-      background: var(--navy);
-      color: #FFFFFF;
-      padding: 6px 14px;
-      border-radius: 4px;
-    }
+  .meter-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #52525b;
+  }
 
-    #caption-bar {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 1920px;
-      height: 112px;
-      padding: 0 64px;
-      background: var(--navy);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-top: 4px solid var(--yellow);
-      z-index: 30;
-    }
+  .meter-bar-wrap {
+    flex: 1;
+    height: 24px;
+    background: #f1f5f9;
+    border-radius: 999px;
+    border: 2px solid #cbd5e1;
+    margin: 0 24px;
+    overflow: hidden;
+    position: relative;
+  }
 
-    #caption-left {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      max-width: 1440px;
-    }
+  #meterFill {
+    width: 100%;
+    height: 100%;
+    background: #f97316;
+    border-radius: 999px;
+  }
 
-    #caption-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      background: var(--red);
-      color: #FFFFFF;
-      padding: 6px 14px;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
+  #meterValue {
+    font-size: 30px;
+    font-weight: 900;
+    color: #f97316;
+    min-width: 110px;
+    text-align: right;
+  }
 
-    #caption-text {
-      font-size: 28px;
-      font-weight: 600;
-      line-height: 1.25;
-      letter-spacing: -0.2px;
-      color: #F8F6F0;
-    }
+  /* Clips: safe zones top 406px (below HUD), bottom 320px */
+  .clip {
+    position: absolute;
+    inset: 0;
+    padding: 416px 72px 320px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0;
+  }
 
-    #caption-source {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.68);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      white-space: nowrap;
-    }
+  #clip1 {
+    opacity: 1;
+  }
 
-    #progress-track {
-      position: absolute;
-      bottom: 112px;
-      left: 0;
-      width: 1920px;
-      height: 5px;
-      background: rgba(20, 33, 61, 0.14);
-      z-index: 31;
-    }
+  .card {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 40px;
+    border: 3px solid rgba(20, 20, 24, 0.08);
+    box-shadow: 0 24px 54px rgba(20, 20, 24, 0.09);
+    padding: 36px;
+  }
 
-    #progress-fill {
-      width: 0%;
-      height: 100%;
-      background: var(--red);
-    }
+  .scene-tag {
+    display: inline-block;
+    font-size: 22px;
+    font-weight: 800;
+    padding: 8px 20px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
 
-    /* Interactive Play Pill (hidden during HyperFrames/headless render) */
-    #play-btn {
-      position: absolute;
-      right: 64px;
-      bottom: 136px;
-      z-index: 40;
-      background: var(--yellow);
-      color: var(--ink);
-      border: 2px solid var(--ink);
-      box-shadow: 4px 4px 0 var(--ink);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 16px;
-      font-weight: 700;
-      padding: 10px 20px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: opacity 0.2s ease;
-    }
+  .tag-indigo { background: #eef2ff; color: #4f46e5; }
+  .tag-sky { background: #e0f2fe; color: #0284c7; }
+  .tag-coral { background: #ffedd5; color: #ea580c; }
+  .tag-emerald { background: #d1fae5; color: #059669; }
+  .tag-ice { background: #cffafe; color: #0891b2; }
 
-    #play-btn.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
+  .headline {
+    font-size: 50px;
+    font-weight: 900;
+    line-height: 1.18;
+    color: #141418;
+    margin-bottom: 14px;
+  }
 
-    /* ============================================================
-       LAYER 2: SCENE CONTENT (TRANSPARENT BG, ZOOM FLOW)
-       ============================================================ */
-    #scenes-layer {
-      position: absolute;
-      top: 84px;
-      left: 0;
-      width: 1920px;
-      height: 884px;
-      z-index: 10;
-      overflow: hidden;
-      background: transparent;
-    }
+  .subtext {
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.38;
+    color: #52525b;
+  }
 
-    .scene {
-      position: absolute;
-      inset: 0;
-      width: 1920px;
-      height: 884px;
-      padding: 46px 72px;
-      display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 52px;
-      align-items: center;
-      background: transparent;
-      opacity: 0;
-      transform-origin: center center;
-      will-change: transform, opacity;
-    }
+  .stage-card {
+    width: 100%;
+    height: 760px;
+    background: #ffffff;
+    border-radius: 44px;
+    border: 4px solid #141418;
+    box-shadow: 0 26px 56px rgba(20, 20, 24, 0.11);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
-    .scene.layout-reverse {
-      grid-template-columns: 0.82fr 1.18fr;
-    }
+  .stage-card svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
 
-    .scene.layout-reverse .media-col {
-      order: 2;
-    }
+  .bento-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
 
-    .scene.layout-reverse .editorial-col {
-      order: 1;
-    }
+  .bento-item {
+    background: #ffffff;
+    border-radius: 32px;
+    border: 3px solid rgba(20, 20, 24, 0.08);
+    box-shadow: 0 18px 40px rgba(20, 20, 24, 0.07);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
 
-    /* ============================================================
-       LAYER 3: ILLUSTRATIONS (CARD-CONTAINED KEN BURNS)
-       ============================================================ */
-    .media-col {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+  .bento-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #141418;
+  }
 
-    .collage-frame {
-      position: relative;
-      width: 100%;
-      height: 620px;
-      background: var(--card-bg);
-      padding: 12px;
-      border: 2px solid var(--ink);
-      box-shadow: 14px 16px 0 rgba(20, 33, 61, 0.16);
-      transform: rotate(-0.6deg);
-    }
+  .bento-desc {
+    font-size: 24px;
+    font-weight: 600;
+    color: #52525b;
+    line-height: 1.35;
+  }
 
-    .layout-reverse .collage-frame {
-      transform: rotate(0.6deg);
-    }
+  .point-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
 
-    .collage-frame::before {
-      content: "";
-      position: absolute;
-      top: -14px;
-      left: 44px;
-      width: 118px;
-      height: 28px;
-      background: rgba(255, 210, 63, 0.78);
-      border: 1px solid rgba(18, 24, 36, 0.25);
-      transform: rotate(-3deg);
-      z-index: 5;
-    }
+  .point-row {
+    background: #ffffff;
+    border-radius: 28px;
+    border: 3px solid rgba(20, 20, 24, 0.08);
+    box-shadow: 0 14px 32px rgba(20, 20, 24, 0.06);
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
 
-    .image-viewport {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      position: relative;
-      background: var(--paper-dark);
-    }
+  .point-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
 
-    .ken-burns-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transform-origin: center center;
-      will-change: transform;
-    }
-
-    .frame-stamp {
-      position: absolute;
-      bottom: 24px;
-      right: 24px;
-      background: var(--ink);
-      color: var(--yellow);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 6px 12px;
-      letter-spacing: 1px;
-      z-index: 6;
-    }
-
-    .editorial-col {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      justify-content: center;
-    }
-
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-      color: var(--red);
-      text-transform: uppercase;
-    }
-
-    .kicker::before {
-      content: "";
-      display: inline-block;
-      width: 28px;
-      height: 4px;
-      background: var(--red);
-    }
-
-    .big-stat-card {
-      background: var(--card-bg);
-      border: 2px solid var(--ink);
-      border-left: 10px solid var(--red);
-      padding: 24px 28px;
-      box-shadow: 8px 8px 0 rgba(20, 33, 61, 0.12);
-    }
-
-    .big-stat-num {
-      font-family: 'Anton', sans-serif;
-      font-size: 82px;
-      line-height: 0.95;
-      color: var(--navy);
-      letter-spacing: 1px;
-    }
-
-    .big-stat-label {
-      margin-top: 8px;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-
-    .doc-headline {
-      font-family: 'Anton', sans-serif;
-      font-size: 54px;
-      line-height: 1.05;
-      color: var(--ink);
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
-    .doc-body {
-      font-size: 25px;
-      line-height: 1.48;
-      color: #263042;
-      font-weight: 500;
-    }
-
-    .highlight {
-      position: relative;
-      display: inline;
-      padding: 2px 6px;
-      font-weight: 800;
-      color: var(--ink);
-      background: linear-gradient(90deg, var(--yellow) 0%, var(--yellow) 100%);
-      background-repeat: no-repeat;
-      background-size: 100% 88%;
-      background-position: 0 70%;
-    }
-
-    .red-circle {
-      display: inline-block;
-      border: 3px solid var(--red);
-      border-radius: 999px;
-      padding: 0 12px;
-      color: var(--red);
-      font-weight: 800;
-    }
-
-    .fact-chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 4px;
-    }
-
-    .fact-chip {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 15px;
-      font-weight: 700;
-      padding: 8px 14px;
-      background: rgba(20, 33, 61, 0.08);
-      border: 1.5px solid rgba(20, 33, 61, 0.25);
-      color: var(--navy);
-    }
-  </style>
+  .point-text {
+    font-size: 28px;
+    font-weight: 700;
+    color: #141418;
+  }
+</style>
 </head>
 <body>
-  <div id="canvas-16x9">
-    <!-- LAYER 1: STATIC STAGE -->
-    <div id="static-stage"></div>
+<div id="stage" data-composition-id="main" data-start="0" data-duration="60" data-width="1080" data-height="1920" data-fps="30" data-layout-allow-overlap>
+  <div class="orb-top"></div>
+  <div class="orb-bottom"></div>
 
-    <header id="top-header">
-      <div class="brand-group">
-        <div class="vox-pill">EXPLAINER</div>
-        <div class="series-label">ENERGY · AI INFRASTRUCTURE · 2026</div>
-      </div>
-      <div class="header-right">
-        <div class="episode-title-top">Why AI's Biggest Bottleneck Isn't Chips — It's Electricity</div>
-        <div id="scene-counter">01 / 15</div>
-      </div>
-    </header>
-
-    <div id="progress-track">
-      <div id="progress-fill"></div>
+  <!-- Top Synced Caption Banner -->
+  <header id="captionBanner">
+    <div class="caption-top-row">
+      <span class="caption-badge">MAGAALADAN…</span>
+      <span class="clock-pill" id="dayClock">07:00 SUBAX</span>
     </div>
+    <div id="captionText">Magaaladan, degdegga wax walba wuu barafeeyaa.</div>
+    <div class="progress-track">
+      <div id="progressBar"></div>
+    </div>
+  </header>
 
-    <button id="play-btn" type="button">▶ PLAY WITH AUDIO (3:18)</button>
-
-    <footer id="caption-bar">
-      <div id="caption-left">
-        <span id="caption-tag">01 · THE HOOK</span>
-        <span id="caption-text">Fewer than 100 AI factories will soon demand 50 GW — roughly Britain's entire peak load.</span>
-      </div>
-      <div id="caption-source">SOURCE: IEA WORLD ENERGY OUTLOOK 2026</div>
-    </footer>
-
-    <!-- LAYER 2 & 3: SCENES -->
-    <main id="scenes-layer"></main>
+  <!-- Persistent Freeze Meter HUD -->
+  <div id="meterHud">
+    <div class="meter-label-group">
+      <svg width="40" height="40" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="17" fill="#e0f2fe" stroke="#141418" stroke-width="3"/>
+        <path d="M20 7 L20 33 M9 14 L31 26 M31 14 L9 26" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <span class="meter-title">HEERKULKA</span>
+    </div>
+    <div class="meter-bar-wrap">
+      <div id="meterFill"></div>
+    </div>
+    <div id="meterValue">80°C</div>
   </div>
 
-  <!-- Voiceover narration track (synced in browser playback, muxed in HyperFrames/FFmpeg) -->
-  <audio id="vo-audio" src="audio/narration.mp3" preload="auto"></audio>
+  <!-- SCENE 1 (0s - 5.5s): Rule at frame 0, tea freezes on rush -->
+  <section id="clip1" class="clip" data-start="0" data-duration="5.5" data-layout-allow-overlap>
+    <div class="card c1-top">
+      <span class="scene-tag tag-sky">Xeerka Magaalada</span>
+      <h1 class="headline">Degdeg = Baraf!</h1>
+      <p class="subtext">Haddii aad hal ilbiriqsi degdegto, waxa gacantaada ku jira isla markiiba wuu qaboobaa.</p>
+    </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script>
-    if (!window.gsap) {
-      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"><\/script>');
-    }
-  </script>
-  <script>
-    // Proportional 16:9 viewport scaler (1:1 at 1920x1080, dead-centered on all screens)
-    function fit16x9() {
-      const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-      document.documentElement.style.setProperty("--stage-scale", String(scale));
-    }
-    fit16x9();
-    window.addEventListener("resize", fit16x9);
+    <div class="stage-card c1-art">
+      <svg viewBox="0 0 900 720">
+        <rect width="900" height="720" fill="#fef3c7"/>
+        <rect x="0" y="540" width="900" height="180" fill="#e2e8f0" stroke="#141418" stroke-width="5"/>
+        <!-- Cafe Table -->
+        <rect x="230" y="420" width="440" height="36" rx="14" fill="#d97706" stroke="#141418" stroke-width="5"/>
+        <rect x="425" y="456" width="50" height="150" fill="#b45309" stroke="#141418" stroke-width="5"/>
+        <!-- Character reaching fast -->
+        <g id="c1Person">
+          <circle cx="250" cy="230" r="56" fill="#fde68a" stroke="#141418" stroke-width="5"/>
+          <path d="M210 215 Q250 175 295 215" fill="none" stroke="#141418" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="268" cy="228" r="6" fill="#141418"/>
+          <path d="M200 295 C200 286 300 286 300 295 L320 420 L180 420 Z" fill="#4f46e5" stroke="#141418" stroke-width="5"/>
+          <path id="c1Arm" d="M295 330 L405 355" stroke="#fde68a" stroke-width="24" stroke-linecap="round"/>
+          <path d="M295 330 L405 355" stroke="#141418" stroke-width="5" stroke-linecap="round" fill="none"/>
+        </g>
+        <!-- Tea Cup turning to Ice Block -->
+        <g id="c1Cup">
+          <rect x="440" y="330" width="90" height="86" rx="14" fill="#ffffff" stroke="#141418" stroke-width="5"/>
+          <path d="M530 350 C562 350 562 396 530 396" fill="none" stroke="#141418" stroke-width="5"/>
+          <rect x="452" y="344" width="66" height="24" rx="6" fill="#f97316"/>
+        </g>
+        <!-- Ice Crystal Overlay -->
+        <g id="c1Ice" opacity="0">
+          <polygon points="415,305 565,310 578,425 410,425" fill="rgba(14,165,233,0.45)" stroke="#0284c7" stroke-width="5"/>
+          <path d="M450 285 L465 255 M490 280 L490 245 M530 290 L550 262" stroke="#0ea5e9" stroke-width="6" stroke-linecap="round"/>
+          <rect x="600" y="160" width="230" height="84" rx="24" fill="#0ea5e9" stroke="#141418" stroke-width="5"/>
+          <text x="715" y="214" text-anchor="middle" font-size="38" font-weight="900" fill="#ffffff">BARAF!</text>
+        </g>
+      </svg>
+    </div>
+  </section>
 
-    const SCENES = [
-      {
-        id: 1,
-        tag: "01 · THE HOOK",
-        kicker: "SATELLITE TRACKING · 2026",
-        statNum: "50 GW",
-        statLabel: "Peak demand of 93 tracked AI factories",
-        headline: "AS MUCH POWER AS BRITAIN",
-        body: `Fewer than <span class="red-circle">100</span> giant AI data centers tracked by satellite will soon demand as much electricity as <span class="highlight">the entire United Kingdom at peak load</span>.`,
-        chips: ["93 AI FACTORIES", "50 GIGAWATTS", "IEA TRACKER"],
-        img: "images/s1_ninety_three_ai_factories.jpg",
-        stamp: "FIG 01 · UK EQUIVALENT",
-        caption: "Fewer than 100 AI factories will soon demand 50 GW — roughly Britain's entire peak load.",
-        source: "SOURCE: IEA WORLD ENERGY OUTLOOK 2026",
-        reverse: false
-      },
-      {
-        id: 2,
-        tag: "02 · THE REAL LIMIT",
-        kicker: "SILICON VS. KILOWATTS",
-        statNum: "GRID",
-        statLabel: "The physical choke point of AI",
-        headline: "CHIPS AREN'T THE LIMIT ANYMORE",
-        body: `For years, the AI race was measured in GPUs. Today, <span class="highlight">getting enough electricity to plug them in</span> outweighs silicon as the hardest constraint.`,
-        chips: ["COMPUTE DEMAND", "POWER BOTTLENECK"],
-        img: "images/s2_microchip_vs_power_plug.jpg",
-        stamp: "FIG 02 · POWER BALANCE",
-        caption: "The AI race used to be about chips. Now the real bottleneck is plugging them into the grid.",
-        source: "SOURCE: IEA POWERING AI 2026",
-        reverse: true
-      },
-      {
-        id: 3,
-        tag: "03 · THE $700B SURGE",
-        kicker: "HYPERSCALER CAPEX · 2026",
-        statNum: "$700B+",
-        statLabel: "Annual data center capital spending",
-        headline: "BIGGER THAN GLOBAL OIL & GAS",
-        body: `Tech giants are set to spend over <span class="red-circle">$700B</span> in 2026 alone — <span class="highlight">more than global investment in oil and natural gas production</span>.`,
-        chips: ["+75% YOY JUMP", "$4T BY 2030"],
-        img: "images/s3_seven_hundred_billion_boom.jpg",
-        stamp: "FIG 03 · CAPEX WAVE",
-        caption: "Hyperscaler capital spending tops $700 billion in 2026 — surpassing global oil and gas investment.",
-        source: "SOURCE: IEA KEY QUESTIONS ON ENERGY & AI",
-        reverse: false
-      },
-      {
-        id: 4,
-        tag: "04 · ONE RACK",
-        kicker: "EXTREME CONCENTRATION",
-        statNum: "65 HOMES",
-        statLabel: "Peak power of a single 2027 AI rack",
-        headline: "A FRIDGE THAT POWERS A STREET",
-        body: `One advanced AI server rack is only the size of a large refrigerator, yet by 2027 it can draw <span class="highlight">the peak electricity of 65 households</span>.`,
-        chips: ["1 REFRIGERATOR FOOTPRINT", "65 HOUSEHOLDS"],
-        img: "images/s4_refrigerator_server_rack.jpg",
-        stamp: "FIG 04 · RACK DENSITY",
-        caption: "By 2027, a single refrigerator-sized AI server rack could draw the peak power of 65 homes.",
-        source: "SOURCE: IEA ENERGY & AI REPORT",
-        reverse: true
-      },
-      {
-        id: 5,
-        tag: "05 · VERTICAL SPIKE",
-        kicker: "2020 TO 2027 ACCELERATION",
-        statNum: "11× → 44×",
-        statLabel: "AI server power density surge",
-        headline: "ELEVEN TIMES HOTTER IN FIVE YEARS",
-        body: `Between 2020 and 2025, AI server power density jumped <span class="red-circle">11×</span> — and by 2027 it is projected to climb <span class="highlight">another fourfold</span>.`,
-        chips: ["18× SERVER SHIPMENTS", "4× MORE BY 2027"],
-        img: "images/s5_power_density_spike.jpg",
-        stamp: "FIG 05 · DENSITY CURVE",
-        caption: "AI server power density jumped 11x from 2020 to 2025, with another 4x surge expected by 2027.",
-        source: "SOURCE: IEA KEY QUESTIONS ON ENERGY & AI",
-        reverse: false
-      },
-      {
-        id: 6,
-        tag: "06 · DOUBLING DEMAND",
-        kicker: "GLOBAL ELECTRICITY SHARE",
-        statNum: "950 TWh",
-        statLabel: "Projected data center power by 2030",
-        headline: "DOUBLING TO 3% OF WORLD POWER",
-        body: `Global data center demand is on pace to roughly double from <span class="red-circle">485 TWh</span> in 2025 to <span class="highlight">950 terawatt-hours by 2030</span>.`,
-        chips: ["485 TWh (2025)", "950 TWh (2030)", "~3% GLOBAL SHARE"],
-        img: "images/s6_global_electricity_doubling.jpg",
-        stamp: "FIG 06 · GLOBAL LOAD",
-        caption: "Data center electricity use is set to double from 485 TWh in 2025 to 950 TWh by 2030.",
-        source: "SOURCE: IEA CENTRAL PROJECTION 2026",
-        reverse: true
-      },
-      {
-        id: 7,
-        tag: "07 · THREE CLUSTERS",
-        kicker: "GEOGRAPHIC CONCENTRATION",
-        statNum: "80%",
-        statLabel: "Capacity in US, China & EU",
-        headline: "THREE REGIONS HOLD THE GRID",
-        body: `Out of roughly <span class="red-circle">120 GW</span> of global data center capacity today, <span class="highlight">80% is concentrated in the US, China, and the European Union</span>.`,
-        chips: ["120 GW TODAY", "+120 GW BY 2030"],
-        img: "images/s7_us_china_eu_clusters.jpg",
-        stamp: "FIG 07 · REGIONAL MAP",
-        caption: "The US, China, and EU hold 80% of global data center capacity — straining local regional grids.",
-        source: "SOURCE: IEA WORLD ENERGY OUTLOOK 2026",
-        reverse: false
-      },
-      {
-        id: 8,
-        tag: "08 · AGING WIRES",
-        kicker: "INFRASTRUCTURE STRESS",
-        statNum: "$400B",
-        statLabel: "Annual grid spend needs +50% boost",
-        headline: "ANALOG GRIDS MEET DIGITAL SPIKES",
-        body: `Unlike steady factories, AI training triggers <span class="highlight">massive, rapid power swings</span> on transmission lines built decades ago.`,
-        chips: ["GRID CONGESTION", "+50% INVESTMENT NEEDED"],
-        img: "images/s8_aging_power_grid_lines.jpg",
-        stamp: "FIG 08 · LINE STRAIN",
-        caption: "AI workloads cause rapid power swings on aging grids that need 50% more annual investment by 2030.",
-        source: "SOURCE: IEA ELECTRICITY 2026",
-        reverse: true
-      },
-      {
-        id: 9,
-        tag: "09 · THE QUEUE",
-        kicker: "INTERCONNECTION BACKLOG",
-        statNum: "2,500 GW",
-        statLabel: "Projects stalled in global grid queues",
-        headline: "TRAPPED AT THE GRID GATE",
-        body: `Over <span class="red-circle">2,500 GW</span> of renewables, storage, and large-load projects are <span class="highlight">currently stalled waiting for grid connections</span> worldwide.`,
-        chips: ["RECORD BACKLOG", "CONNECTION DELAYS"],
-        img: "images/s9_stalled_grid_queue.jpg",
-        stamp: "FIG 09 · GRID QUEUE",
-        caption: "Over 2,500 GW of power, storage, and large-load projects are stalled in grid queues worldwide.",
-        source: "SOURCE: IEA ELECTRICITY 2026 — GRIDS",
-        reverse: false
-      },
-      {
-        id: 10,
-        tag: "10 · TIME MISMATCH",
-        kicker: "CONSTRUCTION VS. PERMITTING",
-        statNum: "5–15 YRS",
-        statLabel: "To permit and build new transmission",
-        headline: "SOFTWARE SPEED VS. STEEL SPEED",
-        body: `A data center or solar farm takes <span class="red-circle">1–5 years</span> to build. New high-voltage grid lines take <span class="highlight">5 to 15 years to permit and complete</span>.`,
-        chips: ["1–5 YRS: DATA CENTER", "5–15 YRS: NEW GRID"],
-        img: "images/s10_fifteen_year_permitting.jpg",
-        stamp: "FIG 10 · TIMELINE GAP",
-        caption: "Data centers build in 1–5 years, while new transmission lines take 5–15 years to permit and build.",
-        source: "SOURCE: IEA ELECTRICITY 2026",
-        reverse: true
-      },
-      {
-        id: 11,
-        tag: "11 · HIDDEN THIRST",
-        kicker: "WATER & COOLING STRESS",
-        statNum: "~40%",
-        statLabel: "AI capacity in high water-stress areas",
-        headline: "POWER AND WATER COLLIDE",
-        body: `Nearly <span class="red-circle">40%</span> of identified AI data center capacity sits in regions with <span class="highlight">high or extremely high baseline water stress</span>.`,
-        chips: ["THERMAL COOLING", "UPSTREAM POWER WATER"],
-        img: "images/s11_water_stress_cooling.jpg",
-        stamp: "FIG 11 · WATER STRESS",
-        caption: "Nearly 40% of identified AI data center capacity is located in areas with high water stress.",
-        source: "SOURCE: IEA POWERING AI 2026",
-        reverse: false
-      },
-      {
-        id: 12,
-        tag: "12 · SUPPLY CRUNCH",
-        kicker: "HARDWARE & COPPER BOTTLENECKS",
-        statNum: "2027+",
-        statLabel: "Memory & transformer lead times",
-        headline: "TRANSFORMERS AND HBM SHORTAGES",
-        body: `Factory floors are stretched thin for <span class="highlight">high-voltage transformers, power electronics, and high-bandwidth memory</span> chips through at least 2027.`,
-        chips: ["COPPER TRANSFORMERS", "HBM MEMORY CRUNCH"],
-        img: "images/s12_transformer_supply_shortage.jpg",
-        stamp: "FIG 12 · SUPPLY CHAIN",
-        caption: "Supply chains for transformers and high-bandwidth memory are stretched through at least 2027.",
-        source: "SOURCE: IEA KEY QUESTIONS ON ENERGY & AI",
-        reverse: true
-      },
-      {
-        id: 13,
-        tag: "13 · FAST FIXES",
-        kicker: "BATTERIES & FLEXIBLE LOADS",
-        statNum: "25 GW",
-        statLabel: "Data center battery storage by 2030",
-        headline: "SMOOTHING THE AI POWER WAVE",
-        body: `To bypass queues, operators are adding <span class="red-circle">20–25 GW</span> of batteries by 2030 and accepting <span class="highlight">flexible, non-firm grid connections</span>.`,
-        chips: ["20–25 GW BATTERIES", "NON-FIRM CONNECTIONS"],
-        img: "images/s13_battery_and_onsite_power.jpg",
-        stamp: "FIG 13 · STORAGE BUFFER",
-        caption: "20–25 GW of data center batteries and flexible grid deals help absorb AI's sharp power swings.",
-        source: "SOURCE: IEA POWERING AI 2026",
-        reverse: false
-      },
-      {
-        id: 14,
-        tag: "14 · CLEAN BASELOAD",
-        kicker: "NEXT-GEN POWER DEALS",
-        statNum: "24 / 7",
-        statLabel: "Firm low-carbon electricity",
-        headline: "THE RACE FOR FIRM POWER",
-        body: `Tech firms are backing <span class="highlight">next-generation nuclear, enhanced geothermal, and hybrid solar</span> to secure round-the-clock clean megawatts.`,
-        chips: ["MODULAR NUCLEAR", "GEOTHERMAL", "HYBRID SOLAR"],
-        img: "images/s14_next_gen_nuclear_geothermal.jpg",
-        stamp: "FIG 14 · FIRM ENERGY",
-        caption: "Tech giants are racing to lock in 24/7 firm power from nuclear, geothermal, and hybrid solar.",
-        source: "SOURCE: IEA & WEF 2026",
-        reverse: true
-      },
-      {
-        id: 15,
-        tag: "15 · THE VERDICT",
-        kicker: "WHO WINS THE AI DECADE",
-        statNum: "SPEED LIMIT",
-        statLabel: "Electricity sets the pace of AI",
-        headline: "THE GRID DECIDES THE FUTURE",
-        body: `Algorithms write the future, but <span class="highlight">transformers, transmission lines, and clean power</span> decide how fast that future can actually arrive.`,
-        chips: ["134 NEW POLICIES", "GRID = AI CAPACITY"],
-        img: "images/s15_grid_decides_ai_future.jpg",
-        stamp: "FIG 15 · THE VERDICT",
-        caption: "AI's speed limit isn't silicon anymore — it's how fast the world can upgrade its power grid.",
-        source: "SOURCE: IEA POWERING ARTIFICIAL INTELLIGENCE 2026",
-        reverse: false
-      }
-    ];
+  <!-- SCENE 2 (5.5s - 11.0s): How the town lives with it -->
+  <section id="clip2" class="clip" data-start="5.5" data-duration="5.5" data-layout-allow-overlap>
+    <div class="card c2-top">
+      <span class="scene-tag tag-emerald">Nolosha Magaalada</span>
+      <h2 class="headline">Qof Walba Wuu Deggen Yahay</h2>
+      <p class="subtext">Dadku waxay u socdaan tartiib, baabuurtuna ma ordaan si aanay u qaboobin.</p>
+    </div>
 
-    const stage = document.getElementById("scenes-layer");
-    const counterEl = document.getElementById("scene-counter");
-    const tagEl = document.getElementById("caption-tag");
-    const textEl = document.getElementById("caption-text");
-    const sourceEl = document.getElementById("caption-source");
-    const progressEl = document.getElementById("progress-fill");
-    const voAudio = document.getElementById("vo-audio");
-    const playBtn = document.getElementById("play-btn");
-    const canvasEl = document.getElementById("canvas-16x9");
+    <div class="stage-card c2-art">
+      <svg viewBox="0 0 900 720">
+        <rect width="900" height="720" fill="#e0f2fe"/>
+        <!-- Sun -->
+        <circle cx="760" cy="120" r="68" fill="#fbbf24" stroke="#141418" stroke-width="5"/>
+        <!-- Town buildings -->
+        <rect x="60" y="210" width="180" height="310" rx="16" fill="#fde68a" stroke="#141418" stroke-width="5"/>
+        <rect x="270" y="170" width="200" height="350" rx="16" fill="#fbcfe8" stroke="#141418" stroke-width="5"/>
+        <rect x="510" y="240" width="190" height="280" rx="16" fill="#bbf7d0" stroke="#141418" stroke-width="5"/>
+        <!-- Road -->
+        <rect x="0" y="510" width="900" height="210" fill="#cbd5e1" stroke="#141418" stroke-width="5"/>
+        <!-- Calm Car -->
+        <g id="c2Car">
+          <rect x="120" y="450" width="210" height="76" rx="22" fill="#10b981" stroke="#141418" stroke-width="5"/>
+          <rect x="165" y="405" width="120" height="52" rx="16" fill="#a7f3d0" stroke="#141418" stroke-width="5"/>
+          <circle cx="170" cy="530" r="28" fill="#334155" stroke="#141418" stroke-width="5"/>
+          <circle cx="285" cy="530" r="28" fill="#334155" stroke="#141418" stroke-width="5"/>
+        </g>
+        <!-- Calm Walker -->
+        <g id="c2Walker">
+          <circle cx="660" cy="370" r="42" fill="#fed7aa" stroke="#141418" stroke-width="5"/>
+          <rect x="625" y="415" width="70" height="105" rx="20" fill="#0ea5e9" stroke="#141418" stroke-width="5"/>
+          <path d="M645 520 L635 585 M675 520 L685 585" stroke="#141418" stroke-width="10" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </section>
 
-    // Hide interactive play button in headless/HyperFrames renderers
-    if (navigator.webdriver || window.__HYPERFRAMES__) {
-      playBtn.classList.add("hidden");
-    }
+  <!-- SCENE 3 (11.0s - 16.5s): Meet the Hero Sharmaarke -->
+  <section id="clip3" class="clip" data-start="11" data-duration="5.5" data-layout-allow-overlap>
+    <div class="card c3-top">
+      <span class="scene-tag tag-coral">Halyeyga: Sharmaarke</span>
+      <h2 class="headline">Wiil Aan Sugi Karin!</h2>
+      <p class="subtext">Sharmaarke had iyo jeer wuu ordaa. Maanta 09:00 AM wuxuu leeyahay wareysi shaqo.</p>
+    </div>
 
-    SCENES.forEach((s, idx) => {
-      const el = document.createElement("section");
-      el.className = `scene ${s.reverse ? "layout-reverse" : ""}`;
-      el.id = `scene-${idx}`;
-      el.innerHTML = `
-        <div class="media-col">
-          <div class="collage-frame">
-            <div class="image-viewport">
-              <img class="ken-burns-img" id="img-${idx}" src="${s.img}" alt="${s.headline}" />
-            </div>
-            <div class="frame-stamp">${s.stamp}</div>
-          </div>
+    <div class="bento-grid c3-grid">
+      <div class="bento-item">
+        <span class="scene-tag tag-indigo" style="margin-bottom:4px;">Dabeecadda</span>
+        <div class="bento-title">Degdeg Joogto Ah</div>
+        <div class="bento-desc">Saacadda ayuu eegaa labadii ilbiriqsi mar.</div>
+      </div>
+      <div class="bento-item">
+        <span class="scene-tag tag-coral" style="margin-bottom:4px;">Hadafka Maanta</span>
+        <div class="bento-title">09:00 AM Wareysi</div>
+        <div class="bento-desc">Waa inuu xafiiska gaadhaa isagoon barafobin.</div>
+      </div>
+    </div>
+
+    <div class="stage-card" style="height: 460px;">
+      <svg viewBox="0 0 900 460">
+        <rect width="900" height="460" fill="#fff7ed"/>
+        <g id="c3Hero">
+          <!-- Running Hero -->
+          <circle cx="430" cy="140" r="64" fill="#fde68a" stroke="#141418" stroke-width="5"/>
+          <path d="M385 120 Q430 75 475 120" fill="#141418"/>
+          <circle cx="452" cy="136" r="7" fill="#141418"/>
+          <path d="M432 162 Q450 172 465 158" fill="none" stroke="#141418" stroke-width="5" stroke-linecap="round"/>
+          <!-- Sweat drop -->
+          <path id="c3Sweat" d="M360 120 Q345 148 360 158 Q375 148 360 120 Z" fill="#38bdf8" stroke="#141418" stroke-width="4"/>
+          <!-- Body -->
+          <rect x="380" y="210" width="100" height="135" rx="26" fill="#4f46e5" stroke="#141418" stroke-width="5"/>
+          <!-- Watch -->
+          <rect x="492" y="245" width="44" height="44" rx="12" fill="#f97316" stroke="#141418" stroke-width="5"/>
+          <!-- Speed lines -->
+          <path d="M140 160 L290 160 M110 230 L260 230 M160 300 L280 300" stroke="#f97316" stroke-width="8" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SCENE 4 (16.5s - 27.5s): Cost 1 - 07:30 AM Home Breakfast -->
+  <section id="clip4" class="clip" data-start="16.5" data-duration="11" data-layout-allow-overlap>
+    <div class="card c4-top">
+      <span class="scene-tag tag-coral">Dhacdada 1 · 07:30 Subax</span>
+      <h2 class="headline">Quraacdii Degdegga Ahayd</h2>
+      <p class="subtext">Shaah kulul buu degdeg u ruxay — heerkulku wuxuu ku dhacay 35°C, qaaddadiina way barafowday!</p>
+    </div>
+
+    <div class="stage-card c4-art">
+      <svg viewBox="0 0 900 720">
+        <rect width="900" height="720" fill="#fef9c3"/>
+        <rect x="120" y="490" width="660" height="40" rx="16" fill="#b45309" stroke="#141418" stroke-width="5"/>
+        <!-- Giant Teacup -->
+        <rect x="350" y="280" width="200" height="205" rx="26" fill="#ffffff" stroke="#141418" stroke-width="5"/>
+        <path d="M550 325 C615 325 615 425 550 425" fill="none" stroke="#141418" stroke-width="6"/>
+        <!-- Spoon shaking then freezing -->
+        <g id="c4Spoon">
+          <rect x="438" y="150" width="24" height="190" rx="12" fill="#94a3b8" stroke="#141418" stroke-width="5"/>
+        </g>
+        <!-- Ice chunk inside cup -->
+        <g id="c4Ice" opacity="0">
+          <polygon points="335,260 565,265 575,490 325,490" fill="rgba(56,189,248,0.48)" stroke="#0284c7" stroke-width="6"/>
+          <rect x="275" y="100" width="350" height="90" rx="26" fill="#0284c7" stroke="#141418" stroke-width="5"/>
+          <text x="450" y="158" text-anchor="middle" font-size="38" font-weight="900" fill="#ffffff">35°C · BARAF!</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SCENE 5 (27.5s - 33.0s): Cost 2 - 08:15 AM Bus Stop -->
+  <section id="clip5" class="clip" data-start="27.5" data-duration="5.5" data-layout-allow-overlap>
+    <div class="card c5-top">
+      <span class="scene-tag tag-sky">Dhacdada 2 · 08:15 Subax</span>
+      <h2 class="headline">Baskii Wuu Ka Xidhmay</h2>
+      <p class="subtext">Waddada ayuu ku orday isagoo qaylinaya — albaabka baska wuxuu noqday 12°C baraf ah!</p>
+    </div>
+
+    <div class="stage-card c5-art">
+      <svg viewBox="0 0 900 720">
+        <rect width="900" height="720" fill="#e0f2fe"/>
+        <rect x="0" y="540" width="900" height="180" fill="#94a3b8" stroke="#141418" stroke-width="5"/>
+        <!-- Bus -->
+        <g id="c5Bus">
+          <rect x="290" y="210" width="520" height="300" rx="34" fill="#facc15" stroke="#141418" stroke-width="5"/>
+          <rect x="330" y="250" width="130" height="110" rx="14" fill="#bae6fd" stroke="#141418" stroke-width="5"/>
+          <rect x="490" y="250" width="130" height="110" rx="14" fill="#bae6fd" stroke="#141418" stroke-width="5"/>
+          <rect x="650" y="250" width="110" height="230" rx="14" fill="#38bdf8" stroke="#141418" stroke-width="5"/>
+          <circle cx="400" cy="520" r="44" fill="#1e293b" stroke="#141418" stroke-width="5"/>
+          <circle cx="710" cy="520" r="44" fill="#1e293b" stroke="#141418" stroke-width="5"/>
+        </g>
+        <!-- Frozen Bus Door Seal -->
+        <g id="c5Ice" opacity="0">
+          <rect x="636" y="238" width="138" height="254" rx="18" fill="rgba(14,165,233,0.55)" stroke="#0284c7" stroke-width="6"/>
+          <text x="705" y="375" text-anchor="middle" font-size="34" font-weight="900" fill="#ffffff">12°C</text>
+        </g>
+        <!-- Running Sharmaarke -->
+        <g id="c5Hero">
+          <circle cx="160" cy="340" r="46" fill="#fde68a" stroke="#141418" stroke-width="5"/>
+          <rect x="125" y="390" width="70" height="110" rx="20" fill="#4f46e5" stroke="#141418" stroke-width="5"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SCENE 6 (33.0s - 38.5s): Cost 3 - 08:45 AM Office Elevator -->
+  <section id="clip6" class="clip" data-start="33" data-duration="5.5" data-layout-allow-overlap>
+    <div class="card c6-top">
+      <span class="scene-tag tag-indigo">Dhacdada 3 · 08:45 Subax</span>
+      <h2 class="headline">Wiishkii Wuu Qallalay</h2>
+      <p class="subtext">Badhamada wiishka ayuu toban jeer garaacay — heerkulku wuxuu noqday 2°C!</p>
+    </div>
+
+    <div class="stage-card c6-art">
+      <svg viewBox="0 0 900 720">
+        <rect width="900" height="720" fill="#eef2ff"/>
+        <!-- Elevator Doors -->
+        <rect x="200" y="130" width="380" height="510" rx="20" fill="#cbd5e1" stroke="#141418" stroke-width="5"/>
+        <line x1="390" y1="130" x2="390" y2="640" stroke="#141418" stroke-width="5"/>
+        <!-- Button Panel -->
+        <rect x="630" y="270" width="120" height="210" rx="24" fill="#ffffff" stroke="#141418" stroke-width="5"/>
+        <circle id="c6Btn1" cx="690" cy="335" r="28" fill="#f97316" stroke="#141418" stroke-width="5"/>
+        <circle id="c6Btn2" cx="690" cy="420" r="28" fill="#e2e8f0" stroke="#141418" stroke-width="5"/>
+        <!-- Frozen panel -->
+        <g id="c6Ice" opacity="0">
+          <rect x="615" y="255" width="150" height="240" rx="28" fill="rgba(14,165,233,0.5)" stroke="#0284c7" stroke-width="6"/>
+          <rect x="245" y="310" width="290" height="100" rx="24" fill="#0ea5e9" stroke="#141418" stroke-width="5"/>
+          <text x="390" y="374" text-anchor="middle" font-size="40" font-weight="900" fill="#ffffff">2°C · XIDHAN</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SCENE 7 (38.5s - 44.0s): Low Point - 08:59 AM Frozen Door -->
+  <section id="clip7" class="clip" data-start="38.5" data-duration="5.5" data-layout-allow-overlap>
+    <div class="card c7-top">
+      <span class="scene-tag tag-ice">08:59 Subax · 0°C BARAF</span>
+      <h2 class="headline">Albaabkii Waa Baraf!</h2>
+      <p class="subtext">Dabaqa lixaad buu orday. Albaabka wareysiga ayuu degdeg u qabtay — gacantii way qallashay!</p>
+    </div>
+
+    <div class="stage-card c7-art">
+      <svg viewBox="0 0 900 720">
+        <rect width="900" height="720" fill="#cffafe"/>
+        <!-- Office Door -->
+        <rect x="330" y="120" width="290" height="520" rx="20" fill="#92400e" stroke="#141418" stroke-width="5"/>
+        <rect x="370" y="170" width="210" height="120" rx="14" fill="#fef3c7" stroke="#141418" stroke-width="5"/>
+        <text x="475" y="242" text-anchor="middle" font-size="34" font-weight="900" fill="#141418">WAREYSI</text>
+        <!-- Frozen Handle -->
+        <circle cx="385" cy="400" r="46" fill="#38bdf8" stroke="#0284c7" stroke-width="6"/>
+        <!-- Defeated Hero sitting -->
+        <g id="c7Hero">
+          <circle cx="210" cy="450" r="50" fill="#fde68a" stroke="#141418" stroke-width="5"/>
+          <rect x="165" y="505" width="90" height="120" rx="24" fill="#4f46e5" stroke="#141418" stroke-width="5"/>
+          <text x="210" y="380" text-anchor="middle" font-size="36" font-weight="900" fill="#0284c7">0°C</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SCENE 8 (44.0s - 55.0s): Twist - Adeer Warsame melts the ice calmly -->
+  <section id="clip8" class="clip" data-start="44" data-duration="11" data-layout-allow-overlap>
+    <div class="card c8-top">
+      <span class="scene-tag tag-emerald">09:00 Subax · Lama Filaan!</span>
+      <h2 class="headline">Adeer Warsame Baa Yimid</h2>
+      <p class="subtext">Isagoo deggan buu shaah kulul cabbay, albaabkana si tartiib ah u taabtay — barafkii wuu dhalaalay!</p>
+    </div>
+
+    <div class="stage-card c8-art">
+      <svg viewBox="0 0 900 720">
+        <rect width="900" height="720" fill="#d1fae5"/>
+        <!-- Open Door -->
+        <rect x="470" y="120" width="290" height="520" rx="20" fill="#fef3c7" stroke="#141418" stroke-width="5"/>
+        <!-- Boss smiling inside -->
+        <circle cx="615" cy="290" r="54" fill="#fed7aa" stroke="#141418" stroke-width="5"/>
+        <path d="M595 305 Q615 325 635 305" fill="none" stroke="#141418" stroke-width="5" stroke-linecap="round"/>
+        <rect x="560" y="350" width="110" height="170" rx="24" fill="#059669" stroke="#141418" stroke-width="5"/>
+        <!-- Adeer Warsame calm with warm tea -->
+        <g id="c8Elder">
+          <circle cx="240" cy="310" r="54" fill="#fde68a" stroke="#141418" stroke-width="5"/>
+          <path d="M210 325 Q240 350 270 325" fill="none" stroke="#141418" stroke-width="5" stroke-linecap="round"/>
+          <rect x="185" y="370" width="110" height="170" rx="26" fill="#0ea5e9" stroke="#141418" stroke-width="5"/>
+          <rect x="305" y="395" width="50" height="54" rx="10" fill="#ffffff" stroke="#141418" stroke-width="4"/>
+        </g>
+        <!-- Warm Glow Badge -->
+        <g id="c8Melt" opacity="0">
+          <rect x="270" y="95" width="360" height="84" rx="26" fill="#10b981" stroke="#141418" stroke-width="5"/>
+          <text x="450" y="150" text-anchor="middle" font-size="36" font-weight="900" fill="#ffffff">45°C · SOO GAL!</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SCENE 9 (55.0s - 60.0s): Closing Question -->
+  <section id="clip9" class="clip" data-start="55" data-duration="5" data-layout-allow-overlap>
+    <div class="card c9-main" style="padding: 48px;">
+      <span class="scene-tag tag-indigo">Su'aasha Maanta</span>
+      <h2 class="headline" style="font-size: 56px;">Adigu Ma Ku Noolaan Lahayd?</h2>
+      <p class="subtext" style="font-size: 34px; margin-top: 16px;">Haddii magaaladaadu barafowdo markasta oo aad degdegto, maxaa kuugu horreeya ee barafobi lahaa?</p>
+    </div>
+
+    <div class="point-list c9-points">
+      <div class="point-row">
+        <div class="point-icon" style="background: #ffedd5;">
+          <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#f97316"/></svg>
         </div>
-        <div class="editorial-col">
-          <div class="kicker">${s.kicker}</div>
-          <div class="big-stat-card">
-            <div class="big-stat-num">${s.statNum}</div>
-            <div class="big-stat-label">${s.statLabel}</div>
-          </div>
-          <h1 class="doc-headline">${s.headline}</h1>
-          <p class="doc-body">${s.body}</p>
-          <div class="fact-chip-row">
-            ${s.chips.map(c => `<span class="fact-chip">${c}</span>`).join("")}
-          </div>
+        <div class="point-text">1. Shaaha subaxdii</div>
+      </div>
+      <div class="point-row">
+        <div class="point-icon" style="background: #e0f2fe;">
+          <svg width="32" height="32" viewBox="0 0 32 32"><rect x="6" y="6" width="20" height="20" rx="6" fill="#0ea5e9"/></svg>
         </div>
-      `;
-      stage.appendChild(el);
-    });
+        <div class="point-text">2. Telefoonka gacanta</div>
+      </div>
+      <div class="point-row">
+        <div class="point-icon" style="background: #d1fae5;">
+          <svg width="32" height="32" viewBox="0 0 32 32"><polygon points="16,4 28,26 4,26" fill="#10b981"/></svg>
+        </div>
+        <div class="point-text">3. Albaabka shaqada</div>
+      </div>
+    </div>
+  </section>
+</div>
 
-    // ============================================================
-    // VOX ZOOM FLOW TIMELINE (voice-first: 197.64s = 15 scenes)
-    // Static zIndex per scene, forward-only scale, 1.2s overlap
-    // ============================================================
-    const TOTAL_DURATION = 197.64;
-    const SCENE_STEP = TOTAL_DURATION / SCENES.length; // 13.176s
-    const OVERLAP = 1.2;
-    const FADE_OUT = 0.7;
+<script src="gsap.min.js"></script>
+<script>
+(function () {
+  const TOTAL_DURATION = 60;
 
-    window.__timelines = window.__timelines || {};
-    const tl = gsap.timeline({ paused: true });
+  const CAPTIONS = [
+    { start: 0.0, text: "Magaaladan, degdegga wax walba wuu barafeeyaa." },
+    { start: 5.5, text: "Qof walba si tartiib ah ayuu u socdaa." },
+    { start: 11.0, text: "Laakiin Sharmaarke waa wiil aan sabar lahayn." },
+    { start: 16.5, text: "Maanta wuxuu leeyahay wareysi shaqo oo muhiim ah." },
+    { start: 22.0, text: "Subaxdii wuxuu degdegay shaahii, koobkiina wuu barafowday." },
+    { start: 27.5, text: "Waddada ayuu ku orday, baska albaabkiisuna wuu xidhmaday." },
+    { start: 33.0, text: "Wiishka ayuu garaacay, badhamaduna baraf bay noqdeen." },
+    { start: 38.5, text: "Heerkulku wuxuu gaadhay eber, albaabkiina wuu qallalay." },
+    { start: 44.0, text: "Adeer Warsame baa yimid isagoo deggen oo dhoolla-caddaynaya." },
+    { start: 49.5, text: "Hal taabasho oo deggan, barafkii oo dhan wuu dhalaalay." },
+    { start: 55.0, text: "Adigu ma ku noolaan lahayd magaalo sidan ah?" }
+  ];
 
-    SCENES.forEach((s, i) => {
-      const sceneEl = document.getElementById(`scene-${i}`);
-      const imgEl = document.getElementById(`img-${i}`);
-      const mainStart = i * SCENE_STEP;
-      const inStart = i === 0 ? 0 : mainStart - OVERLAP;
-      const nextMainStart = (i + 1) * SCENE_STEP;
-      const outStart = nextMainStart - OVERLAP;
+  gsap.defaults({ force3D: true });
 
-      const kbX = i % 2 === 0 ? -12 : 12;
-      const kbY = i % 3 === 0 ? -8 : 8;
+  window.__timelines = window.__timelines || {};
+  const master = gsap.timeline({ paused: true });
+  window.__timelines['main'] = master;
 
-      if (i === 0) {
-        gsap.set(sceneEl, { opacity: 1, scale: 1.00, zIndex: i + 1 });
-        gsap.set(imgEl, { scale: 1.03, x: 0, y: 0 });
-      } else {
-        gsap.set(sceneEl, { opacity: 0, scale: 0.90, zIndex: i + 1 });
-        gsap.set(imgEl, { scale: 1.03, x: 0, y: 0 });
+  // Progress Bar
+  gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
+  master.to('#progressBar', {
+    scaleX: 1,
+    duration: TOTAL_DURATION,
+    ease: 'none'
+  }, 0);
 
-        tl.to(sceneEl, {
-          scale: 1.00,
-          opacity: 1,
-          duration: OVERLAP,
-          ease: "power2.out"
-        }, inStart);
-      }
+  // Caption updates
+  CAPTIONS.forEach(function (cap, idx) {
+    if (idx === 0) return;
+    master.set('#captionText', { textContent: cap.text }, cap.start);
+    master.fromTo('#captionText',
+      { y: 18, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out', immediateRender: false },
+      cap.start
+    );
+  });
 
-      const holdEndScale = i === SCENES.length - 1 ? 1.07 : 1.063;
-      const holdDuration = i === SCENES.length - 1 ? SCENE_STEP : (SCENE_STEP - OVERLAP);
+  // Initial clip states (no autoAlpha on .clip)
+  gsap.set('#clip1', { opacity: 1, x: 0 });
+  ['#clip2', '#clip3', '#clip4', '#clip5', '#clip6', '#clip7', '#clip8', '#clip9'].forEach(function (sel) {
+    gsap.set(sel, { opacity: 0, x: 1080 });
+  });
 
-      tl.to(sceneEl, {
-        scale: holdEndScale,
-        duration: holdDuration,
-        ease: "none"
-      }, mainStart);
+  // Initial Meter & Clock
+  gsap.set('#meterFill', { scaleX: 0.85, transformOrigin: 'left center', backgroundColor: '#f97316' });
 
-      tl.to(imgEl, {
-        scale: 1.09,
-        x: kbX,
-        y: kbY,
-        duration: i === 0 ? SCENE_STEP : (SCENE_STEP + OVERLAP),
-        ease: "none"
-      }, inStart);
+  function setClock(t, label) {
+    master.set('#dayClock', { textContent: label }, t);
+  }
 
-      if (i < SCENES.length - 1) {
-        tl.to(sceneEl, {
-          scale: 1.10,
-          duration: OVERLAP,
-          ease: "none"
-        }, outStart);
+  function updateMeter(t, scaleVal, color, label) {
+    master.to('#meterFill', { scaleX: scaleVal, backgroundColor: color, duration: 0.45, ease: 'power2.out' }, t);
+    master.set('#meterValue', { textContent: label, color: color }, t);
+  }
 
-        tl.to(sceneEl, {
-          opacity: 0,
-          duration: FADE_OUT,
-          ease: "power1.in"
-        }, outStart);
-      }
-    });
+  function seamCut(outSel, inSel, cutTime) {
+    master.to(outSel, { x: -1080, opacity: 0, duration: 0.35, ease: 'power4.in' }, cutTime - 0.18);
+    master.fromTo(inSel,
+      { x: 1080, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.45, ease: 'power4.out', immediateRender: false },
+      cutTime - 0.05
+    );
+  }
 
-    tl.to(progressEl, {
-      width: "100%",
-      duration: TOTAL_DURATION,
-      ease: "none"
-    }, 0);
+  // SCENE 1 (0 - 5.5s)
+  master.from('.c1-top', { y: 40, opacity: 0, duration: 0.55, ease: 'power4.out' }, 0.1);
+  master.to('#c1Person', { x: 45, duration: 0.8, ease: 'power2.inOut' }, 0.8);
+  master.to('#c1Ice', { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'back.out(1.6)' }, 2.2);
+  updateMeter(2.2, 0.55, '#0ea5e9', '40°C');
 
-    let lastIdx = -1;
-    function syncStaticChrome() {
-      const t = tl.time();
-      const idx = Math.min(SCENES.length - 1, Math.max(0, Math.floor((t + 0.35) / SCENE_STEP)));
-      if (idx !== lastIdx) {
-        lastIdx = idx;
-        const s = SCENES[idx];
-        counterEl.textContent = `${String(idx + 1).padStart(2, "0")} / ${SCENES.length}`;
-        tagEl.textContent = s.tag;
-        textEl.textContent = s.caption;
-        sourceEl.textContent = s.source;
-      }
-    }
+  // SCENE 2 (5.5 - 11.0s)
+  seamCut('#clip1', '#clip2', 5.5);
+  setClock(5.5, '07:10 SUBAX');
+  updateMeter(5.6, 0.85, '#10b981', '75°C');
+  master.from('.c2-top', { y: 36, opacity: 0, duration: 0.5, ease: 'power3.out' }, 5.7);
+  master.to('#c2Car', { x: 260, duration: 4.5, ease: 'none' }, 5.8);
+  master.to('#c2Walker', { x: -140, duration: 4.5, ease: 'none' }, 5.8);
 
-    tl.eventCallback("onUpdate", syncStaticChrome);
-    syncStaticChrome();
+  // SCENE 3 (11.0 - 16.5s)
+  seamCut('#clip2', '#clip3', 11.0);
+  setClock(11.0, '07:20 SUBAX');
+  master.from('.c3-top', { y: 36, opacity: 0, duration: 0.5, ease: 'power3.out' }, 11.2);
+  master.from('.c3-grid .bento-item', { y: 30, opacity: 0, stagger: 0.15, duration: 0.45, ease: 'back.out(1.4)' }, 11.6);
+  master.to('#c3Hero', { x: 70, duration: 2.2, ease: 'power2.inOut', repeat: 1, yoyo: true }, 12.0);
+  master.to('#c3Sweat', { y: 18, duration: 0.6, repeat: 3, yoyo: true, ease: 'sine.inOut' }, 12.2);
 
-    window.__timelines["main"] = tl;
+  // SCENE 4 (16.5 - 27.5s)
+  seamCut('#clip3', '#clip4', 16.5);
+  setClock(16.5, '07:30 SUBAX');
+  master.from('.c4-top', { y: 36, opacity: 0, duration: 0.5, ease: 'power3.out' }, 16.7);
+  master.to('#c4Spoon', { rotation: 16, transformOrigin: 'bottom center', duration: 0.25, repeat: 6, yoyo: true, ease: 'power1.inOut' }, 18.0);
+  master.to('#c4Ice', { autoAlpha: 1, duration: 0.4, ease: 'back.out(1.6)' }, 22.0);
+  updateMeter(22.0, 0.45, '#0ea5e9', '35°C');
 
-    function togglePlay() {
-      const willPlay = tl.paused();
-      if (willPlay) {
-        voAudio.currentTime = tl.time();
-        voAudio.play().catch(() => {});
-        tl.play();
-        playBtn.classList.add("hidden");
-      } else {
-        voAudio.pause();
-        tl.pause();
-        playBtn.classList.remove("hidden");
-      }
-    }
+  // SCENE 5 (27.5 - 33.0s)
+  seamCut('#clip4', '#clip5', 27.5);
+  setClock(27.5, '08:15 SUBAX');
+  master.from('.c5-top', { y: 36, opacity: 0, duration: 0.5, ease: 'power3.out' }, 27.7);
+  master.to('#c5Hero', { x: 180, duration: 1.8, ease: 'power2.out' }, 28.0);
+  master.to('#c5Ice', { autoAlpha: 1, duration: 0.4, ease: 'back.out(1.6)' }, 29.8);
+  updateMeter(29.8, 0.22, '#0284c7', '12°C');
 
-    playBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      togglePlay();
-    });
-    canvasEl.addEventListener("click", togglePlay);
-    window.addEventListener("keydown", (e) => {
-      if (e.code === "Space") {
-        e.preventDefault();
-        togglePlay();
-      } else if (e.code === "ArrowRight") {
-        const nextT = Math.min(TOTAL_DURATION, tl.time() + 6);
-        tl.time(nextT);
-        voAudio.currentTime = nextT;
-      } else if (e.code === "ArrowLeft") {
-        const prevT = Math.max(0, tl.time() - 6);
-        tl.time(prevT);
-        voAudio.currentTime = prevT;
-      }
-    });
-  </script>
+  // SCENE 6 (33.0 - 38.5s)
+  seamCut('#clip5', '#clip6', 33.0);
+  setClock(33.0, '08:45 SUBAX');
+  master.from('.c6-top', { y: 36, opacity: 0, duration: 0.5, ease: 'power3.out' }, 33.2);
+  master.to('#c6Btn1', { scale: 0.86, transformOrigin: 'center center', duration: 0.18, repeat: 5, yoyo: true }, 33.8);
+  master.to('#c6Ice', { autoAlpha: 1, duration: 0.4, ease: 'back.out(1.6)' }, 35.4);
+  updateMeter(35.4, 0.10, '#0284c7', '2°C');
+
+  // SCENE 7 (38.5 - 44.0s)
+  seamCut('#clip6', '#clip7', 38.5);
+  setClock(38.5, '08:59 SUBAX');
+  master.from('.c7-top', { y: 36, opacity: 0, duration: 0.5, ease: 'power3.out' }, 38.7);
+  updateMeter(39.0, 0.04, '#0369a1', '0°C');
+  master.to('#c7Hero', { y: 24, duration: 1.4, ease: 'power2.out' }, 39.5);
+
+  // SCENE 8 (44.0 - 55.0s)
+  seamCut('#clip7', '#clip8', 44.0);
+  setClock(44.0, '09:00 SUBAX');
+  master.from('.c8-top', { y: 36, opacity: 0, duration: 0.5, ease: 'power3.out' }, 44.2);
+  master.to('#c8Elder', { x: 110, duration: 3.2, ease: 'power1.inOut' }, 44.8);
+  master.to('#c8Melt', { autoAlpha: 1, scale: 1.04, duration: 0.5, ease: 'back.out(1.6)' }, 49.5);
+  updateMeter(49.5, 0.65, '#10b981', '45°C');
+
+  // SCENE 9 (55.0 - 60.0s)
+  seamCut('#clip8', '#clip9', 55.0);
+  setClock(55.0, 'SHEEKO DHAMMAAD');
+  master.from('.c9-main', { scale: 0.9, opacity: 0, duration: 0.55, ease: 'back.out(1.5)' }, 55.2);
+  master.from('.c9-points .point-row', { x: 60, opacity: 0, stagger: 0.2, duration: 0.45, ease: 'power3.out' }, 56.0);
+})();
+</script>
 </body>
 </html>
