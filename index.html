@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Magaaladan… Qofkii Degdega Wax Walba Way Barafowdaan</title>
+<title>Magaaladan… Haddii Aad Degdegto Wax Walba Way Barafowdaan</title>
 <style id="appStyles">
   * {
     box-sizing: border-box;
@@ -15,9 +15,9 @@
     width: 1080px;
     height: 1920px;
     overflow: hidden;
-    background: #faf6ee;
+    background: #fef6e4;
     font-family: 'DejaVu Sans', system-ui, -apple-system, sans-serif;
-    color: #141418;
+    color: #1F1A17;
   }
 
   #stage {
@@ -25,177 +25,80 @@
     width: 1080px;
     height: 1920px;
     overflow: hidden;
-    background-color: #faf6ee;
-    background-image: radial-gradient(#d5cbb8 2.4px, transparent 2.4px);
-    background-size: 40px 40px;
+    background: #fef6e4;
   }
 
-  /* Ambient pre-baked radial orbs (pre-baked radial gradients) */
-  .orb-top {
+  /* Top HUD: Day Clock (left) + Town Freeze Meter (right) */
+  #topHud {
     position: absolute;
-    top: -180px;
-    left: -140px;
-    width: 720px;
-    height: 720px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(14, 165, 233, 0.14) 0%, rgba(14, 165, 233, 0) 70%);
-    pointer-events: none;
-  }
-
-  .orb-bottom {
-    position: absolute;
-    bottom: -200px;
-    right: -140px;
-    width: 780px;
-    height: 780px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(249, 115, 22, 0.13) 0%, rgba(249, 115, 22, 0) 70%);
-    pointer-events: none;
-  }
-
-  /* Top Synced Caption Banner (hfmg safe zone: top 136px, height 134px) */
-  #captionBanner {
-    position: absolute;
-    top: 136px;
-    left: 64px;
-    right: 64px;
-    height: 138px;
-    background: #ffffff;
-    border-radius: 36px;
-    border: 3px solid rgba(20, 20, 24, 0.08);
-    box-shadow: 0 24px 54px rgba(20, 20, 24, 0.09);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 18px 34px 22px 34px;
-    z-index: 50;
-    overflow: hidden;
-  }
-
-  .caption-top-row {
+    top: 110px;
+    left: 56px;
+    right: 56px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 8px;
+    z-index: 60;
   }
 
-  .caption-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: #eef2ff;
-    color: #4f46e5;
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    padding: 5px 16px;
-    border-radius: 999px;
-  }
-
-  .clock-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #fff7ed;
-    color: #ea580c;
-    border: 2px solid rgba(249, 115, 22, 0.25);
-    font-size: 22px;
-    font-weight: 800;
-    padding: 4px 16px;
-    border-radius: 999px;
-  }
-
-  #captionText {
-    font-size: 32px;
-    font-weight: 800;
-    line-height: 1.25;
-    color: #141418;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .progress-track {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 10px;
-    background: rgba(20, 20, 24, 0.07);
-  }
-
-  #progressBar {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, #4f46e5, #0ea5e9, #10b981);
-  }
-
-  /* Persistent Freeze Meter HUD below caption banner */
-  #meterHud {
-    position: absolute;
-    top: 294px;
-    left: 64px;
-    right: 64px;
-    height: 92px;
-    background: #ffffff;
+  .clock-badge {
+    background: #fffdf7;
+    border: 5px solid #1F1A17;
     border-radius: 28px;
-    border: 3px solid rgba(20, 20, 24, 0.08);
-    box-shadow: 0 16px 36px rgba(20, 20, 24, 0.07);
+    padding: 14px 26px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0 28px;
-    z-index: 45;
+    gap: 12px;
+    box-shadow: 0 10px 0 #1F1A17;
   }
 
-  .meter-label-group {
+  #dayClock {
+    font-size: 32px;
+    font-weight: 900;
+    color: #1F1A17;
+  }
+
+  .meter-badge {
+    background: #fffdf7;
+    border: 5px solid #1F1A17;
+    border-radius: 28px;
+    padding: 12px 24px;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
+    box-shadow: 0 10px 0 #1F1A17;
+    min-width: 390px;
   }
 
-  .meter-title {
-    font-size: 24px;
-    font-weight: 800;
-    color: #52525b;
-  }
-
-  .meter-bar-wrap {
+  .meter-track {
     flex: 1;
     height: 24px;
-    background: #f1f5f9;
+    background: #e2e8f0;
+    border: 4px solid #1F1A17;
     border-radius: 999px;
-    border: 2px solid #cbd5e1;
-    margin: 0 24px;
     overflow: hidden;
-    position: relative;
   }
 
   #meterFill {
     width: 100%;
     height: 100%;
     background: #f97316;
-    border-radius: 999px;
   }
 
   #meterValue {
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 900;
-    color: #f97316;
-    min-width: 110px;
+    color: #ea580c;
+    min-width: 88px;
     text-align: right;
   }
 
-  /* Clips: safe zones top 406px (below HUD), bottom 320px */
+  /* Full-screen 2D Illustrated Scenes (.clip) */
   .clip {
     position: absolute;
     inset: 0;
-    padding: 416px 72px 320px 72px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
     opacity: 0;
   }
 
@@ -203,199 +106,124 @@
     opacity: 1;
   }
 
-  .card {
-    width: 100%;
-    background: #ffffff;
-    border-radius: 40px;
-    border: 3px solid rgba(20, 20, 24, 0.08);
-    box-shadow: 0 24px 54px rgba(20, 20, 24, 0.09);
-    padding: 36px;
+  .scene-cam {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
   }
 
-  .scene-tag {
-    display: inline-block;
-    font-size: 22px;
-    font-weight: 800;
-    padding: 8px 20px;
-    border-radius: 999px;
-    margin-bottom: 18px;
-  }
-
-  .tag-indigo { background: #eef2ff; color: #4f46e5; }
-  .tag-sky { background: #e0f2fe; color: #0284c7; }
-  .tag-coral { background: #ffedd5; color: #ea580c; }
-  .tag-emerald { background: #d1fae5; color: #059669; }
-  .tag-ice { background: #cffafe; color: #0891b2; }
-
-  .headline {
-    font-size: 50px;
-    font-weight: 900;
-    line-height: 1.18;
-    color: #141418;
-    margin-bottom: 14px;
-  }
-
-  .subtext {
-    font-size: 30px;
-    font-weight: 600;
-    line-height: 1.38;
-    color: #52525b;
-  }
-
-  .stage-card {
-    width: 100%;
-    height: 760px;
-    background: #ffffff;
-    border-radius: 44px;
-    border: 4px solid #141418;
-    box-shadow: 0 26px 56px rgba(20, 20, 24, 0.11);
-    overflow: hidden;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .stage-card svg {
-    width: 100%;
-    height: 100%;
+  .scene-cam svg {
+    width: 1080px;
+    height: 1920px;
     display: block;
   }
 
-  .bento-grid {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-
-  .bento-item {
-    background: #ffffff;
-    border-radius: 32px;
-    border: 3px solid rgba(20, 20, 24, 0.08);
-    box-shadow: 0 18px 40px rgba(20, 20, 24, 0.07);
-    padding: 28px;
+  /* Captions at y = 0.74 (~1420px), white with dark #1F1A17 stroke */
+  #captionWrap {
+    position: absolute;
+    top: 1410px;
+    left: 64px;
+    right: 64px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    align-items: center;
+    text-align: center;
+    z-index: 65;
   }
 
-  .bento-title {
-    font-size: 30px;
-    font-weight: 800;
-    color: #141418;
+  #captionText {
+    font-size: 50px;
+    font-weight: 900;
+    line-height: 1.24;
+    color: #ffffff;
+    -webkit-text-stroke: 12px #1F1A17;
+    paint-order: stroke fill;
+    text-shadow: 0 6px 0 #1F1A17;
   }
 
-  .bento-desc {
-    font-size: 24px;
-    font-weight: 600;
-    color: #52525b;
-    line-height: 1.35;
+  .progress-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 12px;
+    background: rgba(31, 26, 23, 0.16);
+    z-index: 70;
   }
 
-  .point-list {
+  #progressBar {
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .point-row {
-    background: #ffffff;
-    border-radius: 28px;
-    border: 3px solid rgba(20, 20, 24, 0.08);
-    box-shadow: 0 14px 32px rgba(20, 20, 24, 0.06);
-    padding: 22px 28px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-  }
-
-  .point-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .point-text {
-    font-size: 28px;
-    font-weight: 700;
-    color: #141418;
+    height: 100%;
+    background: #facc15;
   }
 </style>
 </head>
 <body>
 <div id="stage" data-composition-id="main" data-start="0" data-duration="60" data-width="1080" data-height="1920" data-fps="30" data-layout-allow-overlap>
-  <div class="orb-top"></div>
-  <div class="orb-bottom"></div>
 
-  <!-- Top Synced Caption Banner -->
-  <header id="captionBanner">
-    <div class="caption-top-row">
-      <span class="caption-badge">MAGAALADAN…</span>
-      <span class="clock-pill" id="dayClock">07:00 SUBAX</span>
+  <!-- Top HUD: Day Clock + Freeze Meter -->
+  <header id="topHud">
+    <div class="clock-badge">
+      <svg width="34" height="34" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="15" fill="#fde68a" stroke="#1F1A17" stroke-width="4"/>
+        <path d="M18 9 L18 18 L24 22" fill="none" stroke="#1F1A17" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span id="dayClock">07:00</span>
     </div>
-    <div id="captionText">Magaaladan, degdegga wax walba wuu barafeeyaa.</div>
-    <div class="progress-track">
-      <div id="progressBar"></div>
+    <div class="meter-badge">
+      <svg width="34" height="34" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="15" fill="#e0f2fe" stroke="#1F1A17" stroke-width="4"/>
+        <path d="M18 6 L18 30 M8 12 L28 24 M28 12 L8 24" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <div class="meter-track"><div id="meterFill"></div></div>
+      <span id="meterValue">80°C</span>
     </div>
   </header>
 
-  <!-- Persistent Freeze Meter HUD -->
-  <div id="meterHud">
-    <div class="meter-label-group">
-      <svg width="40" height="40" viewBox="0 0 40 40">
-        <circle cx="20" cy="20" r="17" fill="#e0f2fe" stroke="#141418" stroke-width="3"/>
-        <path d="M20 7 L20 33 M9 14 L31 26 M31 14 L9 26" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round"/>
-      </svg>
-      <span class="meter-title">HEERKULKA</span>
-    </div>
-    <div class="meter-bar-wrap">
-      <div id="meterFill"></div>
-    </div>
-    <div id="meterValue">80°C</div>
-  </div>
-
-  <!-- SCENE 1 (0s - 5.5s): Rule at frame 0, tea freezes on rush -->
+  <!-- SCENE 1 (0s - 5.5s): Rule at frame 0, Cafe tea freezes on rush -->
   <section id="clip1" class="clip" data-start="0" data-duration="5.5" data-layout-allow-overlap>
-    <div class="card c1-top">
-      <span class="scene-tag tag-sky">Xeerka Magaalada</span>
-      <h1 class="headline">Degdeg = Baraf!</h1>
-      <p class="subtext">Haddii aad hal ilbiriqsi degdegto, waxa gacantaada ku jira isla markiiba wuu qaboobaa.</p>
-    </div>
-
-    <div class="stage-card c1-art">
-      <svg viewBox="0 0 900 720">
-        <rect width="900" height="720" fill="#fef3c7"/>
-        <rect x="0" y="540" width="900" height="180" fill="#e2e8f0" stroke="#141418" stroke-width="5"/>
-        <!-- Cafe Table -->
-        <rect x="230" y="420" width="440" height="36" rx="14" fill="#d97706" stroke="#141418" stroke-width="5"/>
-        <rect x="425" y="456" width="50" height="150" fill="#b45309" stroke="#141418" stroke-width="5"/>
-        <!-- Character reaching fast -->
+    <div id="cam1" class="scene-cam">
+      <svg viewBox="0 0 1080 1920">
+        <!-- Sky & Town Cafe Backdrop -->
+        <rect width="1080" height="1920" fill="#fef3c7"/>
+        <circle cx="880" cy="300" r="110" fill="#fbbf24" stroke="#1F1A17" stroke-width="5"/>
+        <!-- Swaying Palm Fronds -->
+        <g id="c1Palm">
+          <path d="M90 1280 Q130 920 110 660" fill="none" stroke="#92400e" stroke-width="28" stroke-linecap="round"/>
+          <path d="M110 660 Q20 600 -10 680 M110 660 Q180 560 250 640 M110 660 Q110 530 160 500" fill="none" stroke="#16a34a" stroke-width="24" stroke-linecap="round"/>
+        </g>
+        <!-- Cafe Wall & Window -->
+        <rect x="0" y="1220" width="1080" height="700" fill="#e2e8f0" stroke="#1F1A17" stroke-width="5"/>
+        <rect x="220" y="1140" width="640" height="56" rx="18" fill="#d97706" stroke="#1F1A17" stroke-width="5"/>
+        <rect x="510" y="1196" width="60" height="280" fill="#b45309" stroke="#1F1A17" stroke-width="5"/>
+        <!-- Character in White Thobe + Plain White Ghutra reaching fast -->
         <g id="c1Person">
-          <circle cx="250" cy="230" r="56" fill="#fde68a" stroke="#141418" stroke-width="5"/>
-          <path d="M210 215 Q250 175 295 215" fill="none" stroke="#141418" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="268" cy="228" r="6" fill="#141418"/>
-          <path d="M200 295 C200 286 300 286 300 295 L320 420 L180 420 Z" fill="#4f46e5" stroke="#141418" stroke-width="5"/>
-          <path id="c1Arm" d="M295 330 L405 355" stroke="#fde68a" stroke-width="24" stroke-linecap="round"/>
-          <path d="M295 330 L405 355" stroke="#141418" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <!-- Body (White Thobe, >430px tall) -->
+          <path d="M230 760 C230 740 430 740 430 760 L465 1220 L195 1220 Z" fill="#ffffff" stroke="#1F1A17" stroke-width="5"/>
+          <!-- Head -->
+          <circle cx="330" cy="670" r="78" fill="#f3c69f" stroke="#1F1A17" stroke-width="5"/>
+          <!-- Plain White Ghutra (no igal) -->
+          <path d="M245 660 Q330 560 415 660 L435 790 L380 790 L375 680 Q330 650 285 680 L280 790 L225 790 Z" fill="#ffffff" stroke="#1F1A17" stroke-width="5"/>
+          <circle cx="362" cy="672" r="7" fill="#1F1A17"/>
+          <path d="M352 705 Q372 715 385 700" fill="none" stroke="#1F1A17" stroke-width="5" stroke-linecap="round"/>
+          <!-- Reaching Arm -->
+          <path d="M415 840 L575 995" stroke="#ffffff" stroke-width="46" stroke-linecap="round"/>
+          <path d="M415 840 L575 995" stroke="#1F1A17" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <circle cx="585" cy="1005" r="24" fill="#f3c69f" stroke="#1F1A17" stroke-width="5"/>
         </g>
-        <!-- Tea Cup turning to Ice Block -->
+        <!-- Hot Tea Cup + Steam -->
         <g id="c1Cup">
-          <rect x="440" y="330" width="90" height="86" rx="14" fill="#ffffff" stroke="#141418" stroke-width="5"/>
-          <path d="M530 350 C562 350 562 396 530 396" fill="none" stroke="#141418" stroke-width="5"/>
-          <rect x="452" y="344" width="66" height="24" rx="6" fill="#f97316"/>
+          <rect x="615" y="1010" width="120" height="125" rx="18" fill="#ffffff" stroke="#1F1A17" stroke-width="5"/>
+          <path d="M735 1040 C780 1040 780 1105 735 1105" fill="none" stroke="#1F1A17" stroke-width="5"/>
+          <rect x="632" y="1028" width="86" height="28" rx="8" fill="#ea580c"/>
+          <path id="c1Steam" d="M655 980 Q640 945 660 910 M695 980 Q680 945 700 910" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <!-- Ice Crystal Overlay -->
+        <!-- Ice Block Freeze Effect -->
         <g id="c1Ice" opacity="0">
-          <polygon points="415,305 565,310 578,425 410,425" fill="rgba(14,165,233,0.45)" stroke="#0284c7" stroke-width="5"/>
-          <path d="M450 285 L465 255 M490 280 L490 245 M530 290 L550 262" stroke="#0ea5e9" stroke-width="6" stroke-linecap="round"/>
-          <rect x="600" y="160" width="230" height="84" rx="24" fill="#0ea5e9" stroke="#141418" stroke-width="5"/>
-          <text x="715" y="214" text-anchor="middle" font-size="38" font-weight="900" fill="#ffffff">BARAF!</text>
+          <polygon points="585,975 775,980 790,1145 575,1145" fill="rgba(56,189,248,0.52)" stroke="#0284c7" stroke-width="6"/>
+          <rect x="520" y="760" width="310" height="96" rx="28" fill="#0ea5e9" stroke="#1F1A17" stroke-width="5"/>
+          <text x="675" y="822" text-anchor="middle" font-size="44" font-weight="900" fill="#ffffff">BARAF!</text>
         </g>
       </svg>
     </div>
@@ -403,230 +231,184 @@
 
   <!-- SCENE 2 (5.5s - 11.0s): How the town lives with it -->
   <section id="clip2" class="clip" data-start="5.5" data-duration="5.5" data-layout-allow-overlap>
-    <div class="card c2-top">
-      <span class="scene-tag tag-emerald">Nolosha Magaalada</span>
-      <h2 class="headline">Qof Walba Wuu Deggen Yahay</h2>
-      <p class="subtext">Dadku waxay u socdaan tartiib, baabuurtuna ma ordaan si aanay u qaboobin.</p>
-    </div>
-
-    <div class="stage-card c2-art">
-      <svg viewBox="0 0 900 720">
-        <rect width="900" height="720" fill="#e0f2fe"/>
-        <!-- Sun -->
-        <circle cx="760" cy="120" r="68" fill="#fbbf24" stroke="#141418" stroke-width="5"/>
-        <!-- Town buildings -->
-        <rect x="60" y="210" width="180" height="310" rx="16" fill="#fde68a" stroke="#141418" stroke-width="5"/>
-        <rect x="270" y="170" width="200" height="350" rx="16" fill="#fbcfe8" stroke="#141418" stroke-width="5"/>
-        <rect x="510" y="240" width="190" height="280" rx="16" fill="#bbf7d0" stroke="#141418" stroke-width="5"/>
-        <!-- Road -->
-        <rect x="0" y="510" width="900" height="210" fill="#cbd5e1" stroke="#141418" stroke-width="5"/>
-        <!-- Calm Car -->
+    <div id="cam2" class="scene-cam">
+      <svg viewBox="0 0 1080 1920">
+        <rect width="1080" height="1920" fill="#e0f2fe"/>
+        <circle cx="880" cy="300" r="105" fill="#fbbf24" stroke="#1F1A17" stroke-width="5"/>
+        <!-- Town Buildings -->
+        <rect x="70" y="480" width="260" height="720" rx="20" fill="#fde68a" stroke="#1F1A17" stroke-width="5"/>
+        <rect x="380" y="400" width="300" height="800" rx="20" fill="#fbcfe8" stroke="#1F1A17" stroke-width="5"/>
+        <rect x="730" y="530" width="270" height="670" rx="20" fill="#bbf7d0" stroke="#1F1A17" stroke-width="5"/>
+        <!-- Street -->
+        <rect x="0" y="1180" width="1080" height="740" fill="#cbd5e1" stroke="#1F1A17" stroke-width="5"/>
+        <!-- Calm Car rolling gently -->
         <g id="c2Car">
-          <rect x="120" y="450" width="210" height="76" rx="22" fill="#10b981" stroke="#141418" stroke-width="5"/>
-          <rect x="165" y="405" width="120" height="52" rx="16" fill="#a7f3d0" stroke="#141418" stroke-width="5"/>
-          <circle cx="170" cy="530" r="28" fill="#334155" stroke="#141418" stroke-width="5"/>
-          <circle cx="285" cy="530" r="28" fill="#334155" stroke="#141418" stroke-width="5"/>
+          <rect x="110" y="1030" width="310" height="120" rx="30" fill="#10b981" stroke="#1F1A17" stroke-width="5"/>
+          <rect x="170" y="950" width="190" height="88" rx="22" fill="#a7f3d0" stroke="#1F1A17" stroke-width="5"/>
+          <circle cx="185" cy="1155" r="42" fill="#334155" stroke="#1F1A17" stroke-width="5"/>
+          <circle cx="345" cy="1155" r="42" fill="#334155" stroke="#1F1A17" stroke-width="5"/>
         </g>
-        <!-- Calm Walker -->
+        <!-- Calm Townsfolk in Thobe & Abaya -->
         <g id="c2Walker">
-          <circle cx="660" cy="370" r="42" fill="#fed7aa" stroke="#141418" stroke-width="5"/>
-          <rect x="625" y="415" width="70" height="105" rx="20" fill="#0ea5e9" stroke="#141418" stroke-width="5"/>
-          <path d="M645 520 L635 585 M675 520 L685 585" stroke="#141418" stroke-width="10" stroke-linecap="round"/>
+          <path d="M740 830 C740 815 880 815 880 830 L905 1230 L715 1230 Z" fill="#ffffff" stroke="#1F1A17" stroke-width="5"/>
+          <circle cx="810" cy="755" r="64" fill="#f3c69f" stroke="#1F1A17" stroke-width="5"/>
+          <path d="M745 745 Q810 665 875 745 L890 850 L730 850 Z" fill="#ffffff" stroke="#1F1A17" stroke-width="5"/>
+          <path d="M790 778 Q810 792 830 778" fill="none" stroke="#1F1A17" stroke-width="5" stroke-linecap="round"/>
         </g>
       </svg>
     </div>
   </section>
 
-  <!-- SCENE 3 (11.0s - 16.5s): Meet the Hero Sharmaarke -->
+  <!-- SCENE 3 (11.0s - 16.5s): Hero Sharmaarke -->
   <section id="clip3" class="clip" data-start="11" data-duration="5.5" data-layout-allow-overlap>
-    <div class="card c3-top">
-      <span class="scene-tag tag-coral">Halyeyga: Sharmaarke</span>
-      <h2 class="headline">Wiil Aan Sugi Karin!</h2>
-      <p class="subtext">Sharmaarke had iyo jeer wuu ordaa. Maanta 09:00 AM wuxuu leeyahay wareysi shaqo.</p>
-    </div>
-
-    <div class="bento-grid c3-grid">
-      <div class="bento-item">
-        <span class="scene-tag tag-indigo" style="margin-bottom:4px;">Dabeecadda</span>
-        <div class="bento-title">Degdeg Joogto Ah</div>
-        <div class="bento-desc">Saacadda ayuu eegaa labadii ilbiriqsi mar.</div>
-      </div>
-      <div class="bento-item">
-        <span class="scene-tag tag-coral" style="margin-bottom:4px;">Hadafka Maanta</span>
-        <div class="bento-title">09:00 AM Wareysi</div>
-        <div class="bento-desc">Waa inuu xafiiska gaadhaa isagoon barafobin.</div>
-      </div>
-    </div>
-
-    <div class="stage-card" style="height: 460px;">
-      <svg viewBox="0 0 900 460">
-        <rect width="900" height="460" fill="#fff7ed"/>
+    <div id="cam3" class="scene-cam">
+      <svg viewBox="0 0 1080 1920">
+        <rect width="1080" height="1920" fill="#fff7ed"/>
+        <rect x="0" y="1240" width="1080" height="680" fill="#fed7aa" stroke="#1F1A17" stroke-width="5"/>
+        <!-- Hero Card Badge -->
+        <rect x="140" y="310" width="800" height="160" rx="34" fill="#ffffff" stroke="#1F1A17" stroke-width="5"/>
+        <text x="540" y="382" text-anchor="middle" font-size="44" font-weight="900" fill="#ea580c">SHARMAARKE</text>
+        <text x="540" y="440" text-anchor="middle" font-size="34" font-weight="700" fill="#1F1A17">09:00 AM · Wareysi Shaqo</text>
+        <!-- Running Sharmaarke (>480px tall, white thobe + plain white ghutra) -->
         <g id="c3Hero">
-          <!-- Running Hero -->
-          <circle cx="430" cy="140" r="64" fill="#fde68a" stroke="#141418" stroke-width="5"/>
-          <path d="M385 120 Q430 75 475 120" fill="#141418"/>
-          <circle cx="452" cy="136" r="7" fill="#141418"/>
-          <path d="M432 162 Q450 172 465 158" fill="none" stroke="#141418" stroke-width="5" stroke-linecap="round"/>
-          <!-- Sweat drop -->
-          <path id="c3Sweat" d="M360 120 Q345 148 360 158 Q375 148 360 120 Z" fill="#38bdf8" stroke="#141418" stroke-width="4"/>
-          <!-- Body -->
-          <rect x="380" y="210" width="100" height="135" rx="26" fill="#4f46e5" stroke="#141418" stroke-width="5"/>
-          <!-- Watch -->
-          <rect x="492" y="245" width="44" height="44" rx="12" fill="#f97316" stroke="#141418" stroke-width="5"/>
+          <path d="M430 780 C430 760 650 760 650 780 L690 1245 L390 1245 Z" fill="#ffffff" stroke="#1F1A17" stroke-width="5"/>
+          <circle cx="540" cy="675" r="88" fill="#f3c69f" stroke="#1F1A17" stroke-width="5"/>
+          <path d="M445 660 Q540 545 635 660 L660 805 L595 805 L590 685 Q540 650 490 685 L485 805 L420 805 Z" fill="#ffffff" stroke="#1F1A17" stroke-width="5"/>
+          <circle cx="575" cy="675" r="9" fill="#1F1A17"/>
+          <!-- Sweat drops -->
+          <path id="c3Sweat" d="M415 635 Q395 675 415 690 Q435 675 415 635 Z" fill="#38bdf8" stroke="#1F1A17" stroke-width="4"/>
+          <!-- Watch on wrist -->
+          <rect x="655" y="920" width="58" height="58" rx="14" fill="#f97316" stroke="#1F1A17" stroke-width="5"/>
           <!-- Speed lines -->
-          <path d="M140 160 L290 160 M110 230 L260 230 M160 300 L280 300" stroke="#f97316" stroke-width="8" stroke-linecap="round"/>
+          <path d="M120 750 L310 750 M80 880 L280 880 M150 1010 L320 1010" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>
         </g>
       </svg>
     </div>
   </section>
 
-  <!-- SCENE 4 (16.5s - 27.5s): Cost 1 - 07:30 AM Home Breakfast -->
+  <!-- SCENE 4 (16.5s - 27.5s): Cost 1 - 07:30 Breakfast (Push-in on face & tea) -->
   <section id="clip4" class="clip" data-start="16.5" data-duration="11" data-layout-allow-overlap>
-    <div class="card c4-top">
-      <span class="scene-tag tag-coral">Dhacdada 1 · 07:30 Subax</span>
-      <h2 class="headline">Quraacdii Degdegga Ahayd</h2>
-      <p class="subtext">Shaah kulul buu degdeg u ruxay — heerkulku wuxuu ku dhacay 35°C, qaaddadiina way barafowday!</p>
-    </div>
-
-    <div class="stage-card c4-art">
-      <svg viewBox="0 0 900 720">
-        <rect width="900" height="720" fill="#fef9c3"/>
-        <rect x="120" y="490" width="660" height="40" rx="16" fill="#b45309" stroke="#141418" stroke-width="5"/>
-        <!-- Giant Teacup -->
-        <rect x="350" y="280" width="200" height="205" rx="26" fill="#ffffff" stroke="#141418" stroke-width="5"/>
-        <path d="M550 325 C615 325 615 425 550 425" fill="none" stroke="#141418" stroke-width="6"/>
-        <!-- Spoon shaking then freezing -->
-        <g id="c4Spoon">
-          <rect x="438" y="150" width="24" height="190" rx="12" fill="#94a3b8" stroke="#141418" stroke-width="5"/>
+    <div id="cam4" class="scene-cam">
+      <svg viewBox="0 0 1080 1920">
+        <rect width="1080" height="1920" fill="#fef9c3"/>
+        <rect x="0" y="1220" width="1080" height="700" fill="#e2e8f0" stroke="#1F1A17" stroke-width="5"/>
+        <rect x="140" y="1120" width="800" height="56" rx="18" fill="#b45309" stroke="#1F1A17" stroke-width="5"/>
+        <!-- Sharmaarke at table -->
+        <g id="c4Hero">
+          <path d="M210 770 C210 750 430 750 430 770 L455 1120 L185 1120 Z" fill="#ffffff" stroke="#1F1A17" stroke-width="5"/>
+          <circle cx="320" cy="675" r="82" fill="#f3c69f" stroke="#1F1A17" stroke-width="5"/>
+          <path d="M235 660 Q320 555 405 660 L425 790 L215 790 Z" fill="#ffffff" stroke="#1F1A17" stroke-width="5"/>
+          <circle cx="352" cy="675" r="8" fill="#1F1A17"/>
         </g>
-        <!-- Ice chunk inside cup -->
+        <!-- Giant Teacup & Spoon -->
+        <rect x="570" y="880" width="200" height="235" rx="28" fill="#ffffff" stroke="#1F1A17" stroke-width="5"/>
+        <path d="M770 930 C835 930 835 1045 770 1045" fill="none" stroke="#1F1A17" stroke-width="6"/>
+        <g id="c4Spoon">
+          <rect x="656" y="730" width="28" height="210" rx="14" fill="#94a3b8" stroke="#1F1A17" stroke-width="5"/>
+        </g>
         <g id="c4Ice" opacity="0">
-          <polygon points="335,260 565,265 575,490 325,490" fill="rgba(56,189,248,0.48)" stroke="#0284c7" stroke-width="6"/>
-          <rect x="275" y="100" width="350" height="90" rx="26" fill="#0284c7" stroke="#141418" stroke-width="5"/>
-          <text x="450" y="158" text-anchor="middle" font-size="38" font-weight="900" fill="#ffffff">35°C · BARAF!</text>
+          <polygon points="550,860 790,865 805,1120 535,1120" fill="rgba(56,189,248,0.52)" stroke="#0284c7" stroke-width="6"/>
+          <rect x="490" y="540" width="340" height="100" rx="28" fill="#0284c7" stroke="#1F1A17" stroke-width="5"/>
+          <text x="660" y="604" text-anchor="middle" font-size="44" font-weight="900" fill="#ffffff">35°C!</text>
         </g>
       </svg>
     </div>
   </section>
 
-  <!-- SCENE 5 (27.5s - 33.0s): Cost 2 - 08:15 AM Bus Stop -->
+  <!-- SCENE 5 (27.5s - 33.0s): Cost 2 - 08:15 Bus Stop (Push-in) -->
   <section id="clip5" class="clip" data-start="27.5" data-duration="5.5" data-layout-allow-overlap>
-    <div class="card c5-top">
-      <span class="scene-tag tag-sky">Dhacdada 2 · 08:15 Subax</span>
-      <h2 class="headline">Baskii Wuu Ka Xidhmay</h2>
-      <p class="subtext">Waddada ayuu ku orday isagoo qaylinaya — albaabka baska wuxuu noqday 12°C baraf ah!</p>
-    </div>
-
-    <div class="stage-card c5-art">
-      <svg viewBox="0 0 900 720">
-        <rect width="900" height="720" fill="#e0f2fe"/>
-        <rect x="0" y="540" width="900" height="180" fill="#94a3b8" stroke="#141418" stroke-width="5"/>
-        <!-- Bus -->
-        <g id="c5Bus">
-          <rect x="290" y="210" width="520" height="300" rx="34" fill="#facc15" stroke="#141418" stroke-width="5"/>
-          <rect x="330" y="250" width="130" height="110" rx="14" fill="#bae6fd" stroke="#141418" stroke-width="5"/>
-          <rect x="490" y="250" width="130" height="110" rx="14" fill="#bae6fd" stroke="#141418" stroke-width="5"/>
-          <rect x="650" y="250" width="110" height="230" rx="14" fill="#38bdf8" stroke="#141418" stroke-width="5"/>
-          <circle cx="400" cy="520" r="44" fill="#1e293b" stroke="#141418" stroke-width="5"/>
-          <circle cx="710" cy="520" r="44" fill="#1e293b" stroke="#141418" stroke-width="5"/>
-        </g>
-        <!-- Frozen Bus Door Seal -->
-        <g id="c5Ice" opacity="0">
-          <rect x="636" y="238" width="138" height="254" rx="18" fill="rgba(14,165,233,0.55)" stroke="#0284c7" stroke-width="6"/>
-          <text x="705" y="375" text-anchor="middle" font-size="34" font-weight="900" fill="#ffffff">12°C</text>
-        </g>
+    <div id="cam5" class="scene-cam">
+      <svg viewBox="0 0 1080 1920">
+        <rect width="1080" height="1920" fill="#e0f2fe"/>
+        <rect x="0" y="1220" width="1080" height="700" fill="#94a3b8" stroke="#1F1A17" stroke-width="5"/>
+        <!-- Town Bus -->
+        <rect x="330" y="660" width="690" height="510" rx="44" fill="#facc15" stroke="#1F1A17" stroke-width="5"/>
+        <rect x="390" y="730" width="180" height="170" rx="18" fill="#bae6fd" stroke="#1F1A17" stroke-width="5"/>
+        <rect x="610" y="730" width="180" height="170" rx="18" fill="#bae6fd" stroke="#1F1A17" stroke-width="5"/>
+        <rect x="830" y="730" width="140" height="400" rx="18" fill="#38bdf8" stroke="#1F1A17" stroke-width="5"/>
+        <circle cx="480" cy="1185" r="64" fill="#1e293b" stroke="#1F1A17" stroke-width="5"/>
+        <circle cx="880" cy="1185" r="64" fill="#1e293b" stroke="#1F1A17" stroke-width="5"/>
         <!-- Running Sharmaarke -->
         <g id="c5Hero">
-          <circle cx="160" cy="340" r="46" fill="#fde68a" stroke="#141418" stroke-width="5"/>
-          <rect x="125" y="390" width="70" height="110" rx="20" fill="#4f46e5" stroke="#141418" stroke-width="5"/>
+          <path d="M120 820 C120 805 280 805 280 820 L305 1210 L95 1210 Z" fill="#ffffff" stroke="#1F1A17" stroke-width="5"/>
+          <circle cx="200" cy="740" r="68" fill="#f3c69f" stroke="#1F1A17" stroke-width="5"/>
+          <path d="M130 730 Q200 645 270 730 L285 840 L115 840 Z" fill="#ffffff" stroke="#1F1A17" stroke-width="5"/>
+        </g>
+        <g id="c5Ice" opacity="0">
+          <rect x="815" y="715" width="170" height="430" rx="22" fill="rgba(14,165,233,0.58)" stroke="#0284c7" stroke-width="6"/>
+          <text x="900" y="945" text-anchor="middle" font-size="44" font-weight="900" fill="#ffffff">12°C</text>
         </g>
       </svg>
     </div>
   </section>
 
-  <!-- SCENE 6 (33.0s - 38.5s): Cost 3 - 08:45 AM Office Elevator -->
+  <!-- SCENE 6 (33.0s - 38.5s): Cost 3 - 08:45 Elevator (Push-in) -->
   <section id="clip6" class="clip" data-start="33" data-duration="5.5" data-layout-allow-overlap>
-    <div class="card c6-top">
-      <span class="scene-tag tag-indigo">Dhacdada 3 · 08:45 Subax</span>
-      <h2 class="headline">Wiishkii Wuu Qallalay</h2>
-      <p class="subtext">Badhamada wiishka ayuu toban jeer garaacay — heerkulku wuxuu noqday 2°C!</p>
-    </div>
-
-    <div class="stage-card c6-art">
-      <svg viewBox="0 0 900 720">
-        <rect width="900" height="720" fill="#eef2ff"/>
-        <!-- Elevator Doors -->
-        <rect x="200" y="130" width="380" height="510" rx="20" fill="#cbd5e1" stroke="#141418" stroke-width="5"/>
-        <line x1="390" y1="130" x2="390" y2="640" stroke="#141418" stroke-width="5"/>
+    <div id="cam6" class="scene-cam">
+      <svg viewBox="0 0 1080 1920">
+        <rect width="1080" height="1920" fill="#eef2ff"/>
+        <rect x="0" y="1240" width="1080" height="680" fill="#cbd5e1" stroke="#1F1A17" stroke-width="5"/>
+        <!-- Elevator -->
+        <rect x="190" y="480" width="500" height="760" rx="26" fill="#94a3b8" stroke="#1F1A17" stroke-width="5"/>
+        <line x1="440" y1="480" x2="440" y2="1240" stroke="#1F1A17" stroke-width="5"/>
         <!-- Button Panel -->
-        <rect x="630" y="270" width="120" height="210" rx="24" fill="#ffffff" stroke="#141418" stroke-width="5"/>
-        <circle id="c6Btn1" cx="690" cy="335" r="28" fill="#f97316" stroke="#141418" stroke-width="5"/>
-        <circle id="c6Btn2" cx="690" cy="420" r="28" fill="#e2e8f0" stroke="#141418" stroke-width="5"/>
-        <!-- Frozen panel -->
+        <rect x="750" y="720" width="160" height="290" rx="30" fill="#ffffff" stroke="#1F1A17" stroke-width="5"/>
+        <circle id="c6Btn1" cx="830" cy="810" r="38" fill="#f97316" stroke="#1F1A17" stroke-width="5"/>
+        <circle cx="830" cy="925" r="38" fill="#e2e8f0" stroke="#1F1A17" stroke-width="5"/>
         <g id="c6Ice" opacity="0">
-          <rect x="615" y="255" width="150" height="240" rx="28" fill="rgba(14,165,233,0.5)" stroke="#0284c7" stroke-width="6"/>
-          <rect x="245" y="310" width="290" height="100" rx="24" fill="#0ea5e9" stroke="#141418" stroke-width="5"/>
-          <text x="390" y="374" text-anchor="middle" font-size="40" font-weight="900" fill="#ffffff">2°C · XIDHAN</text>
+          <rect x="730" y="700" width="200" height="330" rx="34" fill="rgba(14,165,233,0.55)" stroke="#0284c7" stroke-width="6"/>
+          <rect x="275" y="770" width="330" height="110" rx="28" fill="#0ea5e9" stroke="#1F1A17" stroke-width="5"/>
+          <text x="440" y="840" text-anchor="middle" font-size="44" font-weight="900" fill="#ffffff">2°C · XIDHAN</text>
         </g>
       </svg>
     </div>
   </section>
 
-  <!-- SCENE 7 (38.5s - 44.0s): Low Point - 08:59 AM Frozen Door -->
+  <!-- SCENE 7 (38.5s - 44.0s): Low Point - 08:59 Frozen Interview Door -->
   <section id="clip7" class="clip" data-start="38.5" data-duration="5.5" data-layout-allow-overlap>
-    <div class="card c7-top">
-      <span class="scene-tag tag-ice">08:59 Subax · 0°C BARAF</span>
-      <h2 class="headline">Albaabkii Waa Baraf!</h2>
-      <p class="subtext">Dabaqa lixaad buu orday. Albaabka wareysiga ayuu degdeg u qabtay — gacantii way qallashay!</p>
-    </div>
-
-    <div class="stage-card c7-art">
-      <svg viewBox="0 0 900 720">
-        <rect width="900" height="720" fill="#cffafe"/>
+    <div id="cam7" class="scene-cam">
+      <svg viewBox="0 0 1080 1920">
+        <rect width="1080" height="1920" fill="#cffafe"/>
+        <rect x="0" y="1240" width="1080" height="680" fill="#bae6fd" stroke="#1F1A17" stroke-width="5"/>
         <!-- Office Door -->
-        <rect x="330" y="120" width="290" height="520" rx="20" fill="#92400e" stroke="#141418" stroke-width="5"/>
-        <rect x="370" y="170" width="210" height="120" rx="14" fill="#fef3c7" stroke="#141418" stroke-width="5"/>
-        <text x="475" y="242" text-anchor="middle" font-size="34" font-weight="900" fill="#141418">WAREYSI</text>
+        <rect x="420" y="450" width="440" height="790" rx="26" fill="#92400e" stroke="#1F1A17" stroke-width="5"/>
+        <rect x="485" y="530" width="310" height="170" rx="18" fill="#fef3c7" stroke="#1F1A17" stroke-width="5"/>
+        <text x="640" y="630" text-anchor="middle" font-size="46" font-weight="900" fill="#1F1A17">WAREYSI</text>
         <!-- Frozen Handle -->
-        <circle cx="385" cy="400" r="46" fill="#38bdf8" stroke="#0284c7" stroke-width="6"/>
-        <!-- Defeated Hero sitting -->
+        <circle cx="495" cy="870" r="64" fill="#38bdf8" stroke="#0284c7" stroke-width="6"/>
+        <!-- Defeated Sharmaarke -->
         <g id="c7Hero">
-          <circle cx="210" cy="450" r="50" fill="#fde68a" stroke="#141418" stroke-width="5"/>
-          <rect x="165" y="505" width="90" height="120" rx="24" fill="#4f46e5" stroke="#141418" stroke-width="5"/>
-          <text x="210" y="380" text-anchor="middle" font-size="36" font-weight="900" fill="#0284c7">0°C</text>
+          <path d="M160 880 C160 865 340 865 340 880 L365 1240 L135 1240 Z" fill="#ffffff" stroke="#1F1A17" stroke-width="5"/>
+          <circle cx="250" cy="795" r="76" fill="#f3c69f" stroke="#1F1A17" stroke-width="5"/>
+          <path d="M170 785 Q250 690 330 785 L345 900 L155 900 Z" fill="#ffffff" stroke="#1F1A17" stroke-width="5"/>
+          <text x="250" y="655" text-anchor="middle" font-size="48" font-weight="900" fill="#0284c7">0°C</text>
         </g>
       </svg>
     </div>
   </section>
 
-  <!-- SCENE 8 (44.0s - 55.0s): Twist - Adeer Warsame melts the ice calmly -->
+  <!-- SCENE 8 (44.0s - 55.0s): Twist - Adeer Warsame + Pull-back Street Reaction -->
   <section id="clip8" class="clip" data-start="44" data-duration="11" data-layout-allow-overlap>
-    <div class="card c8-top">
-      <span class="scene-tag tag-emerald">09:00 Subax · Lama Filaan!</span>
-      <h2 class="headline">Adeer Warsame Baa Yimid</h2>
-      <p class="subtext">Isagoo deggan buu shaah kulul cabbay, albaabkana si tartiib ah u taabtay — barafkii wuu dhalaalay!</p>
-    </div>
-
-    <div class="stage-card c8-art">
-      <svg viewBox="0 0 900 720">
-        <rect width="900" height="720" fill="#d1fae5"/>
-        <!-- Open Door -->
-        <rect x="470" y="120" width="290" height="520" rx="20" fill="#fef3c7" stroke="#141418" stroke-width="5"/>
-        <!-- Boss smiling inside -->
-        <circle cx="615" cy="290" r="54" fill="#fed7aa" stroke="#141418" stroke-width="5"/>
-        <path d="M595 305 Q615 325 635 305" fill="none" stroke="#141418" stroke-width="5" stroke-linecap="round"/>
-        <rect x="560" y="350" width="110" height="170" rx="24" fill="#059669" stroke="#141418" stroke-width="5"/>
+    <div id="cam8" class="scene-cam">
+      <svg viewBox="0 0 1080 1920">
+        <rect width="1080" height="1920" fill="#d1fae5"/>
+        <rect x="0" y="1240" width="1080" height="680" fill="#a7f3d0" stroke="#1F1A17" stroke-width="5"/>
+        <!-- Open Door + Smiling Boss -->
+        <rect x="560" y="450" width="420" height="790" rx="26" fill="#fef3c7" stroke="#1F1A17" stroke-width="5"/>
+        <path d="M680 790 C680 770 860 770 860 790 L885 1240 L655 1240 Z" fill="#059669" stroke="#1F1A17" stroke-width="5"/>
+        <circle cx="770" cy="705" r="76" fill="#fed7aa" stroke="#1F1A17" stroke-width="5"/>
+        <path d="M740 725 Q770 755 800 725" fill="none" stroke="#1F1A17" stroke-width="5" stroke-linecap="round"/>
         <!-- Adeer Warsame calm with warm tea -->
         <g id="c8Elder">
-          <circle cx="240" cy="310" r="54" fill="#fde68a" stroke="#141418" stroke-width="5"/>
-          <path d="M210 325 Q240 350 270 325" fill="none" stroke="#141418" stroke-width="5" stroke-linecap="round"/>
-          <rect x="185" y="370" width="110" height="170" rx="26" fill="#0ea5e9" stroke="#141418" stroke-width="5"/>
-          <rect x="305" y="395" width="50" height="54" rx="10" fill="#ffffff" stroke="#141418" stroke-width="4"/>
+          <path d="M160 800 C160 785 350 785 350 800 L375 1240 L135 1240 Z" fill="#0ea5e9" stroke="#1F1A17" stroke-width="5"/>
+          <circle cx="255" cy="715" r="76" fill="#f3c69f" stroke="#1F1A17" stroke-width="5"/>
+          <path d="M225 735 Q255 762 285 735" fill="none" stroke="#1F1A17" stroke-width="5" stroke-linecap="round"/>
+          <rect x="350" y="920" width="76" height="84" rx="14" fill="#ffffff" stroke="#1F1A17" stroke-width="5"/>
         </g>
-        <!-- Warm Glow Badge -->
+        <!-- Melt Badge -->
         <g id="c8Melt" opacity="0">
-          <rect x="270" y="95" width="360" height="84" rx="26" fill="#10b981" stroke="#141418" stroke-width="5"/>
-          <text x="450" y="150" text-anchor="middle" font-size="36" font-weight="900" fill="#ffffff">45°C · SOO GAL!</text>
+          <rect x="270" y="310" width="540" height="110" rx="30" fill="#10b981" stroke="#1F1A17" stroke-width="5"/>
+          <text x="540" y="382" text-anchor="middle" font-size="46" font-weight="900" fill="#ffffff">45°C · SOO GAL!</text>
         </g>
       </svg>
     </div>
@@ -634,33 +416,27 @@
 
   <!-- SCENE 9 (55.0s - 60.0s): Closing Question -->
   <section id="clip9" class="clip" data-start="55" data-duration="5" data-layout-allow-overlap>
-    <div class="card c9-main" style="padding: 48px;">
-      <span class="scene-tag tag-indigo">Su'aasha Maanta</span>
-      <h2 class="headline" style="font-size: 56px;">Adigu Ma Ku Noolaan Lahayd?</h2>
-      <p class="subtext" style="font-size: 34px; margin-top: 16px;">Haddii magaaladaadu barafowdo markasta oo aad degdegto, maxaa kuugu horreeya ee barafobi lahaa?</p>
-    </div>
-
-    <div class="point-list c9-points">
-      <div class="point-row">
-        <div class="point-icon" style="background: #ffedd5;">
-          <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#f97316"/></svg>
-        </div>
-        <div class="point-text">1. Shaaha subaxdii</div>
-      </div>
-      <div class="point-row">
-        <div class="point-icon" style="background: #e0f2fe;">
-          <svg width="32" height="32" viewBox="0 0 32 32"><rect x="6" y="6" width="20" height="20" rx="6" fill="#0ea5e9"/></svg>
-        </div>
-        <div class="point-text">2. Telefoonka gacanta</div>
-      </div>
-      <div class="point-row">
-        <div class="point-icon" style="background: #d1fae5;">
-          <svg width="32" height="32" viewBox="0 0 32 32"><polygon points="16,4 28,26 4,26" fill="#10b981"/></svg>
-        </div>
-        <div class="point-text">3. Albaabka shaqada</div>
-      </div>
+    <div id="cam9" class="scene-cam">
+      <svg viewBox="0 0 1080 1920">
+        <rect width="1080" height="1920" fill="#fef3c7"/>
+        <rect x="90" y="390" width="900" height="780" rx="48" fill="#ffffff" stroke="#1F1A17" stroke-width="6"/>
+        <text x="540" y="540" text-anchor="middle" font-size="44" font-weight="900" fill="#4f46e5">SU'AASHA MAANTA</text>
+        <text x="540" y="670" text-anchor="middle" font-size="56" font-weight="900" fill="#1F1A17">Maxaa Kugu Horreeya</text>
+        <text x="540" y="750" text-anchor="middle" font-size="56" font-weight="900" fill="#1F1A17">Ee Barafobi Lahaa?</text>
+        <rect x="180" y="850" width="720" height="90" rx="24" fill="#ffedd5" stroke="#1F1A17" stroke-width="4"/>
+        <text x="540" y="908" text-anchor="middle" font-size="36" font-weight="800" fill="#1F1A17">1. Shaaha   2. Telefoonka   3. Shaqada</text>
+      </svg>
     </div>
   </section>
+
+  <!-- Captions at y = 0.74 -->
+  <div id="captionWrap">
+    <div id="captionText">Magaaladan, degdegga wax walba wuu barafeeyaa.</div>
+  </div>
+
+  <div class="progress-track">
+    <div id="progressBar"></div>
+  </div>
 </div>
 
 <script src="gsap.min.js"></script>
@@ -690,30 +466,25 @@
 
   // Progress Bar
   gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
-  master.to('#progressBar', {
-    scaleX: 1,
-    duration: TOTAL_DURATION,
-    ease: 'none'
-  }, 0);
+  master.to('#progressBar', { scaleX: 1, duration: TOTAL_DURATION, ease: 'none' }, 0);
 
-  // Caption updates
+  // Captions
   CAPTIONS.forEach(function (cap, idx) {
     if (idx === 0) return;
     master.set('#captionText', { textContent: cap.text }, cap.start);
     master.fromTo('#captionText',
-      { y: 18, opacity: 0 },
+      { y: 16, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out', immediateRender: false },
       cap.start
     );
   });
 
-  // Initial clip states (no autoAlpha on .clip)
+  // Initial clip states
   gsap.set('#clip1', { opacity: 1, x: 0 });
   ['#clip2', '#clip3', '#clip4', '#clip5', '#clip6', '#clip7', '#clip8', '#clip9'].forEach(function (sel) {
     gsap.set(sel, { opacity: 0, x: 1080 });
   });
 
-  // Initial Meter & Clock
   gsap.set('#meterFill', { scaleX: 0.85, transformOrigin: 'left center', backgroundColor: '#f97316' });
 
   function setClock(t, label) {
@@ -734,72 +505,70 @@
     );
   }
 
-  // SCENE 1 (0 - 5.5s)
-  master.from('.c1-top', { y: 40, opacity: 0, duration: 0.55, ease: 'power4.out' }, 0.1);
-  master.to('#c1Person', { x: 45, duration: 0.8, ease: 'power2.inOut' }, 0.8);
-  master.to('#c1Ice', { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'back.out(1.6)' }, 2.2);
-  updateMeter(2.2, 0.55, '#0ea5e9', '40°C');
+  // SCENE 1: Alive palm + steam + rush freeze
+  master.to('#c1Palm', { rotation: 2.5, transformOrigin: 'bottom center', duration: 2.2, repeat: 1, yoyo: true, ease: 'sine.inOut' }, 0);
+  master.to('#c1Steam', { y: -18, opacity: 0.4, duration: 1.0, repeat: 1, yoyo: true }, 0.2);
+  master.to('#c1Person', { x: 48, duration: 0.85, ease: 'power2.inOut' }, 0.9);
+  master.to('#c1Ice', { autoAlpha: 1, duration: 0.4, ease: 'back.out(1.6)' }, 2.3);
+  updateMeter(2.3, 0.55, '#0ea5e9', '40°C');
 
-  // SCENE 2 (5.5 - 11.0s)
+  // SCENE 2: Town calm movement
   seamCut('#clip1', '#clip2', 5.5);
-  setClock(5.5, '07:10 SUBAX');
+  setClock(5.5, '07:10');
   updateMeter(5.6, 0.85, '#10b981', '75°C');
-  master.from('.c2-top', { y: 36, opacity: 0, duration: 0.5, ease: 'power3.out' }, 5.7);
   master.to('#c2Car', { x: 260, duration: 4.5, ease: 'none' }, 5.8);
   master.to('#c2Walker', { x: -140, duration: 4.5, ease: 'none' }, 5.8);
 
-  // SCENE 3 (11.0 - 16.5s)
+  // SCENE 3: Hero Sharmaarke
   seamCut('#clip2', '#clip3', 11.0);
-  setClock(11.0, '07:20 SUBAX');
-  master.from('.c3-top', { y: 36, opacity: 0, duration: 0.5, ease: 'power3.out' }, 11.2);
-  master.from('.c3-grid .bento-item', { y: 30, opacity: 0, stagger: 0.15, duration: 0.45, ease: 'back.out(1.4)' }, 11.6);
-  master.to('#c3Hero', { x: 70, duration: 2.2, ease: 'power2.inOut', repeat: 1, yoyo: true }, 12.0);
-  master.to('#c3Sweat', { y: 18, duration: 0.6, repeat: 3, yoyo: true, ease: 'sine.inOut' }, 12.2);
+  setClock(11.0, '07:20');
+  master.to('#c3Hero', { x: 65, duration: 2.1, repeat: 1, yoyo: true, ease: 'power2.inOut' }, 11.5);
+  master.to('#c3Sweat', { y: 20, duration: 0.65, repeat: 3, yoyo: true, ease: 'sine.inOut' }, 11.8);
 
-  // SCENE 4 (16.5 - 27.5s)
+  // SCENE 4: Cost 1 + Camera Push-in on face/tea
   seamCut('#clip3', '#clip4', 16.5);
-  setClock(16.5, '07:30 SUBAX');
-  master.from('.c4-top', { y: 36, opacity: 0, duration: 0.5, ease: 'power3.out' }, 16.7);
-  master.to('#c4Spoon', { rotation: 16, transformOrigin: 'bottom center', duration: 0.25, repeat: 6, yoyo: true, ease: 'power1.inOut' }, 18.0);
+  setClock(16.5, '07:30');
+  master.to('#c4Spoon', { rotation: 16, transformOrigin: 'bottom center', duration: 0.25, repeat: 6, yoyo: true }, 18.0);
+  master.to('#cam4', { scale: 1.12, transformOrigin: '45% 48%', duration: 2.2, ease: 'power2.out' }, 20.5);
   master.to('#c4Ice', { autoAlpha: 1, duration: 0.4, ease: 'back.out(1.6)' }, 22.0);
   updateMeter(22.0, 0.45, '#0ea5e9', '35°C');
 
-  // SCENE 5 (27.5 - 33.0s)
+  // SCENE 5: Cost 2 + Camera Push-in
   seamCut('#clip4', '#clip5', 27.5);
-  setClock(27.5, '08:15 SUBAX');
-  master.from('.c5-top', { y: 36, opacity: 0, duration: 0.5, ease: 'power3.out' }, 27.7);
-  master.to('#c5Hero', { x: 180, duration: 1.8, ease: 'power2.out' }, 28.0);
+  setClock(27.5, '08:15');
+  master.to('#c5Hero', { x: 185, duration: 1.8, ease: 'power2.out' }, 28.0);
+  master.to('#cam5', { scale: 1.14, transformOrigin: '75% 50%', duration: 1.6, ease: 'power2.out' }, 29.2);
   master.to('#c5Ice', { autoAlpha: 1, duration: 0.4, ease: 'back.out(1.6)' }, 29.8);
   updateMeter(29.8, 0.22, '#0284c7', '12°C');
 
-  // SCENE 6 (33.0 - 38.5s)
+  // SCENE 6: Cost 3 + Camera Push-in
   seamCut('#clip5', '#clip6', 33.0);
-  setClock(33.0, '08:45 SUBAX');
-  master.from('.c6-top', { y: 36, opacity: 0, duration: 0.5, ease: 'power3.out' }, 33.2);
-  master.to('#c6Btn1', { scale: 0.86, transformOrigin: 'center center', duration: 0.18, repeat: 5, yoyo: true }, 33.8);
+  setClock(33.0, '08:45');
+  master.to('#c6Btn1', { scale: 0.85, transformOrigin: 'center center', duration: 0.18, repeat: 5, yoyo: true }, 33.8);
+  master.to('#cam6', { scale: 1.14, transformOrigin: '68% 45%', duration: 1.5, ease: 'power2.out' }, 34.8);
   master.to('#c6Ice', { autoAlpha: 1, duration: 0.4, ease: 'back.out(1.6)' }, 35.4);
   updateMeter(35.4, 0.10, '#0284c7', '2°C');
 
-  // SCENE 7 (38.5 - 44.0s)
+  // SCENE 7: Low point + Push-in on defeated hero
   seamCut('#clip6', '#clip7', 38.5);
-  setClock(38.5, '08:59 SUBAX');
-  master.from('.c7-top', { y: 36, opacity: 0, duration: 0.5, ease: 'power3.out' }, 38.7);
+  setClock(38.5, '08:59');
   updateMeter(39.0, 0.04, '#0369a1', '0°C');
   master.to('#c7Hero', { y: 24, duration: 1.4, ease: 'power2.out' }, 39.5);
+  master.to('#cam7', { scale: 1.1, transformOrigin: '30% 48%', duration: 1.8, ease: 'power2.out' }, 40.0);
 
-  // SCENE 8 (44.0 - 55.0s)
+  // SCENE 8: Twist + Pull-back camera so whole scene reacts
   seamCut('#clip7', '#clip8', 44.0);
-  setClock(44.0, '09:00 SUBAX');
-  master.from('.c8-top', { y: 36, opacity: 0, duration: 0.5, ease: 'power3.out' }, 44.2);
-  master.to('#c8Elder', { x: 110, duration: 3.2, ease: 'power1.inOut' }, 44.8);
-  master.to('#c8Melt', { autoAlpha: 1, scale: 1.04, duration: 0.5, ease: 'back.out(1.6)' }, 49.5);
+  setClock(44.0, '09:00');
+  master.set('#cam8', { scale: 1.14, transformOrigin: '35% 50%' }, 44.0);
+  master.to('#c8Elder', { x: 115, duration: 3.0, ease: 'power1.inOut' }, 44.8);
+  master.to('#cam8', { scale: 1.0, duration: 1.6, ease: 'power2.out' }, 49.0);
+  master.to('#c8Melt', { autoAlpha: 1, duration: 0.45, ease: 'back.out(1.6)' }, 49.5);
   updateMeter(49.5, 0.65, '#10b981', '45°C');
 
-  // SCENE 9 (55.0 - 60.0s)
+  // SCENE 9: Closing Question
   seamCut('#clip8', '#clip9', 55.0);
-  setClock(55.0, 'SHEEKO DHAMMAAD');
-  master.from('.c9-main', { scale: 0.9, opacity: 0, duration: 0.55, ease: 'back.out(1.5)' }, 55.2);
-  master.from('.c9-points .point-row', { x: 60, opacity: 0, stagger: 0.2, duration: 0.45, ease: 'power3.out' }, 56.0);
+  setClock(55.0, 'DHAMMAAD');
+  master.from('#cam9', { scale: 0.92, duration: 0.55, ease: 'back.out(1.4)' }, 55.2);
 })();
 </script>
 </body>
