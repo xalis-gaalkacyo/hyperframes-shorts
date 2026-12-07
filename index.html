@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1080, initial-scale=1.0" />
-  <title>Qaanuunka 1% - HFMG Modern</title>
+  <title>Xasilloonida Qalbiga - Motion Doctrine</title>
   <style id="appStyles">
     * {
       box-sizing: border-box;
@@ -15,9 +15,9 @@
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background-color: #f1f5f9;
+      background-color: #071e22;
       font-family: 'DejaVu Sans', Arial, sans-serif;
-      color: #0f172a;
+      color: #fcfaf5;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -26,53 +26,51 @@
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background-color: #f1f5f9;
-      background-image: radial-gradient(#cbd5e1 2.4px, transparent 2.4px);
-      background-size: 40px 40px;
+      background-color: #071e22;
     }
 
-    /* Pre-baked radial ambient orbs (no CSS filter: blur) */
+    /* Subtle geometric background pattern */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(212, 175, 55, 0.16) 2px, transparent 2px);
+      background-size: 44px 44px;
+      pointer-events: none;
+    }
+
     .orb {
       position: absolute;
       border-radius: 50%;
       pointer-events: none;
     }
 
-    .orb-violet {
+    .orb-gold {
       width: 820px;
       height: 820px;
-      top: -160px;
-      right: -240px;
-      background: radial-gradient(circle, rgba(124, 58, 237, 0.14) 0%, rgba(124, 58, 237, 0) 70%);
+      top: -180px;
+      right: -220px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0) 70%);
     }
 
-    .orb-cyan {
-      width: 760px;
-      height: 760px;
-      bottom: 100px;
-      left: -240px;
-      background: radial-gradient(circle, rgba(6, 182, 212, 0.14) 0%, rgba(6, 182, 212, 0) 70%);
+    .orb-emerald {
+      width: 780px;
+      height: 780px;
+      bottom: 80px;
+      left: -220px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0) 70%);
     }
 
-    .orb-rose {
-      width: 640px;
-      height: 640px;
-      top: 720px;
-      right: -180px;
-      background: radial-gradient(circle, rgba(236, 72, 153, 0.11) 0%, rgba(236, 72, 153, 0) 70%);
-    }
-
-    /* Top Caption Scroll Banner */
+    /* Top Synced Caption Banner */
     #captionBanner {
       position: absolute;
       top: 136px;
       left: 64px;
       right: 64px;
       height: 134px;
-      background: #ffffff;
+      background: #fcfaf5;
       border-radius: 32px;
-      border: 2px solid rgba(15, 23, 42, 0.08);
-      box-shadow: 0 24px 54px rgba(15, 23, 42, 0.08);
+      border: 2px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.32);
       padding: 20px 30px 24px 30px;
       display: flex;
       align-items: center;
@@ -83,8 +81,8 @@
 
     .caption-badge {
       flex-shrink: 0;
-      background: #0f172a;
-      color: #22d3ee;
+      background: #0b2d33;
+      color: #d4af37;
       font-size: 20px;
       font-weight: 700;
       letter-spacing: 0.06em;
@@ -97,7 +95,7 @@
       font-size: 30px;
       font-weight: 700;
       line-height: 1.3;
-      color: #0f172a;
+      color: #071e22;
       flex: 1;
     }
 
@@ -107,13 +105,13 @@
       right: 0;
       bottom: 0;
       height: 8px;
-      background: rgba(15, 23, 42, 0.06);
+      background: rgba(7, 30, 34, 0.1);
     }
 
     #progressBar {
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, #7c3aed 0%, #06b6d4 50%, #ec4899 100%);
+      background: linear-gradient(90deg, #d4af37 0%, #10b981 100%);
     }
 
     /* Social Media Safe Zones */
@@ -128,44 +126,49 @@
       z-index: 10;
     }
 
-    .card {
-      background: #ffffff;
+    .card-light {
+      background: #fcfaf5;
+      color: #071e22;
       border-radius: 40px;
-      border: 2px solid rgba(15, 23, 42, 0.07);
-      box-shadow: 0 24px 54px rgba(15, 23, 42, 0.08);
+      border: 2px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.28);
+      padding: 42px;
+    }
+
+    .card-dark {
+      background: #0b2d33;
+      color: #fcfaf5;
+      border-radius: 40px;
+      border: 2px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.35);
       padding: 40px;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding: 14px 26px;
+      gap: 10px;
+      padding: 12px 24px;
       border-radius: 999px;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
     }
 
-    .pill-violet {
-      background: rgba(124, 58, 237, 0.11);
-      color: #7c3aed;
+    .pill-gold {
+      background: rgba(212, 175, 55, 0.18);
+      color: #b48a14;
     }
 
-    .pill-cyan {
-      background: rgba(6, 182, 212, 0.12);
-      color: #0891b2;
+    .pill-gold-dark {
+      background: rgba(212, 175, 55, 0.18);
+      color: #f3d26b;
     }
 
-    .pill-rose {
-      background: rgba(236, 72, 153, 0.12);
-      color: #db2777;
-    }
-
-    .pill-lime {
-      background: rgba(101, 163, 13, 0.12);
-      color: #4d7c0f;
+    .pill-emerald {
+      background: rgba(16, 185, 129, 0.16);
+      color: #059669;
     }
 
     /* Scene 1 */
@@ -174,145 +177,127 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 28px;
+      gap: 26px;
       padding: 52px 44px;
     }
 
-    .morph-box {
-      width: 240px;
-      height: 240px;
-      border-radius: 56px;
-      background: rgba(124, 58, 237, 0.08);
-      border: 2px solid rgba(124, 58, 237, 0.18);
+    .star-frame {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: #0b2d33;
+      border: 3px solid #d4af37;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .s1-title {
-      font-size: 70px;
+      font-size: 68px;
       font-weight: 800;
-      line-height: 1.08;
-      color: #0f172a;
-      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #071e22;
     }
 
     .s1-sub {
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 600;
-      color: #475569;
+      color: #334155;
       line-height: 1.4;
     }
 
-    .s1-split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      width: 100%;
+    .s1-quote-bar {
+      padding: 32px 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
 
-    .stat-mini {
-      background: #ffffff;
-      border-radius: 36px;
-      border: 2px solid rgba(15, 23, 42, 0.07);
-      box-shadow: 0 24px 54px rgba(15, 23, 42, 0.08);
-      padding: 34px 28px;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-size: 70px;
-      font-weight: 800;
-      line-height: 1;
-      margin-bottom: 12px;
-    }
-
-    .stat-label {
-      font-size: 26px;
+    .s1-quote-text {
+      font-size: 30px;
       font-weight: 700;
-      color: #475569;
+      color: #f3d26b;
+      line-height: 1.35;
     }
 
     /* Scene 2 */
-    .s2-chart-card {
-      padding: 40px 38px;
+    .s2-wave-card {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 24px;
     }
 
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .card-title {
-      font-size: 38px;
+    .card-title-dark {
+      font-size: 40px;
       font-weight: 800;
-      color: #0f172a;
+      color: #fcfaf5;
     }
 
-    .chart-wrap {
+    .wave-box {
       width: 100%;
-      height: 360px;
-      background: #f8fafc;
+      height: 320px;
+      background: #071e22;
       border-radius: 28px;
-      border: 2px solid rgba(15, 23, 42, 0.06);
+      border: 2px solid rgba(212, 175, 55, 0.22);
       padding: 20px;
     }
 
-    .s2-metrics {
+    .s2-split {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
     }
 
-    /* Scene 3 */
-    .s3-hero {
-      padding: 44px;
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
+    .mini-box {
+      padding: 32px 26px;
+      text-align: center;
     }
 
-    .s3-big {
-      font-size: 82px;
+    .mini-title {
+      font-size: 34px;
       font-weight: 800;
-      color: #7c3aed;
-      line-height: 1.02;
+      color: #071e22;
+      margin-bottom: 10px;
     }
 
-    .meter-card {
-      padding: 32px 36px;
+    .mini-desc {
+      font-size: 24px;
+      font-weight: 600;
+      color: #475569;
+      line-height: 1.35;
+    }
+
+    /* Scene 3 */
+    .pillar-card {
       display: flex;
       flex-direction: column;
-      gap: 26px;
+      gap: 24px;
     }
 
-    .meter-row {
+    .pillar-row {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .meter-top {
+    .pillar-top {
       display: flex;
       justify-content: space-between;
-      font-size: 28px;
-      font-weight: 700;
-      color: #0f172a;
+      font-size: 30px;
+      font-weight: 800;
+      color: #071e22;
     }
 
-    .meter-track {
+    .pillar-track {
       width: 100%;
-      height: 24px;
-      background: rgba(15, 23, 42, 0.07);
+      height: 22px;
+      background: rgba(7, 30, 34, 0.09);
       border-radius: 999px;
       overflow: hidden;
     }
 
-    .meter-fill {
+    .pillar-fill {
       height: 100%;
       border-radius: 999px;
     }
@@ -320,92 +305,93 @@
     /* Scene 4: 2x2 Bento */
     .bento-header {
       text-align: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .bento-title {
-      font-size: 56px;
+      font-size: 52px;
       font-weight: 800;
-      color: #0f172a;
-      margin-top: 18px;
+      color: #fcfaf5;
+      margin-top: 16px;
     }
 
     .bento-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 26px;
+      gap: 24px;
     }
 
     .bento-card {
-      background: #ffffff;
-      border-radius: 40px;
-      border: 2px solid rgba(15, 23, 42, 0.07);
-      box-shadow: 0 24px 54px rgba(15, 23, 42, 0.08);
-      padding: 36px 30px;
+      background: #fcfaf5;
+      border-radius: 36px;
+      border: 2px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.25);
+      padding: 34px 28px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .icon-badge {
-      width: 84px;
-      height: 84px;
-      border-radius: 26px;
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      background: #0b2d33;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .bento-name {
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 800;
-      color: #0f172a;
+      color: #071e22;
     }
 
     .bento-desc {
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 600;
       color: #475569;
       line-height: 1.35;
     }
 
-    /* Scene 5: Array List + Climax */
+    /* Scene 5 */
     .array-list {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
     }
 
     .array-item {
-      background: #ffffff;
-      border-radius: 36px;
-      border: 2px solid rgba(15, 23, 42, 0.07);
-      box-shadow: 0 24px 54px rgba(15, 23, 42, 0.08);
-      padding: 32px 34px;
+      background: #fcfaf5;
+      border-radius: 34px;
+      border: 2px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.25);
+      padding: 30px 32px;
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
     }
 
     .array-text h3 {
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 800;
-      color: #0f172a;
+      color: #071e22;
       margin-bottom: 6px;
     }
 
     .array-text p {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 600;
       color: #475569;
     }
 
     .climax-card {
-      background: #0f172a;
-      color: #ffffff;
+      background: #0b2d33;
       border-radius: 40px;
-      border: 2px solid rgba(34, 211, 238, 0.35);
-      box-shadow: 0 28px 64px rgba(15, 23, 42, 0.24);
+      border: 3px solid #d4af37;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.4);
       padding: 40px;
       text-align: center;
       display: flex;
@@ -417,25 +403,15 @@
     .climax-card h2 {
       font-size: 46px;
       font-weight: 800;
-      color: #ffffff;
+      color: #fcfaf5;
       line-height: 1.15;
     }
 
     .climax-card p {
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 600;
-      color: #94a3b8;
+      color: #f3d26b;
     }
-
-    .c-violet { color: #7c3aed; }
-    .c-cyan { color: #0891b2; }
-    .c-rose { color: #db2777; }
-    .c-lime { color: #4d7c0f; }
-
-    .bg-violet-soft { background: rgba(124, 58, 237, 0.12); }
-    .bg-cyan-soft { background: rgba(6, 182, 212, 0.12); }
-    .bg-rose-soft { background: rgba(236, 72, 153, 0.12); }
-    .bg-lime-soft { background: rgba(101, 163, 13, 0.12); }
   </style>
 </head>
 <body>
@@ -448,231 +424,197 @@
        data-fps="30"
        data-layout-allow-overlap>
 
-    <div class="orb orb-violet"></div>
-    <div class="orb orb-cyan"></div>
-    <div class="orb orb-rose"></div>
+    <div class="bg-grid"></div>
+    <div class="orb orb-gold"></div>
+    <div class="orb orb-emerald"></div>
 
     <!-- Top Synced Caption Banner -->
     <div id="captionBanner">
-      <div class="caption-badge">QAANUUN</div>
-      <div id="captionText">Isbeddel yar oo maalinle ah wuxuu dhisaa guul weyn.</div>
+      <div class="caption-badge">FARIIN</div>
+      <div id="captionText">Adduunku wuu buuq badan yahay marar badan.</div>
       <div class="progress-track">
         <div id="progressBar"></div>
       </div>
     </div>
 
-    <!-- SCENE 1 (0s - 12s): Hook + Morphing Logo -->
+    <!-- SCENE 1 (0s - 12s): Hook & Geometric Star Reveal -->
     <section class="clip" id="clip1" data-start="0" data-duration="12" data-layout-allow-overlap>
-      <div class="card s1-hero" id="s1HeroCard">
-        <div class="pill pill-violet" id="s1Badge">QAANUUNKA 1%</div>
-        <div class="morph-box" id="s1MorphBox">
-          <svg width="140" height="140" viewBox="0 0 100 100">
-            <!-- 10-vertex compatible path -->
-            <path id="morphShape"
-                  d="M50,12 L68,26 L86,44 L80,68 L62,88 L50,90 L38,88 L20,68 L14,44 L32,26 Z"
-                  fill="#7c3aed" />
+      <div class="card-light s1-hero" id="s1HeroCard">
+        <div class="pill pill-gold" id="s1Pill">XASUUSIN DIINI AH</div>
+        <div class="star-frame" id="s1StarFrame">
+          <svg width="130" height="130" viewBox="0 0 100 100">
+            <path id="starPath1"
+                  d="M50 8 L61 35 L90 35 L67 53 L75 82 L50 65 L25 82 L33 53 L10 35 L39 35 Z"
+                  fill="none"
+                  stroke="#d4af37"
+                  stroke-width="4.5"
+                  stroke-linejoin="round" />
+            <circle id="starCore" cx="50" cy="50" r="10" fill="#10b981" />
           </svg>
         </div>
-        <h1 class="s1-title" id="s1Title">Awoodda Tallaabada Yar</h1>
-        <p class="s1-sub" id="s1Sub">Isbeddel yar oo joogto ah wuxuu abuuraa natiijo layaab leh.</p>
+        <h1 class="s1-title" id="s1Title">Xasilloonida Qalbiga</h1>
+        <p class="s1-sub" id="s1Sub">Nabadgelyada dhabta ahi kama timaaddo dibadda, ee waxay ka bilaabataa gudaha.</p>
       </div>
 
-      <div class="s1-split">
-        <div class="stat-mini" id="s1Stat1">
-          <div class="stat-num c-cyan">+1%</div>
-          <div class="stat-label">Maalin Kasta</div>
-        </div>
-        <div class="stat-mini" id="s1Stat2">
-          <div class="stat-num c-violet">37.7x</div>
-          <div class="stat-label">Sanad Kadib</div>
-        </div>
+      <div class="card-dark s1-quote-bar" id="s1Quote">
+        <div class="s1-quote-text">"Xuska Eebbe ayey qalbiyadu ku degaan."</div>
+        <div class="pill pill-gold-dark">XOOG</div>
       </div>
     </section>
 
-    <!-- SCENE 2 (12s - 24s): Exponential vs Decline Chart -->
+    <!-- SCENE 2 (12s - 24s): Restlessness vs Peace Wave -->
     <section class="clip" id="clip2" data-start="12" data-duration="12" data-layout-allow-overlap>
-      <div class="card s2-chart-card" id="s2ChartCard">
-        <div class="card-header">
-          <div class="card-title">Koboca vs Dib-u-dhaca</div>
-          <div class="pill pill-cyan">365 MAALMOOD</div>
+      <div class="card-dark s2-wave-card" id="s2WaveCard">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="card-title-dark">Buuqa vs Xasilloonida</div>
+          <div class="pill pill-gold-dark">XIKMAD</div>
         </div>
-        <div class="chart-wrap">
-          <svg width="100%" height="100%" viewBox="0 0 800 300">
-            <line x1="40" y1="245" x2="760" y2="245" stroke="#cbd5e1" stroke-width="3" />
-            <line x1="40" y1="155" x2="760" y2="155" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="10 10" />
-            <line x1="40" y1="65" x2="760" y2="65" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="10 10" />
-            <!-- Decline curve (-1%) -->
-            <path id="declineLine"
-                  d="M 60 205 C 240 225, 480 242, 730 258"
+        <div class="wave-box">
+          <svg width="100%" height="100%" viewBox="0 0 800 260">
+            <line x1="30" y1="130" x2="770" y2="130" stroke="rgba(252,250,245,0.2)" stroke-width="2" stroke-dasharray="8 8" />
+            <path id="waveLine"
+                  d="M 40 130 L 90 50 L 140 210 L 190 65 L 240 195 L 300 95 L 360 165 L 430 120 C 520 130, 620 130, 760 130"
                   fill="none"
-                  stroke="#ec4899"
-                  stroke-width="8"
-                  stroke-linecap="round" />
-            <!-- Exponential growth curve (+1%) -->
-            <path id="growthLine"
-                  d="M 60 205 C 280 198, 500 165, 730 35"
-                  fill="none"
-                  stroke="#06b6d4"
-                  stroke-width="10"
-                  stroke-linecap="round" />
-            <circle id="dotStart" cx="60" cy="205" r="14" fill="#0f172a" stroke="#ffffff" stroke-width="5" />
-            <circle id="dotLow" cx="730" cy="258" r="15" fill="#ec4899" stroke="#ffffff" stroke-width="5" />
-            <circle id="dotPeak" cx="730" cy="35" r="18" fill="#06b6d4" stroke="#ffffff" stroke-width="5" />
+                  stroke="#10b981"
+                  stroke-width="9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round" />
+            <circle id="waveDot" cx="760" cy="130" r="16" fill="#d4af37" stroke="#071e22" stroke-width="5" />
           </svg>
         </div>
       </div>
 
-      <div class="s2-metrics">
-        <div class="stat-mini" id="s2Metric1">
-          <div class="stat-num c-cyan">37.7x</div>
-          <div class="stat-label">+1% Maalinkii</div>
+      <div class="s2-split">
+        <div class="card-light mini-box" id="s2Box1">
+          <div class="mini-title">Welwelka</div>
+          <div class="mini-desc">Wuxuu yaraadaa marka aad talada u dhiibto Eebbe.</div>
         </div>
-        <div class="stat-mini" id="s2Metric2">
-          <div class="stat-num c-rose">0.03</div>
-          <div class="stat-label">-1% Maalinkii</div>
+        <div class="card-light mini-box" id="s2Box2">
+          <div class="mini-title">Xikmadda</div>
+          <div class="mini-desc">Dhib kasta gadaashiisa waxaa jira khayr qarsoon.</div>
         </div>
       </div>
     </section>
 
-    <!-- SCENE 3 (24s - 35s): Compounding Timeline -->
+    <!-- SCENE 3 (24s - 35s): Sabir & Shukri Meters -->
     <section class="clip" id="clip3" data-start="24" data-duration="11" data-layout-allow-overlap>
-      <div class="card s3-hero" id="s3HeroCard">
-        <div class="pill pill-rose" style="align-self: flex-start;">SAMIR &amp; JOOGTAYN</div>
-        <div class="s3-big" id="s3BigNum">1.01^365</div>
-        <p class="s1-sub">Bilaha hore natiijadu way qarsoon tahay, laakiin gadaal ayey ka qaraxdaa.</p>
+      <div class="card-dark" id="s3Hero">
+        <div class="pill pill-gold-dark" style="margin-bottom: 18px;">LABADA FURAHood</div>
+        <h2 style="font-size: 56px; font-weight: 800; line-height: 1.12; margin-bottom: 14px;">Sabir iyo Shukri</h2>
+        <p style="font-size: 30px; font-weight: 600; color: #cbd5e1; line-height: 1.4;">Labadani waxay qalbigaaga ka ilaaliyaan niyad-jabka iyo murugada.</p>
       </div>
 
-      <div class="card meter-card" id="s3MeterCard">
-        <div class="meter-row">
-          <div class="meter-top">
-            <span>Bisha 1-aad (Bilowga)</span>
-            <span class="c-violet">1.3x</span>
+      <div class="card-light pillar-card" id="s3Meters">
+        <div class="pillar-row">
+          <div class="pillar-top">
+            <span>Sabirka (Adkaysiga)</span>
+            <span style="color:#059669;">Xoog</span>
           </div>
-          <div class="meter-track">
-            <div class="meter-fill" id="meter1" style="width: 24%; background: #7c3aed;"></div>
-          </div>
-        </div>
-
-        <div class="meter-row">
-          <div class="meter-top">
-            <span>Bisha 6-aad (Koboca)</span>
-            <span class="c-cyan">6.1x</span>
-          </div>
-          <div class="meter-track">
-            <div class="meter-fill" id="meter2" style="width: 54%; background: #06b6d4;"></div>
+          <div class="pillar-track">
+            <div class="pillar-fill" id="pBar1" style="width: 88%; background: #10b981;"></div>
           </div>
         </div>
 
-        <div class="meter-row">
-          <div class="meter-top">
-            <span>Bisha 12-aad (Qaraxa)</span>
-            <span class="c-lime">37.7x</span>
+        <div class="pillar-row">
+          <div class="pillar-top">
+            <span>Shukriga (Mahadnaqa)</span>
+            <span style="color:#b48a14;">Ziyaado</span>
           </div>
-          <div class="meter-track">
-            <div class="meter-fill" id="meter3" style="width: 96%; background: #65a30d;"></div>
+          <div class="pillar-track">
+            <div class="pillar-fill" id="pBar2" style="width: 96%; background: #d4af37;"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SCENE 4 (35s - 45s): 2x2 Bento Icon Cards -->
+    <!-- SCENE 4 (35s - 45s): 2x2 Bento Four Pillars -->
     <section class="clip" id="clip4" data-start="35" data-duration="10" data-layout-allow-overlap>
       <div class="bento-header" id="s4Header">
-        <div class="pill pill-cyan">AFAR DHINAC</div>
-        <h2 class="bento-title">Meelaha Uu Ka Shaqeeyo</h2>
+        <div class="pill pill-gold-dark">AFAR TIIR</div>
+        <h2 class="bento-title">Dhismaha Qalbi Adag</h2>
       </div>
 
       <div class="bento-grid">
         <div class="bento-card" id="bento1">
-          <div class="icon-badge bg-violet-soft">
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          <div class="icon-badge">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
             </svg>
           </div>
-          <div class="bento-name">Aqoonta</div>
-          <div class="bento-desc">10 daqiiqo oo akhris maalin kasta ah.</div>
+          <div class="bento-name">Xuska Eebbe</div>
+          <div class="bento-desc">Had iyo jeer xusuusnow Abuurahaaga.</div>
         </div>
 
         <div class="bento-card" id="bento2">
-          <div class="icon-badge bg-cyan-soft">
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-            </svg>
-          </div>
-          <div class="bento-name">Caafimaadka</div>
-          <div class="bento-desc">Dhaqdhaqaaq yar oo joogto ah.</div>
-        </div>
-
-        <div class="bento-card" id="bento3">
-          <div class="icon-badge bg-rose-soft">
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-            </svg>
-          </div>
-          <div class="bento-name">Xirfadda</div>
-          <div class="bento-desc">Ku celcelin yar oo xirfad cusub.</div>
-        </div>
-
-        <div class="bento-card" id="bento4">
-          <div class="icon-badge bg-lime-soft">
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4d7c0f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="1" x2="12" y2="23"/>
-              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-            </svg>
-          </div>
-          <div class="bento-name">Maaliyadda</div>
-          <div class="bento-desc">Kayd yar oo joogto ah bil kasta.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SCENE 5 (45s - 60s): Array Points + Climax -->
-    <section class="clip" id="clip5" data-start="45" data-duration="15" data-layout-allow-overlap>
-      <div class="array-list">
-        <div class="array-item" id="arr1">
-          <div class="icon-badge bg-violet-soft">
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <div class="icon-badge">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"/>
               <polyline points="12 6 12 12 16 14"/>
             </svg>
           </div>
+          <div class="bento-name">Salaadda</div>
+          <div class="bento-desc">Ilaali waqtiga salaadda maalin kasta.</div>
+        </div>
+
+        <div class="bento-card" id="bento3">
+          <div class="icon-badge">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="bento-name">Sabirka</div>
+          <div class="bento-desc">U adkayso imtixaanka adduunka.</div>
+        </div>
+
+        <div class="bento-card" id="bento4">
+          <div class="icon-badge">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <div class="bento-name">Mahadnaqa</div>
+          <div class="bento-desc">U shukri nimcada yar iyo tan weyn.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5 (45s - 60s): Action Steps + Stillness Before Climax -->
+    <section class="clip" id="clip5" data-start="45" data-duration="15" data-layout-allow-overlap>
+      <div class="array-list">
+        <div class="array-item" id="arr1">
+          <div class="icon-badge">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            </svg>
+          </div>
           <div class="array-text">
-            <h3>Tallaabo Yar Qaado</h3>
-            <p>Ha sugin isbeddel weyn oo hal mar ah.</p>
+            <h3>Subaxdaada Ku Bilow Duco</h3>
+            <p>Ha sugin dhibka ka hor intaadan barin Eebbe.</p>
           </div>
         </div>
 
         <div class="array-item" id="arr2">
-          <div class="icon-badge bg-cyan-soft">
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          <div class="icon-badge">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
             </svg>
           </div>
           <div class="array-text">
-            <h3>10 Daqiiqo Maalinkii</h3>
-            <p>Akhri hal bog ama jimicsi fudud samee.</p>
-          </div>
-        </div>
-
-        <div class="array-item" id="arr3">
-          <div class="icon-badge bg-rose-soft">
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 6L9 17l-5-5"/>
-            </svg>
-          </div>
-          <div class="array-text">
-            <h3>Joogtee Maalin Kasta</h3>
-            <p>Fudaydku wuxuu dhisaa caado aan jabin.</p>
+            <h3>Akhri Quraanka Maalinkii</h3>
+            <p>Xitaa dhowr aayadood oo tadabbur leh.</p>
           </div>
         </div>
       </div>
 
       <div class="climax-card" id="climaxCard">
-        <div class="pill pill-cyan">BILOW MAANTA</div>
-        <h2>Ku Bilow 1% Maanta</h2>
-        <p>Si mustaqbalkaagu berri u ifo.</p>
+        <div class="pill pill-gold-dark">FARIINTA MAANTA</div>
+        <h2>Ku Xirnow Eebbe Maanta</h2>
+        <p>Si qalbigaagu u helo nabad iyo xasillooni waarta.</p>
       </div>
     </section>
 
@@ -686,27 +628,27 @@
       const TOTAL_DURATION = 60;
 
       const CAPTIONS = [
-        { start: 0,  text: "Isbeddel yar oo maalinle ah wuxuu dhisaa guul weyn." },
-        { start: 5,  text: "Haddii aad boqolkiiba hal horumar samayso maalin kasta." },
-        { start: 10, text: "Sanad kadib natiijadaadu waxay gaartaa soddon iyo toddoba jeer." },
-        { start: 15, text: "Laakiin haddii aad dib u dhacdo maalin kasta." },
-        { start: 20, text: "Awooddaadu waxay hoos ugu dhacdaa ku dhowaad eber." },
-        { start: 25, text: "Bilaha hore isbeddelku wuu yar yahay oo lama arko." },
-        { start: 30, text: "Laakiin joogtayntu waxay qarxisaa natiijo aan la rumaysan karin." },
-        { start: 35, text: "Qaanuunkani wuxuu ka shaqeeyaa afar dhinac oo nolosha ah." },
-        { start: 40, text: "Aqoonta, caafimaadka, xirfaddaada shaqo, iyo kobcinta maaliyadda." },
-        { start: 45, text: "Ha sugin tallaabo weyn oo hal mar ah." },
-        { start: 50, text: "Akhri hal bog ama jimicsi samee toban daqiiqo." },
-        { start: 55, text: "Ku bilow boqolkiiba hal maanta si berri u ifto." }
+        { start: 0,  text: "Adduunku wuu buuq badan yahay marar badan." },
+        { start: 5,  text: "Laakiin xasilloonida dhabta ah waxay ku jirtaa gudaha." },
+        { start: 10, text: "Qalbiga bini aadamku wuxuu ku degaa xuska Eebbe." },
+        { start: 15, text: "Marka welwelku bato xusuuso in Eebbe ku arko." },
+        { start: 20, text: "Dhib kasta oo yimaada wuxuu leeyahay xikmad qarsoon." },
+        { start: 25, text: "Sabirku ma aha daciifnimo ee waa xoog qarsoon." },
+        { start: 30, text: "Shukrigu wuxuu kordhiyaa nimcada aad hadda haysato." },
+        { start: 35, text: "Afar tiir ayaa qalbigaaga ka dhiga mid adag." },
+        { start: 40, text: "Xuska Eebbe, salaadda waqtigeeda, sabirka, iyo mahadnaqa." },
+        { start: 45, text: "Ha sugin in dhibku dhammaado ka hor farxadda." },
+        { start: 50, text: "Laabtaada u fur ducada subax iyo galab kasta." },
+        { start: 55, text: "Ku xirnow Eebbe maanta si qalbigaagu u nasto." }
       ];
 
       const master = gsap.timeline({ paused: true });
       window.__timelines = window.__timelines || {};
       window.__timelines['main'] = master;
 
-      // Initial clip states (no autoAlpha on .clip!)
+      // Initial clip states (opacity only on .clip, never autoAlpha)
       gsap.set('#clip1', { opacity: 1, x: 0, scale: 1 });
-      gsap.set(['#clip2', '#clip3', '#clip4', '#clip5'], { opacity: 0, x: 1080, scale: 1 });
+      gsap.set(['#clip2', '#clip3', '#clip4', '#clip5'], { opacity: 0, x: 540, scale: 1 });
 
       // Progress bar
       gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
@@ -721,93 +663,87 @@
           master.fromTo(
             '#captionText',
             { opacity: 0, y: 14 },
-            { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', immediateRender: false },
+            { opacity: 1, y: 0, duration: 0.45, ease: 'power4.out', immediateRender: false },
             item.start
           );
         }
       });
 
+      // Helper for Motion Doctrine Vector Law (LEFT dominant current, mid-motion zero-overlap cut)
+      function cutLeft(outId, inId, cutTime) {
+        master.to(outId, { x: -540, duration: 0.36, ease: 'power4.in' }, cutTime - 0.36);
+        master.set(outId, { opacity: 0 }, cutTime);
+        master.set(inId, { opacity: 1, x: 540 }, cutTime);
+        master.to(inId, { x: 0, duration: 0.48, ease: 'power4.out' }, cutTime);
+      }
+
       // --- SCENE 1 (0s - 12s) ---
-      master.from('#s1HeroCard', { y: 40, opacity: 0, duration: 0.7, ease: 'power3.out' }, 0.1);
-      master.from(['#s1Stat1', '#s1Stat2'], { y: 40, scale: 0.88, opacity: 0, stagger: 0.18, duration: 0.65, ease: 'back.out(1.6)' }, 0.5);
-      master.to('#s1Badge', { scale: 1.045, duration: 1.2, repeat: 3, yoyo: true, ease: 'sine.inOut' }, 1.2);
+      const starLen = 360;
+      gsap.set('#starPath1', { strokeDasharray: starLen, strokeDashoffset: starLen });
+      gsap.set('#starCore', { scale: 0, transformOrigin: 'center center' });
 
-      // 10-vertex compatible SVG morphing
-      const pathShield = "M50,12 L68,26 L86,44 L80,68 L62,88 L50,90 L38,88 L20,68 L14,44 L32,26 Z";
-      const pathArrow  = "M50,8 L84,42 L68,42 L68,90 L50,90 L50,90 L32,90 L32,42 L16,42 L50,8 Z";
-      const pathSpark  = "M50,6 L62,36 L94,50 L62,64 L50,94 L38,64 L6,50 L38,36 L50,6 L50,6 Z";
+      master.from('#s1HeroCard', { y: 40, opacity: 0, duration: 0.65, ease: 'power4.out' }, 0.1);
+      master.to('#starPath1', { strokeDashoffset: 0, duration: 1.6, ease: 'power3.inOut' }, 0.4);
+      master.to('#starCore', { scale: 1, duration: 0.45, ease: 'back.out(1.6)' }, 2.1);
 
-      master.to('#morphShape', { attr: { d: pathArrow }, fill: '#06b6d4', duration: 0.9, ease: 'power2.inOut' }, 3.5);
-      master.to('#morphShape', { attr: { d: pathSpark }, fill: '#ec4899', duration: 0.9, ease: 'power2.inOut' }, 7.0);
-      master.to('#morphShape', { attr: { d: pathShield }, fill: '#7c3aed', duration: 0.8, ease: 'power2.inOut' }, 10.0);
+      // Staged reveal on quote bar at 10s beat (no idle wobble!)
+      master.from('#s1Quote', { y: 36, opacity: 0, duration: 0.6, ease: 'power4.out' }, 9.8);
 
-      // Whip transition Scene 1 -> Scene 2
-      master.to('#clip1', { x: -1080, opacity: 0, duration: 0.6, ease: 'power3.in' }, 11.6);
-      master.to('#clip2', { x: 0, opacity: 1, duration: 0.65, ease: 'power3.out' }, 11.75);
+      cutLeft('#clip1', '#clip2', 12.0);
 
       // --- SCENE 2 (12s - 24s) ---
-      const lineLen = 840;
-      gsap.set(['#growthLine', '#declineLine'], { strokeDasharray: lineLen, strokeDashoffset: lineLen });
-      gsap.set(['#dotStart', '#dotLow', '#dotPeak'], { scale: 0, transformOrigin: 'center center' });
+      const waveLen = 1150;
+      gsap.set('#waveLine', { strokeDasharray: waveLen, strokeDashoffset: waveLen });
+      gsap.set('#waveDot', { scale: 0, transformOrigin: 'center center' });
 
-      master.to('#dotStart', { scale: 1, duration: 0.4, ease: 'back.out(1.7)' }, 12.2);
-      master.to('#growthLine', { strokeDashoffset: 0, duration: 2.2, ease: 'power2.out' }, 12.4);
-      master.to('#dotPeak', { scale: 1, duration: 0.5, ease: 'back.out(1.7)' }, 14.3);
-      master.to('#declineLine', { strokeDashoffset: 0, duration: 2.0, ease: 'power2.out' }, 15.2);
-      master.to('#dotLow', { scale: 1, duration: 0.5, ease: 'back.out(1.7)' }, 17.0);
+      master.from('#s2WaveCard', { y: 30, opacity: 0, duration: 0.55, ease: 'power4.out' }, 12.2);
+      master.to('#waveLine', { strokeDashoffset: 0, duration: 2.8, ease: 'power2.out' }, 12.6);
+      master.to('#waveDot', { scale: 1, duration: 0.45, ease: 'back.out(1.7)' }, 15.3);
 
-      master.from(['#s2Metric1', '#s2Metric2'], { y: 40, scale: 0.9, opacity: 0, stagger: 0.2, duration: 0.65, ease: 'back.out(1.5)' }, 15.5);
-      master.to('#s2Metric1', { scale: 1.04, duration: 1.2, repeat: 3, yoyo: true, ease: 'sine.inOut' }, 18.0);
+      // Staged reveals at 15s and 20s beats
+      master.from('#s2Box1', { y: 36, opacity: 0, duration: 0.55, ease: 'power4.out' }, 15.2);
+      master.from('#s2Box2', { y: 36, opacity: 0, duration: 0.55, ease: 'power4.out' }, 20.0);
 
-      // Whip transition Scene 2 -> Scene 3
-      master.to('#clip2', { x: -1080, opacity: 0, duration: 0.6, ease: 'power3.in' }, 23.6);
-      master.to('#clip3', { x: 0, opacity: 1, duration: 0.65, ease: 'power3.out' }, 23.75);
+      cutLeft('#clip2', '#clip3', 24.0);
 
       // --- SCENE 3 (24s - 35s) ---
-      master.from('#s3HeroCard', { y: 36, opacity: 0, duration: 0.6, ease: 'power3.out' }, 24.1);
-      master.from('#s3BigNum', { scale: 0.75, opacity: 0, duration: 0.7, ease: 'back.out(1.6)' }, 24.4);
-      master.from('#s3MeterCard', { y: 40, opacity: 0, duration: 0.65, ease: 'power3.out' }, 25.2);
+      master.from('#s3Hero', { y: 30, opacity: 0, duration: 0.55, ease: 'power4.out' }, 24.2);
+      master.from('#s3Meters', { y: 36, opacity: 0, duration: 0.55, ease: 'power4.out' }, 24.7);
 
-      gsap.set(['#meter1', '#meter2', '#meter3'], { scaleX: 0, transformOrigin: 'left center' });
-      master.to(['#meter1', '#meter2', '#meter3'], { scaleX: 1, stagger: 0.35, duration: 1.1, ease: 'power3.out' }, 25.8);
-      master.to('#s3BigNum', { scale: 1.045, duration: 1.2, repeat: 3, yoyo: true, ease: 'sine.inOut' }, 28.0);
+      gsap.set(['#pBar1', '#pBar2'], { scaleX: 0, transformOrigin: 'left center' });
+      master.to('#pBar1', { scaleX: 1, duration: 1.2, ease: 'power4.out' }, 25.4);
+      master.to('#pBar2', { scaleX: 1, duration: 1.2, ease: 'power4.out' }, 30.0);
 
-      // Whip transition Scene 3 -> Scene 4
-      master.to('#clip3', { x: -1080, opacity: 0, duration: 0.6, ease: 'power3.in' }, 34.6);
-      master.to('#clip4', { x: 0, opacity: 1, duration: 0.65, ease: 'power3.out' }, 34.75);
+      cutLeft('#clip3', '#clip4', 35.0);
 
       // --- SCENE 4 (35s - 45s) ---
-      master.from('#s4Header', { y: 30, opacity: 0, duration: 0.55, ease: 'power3.out' }, 35.0);
+      master.from('#s4Header', { y: 28, opacity: 0, duration: 0.5, ease: 'power4.out' }, 35.2);
       master.from(['#bento1', '#bento2', '#bento3', '#bento4'], {
-        scale: 0.82,
-        y: 36,
+        scale: 0.86,
+        y: 30,
         opacity: 0,
-        stagger: 0.25,
-        duration: 0.65,
-        ease: 'back.out(1.6)'
-      }, 35.5);
+        stagger: 0.12,
+        duration: 0.55,
+        ease: 'back.out(1.5)'
+      }, 35.6);
 
+      // Sequenced highlight step on each card during 40s beat
       master.to(['#bento1', '#bento2', '#bento3', '#bento4'], {
-        scale: 1.035,
-        stagger: 0.45,
-        duration: 0.4,
-        yoyo: true,
-        repeat: 1,
-        ease: 'sine.inOut'
+        borderColor: '#10b981',
+        stagger: 0.85,
+        duration: 0.35,
+        ease: 'power2.out'
       }, 40.0);
 
-      // Whip transition Scene 4 -> Scene 5
-      master.to('#clip4', { x: -1080, opacity: 0, duration: 0.6, ease: 'power3.in' }, 44.6);
-      master.to('#clip5', { x: 0, opacity: 1, duration: 0.65, ease: 'power3.out' }, 44.75);
+      cutLeft('#clip4', '#clip5', 45.0);
 
       // --- SCENE 5 (45s - 60s) ---
-      master.from('#arr1', { x: 80, opacity: 0, duration: 0.6, ease: 'back.out(1.4)' }, 45.2);
-      master.from('#arr2', { x: 80, opacity: 0, duration: 0.6, ease: 'back.out(1.4)' }, 47.5);
-      master.from('#arr3', { x: 80, opacity: 0, duration: 0.6, ease: 'back.out(1.4)' }, 50.0);
+      master.from('#arr1', { x: 60, opacity: 0, duration: 0.55, ease: 'power4.out' }, 45.3);
+      master.from('#arr2', { x: 60, opacity: 0, duration: 0.55, ease: 'power4.out' }, 50.0);
 
-      // Z-push Climax Finale at 54.8s
-      master.from('#climaxCard', { scale: 0.78, y: 50, opacity: 0, duration: 0.8, ease: 'back.out(1.5)' }, 54.8);
-      master.to('#clip5', { scale: 1.03, duration: 4.5, ease: 'sine.out' }, 55.2);
+      // Stillness before climax (0.5s pause from 54.5s to 55.0s)
+      master.from('#climaxCard', { scale: 0.84, y: 40, opacity: 0, duration: 0.7, ease: 'back.out(1.5)' }, 55.0);
+      master.to('#clip5', { scale: 1.03, duration: 4.2, ease: 'sine.out' }, 55.7);
     })();
   </script>
 </body>
