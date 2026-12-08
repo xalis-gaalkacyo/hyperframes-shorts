@@ -1,573 +1,389 @@
 <!DOCTYPE html>
 <html lang="so">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=1080, initial-scale=1.0" />
-<title>Samafalka Waalidka — Diini HyperFrames (9:16)</title>
-<style>
-  @font-face {
-    font-family: 'Noto Naskh Arabic';
-    src: url('fonts/NotoNaskhArabic-Regular.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-  }
-  @font-face {
-    font-family: 'Noto Naskh Arabic';
-    src: url('fonts/NotoNaskhArabic-Bold.ttf') format('truetype');
-    font-weight: 700;
-    font-style: normal;
-  }
+  <meta charset="UTF-8" />
+  <title>Xogta oo la Hubiyo — HyperFrames 9:16</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #071630;
+      color: #FFFFFF;
+      font-family: 'DejaVu Sans', sans-serif;
+    }
 
-  html, body {
-    width: 1080px;
-    height: 1920px;
-    overflow: hidden;
-    background: #070D1F;
-    font-family: 'DejaVu Sans', sans-serif;
-    color: #FFFFFF;
-  }
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 34%, #113268 0%, #0A1E3F 58%, #061329 100%);
+    }
 
-  #stage {
-    position: relative;
-    width: 1080px;
-    height: 1920px;
-    overflow: hidden;
-    background: radial-gradient(circle at 50% 42%, #15254D 0%, #0D1733 48%, #070D1F 100%);
-  }
+    .dot-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 2px, transparent 2px);
+      background-size: 48px 48px;
+      opacity: 0.45;
+    }
 
-  #starfield {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
+    #progressBar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1080px;
+      height: 8px;
+      background: #63D2FF;
+      z-index: 30;
+    }
 
-  .star-dot {
-    position: absolute;
-    border-radius: 50%;
-    background: #FFFFFF;
-  }
+    .top-tag {
+      position: absolute;
+      top: 72px;
+      left: 65px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      color: rgba(255, 255, 255, 0.52);
+      z-index: 20;
+    }
 
-  .star-sparkle {
-    position: absolute;
-    pointer-events: none;
-  }
+    .clip {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
 
-  .bg-vignette {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 45%, rgba(7, 13, 31, 0) 45%, rgba(4, 7, 18, 0.72) 100%);
-    pointer-events: none;
-  }
+    .vector-layer {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
 
-  .progress-track {
-    position: absolute;
-    top: 46px;
-    left: 80px;
-    width: 920px;
-    height: 6px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.14);
-    overflow: hidden;
-    z-index: 40;
-  }
+    .text-block {
+      position: absolute;
+      left: 65px;
+      right: 65px;
+      text-align: center;
+    }
 
-  #progressBar {
-    width: 100%;
-    height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #9E7F45 0%, #D8B36A 55%, #F6DC9C 100%);
-  }
+    .mask-line {
+      overflow: hidden;
+      display: block;
+      padding-bottom: 14px;
+      margin-bottom: -14px;
+    }
 
-  .top-header {
-    position: absolute;
-    top: 84px;
-    left: 80px;
-    width: 920px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    z-index: 35;
-  }
+    .mask-inner {
+      display: inline-block;
+    }
 
-  .brand-title {
-    font-size: 36px;
-    font-weight: 700;
-    color: #D8B36A;
-    letter-spacing: 1.5px;
-  }
+    .hero-word {
+      font-size: 112px;
+      font-weight: 800;
+      letter-spacing: -3px;
+      line-height: 1.05;
+      color: #FFFFFF;
+    }
 
-  .brand-sub {
-    font-size: 22px;
-    font-weight: 700;
-    color: rgba(246, 220, 156, 0.78);
-    letter-spacing: 2px;
-  }
+    .sub-line {
+      font-size: 52px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: rgba(255, 255, 255, 0.78);
+    }
 
-  .gold-divider {
-    width: 360px;
-    height: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-  }
+    .spot-pill {
+      display: inline-block;
+      padding: 18px 54px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #061329;
+      font-size: 124px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      box-shadow: 0 0 60px rgba(99, 210, 255, 0.45);
+    }
 
-  .gold-line {
-    flex: 1;
-    height: 2px;
-    background: linear-gradient(90deg, rgba(216, 179, 106, 0) 0%, rgba(216, 179, 106, 0.9) 50%, rgba(216, 179, 106, 0) 100%);
-  }
+    .node-label {
+      font-size: 40px;
+      font-weight: 700;
+      fill: #FFFFFF;
+    }
 
-  .clip {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-  }
+    /* Interactive Caption Bar */
+    #captionBox {
+      position: absolute;
+      left: 65px;
+      right: 65px;
+      bottom: 120px;
+      min-height: 160px;
+      background: rgba(6, 19, 41, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      border-radius: 28px;
+      padding: 28px 34px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      z-index: 25;
+    }
 
-  .pill-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 34px;
-    border-radius: 999px;
-    background: rgba(216, 179, 106, 0.14);
-    border: 2px solid #D8B36A;
-    color: #F6DC9C;
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: 1.4px;
-  }
+    #captionIconWrap {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(99, 210, 255, 0.16);
+      border: 2px solid #63D2FF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
 
-  .scene-wrap {
-    position: absolute;
-    top: 250px;
-    left: 65px;
-    width: 950px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .arch-stage {
-    position: relative;
-    width: 860px;
-    height: 980px;
-    margin-top: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .arch-svg {
-    position: absolute;
-    inset: 0;
-    width: 860px;
-    height: 980px;
-    pointer-events: none;
-  }
-
-  .parchment-card {
-    position: relative;
-    width: 730px;
-    min-height: 580px;
-    margin-top: 90px;
-    padding: 64px 50px 52px;
-    border-radius: 28px;
-    background: linear-gradient(180deg, #F5EBD8 0%, #EAD7B7 100%);
-    border: 3px solid #D8B36A;
-    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 24px;
-    z-index: 2;
-  }
-
-  .tape-strip {
-    position: absolute;
-    top: -22px;
-    left: 265px;
-    width: 200px;
-    height: 44px;
-    border-radius: 6px;
-    background: rgba(255, 248, 232, 0.48);
-    border: 1px solid rgba(216, 179, 106, 0.45);
-  }
-
-  .arabic-text {
-    font-family: 'Noto Naskh Arabic', 'DejaVu Sans', serif;
-    direction: rtl;
-    unicode-bidi: isolate;
-    text-align: center;
-  }
-
-  .card-arabic {
-    font-size: 46px;
-    font-weight: 700;
-    line-height: 2.0;
-    color: #23252C;
-  }
-
-  .card-somali {
-    font-size: 31px;
-    font-weight: 700;
-    line-height: 1.45;
-    color: #3A3224;
-  }
-
-  .card-ref {
-    font-size: 23px;
-    font-weight: 700;
-    color: #8A6A32;
-  }
-
-  .tasbih-stage {
-    position: relative;
-    width: 820px;
-    height: 820px;
-    margin-top: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .tasbih-svg {
-    position: absolute;
-    inset: 0;
-    width: 820px;
-    height: 820px;
-  }
-
-  .tasbih-center {
-    position: relative;
-    width: 500px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    z-index: 2;
-  }
-
-  .tasbih-arabic {
-    font-size: 48px;
-    font-weight: 700;
-    line-height: 1.95;
-    color: #FFFFFF;
-  }
-
-  .tasbih-somali {
-    font-size: 29px;
-    font-weight: 700;
-    line-height: 1.42;
-    color: #F6DC9C;
-  }
-
-  .action-list {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    text-align: left;
-  }
-
-  .action-item {
-    padding: 18px 24px;
-    border-radius: 18px;
-    background: rgba(13, 23, 51, 0.08);
-    border: 1.5px solid rgba(158, 127, 69, 0.45);
-    font-size: 28px;
-    font-weight: 700;
-    color: #23252C;
-  }
-
-  #captionBox {
-    position: absolute;
-    bottom: 270px;
-    left: 70px;
-    width: 940px;
-    min-height: 120px;
-    padding: 20px 32px;
-    border-radius: 22px;
-    background: rgba(13, 23, 51, 0.82);
-    border: 2px solid rgba(216, 179, 106, 0.44);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    z-index: 40;
-  }
-
-  #captionText {
-    font-size: 33px;
-    font-weight: 700;
-    line-height: 1.4;
-    color: #FFFFFF;
-  }
-</style>
+    #captionText {
+      font-size: 42px;
+      font-weight: 600;
+      line-height: 1.32;
+      color: #FFFFFF;
+    }
+  </style>
 </head>
 <body>
-<div id="stage"
-     data-composition-id="main"
-     data-start="0"
-     data-duration="60"
-     data-width="1080"
-     data-height="1920"
-     data-fps="30"
-     data-layout-allow-overlap>
+  <div id="stage"
+       data-composition-id="main"
+       data-start="0"
+       data-duration="60"
+       data-width="1080"
+       data-height="1920"
+       data-fps="30"
+       data-layout-allow-overlap>
 
-  <div id="starfield"></div>
-  <div class="bg-vignette"></div>
-
-  <div class="progress-track">
+    <div class="dot-grid" id="dotGrid"></div>
     <div id="progressBar"></div>
+    <div class="top-tag">KINETIC TYPOGRAPHY · 9:16</div>
+
+    <!-- CLIP 1 (0 - 10s): Single Dot & Whisper -> Scale Zoom -->
+    <section class="clip" id="clip1" data-start="0" data-duration="10" data-layout-allow-overlap>
+      <svg class="vector-layer" viewBox="0 0 1080 1920">
+        <circle id="c1Halo" cx="540" cy="640" r="88" fill="none" stroke="#63D2FF" stroke-width="4" opacity="0.45" />
+        <circle id="c1Dot" cx="540" cy="640" r="22" fill="#FFFFFF" />
+        <line id="c1BaseLine" x1="180" y1="920" x2="900" y2="920" stroke="#FFFFFF" stroke-width="4" opacity="0.35" />
+      </svg>
+      <div class="text-block" style="top: 960px;">
+        <div class="mask-line"><span class="mask-inner hero-word" id="c1Word">Hal Farriin.</span></div>
+        <div class="mask-line" style="margin-top: 28px;"><span class="mask-inner sub-line" id="c1Sub">Run miyaa mise been?</span></div>
+      </div>
+    </section>
+
+    <!-- CLIP 2 (10 - 20s): Shake & Noise Dots -->
+    <section class="clip" id="clip2" data-start="10" data-duration="10" data-layout-allow-overlap>
+      <svg class="vector-layer" id="c2Svg" viewBox="0 0 1080 1920">
+        <circle cx="240" cy="480" r="14" fill="#FFFFFF" opacity="0.8" />
+        <circle cx="820" cy="440" r="18" fill="#63D2FF" opacity="0.85" />
+        <circle cx="360" cy="680" r="12" fill="#FFFFFF" opacity="0.65" />
+        <circle cx="740" cy="700" r="16" fill="#FFFFFF" opacity="0.9" />
+        <circle cx="540" cy="390" r="11" fill="#63D2FF" opacity="0.7" />
+        <line x1="240" y1="480" x2="820" y2="440" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="14 12" opacity="0.45" />
+        <line x1="360" y1="680" x2="740" y2="700" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="14 12" opacity="0.45" />
+      </svg>
+      <div class="text-block" id="c2TextWrap" style="top: 860px;">
+        <div class="mask-line"><span class="mask-inner hero-word" id="c2ShakeWord">BEEN. QAS.</span></div>
+        <div class="mask-line" style="margin-top: 28px;"><span class="mask-inner sub-line" id="c2Sub">Si dhakhso ah ayay u faafaan.</span></div>
+      </div>
+    </section>
+
+    <!-- CLIP 3 (20 - 32s): Dot Trace & Draw Line Animation -->
+    <section class="clip" id="clip3" data-start="20" data-duration="12" data-layout-allow-overlap>
+      <svg class="vector-layer" viewBox="0 0 1080 1920">
+        <path d="M 210 520 L 540 760 L 870 520" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="6" />
+        <path id="c3TracePath" d="M 210 520 L 540 760 L 870 520" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        <circle id="c3Node1" cx="210" cy="520" r="20" fill="#FFFFFF" />
+        <circle id="c3Node2" cx="540" cy="760" r="20" fill="#63D2FF" opacity="0.3" />
+        <circle id="c3Node3" cx="870" cy="520" r="20" fill="#FFFFFF" opacity="0.3" />
+        <circle id="c3Tracer" cx="210" cy="520" r="28" fill="#63D2FF" opacity="0.45" />
+        <text x="210" y="465" text-anchor="middle" class="node-label">Xigasho</text>
+        <text x="540" y="835" text-anchor="middle" class="node-label">Taariikh</text>
+        <text x="870" y="465" text-anchor="middle" class="node-label">Caddeyn</text>
+      </svg>
+      <div class="text-block" style="top: 980px;">
+        <div class="mask-line"><span class="mask-inner hero-word" id="c3Hero" style="font-size: 92px;">Raadraac Xogta</span></div>
+        <div class="mask-line" style="margin-top: 26px;"><span class="mask-inner sub-line" id="c3Sub">Xariiqda runta ah raac.</span></div>
+      </div>
+    </section>
+
+    <!-- CLIP 4 (32 - 44s): Scale Zoom & Spot Word -->
+    <section class="clip" id="clip4" data-start="32" data-duration="12" data-layout-allow-overlap>
+      <svg class="vector-layer" viewBox="0 0 1080 1920">
+        <g id="c4Compass">
+          <circle cx="540" cy="580" r="130" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="5" stroke-dasharray="18 14" />
+          <circle cx="540" cy="580" r="74" fill="none" stroke="#FFFFFF" stroke-width="6" />
+          <line x1="370" y1="580" x2="450" y2="580" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+          <line x1="630" y1="580" x2="710" y2="580" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+          <line x1="540" y1="410" x2="540" y2="490" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+          <line x1="540" y1="670" x2="540" y2="750" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+          <circle cx="540" cy="580" r="16" fill="#63D2FF" />
+        </g>
+      </svg>
+      <div class="text-block" style="top: 880px;">
+        <div class="mask-line"><span class="mask-inner spot-pill" id="c4Spot">HUBI</span></div>
+        <div class="mask-line" style="margin-top: 38px;"><span class="mask-inner sub-line" id="c4Sub">Ha degdegin intaadan faafin.</span></div>
+      </div>
+    </section>
+
+    <!-- CLIP 5 (44 - 50.5s): Pause / Stillness -->
+    <section class="clip" id="clip5" data-start="44" data-duration="6.5" data-layout-allow-overlap>
+      <svg class="vector-layer" viewBox="0 0 1080 1920">
+        <circle cx="540" cy="640" r="14" fill="#FFFFFF" opacity="0.8" />
+        <line id="c5Line" x1="280" y1="900" x2="800" y2="900" stroke="rgba(255,255,255,0.3)" stroke-width="4" />
+      </svg>
+      <div class="text-block" style="top: 760px;">
+        <div class="mask-line"><span class="mask-inner sub-line" id="c5Wait" style="font-size: 72px; color: #FFFFFF;">Sug…</span></div>
+      </div>
+    </section>
+
+    <!-- CLIP 6 (50.5 - 60s): Climax Draw Line & Check Star -->
+    <section class="clip" id="clip6" data-start="50.5" data-duration="9.5" data-layout-allow-overlap>
+      <svg class="vector-layer" viewBox="0 0 1080 1920">
+        <circle cx="540" cy="540" r="96" fill="none" stroke="#63D2FF" stroke-width="6" />
+        <path id="c6Check" d="M 495 542 L 528 576 L 592 504" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+        <line id="c6DrawLine" x1="120" y1="1030" x2="960" y2="1030" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" />
+        <circle id="c6Dot" cx="120" cy="1030" r="14" fill="#63D2FF" />
+      </svg>
+      <div class="text-block" style="top: 760px;">
+        <div class="mask-line"><span class="mask-inner hero-word" id="c6Hero">Xogtaada Hubi.</span></div>
+        <div class="mask-line" style="margin-top: 84px;"><span class="mask-inner sub-line" id="c6Sub">Runta ayaa ka xoog badan degdegga.</span></div>
+      </div>
+    </section>
+
+    <!-- Interactive Caption Box -->
+    <div id="captionBox">
+      <div id="captionIconWrap">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle id="capDot" cx="12" cy="12" r="5" fill="#FFFFFF" />
+        </svg>
+      </div>
+      <div id="captionText">Hal farriin ayaa taleefankaaga soo gasha maalin walba.</div>
+    </div>
   </div>
 
-  <header class="top-header">
-    <div class="brand-title">XIKMAD &amp; RAAD</div>
-    <div class="gold-divider">
-      <div class="gold-line"></div>
-      <svg width="16" height="16" viewBox="0 0 16 16"><polygon points="8,0 16,8 8,16 0,8" fill="#D8B36A" /></svg>
-      <div class="gold-line"></div>
-    </div>
-    <div class="brand-sub">SAMAFALKA WAALIDKA</div>
-  </header>
+  <script src="gsap.min.js"></script>
+  <script>
+    const TOTAL_DURATION = 60;
+    const CAPTIONS = [
+      { start: 0, text: "Hal farriin ayaa taleefankaaga soo gasha maalin walba." },
+      { start: 5, text: "Laakiin run miyaa mise waa sheeko la sameeyay?" },
+      { start: 10, text: "Wararka beenta ah si dhakhso ah ayay u faafaan." },
+      { start: 15, text: "Waxay kiciyaan cabsi iyo degdeg aan loo baahnayn." },
+      { start: 20, text: "Hubi halka ay xogtu ka timid ka hor." },
+      { start: 26, text: "Fiiri taariikhda iyo caddaynta qoraalka la socota." },
+      { start: 32, text: "Ereyga ugu muhiimsan waa inaad marka hore hubiso." },
+      { start: 38, text: "Ha ku degdegin inaad la wadaagto dadka kale." },
+      { start: 44, text: "Aamusnaan gaaban ka hor dirista waxay badbaadisaa sumcadda." },
+      { start: 50.5, text: "Hubi xogta ka hor intaadan rumaysan ama faafin." }
+    ];
 
-  <!-- SCENE 1: Quran Verse in Uthmani Mushaf (0s - 15s) -->
-  <section class="clip" id="clip1" data-start="0" data-duration="15" data-layout-allow-overlap>
-    <div class="scene-wrap">
-      <div class="pill-badge" id="s1Badge">QURAANKA KARIIMKA · AL-ISRAA 23</div>
-      <div class="arch-stage">
-        <svg class="arch-svg" viewBox="0 0 860 980" width="860" height="980">
-          <circle cx="430" cy="490" r="395" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-dasharray="4 16" />
-          <path id="archPath1" d="M60 940 L60 360 C60 150 430 40 430 40 C430 40 800 150 800 360 L800 940 Z"
-                fill="rgba(13, 23, 51, 0.45)" stroke="#D8B36A" stroke-width="4" stroke-linecap="round" />
-        </svg>
-        <div class="parchment-card" id="s1Card">
-          <div class="tape-strip"></div>
-          <div class="arabic-text card-arabic">وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوٓا۟ إِلَّآ إِيَّاهُ وَبِٱلْوَٰلِدَيْنِ إِحْسَٰنًا ۚ ۝٢٣</div>
-          <div class="gold-divider" style="width:280px;">
-            <div class="gold-line"></div>
-            <svg width="14" height="14" viewBox="0 0 16 16"><polygon points="8,0 16,8 8,16 0,8" fill="#9E7F45" /></svg>
-            <div class="gold-line"></div>
-          </div>
-          <div class="card-somali">“Rabbigaa wuxuu amray inaad Isaga oo keliya caabuddaan, waalidkiinna u samafashaan.”</div>
-          <div class="card-ref">Suuradda Al-Israa · Aayadda 23</div>
-        </div>
-      </div>
-    </div>
-  </section>
+    window.__timelines = window.__timelines || {};
+    const master = gsap.timeline({ paused: true });
+    window.__timelines['main'] = master;
 
-  <!-- SCENE 2: Hadith on Parchment Card (15s - 30s) -->
-  <section class="clip" id="clip2" data-start="15" data-duration="15" data-layout-allow-overlap>
-    <div class="scene-wrap">
-      <div class="pill-badge" id="s2Badge">XADIISKA NABIGA ﷺ</div>
-      <div class="arch-stage">
-        <svg class="arch-svg" viewBox="0 0 860 980" width="860" height="980">
-          <circle cx="430" cy="490" r="395" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-dasharray="4 16" />
-          <path id="archPath2" d="M60 940 L60 360 C60 150 430 40 430 40 C430 40 800 150 800 360 L800 940 Z"
-                fill="rgba(13, 23, 51, 0.45)" stroke="#D8B36A" stroke-width="4" stroke-linecap="round" />
-        </svg>
-        <div class="parchment-card" id="s2Card">
-          <div class="tape-strip"></div>
-          <div class="arabic-text card-arabic">«أُمُّكَ، ثُمَّ أُمُّكَ، ثُمَّ أُمُّكَ، ثُمَّ أَبُوكَ»</div>
-          <div class="gold-divider" style="width:280px;">
-            <div class="gold-line"></div>
-            <svg width="14" height="14" viewBox="0 0 16 16"><polygon points="8,0 16,8 8,16 0,8" fill="#9E7F45" /></svg>
-            <div class="gold-line"></div>
-          </div>
-          <div class="card-somali">“Qofka uga mudan samafalka waa hooyadaa saddex jeer, kadibna aabbahaa.”</div>
-          <div class="card-ref">Saxiixul Bukhaari (5971) &amp; Muslim (2548)</div>
-        </div>
-      </div>
-    </div>
-  </section>
+    // Progress Bar
+    gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
+    master.to('#progressBar', { scaleX: 1, duration: TOTAL_DURATION, ease: 'none' }, 0);
 
-  <!-- SCENE 3: 33-Bead Tasbih Ring + Dua for Parents (30s - 45s) -->
-  <section class="clip" id="clip3" data-start="30" data-duration="15" data-layout-allow-overlap>
-    <div class="scene-wrap">
-      <div class="pill-badge" id="s3Badge">DUCADA WAALIDKA · AL-ISRAA 24</div>
-      <div class="tasbih-stage">
-        <svg class="tasbih-svg" id="tasbihSvg" viewBox="0 0 820 820" width="820" height="820">
-          <circle cx="410" cy="410" r="336" fill="none" stroke="rgba(216,179,106,0.28)" stroke-width="3" />
-          <g id="beadsGroup"></g>
-        </svg>
-        <div class="tasbih-center" id="s3Center">
-          <div class="arabic-text tasbih-arabic">رَّبِّ ٱرْحَمْهُمَا كَمَا رَبَّيَانِى صَغِيرًا ۝٢٤</div>
-          <div class="tasbih-somali">“Rabbiyoow u naxariiso sida ay ii soo koriyeen anigoo yar.”</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SCENE 4: Closing Action Card (45s - 60s) -->
-  <section class="clip" id="clip4" data-start="45" data-duration="15" data-layout-allow-overlap>
-    <div class="scene-wrap">
-      <div class="pill-badge" id="s4Badge">SIDA LOOGU SAMAFALO</div>
-      <div class="arch-stage">
-        <svg class="arch-svg" viewBox="0 0 860 980" width="860" height="980">
-          <circle cx="430" cy="490" r="395" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-dasharray="4 16" />
-          <path id="archPath4" d="M60 940 L60 360 C60 150 430 40 430 40 C430 40 800 150 800 360 L800 940 Z"
-                fill="rgba(13, 23, 51, 0.45)" stroke="#D8B36A" stroke-width="4" stroke-linecap="round" />
-        </svg>
-        <div class="parchment-card" id="s4Card">
-          <div class="tape-strip"></div>
-          <div class="action-list">
-            <div class="action-item" id="act1">1. Hadal debecsan iyo ixtiraam joogto ah</div>
-            <div class="action-item" id="act2">2. U adeegid iyo adeecid farxad leh</div>
-            <div class="action-item" id="act3">3. Duco joogto ah nolol iyo geeri kadib</div>
-          </div>
-          <div class="gold-divider" style="width:280px;">
-            <div class="gold-line"></div>
-            <svg width="14" height="14" viewBox="0 0 16 16"><polygon points="8,0 16,8 8,16 0,8" fill="#9E7F45" /></svg>
-            <div class="gold-line"></div>
-          </div>
-          <div class="card-ref">Raallinimada Alle waxay ku jirtaa raallinimada waalidka</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div id="captionBox">
-    <div id="captionText">Samafalka waalidku waa furaha naxariista iyo barakada.</div>
-  </div>
-</div>
-
-<script src="gsap.min.js"></script>
-<script>
-(function () {
-  const TOTAL_DURATION = 60;
-
-  window.__timelines = window.__timelines || {};
-  const master = gsap.timeline({ paused: true });
-  window.__timelines['main'] = master;
-
-  // Deterministic starfield
-  const starfield = document.getElementById('starfield');
-  for (let i = 0; i < 42; i++) {
-    const dot = document.createElement('div');
-    dot.className = 'star-dot';
-    dot.style.left = (((i * 211 + 37) % 1020) + 30) + 'px';
-    dot.style.top = (((i * 347 + 61) % 1820) + 50) + 'px';
-    const sz = 2 + (i % 3) * 1.5;
-    dot.style.width = sz + 'px';
-    dot.style.height = sz + 'px';
-    starfield.appendChild(dot);
-    gsap.set(dot, { opacity: 0.2 });
-    master.to(dot, { opacity: 0.9, duration: 2.5, repeat: 11, yoyo: true, ease: 'sine.inOut' }, (i % 6) * 0.4);
-  }
-
-  for (let j = 0; j < 10; j++) {
-    const sp = document.createElement('div');
-    sp.className = 'star-sparkle';
-    sp.style.left = (((j * 293 + 95) % 940) + 70) + 'px';
-    sp.style.top = (((j * 419 + 140) % 1600) + 120) + 'px';
-    sp.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z" fill="#F6DC9C"/></svg>';
-    starfield.appendChild(sp);
-    gsap.set(sp, { opacity: 0.25, scale: 0.7 });
-    master.to(sp, { opacity: 0.95, scale: 1.15, duration: 3.0, repeat: 9, yoyo: true, ease: 'sine.inOut' }, (j % 4) * 0.6);
-  }
-
-  // 33-Bead Tasbih Ring
-  const beadsGroup = document.getElementById('beadsGroup');
-  const beadEls = [];
-  const totalBeads = 33;
-  const cx = 410, cy = 410, r = 336;
-  let beadsHtml = '';
-  for (let b = 0; b < totalBeads; b++) {
-    const angle = (-Math.PI / 2) + (b / totalBeads) * Math.PI * 2;
-    const bx = (cx + Math.cos(angle) * r).toFixed(1);
-    const by = (cy + Math.sin(angle) * r).toFixed(1);
-    const rad = b % 11 === 0 ? '14' : '11';
-    beadsHtml += `<circle cx="${bx}" cy="${by}" r="${rad}" fill="#1A2542" stroke="#D8B36A" stroke-width="2.5" />`;
-  }
-  beadsGroup.innerHTML = beadsHtml;
-  beadsGroup.querySelectorAll('circle').forEach(c => beadEls.push(c));
-
-  // Progress bar
-  gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
-  master.to('#progressBar', { scaleX: 1, duration: TOTAL_DURATION, ease: 'none' }, 0);
-
-  // Double-quoted CAPTIONS (every window 5.0s >= 4.5s, <= 9 words)
-  const CAPTIONS = [
-    { start: 0,  text: "Samafalka waalidku waa furaha naxariista iyo barakada." },
-    { start: 5,  text: "Alle wuxuu amray cibaadadiisa kadib in waalidka la wanaajiyo." },
-    { start: 10, text: "Xitaa hadal xun ama cod kor ah ha oran." },
-    { start: 15, text: "Nin baa Nabiga weydiiyay cidda samafalka ugu mudan." },
-    { start: 20, text: "Wuxuu yiri hooyadaa saddex jeer, kadibna aabbahaa weyn." },
-    { start: 25, text: "Hooyadu waxay mudan tahay xushmad iyo jacayl gaar ah." },
-    { start: 30, text: "Hadalkooda u debci, garabkaagana u raarici naxariis darteed." },
-    { start: 35, text: "Mar walba ugu ducee ducadan Quraanka ku soo aroortay." },
-    { start: 40, text: "Rabbiyoow u naxariiso sida ay ii soo koriyeen yaraantii." },
-    { start: 45, text: "U adeeg waalidkaa intay nool yihiin fursad qaali ah." },
-    { start: 50, text: "Raallinimada Alle waxay ku xiran tahay raallinimada waalidkaa." },
-    { start: 55, text: "Alle ha xafido waalidkeen, kuwa dhintayna ha u naxariisto." }
-  ];
-
-  CAPTIONS.forEach((cap, idx) => {
-    if (idx > 0) {
-      master.set('#captionText', { textContent: cap.text }, cap.start);
-      master.fromTo('#captionText',
-        { opacity: 0, y: 16 },
-        { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out', immediateRender: false },
+    // Captions & Icon micro-pulse
+    CAPTIONS.forEach((cap, idx) => {
+      if (idx > 0) {
+        master.set('#captionText', { textContent: cap.text }, cap.start);
+        master.fromTo('#captionText',
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out', immediateRender: false },
+          cap.start
+        );
+      }
+      master.fromTo('#captionIconWrap',
+        { scale: 1 },
+        { scale: 1.18, duration: 0.16, yoyo: true, repeat: 1, ease: 'power1.out', immediateRender: false },
         cap.start
       );
+    });
+
+    // Helper for 8-frame line reveal
+    const REVEAL_DUR = 8 / 30;
+    function revealLine(target, time) {
+      gsap.set(target, { y: 130, opacity: 0 });
+      master.to(target, { y: 0, opacity: 1, duration: REVEAL_DUR, ease: 'power3.out' }, time);
     }
-  });
 
-  // Scene 1: 0s - 15s
-  gsap.set('#archPath1', { strokeDasharray: 2600, strokeDashoffset: 2600 });
-  gsap.set('#clip1', { opacity: 1 });
-  gsap.set(['#s1Badge', '#s1Card'], { autoAlpha: 0, y: 30 });
-  master.to('#s1Badge', { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.2)
-        .to('#archPath1', { strokeDashoffset: 0, duration: 1.5, ease: 'power2.inOut' }, 0.3)
-        .to('#s1Card', { autoAlpha: 1, y: 0, duration: 0.85, ease: 'back.out(1.2)' }, 0.9)
-        .to('#clip1', { opacity: 0, y: -28, duration: 0.5, ease: 'power2.in' }, 14.5);
+    // --- CLIP 1 (0 - 10s) ---
+    master.to('#clip1', { opacity: 1, duration: 0.3 }, 0);
+    master.to('#clip1', { opacity: 0, duration: 0.3 }, 9.7);
+    master.fromTo('#c1Halo', { scale: 0.8, transformOrigin: '50% 50%' }, { scale: 1.35, duration: 2.2, repeat: 3, yoyo: true, ease: 'sine.inOut' }, 0);
+    revealLine('#c1Word', 0.4);
+    revealLine('#c1Sub', 2.2);
+    master.to('#c1Word', { scale: 1.16, duration: 0.9, ease: 'power2.inOut', transformOrigin: 'center center' }, 5.0);
 
-  // Scene 2: 15s - 30s
-  gsap.set('#archPath2', { strokeDasharray: 2600, strokeDashoffset: 2600 });
-  gsap.set('#clip2', { opacity: 0, y: 24 });
-  gsap.set(['#s2Badge', '#s2Card'], { autoAlpha: 0, y: 30 });
-  master.to('#clip2', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 15.0)
-        .to('#s2Badge', { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 15.2)
-        .to('#archPath2', { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' }, 15.3)
-        .to('#s2Card', { autoAlpha: 1, y: 0, duration: 0.85, ease: 'back.out(1.2)' }, 15.9)
-        .to('#clip2', { opacity: 0, y: -28, duration: 0.5, ease: 'power2.in' }, 29.5);
+    // --- CLIP 2 (10 - 20s): Shake & Noise ---
+    master.to('#clip2', { opacity: 1, duration: 0.3 }, 10);
+    master.to('#clip2', { opacity: 0, duration: 0.3 }, 19.7);
+    revealLine('#c2ShakeWord', 10.3);
+    revealLine('#c2Sub', 12.0);
+    const shakeOffsets = [-14, 14, -10, 10, -7, 7, -4, 4, 0];
+    shakeOffsets.forEach((dx, i) => {
+      master.to('#c2TextWrap', { x: dx, duration: 0.06, ease: 'none' }, 11.2 + i * 0.06);
+      master.to('#c2Svg', { x: -dx * 0.7, duration: 0.06, ease: 'none' }, 11.2 + i * 0.06);
+    });
+    shakeOffsets.forEach((dx, i) => {
+      master.to('#c2TextWrap', { x: dx, duration: 0.06, ease: 'none' }, 15.6 + i * 0.06);
+    });
 
-  // Scene 3: 30s - 45s (33-Bead Tasbih Ring)
-  gsap.set('#clip3', { opacity: 0, y: 24 });
-  gsap.set(['#s3Badge', '#tasbihSvg', '#s3Center'], { autoAlpha: 0, scale: 0.92, transformOrigin: '50% 50%' });
-  master.to('#clip3', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 30.0)
-        .to(['#s3Badge', '#tasbihSvg', '#s3Center'], { autoAlpha: 1, scale: 1, duration: 0.7, ease: 'power2.out' }, 30.2);
+    // --- CLIP 3 (20 - 32s): Dot Trace & Draw Line ---
+    const tracePath = document.getElementById('c3TracePath');
+    const traceLen = tracePath.getTotalLength();
+    gsap.set('#c3TracePath', { strokeDasharray: traceLen, strokeDashoffset: traceLen });
+    master.to('#clip3', { opacity: 1, duration: 0.3 }, 20);
+    master.to('#clip3', { opacity: 0, duration: 0.3 }, 31.7);
+    revealLine('#c3Hero', 20.5);
+    revealLine('#c3Sub', 26.0);
+    master.to('#c3TracePath', { strokeDashoffset: 0, duration: 6.0, ease: 'power1.inOut' }, 21.0);
+    master.to('#c3Tracer', { attr: { cx: 540, cy: 760 }, duration: 3.0, ease: 'power1.inOut' }, 21.0);
+    master.to('#c3Tracer', { attr: { cx: 870, cy: 520 }, duration: 3.0, ease: 'power1.inOut' }, 24.0);
+    master.to('#c3Node2', { opacity: 1, duration: 0.25 }, 24.0);
+    master.to('#c3Node3', { opacity: 1, duration: 0.25 }, 27.0);
 
-  beadEls.forEach((bead, idx) => {
-    const t = 30.8 + idx * 0.4;
-    master.to(bead, { fill: '#F6DC9C', stroke: '#FFFFFF', duration: 0.25, ease: 'power2.out' }, t);
-  });
+    // --- CLIP 4 (32 - 44s): Scale Zoom & Spot Word ---
+    master.to('#clip4', { opacity: 1, duration: 0.3 }, 32);
+    master.to('#clip4', { opacity: 0, duration: 0.3 }, 43.7);
+    revealLine('#c4Spot', 32.3);
+    revealLine('#c4Sub', 35.0);
+    master.to('#c4Compass', { rotation: 180, transformOrigin: '540px 580px', duration: 11.0, ease: 'none' }, 32.2);
+    master.to('#c4Spot', { scale: 1.08, duration: 0.1, transformOrigin: 'center center' }, 34.0);
+    master.to('#c4Spot', { scale: 1.0, duration: 0.17, transformOrigin: 'center center' }, 34.1);
+    master.to('#dotGrid', { scale: 1.08, duration: 4.0, ease: 'power1.inOut' }, 32.5);
 
-  master.to('#clip3', { opacity: 0, y: -28, duration: 0.5, ease: 'power2.in' }, 44.5);
+    // --- CLIP 5 (44 - 50.5s): Pause / Stillness ---
+    master.to('#clip5', { opacity: 1, duration: 0.3 }, 44);
+    master.to('#clip5', { opacity: 0, duration: 0.3 }, 50.2);
+    revealLine('#c5Wait', 44.3);
+    master.to('#dotGrid', { scale: 1.0, duration: 1.2, ease: 'power2.out' }, 44.0);
 
-  // Scene 4: 45s - 60s
-  gsap.set('#archPath4', { strokeDasharray: 2600, strokeDashoffset: 2600 });
-  gsap.set('#clip4', { opacity: 0, y: 24 });
-  gsap.set(['#s4Badge', '#s4Card', '#act1', '#act2', '#act3'], { autoAlpha: 0, y: 26 });
-  master.to('#clip4', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 45.0)
-        .to('#s4Badge', { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 45.2)
-        .to('#archPath4', { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' }, 45.3)
-        .to('#s4Card', { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 45.8)
-        .to('#act1', { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 46.4)
-        .to('#act2', { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 49.5)
-        .to('#act3', { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 52.5);
-})();
-</script>
+    // --- CLIP 6 (50.5 - 60s): Climax Draw Line & Check ---
+    gsap.set('#c6DrawLine', { strokeDasharray: 840, strokeDashoffset: 840 });
+    gsap.set('#c6Check', { strokeDasharray: 180, strokeDashoffset: 180 });
+    master.to('#clip6', { opacity: 1, duration: 0.3 }, 50.5);
+    revealLine('#c6Hero', 50.8);
+    revealLine('#c6Sub', 52.8);
+    master.to('#c6Check', { strokeDashoffset: 0, duration: 0.8, ease: 'power2.out' }, 51.2);
+    master.to('#c6DrawLine', { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut' }, 51.5);
+    master.to('#c6Dot', { attr: { cx: 960 }, duration: 2.2, ease: 'power2.inOut' }, 51.5);
+  </script>
 </body>
 </html>

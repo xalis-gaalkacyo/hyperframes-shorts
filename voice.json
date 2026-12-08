@@ -1,53 +1,15 @@
 {
   "voice": "so-SO-MuuseNeural",
   "lines": [
-    {
-      "start": 0.0,
-      "text": "Samafalka waalidku waa furaha naxariista iyo barakada."
-    },
-    {
-      "start": 5.0,
-      "text": "Alle wuxuu amray cibaadadiisa kadib in waalidka la wanaajiyo."
-    },
-    {
-      "start": 10.0,
-      "text": "Xitaa hadal xun ama cod kor ah ha oran."
-    },
-    {
-      "start": 15.0,
-      "text": "Nin baa Nabiga weydiiyay cidda samafalka ugu mudan."
-    },
-    {
-      "start": 20.0,
-      "text": "Wuxuu yiri hooyadaa saddex jeer, kadibna aabbahaa weyn."
-    },
-    {
-      "start": 25.0,
-      "text": "Hooyadu waxay mudan tahay xushmad iyo jacayl gaar ah."
-    },
-    {
-      "start": 30.0,
-      "text": "Hadalkooda u debci, garabkaagana u raarici naxariis darteed."
-    },
-    {
-      "start": 35.0,
-      "text": "Mar walba ugu ducee ducadan Quraanka ku soo aroortay."
-    },
-    {
-      "start": 40.0,
-      "text": "Rabbiyoow u naxariiso sida ay ii soo koriyeen yaraantii."
-    },
-    {
-      "start": 45.0,
-      "text": "U adeeg waalidkaa intay nool yihiin fursad qaali ah."
-    },
-    {
-      "start": 50.0,
-      "text": "Raallinimada Alle waxay ku xiran tahay raallinimada waalidkaa."
-    },
-    {
-      "start": 55.0,
-      "text": "Alle ha xafido waalidkeen, kuwa dhintayna ha u naxariisto."
-    }
+    { "start": 0, "text": "Hal farriin ayaa taleefankaaga soo gasha maalin walba." },
+    { "start": 5, "text": "Laakiin run miyaa mise waa sheeko la sameeyay?" },
+    { "start": 10, "text": "Wararka beenta ah si dhakhso ah ayay u faafaan." },
+    { "start": 15, "text": "Waxay kiciyaan cabsi iyo degdeg aan loo baahnayn." },
+    { "start": 20, "text": "Hubi halka ay xogtu ka timid ka hor." },
+    { "start": 26, "text": "Fiiri taariikhda iyo caddaynta qoraalka la socota." },
+    { "start": 32, "text": "Ereyga ugu muhiimsan waa inaad marka hore hubiso." },
+    { "start": 38, "text": "Ha ku degdegin inaad la wadaagto dadka kale." },
+    { "start": 44, "text": "Aamusnaan gaaban ka hor dirista waxay badbaadisaa sumcadda." },
+    { "start": 50.5, "text": "Hubi xogta ka hor intaadan rumaysan ama faafin." }
   ]
 }
