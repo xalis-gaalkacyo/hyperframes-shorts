@@ -2,9 +2,9 @@
 <html lang="so">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=1920, initial-scale=1.0" />
-  <title>Kiiskii Ugu Horreeyey ee DNA - Vox Zoom Flow</title>
-  <style id="appStyles">
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Awoodda Erayga — Kinetic Typography (9:16)</title>
+  <style>
     * {
       box-sizing: border-box;
       margin: 0;
@@ -12,194 +12,266 @@
     }
 
     html, body {
-      width: 1920px;
-      height: 1080px;
+      width: 1080px;
+      height: 1920px;
       overflow: hidden;
-      background-color: #f4efe6;
-      font-family: 'DejaVu Sans', Georgia, serif;
-      color: #16213e;
+      background-color: #381525;
+      font-family: 'DejaVu Sans', Arial, sans-serif;
+      color: #FFF1D9;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* LAYER 1: STATIC STAGE (Never zooms, never fades) */
     #stage {
       position: relative;
-      width: 1920px;
-      height: 1080px;
+      width: 1080px;
+      height: 1920px;
       overflow: hidden;
-      background-color: #f4efe6;
-      background-image: radial-gradient(#d6cbb8 1.8px, transparent 1.8px);
-      background-size: 32px 32px;
+      background: radial-gradient(circle at 50% 44%, #4B1D32 0%, #381525 65%, #290E1B 100%);
     }
 
-    /* Static Editorial Header */
-    #topHeader {
+    /* Subtle static grid texture (no CSS transform) */
+    .bg-grid {
       position: absolute;
-      top: 44px;
-      left: 72px;
-      right: 72px;
-      height: 60px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 3px solid #16213e;
-      padding-bottom: 12px;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 241, 217, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 241, 217, 0.03) 1px, transparent 1px);
+      background-size: 72px 72px;
+      pointer-events: none;
+    }
+
+    /* Top Progress Bar */
+    #progressBar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1080px;
+      height: 10px;
+      background-color: #FF9351;
       z-index: 50;
     }
 
-    .brand-tag {
-      background: #b91c1c;
-      color: #f4efe6;
-      font-family: 'DejaVu Sans', Arial, sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      padding: 8px 18px;
-      text-transform: uppercase;
-    }
-
-    .header-meta {
-      font-family: 'DejaVu Sans', Arial, sans-serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: #16213e;
-      letter-spacing: 0.04em;
-    }
-
-    /* Static Bottom Caption Bar (Never scales) */
-    #captionBanner {
+    /* Top Synced Caption Banner (9:16 safe zone) */
+    #captionWrap {
       position: absolute;
-      bottom: 42px;
-      left: 72px;
-      right: 72px;
-      height: 108px;
-      background: #16213e;
-      color: #f4efe6;
-      border: 3px solid #16213e;
-      box-shadow: 0 16px 36px rgba(22, 33, 62, 0.18);
-      padding: 18px 32px 24px 32px;
+      top: 110px;
+      left: 65px;
+      right: 65px;
       display: flex;
-      align-items: center;
-      gap: 24px;
-      z-index: 50;
+      justify-content: center;
+      z-index: 40;
     }
 
-    .cap-label {
-      background: #b91c1c;
-      color: #ffffff;
-      font-family: 'DejaVu Sans', Arial, sans-serif;
-      font-size: 18px;
-      font-weight: 800;
-      padding: 8px 16px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      flex-shrink: 0;
+    #captionBox {
+      background-color: rgba(28, 9, 18, 0.78);
+      border: 2px solid rgba(255, 147, 81, 0.45);
+      border-left: 8px solid #FF9351;
+      border-radius: 18px;
+      padding: 26px 36px;
+      max-width: 950px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     }
 
     #captionText {
       font-family: 'DejaVu Sans', Arial, sans-serif;
-      font-size: 32px;
+      font-size: 38px;
       font-weight: 700;
-      color: #f4efe6;
-      line-height: 1.25;
-      flex: 1;
+      line-height: 1.38;
+      color: #FFF1D9;
+      letter-spacing: 0.2px;
     }
 
-    .progress-track {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 8px;
-      background: rgba(244, 239, 230, 0.18);
-    }
-
-    #progressBar {
-      width: 100%;
-      height: 100%;
-      background: #b91c1c;
-    }
-
-    /* LAYER 2: SCENE CONTENT (Transparent background, 1920x1080) */
+    /* Clips */
     .clip {
       position: absolute;
       inset: 0;
-      background: transparent;
-      padding: 132px 72px 176px 72px;
-      display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 48px;
-      align-items: center;
-      z-index: 10;
-    }
-
-    /* LAYER 3: ILLUSTRATION CARD FRAME (overflow: hidden, Ken Burns inside) */
-    .img-frame {
-      width: 100%;
-      height: 710px;
-      overflow: hidden;
-      border: 4px solid #16213e;
-      box-shadow: 14px 14px 0px #16213e;
-      background: #e7dfd1;
-      position: relative;
-    }
-
-    .img-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Editorial Text Column */
-    .copy-col {
+      padding: 0 65px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
-      padding: 36px;
-      background: #fffdf8;
-      border: 3px solid #16213e;
-      box-shadow: 10px 10px 0px rgba(22, 33, 62, 0.16);
+      justify-content: center;
     }
 
-    .kicker {
+    /* Mask containers for baseline reveal */
+    .mask-line {
+      overflow: hidden;
+      display: block;
+      padding: 10px 0;
+    }
+
+    .baseline-rule {
+      width: 100%;
+      height: 5px;
+      background-color: #FF9351;
+      border-radius: 3px;
+      margin: 24px 0;
+    }
+
+    /* Clip 1: Whisper in corner -> supporting line on baseline */
+    #clip1 {
+      justify-content: flex-start;
+      padding-top: 560px;
+    }
+
+    .c1-row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .c1-icon-box {
+      width: 110px;
+      height: 110px;
+      border-radius: 26px;
+      background-color: rgba(255, 147, 81, 0.14);
+      border: 2px solid rgba(255, 147, 81, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .c1-hero {
+      font-size: 104px;
+      font-weight: 800;
+      color: #FF9351;
+      letter-spacing: 3px;
       display: inline-block;
-      align-self: flex-start;
-      background: rgba(185, 28, 28, 0.1);
-      color: #b91c1c;
-      border: 2px solid #b91c1c;
-      font-family: 'DejaVu Sans', Arial, sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      padding: 8px 16px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
     }
 
-    .scene-title {
-      font-family: 'DejaVu Sans', Arial, sans-serif;
-      font-size: 56px;
-      font-weight: 800;
-      line-height: 1.1;
-      color: #16213e;
+    .c1-sub {
+      font-size: 54px;
+      font-weight: 600;
+      color: #FFF1D9;
+      line-height: 1.35;
+      display: inline-block;
     }
 
-    .scene-body {
-      font-family: 'DejaVu Sans', Arial, sans-serif;
+    .c1-pill-row {
+      display: flex;
+      gap: 18px;
+      margin-top: 44px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background-color: rgba(255, 241, 217, 0.08);
+      border: 1.5px solid rgba(255, 241, 217, 0.22);
       font-size: 28px;
-      font-weight: 500;
-      line-height: 1.45;
-      color: #334155;
+      font-weight: 600;
+      color: #FFF1D9;
     }
 
-    .fact-box {
-      border-left: 6px solid #b91c1c;
-      padding: 14px 20px;
-      background: #f4efe6;
-      font-family: 'DejaVu Sans', Arial, sans-serif;
-      font-size: 24px;
+    /* Clip 2: Hero Scale + Focus Icon + Stillness Pause */
+    #clip2 {
+      align-items: center;
+      text-align: center;
+      padding-top: 80px;
+    }
+
+    .c2-icon-wrap {
+      width: 156px;
+      height: 156px;
+      border-radius: 40px;
+      background-color: rgba(255, 147, 81, 0.14);
+      border: 2.5px solid #FF9351;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+
+    .c2-hero {
+      font-size: 184px;
+      font-weight: 900;
+      color: #FF9351;
+      letter-spacing: 6px;
+      line-height: 1.05;
+      display: inline-block;
+    }
+
+    .c2-sub {
+      font-size: 50px;
+      font-weight: 600;
+      color: #FFF1D9;
+      line-height: 1.35;
+      margin-top: 26px;
+      display: inline-block;
+    }
+
+    /* Clip 3: Weight / Balance + Drops onto Baseline */
+    #clip3 {
+      align-items: center;
+      text-align: center;
+      padding-top: 60px;
+    }
+
+    .c3-icon-wrap {
+      width: 150px;
+      height: 150px;
+      border-radius: 999px;
+      background-color: rgba(255, 241, 217, 0.09);
+      border: 2.5px solid rgba(255, 241, 217, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 42px;
+    }
+
+    .c3-hero {
+      font-size: 152px;
+      font-weight: 900;
+      color: #FFF1D9;
+      letter-spacing: 5px;
+      line-height: 1.08;
+      display: inline-block;
+    }
+
+    .c3-hero-accent {
+      color: #FF9351;
+    }
+
+    .c3-sub {
+      font-size: 48px;
+      font-weight: 600;
+      color: #FFF1D9;
+      line-height: 1.4;
+      margin-top: 18px;
+      display: inline-block;
+    }
+
+    .c3-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 16px;
+      height: 76px;
+      margin-top: 52px;
+    }
+
+    .rhythm-bar {
+      width: 14px;
+      height: 72px;
+      border-radius: 7px;
+      background-color: #FF9351;
+    }
+
+    /* Bottom Footer Signature (9:16 safe zone) */
+    #footerTag {
+      position: absolute;
+      bottom: 160px;
+      left: 65px;
+      right: 65px;
+      text-align: center;
+      font-size: 26px;
       font-weight: 700;
-      color: #16213e;
+      letter-spacing: 3px;
+      color: rgba(255, 147, 81, 0.9);
+      z-index: 30;
     }
   </style>
 </head>
@@ -207,181 +279,264 @@
   <div id="stage"
        data-composition-id="main"
        data-start="0"
-       data-duration="60"
-       data-width="1920"
-       data-height="1080"
+       data-duration="15"
+       data-width="1080"
+       data-height="1920"
        data-fps="30"
        data-layout-allow-overlap>
 
-    <!-- LAYER 1: STATIC HEADER -->
-    <div id="topHeader">
-      <div class="brand-tag">KIIS BAARIS • 1983</div>
-      <div class="header-meta">SIRTA SAYNISKA FORENSIKADA</div>
-    </div>
+    <div class="bg-grid"></div>
+    <div id="progressBar"></div>
 
-    <!-- SCENE 1 (0s - 12s) -->
-    <section class="clip" id="clip1" data-start="0" data-duration="12.6" data-layout-allow-overlap>
-      <div class="img-frame">
-        <img id="img1" src="images/s1_crime_scene_lane.jpg" alt="Crime scene lane" />
-      </div>
-      <div class="copy-col">
-        <div class="kicker">CUTUBKA 01 • 1983</div>
-        <h1 class="scene-title">Kiis Aan Marag Lahayn</h1>
-        <p class="scene-body">Tuulo deggan oo ku taal gobolka Laystorshiir ayaa laga helay dhacdo argagax leh oo aan lahayn wax raad muuqda ah.</p>
-        <div class="fact-box">Goobta: Wado cidlo ah • Marag: 0</div>
-      </div>
-    </section>
-
-    <!-- SCENE 2 (12s - 24s) -->
-    <section class="clip" id="clip2" data-start="11.4" data-duration="13.2" data-layout-allow-overlap>
-      <div class="img-frame">
-        <img id="img2" src="images/s2_detective_files.jpg" alt="Detective files" />
-      </div>
-      <div class="copy-col">
-        <div class="kicker">CUTUBKA 02 • 1983–1986</div>
-        <h2 class="scene-title">Saddex Sano oo Jahwareer ah</h2>
-        <p class="scene-body">Baarayaashu waxay eegeen kumanaan fayl iyo faro, laakiin hababkii hore way ku fashilmeen inay helaan dembiilaha.</p>
-        <div class="fact-box">Faylasha: 3,000+ • Natiijo: Darbi Xiran</div>
-      </div>
-    </section>
-
-    <!-- SCENE 3 (24s - 36s) -->
-    <section class="clip" id="clip3" data-start="23.4" data-duration="13.2" data-layout-allow-overlap>
-      <div class="img-frame">
-        <img id="img3" src="images/s3_dna_lab.jpg" alt="DNA laboratory" />
-      </div>
-      <div class="copy-col">
-        <div class="kicker">CUTUBKA 03 • SHAYBAARKA</div>
-        <h2 class="scene-title">Daahfurka Di-En-Ey</h2>
-        <p class="scene-body">Saynisyahan Alek Jefriis ayaa ogaaday in hidda-sidaha qof kasta uu leeyahay calaamad u gaar ah sida faraha oo kale.</p>
-        <div class="fact-box">Tiknoolajiyad Cusub: DNA Fingerprinting</div>
-      </div>
-    </section>
-
-    <!-- SCENE 4 (36s - 48s) -->
-    <section class="clip" id="clip4" data-start="35.4" data-duration="13.2" data-layout-allow-overlap>
-      <div class="img-frame">
-        <img id="img4" src="images/s4_mass_testing.jpg" alt="Mass DNA testing" />
-      </div>
-      <div class="copy-col">
-        <div class="kicker">CUTUBKA 04 • BAARISTA GUUD</div>
-        <h2 class="scene-title">5,000 oo Muunadood</h2>
-        <p class="scene-body">Booliisku waxay bilaabeen baaristii ugu ballaarnayd taariikhda, iyagoo dhiig ka qaaday ragga deegaanka oo dhan.</p>
-        <div class="fact-box">Muunado: 5,000 • Nin baa isku dayey khiyaano</div>
-      </div>
-    </section>
-
-    <!-- SCENE 5 (48s - 60s) -->
-    <section class="clip" id="clip5" data-start="47.4" data-duration="12.6" data-layout-allow-overlap>
-      <div class="img-frame">
-        <img id="img5" src="images/s5_verdict_gavel.jpg" alt="Courtroom verdict" />
-      </div>
-      <div class="copy-col">
-        <div class="kicker">CUTUBKA 05 • 1988</div>
-        <h2 class="scene-title">Cadaaladdii Guulaysatay</h2>
-        <p class="scene-body">Markii la helay iswaafaqa dhabta ah ee hidda-sidaha, dembiilihii dhabta ahaa waa la qabtay kiiskiina waa la xiray.</p>
-        <div class="fact-box">Taariikhda: Kiiskii 1-aad ee DNA lagu xalliyey</div>
-      </div>
-    </section>
-
-    <!-- LAYER 1: STATIC BOTTOM CAPTION BAR -->
-    <div id="captionBanner">
-      <div class="cap-label">XAQIIQO</div>
-      <div id="captionText">Sannadkii kun sagaal boqol siddeetan iyo saddex.</div>
-      <div class="progress-track">
-        <div id="progressBar"></div>
+    <!-- Synced Top Caption Banner -->
+    <div id="captionWrap">
+      <div id="captionBox">
+        <div id="captionText">Hal eray oo deggan wuxuu beddelaa qalbiga.</div>
       </div>
     </div>
 
+    <!-- CLIP 1: 0s - 5s (Eray / Whisper) -->
+    <section id="clip1" class="clip" data-start="0" data-duration="5" data-layout-allow-overlap>
+      <div class="c1-row">
+        <div class="c1-icon-box" id="c1IconBox">
+          <!-- Sound-wave / Whisper SVG Icon -->
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="32" r="6" fill="#FF9351" />
+            <path id="wave1" d="M28 22C32.5 26.5 32.5 37.5 28 42" stroke="#FFF1D9" stroke-width="4.5" stroke-linecap="round" />
+            <path id="wave2" d="M38 14C46 23 46 41 38 50" stroke="#FF9351" stroke-width="4.5" stroke-linecap="round" />
+            <path id="wave3" d="M48 8C58 20 58 44 48 56" stroke="#FFF1D9" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+          </svg>
+        </div>
+        <div class="mask-line">
+          <span class="c1-hero" id="c1Hero">ERAY</span>
+        </div>
+      </div>
+
+      <div class="baseline-rule" id="c1Rule"></div>
+
+      <div class="mask-line">
+        <span class="c1-sub" id="c1Sub">oo deggan, cod hoose...</span>
+      </div>
+
+      <div class="c1-pill-row" id="c1Pills">
+        <div class="tag-pill">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="#FF9351" stroke-width="2.5" />
+            <circle cx="12" cy="12" r="3.5" fill="#FF9351" />
+          </svg>
+          <span>Bilowga Fikradda</span>
+        </div>
+        <div class="tag-pill">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12H19M13 6L19 12L13 18" stroke="#FFF1D9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Xarakaad &amp; Laxan</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIP 2: 5s - 10s (Awood / Hero Scale + Pause) -->
+    <section id="clip2" class="clip" data-start="5" data-duration="5" data-layout-allow-overlap>
+      <div class="c2-icon-wrap" id="c2IconWrap">
+        <!-- Focus / Spark SVG Icon -->
+        <svg width="88" height="88" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle id="c2Ring" cx="44" cy="44" r="32" stroke="#FFF1D9" stroke-width="4" stroke-dasharray="12 8" />
+          <path id="c2Spark" d="M44 16L49.5 38.5L72 44L49.5 49.5L44 72L38.5 49.5L16 44L38.5 38.5L44 16Z" fill="#FF9351" />
+        </svg>
+      </div>
+
+      <div class="mask-line">
+        <span class="c2-hero" id="c2Hero">AWOOD</span>
+      </div>
+
+      <div class="baseline-rule" id="c2Rule" style="width: 720px;"></div>
+
+      <div class="mask-line" id="c2SubMask">
+        <span class="c2-sub" id="c2Sub">isla eraygii baa weynaaday</span>
+      </div>
+    </section>
+
+    <!-- CLIP 3: 10s - 15s (Miisaan / Climax & Hold) -->
+    <section id="clip3" class="clip" data-start="10" data-duration="5" data-layout-allow-overlap>
+      <div class="c3-icon-wrap" id="c3IconWrap">
+        <!-- Balance Scale / Rhythm SVG Icon -->
+        <svg width="84" height="84" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M42 18V66" stroke="#FFF1D9" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M28 66H56" stroke="#FF9351" stroke-width="5" stroke-linecap="round" />
+          <g id="c3Beam">
+            <path d="M16 32H68" stroke="#FF9351" stroke-width="5" stroke-linecap="round" />
+            <circle cx="16" cy="32" r="6" fill="#FFF1D9" />
+            <circle cx="68" cy="32" r="6" fill="#FFF1D9" />
+          </g>
+          <circle cx="42" cy="18" r="5" fill="#FF9351" />
+        </svg>
+      </div>
+
+      <div class="mask-line">
+        <span class="c3-hero" id="c3Hero">MIIS<span class="c3-hero-accent">AAN</span></span>
+      </div>
+
+      <div class="baseline-rule" id="c3Rule" style="width: 780px;"></div>
+
+      <div class="mask-line">
+        <span class="c3-sub" id="c3Sub">Aamusnaanta baa hadalka xoojisa</span>
+      </div>
+
+      <div class="c3-bars" id="c3Bars">
+        <div class="rhythm-bar" id="bar1"></div>
+        <div class="rhythm-bar" id="bar2"></div>
+        <div class="rhythm-bar" id="bar3"></div>
+        <div class="rhythm-bar" id="bar4"></div>
+        <div class="rhythm-bar" id="bar5"></div>
+      </div>
+    </section>
+
+    <div id="footerTag">KINETIC TYPOGRAPHY  •  AF-SOOMAALI</div>
   </div>
 
   <script src="gsap.min.js"></script>
   <script>
     (function () {
-      gsap.defaults({ force3D: true });
-
-      const TOTAL_DURATION = 60;
+      const CONFIG = {
+        TOTAL_DURATION: 15,
+        FPS: 30,
+        HeroScale: 1.08,
+        RevealDuration: 8 / 30,     // 8 frames @ 30fps
+        PulseUpDuration: 3 / 30,    // 3 frames @ 30fps
+        PulseDownDuration: 5 / 30,  // 5 frames @ 30fps
+        PauseDuration: 0.5
+      };
 
       const CAPTIONS = [
-        { start: 0,  text: "Sannadkii kun sagaal boqol siddeetan iyo saddex." },
-        { start: 5,  text: "Tuulo deggan oo Ingiriiska ah waxaa ka dhacay dil." },
-        { start: 10, text: "Booliisku waxay waayeen wax marag ah iyo raad." },
-        { start: 15, text: "Saddex sano ayey baarayeen kumanaan fayl iyo faro." },
-        { start: 20, text: "Laakiin baarista caadiga ahi waxay gashay darbi xiran." },
-        { start: 25, text: "Isla waqtigaas saynisyahan ayaa helay sirta Di-En-Ey." },
-        { start: 30, text: "Hidda-siduhu wuxuu qof kasta u leeyahay calaamad gaar ah." },
-        { start: 35, text: "Booliisku waxay qaadeen shan kun oo dhiig ah." },
-        { start: 40, text: "Ragga deegaanka oo dhan ayaa la baaray mid-mid." },
-        { start: 45, text: "Nin ayaa isku dayey inuu qariyo muunaddiisa dhiigga." },
-        { start: 50, text: "Isla markiiba baaritaanku wuxuu xaqiijiyey inuu isagu yahay." },
-        { start: 55, text: "Sidaas ayuu Di-En-Ey markii koowaad ku xalliyey kiis dil." }
+        { start: 0.0,  text: "Hal eray oo deggan wuxuu beddelaa qalbiga." },
+        { start: 5.0,  text: "Marka diiradda la saaro wuxuu yeeshaa awood." },
+        { start: 10.0, text: "Aamusnaanta ka dambaysa baa miisaan siisa hadalka." }
       ];
 
+      // Deterministic paused timeline for HyperFrames
       const master = gsap.timeline({ paused: true });
       window.__timelines = window.__timelines || {};
       window.__timelines['main'] = master;
 
-      // Progress bar (static layer)
+      // Initial states (never use autoAlpha on .clip elements; opacity/y/scale only)
       gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
-      master.to('#progressBar', { scaleX: 1, duration: TOTAL_DURATION, ease: 'none' }, 0);
+      gsap.set('#clip1', { opacity: 1 });
+      gsap.set('#clip2', { opacity: 0 });
+      gsap.set('#clip3', { opacity: 0 });
+      gsap.set('#footerTag', { autoAlpha: 0, y: 18 });
 
-      // Timeline-driven Captions (static layer, never scales)
-      CAPTIONS.forEach(function (item) {
-        if (item.start === 0) {
-          master.set('#captionText', { textContent: item.text }, 0);
-        } else {
-          master.set('#captionText', { textContent: item.text }, item.start);
-          master.fromTo(
-            '#captionText',
-            { opacity: 0, y: 10 },
-            { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', immediateRender: false },
-            item.start
-          );
+      // Top linear progress bar
+      master.to('#progressBar', {
+        scaleX: 1,
+        duration: CONFIG.TOTAL_DURATION,
+        ease: 'none'
+      }, 0);
+
+      // Timeline-driven captions (all windows >= 5.0s)
+      CAPTIONS.forEach((cap, idx) => {
+        if (idx > 0) {
+          master.set('#captionText', { textContent: cap.text }, cap.start);
         }
+        master.fromTo('#captionBox',
+          { y: 14, opacity: 0.25 },
+          { y: 0, opacity: 1, duration: 0.32, ease: 'power2.out', immediateRender: false },
+          cap.start
+        );
       });
 
-      // --- VOX ZOOM FLOW: CONTINUOUS FORWARD ZOOM + MORPH TRANSITIONS ---
-      // Scene 1: 0 -> 12s (overlap out 11.4 -> 12.6)
-      gsap.set('#clip1', { scale: 1.00, opacity: 1, transformOrigin: 'center center' });
-      master.to('#clip1', { scale: 1.07, duration: 11.4, ease: 'none' }, 0);
-      master.to('#clip1', { scale: 1.10, duration: 1.2, ease: 'power1.in' }, 11.4);
-      master.to('#clip1', { opacity: 0, duration: 0.7, ease: 'power1.in' }, 11.4);
+      // =========================================================
+      // CLIP 1 (0.0s -> 5.0s): "ERAY" + Whisper Icon + Baseline
+      // =========================================================
+      gsap.set('#c1IconBox', { scale: 0.7, autoAlpha: 0 });
+      gsap.set('#c1Hero', { y: 120, autoAlpha: 0 });
+      gsap.set('#c1Rule', { scaleX: 0, transformOrigin: 'left center' });
+      gsap.set('#c1Sub', { y: 80, autoAlpha: 0 });
+      gsap.set('#c1Pills', { y: 24, autoAlpha: 0 });
+      gsap.set(['#wave1', '#wave2', '#wave3'], { autoAlpha: 0.2, scale: 0.85, transformOrigin: 'left center' });
 
-      // Scene 2: overlap in 11.4 -> 12.6, main 12.6 -> 23.4, overlap out 23.4 -> 24.6
-      gsap.set('#clip2', { scale: 0.90, opacity: 0, transformOrigin: 'center center' });
-      master.to('#clip2', { scale: 1.00, opacity: 1, duration: 1.2, ease: 'power2.out' }, 11.4);
-      master.to('#clip2', { scale: 1.07, duration: 10.8, ease: 'none' }, 12.6);
-      master.to('#clip2', { scale: 1.10, duration: 1.2, ease: 'power1.in' }, 23.4);
-      master.to('#clip2', { opacity: 0, duration: 0.7, ease: 'power1.in' }, 23.4);
+      master.to('#c1IconBox', { scale: 1, autoAlpha: 1, duration: 0.35, ease: 'back.out(1.6)' }, 0.25);
+      master.to('#c1Hero', { y: 0, autoAlpha: 1, duration: CONFIG.RevealDuration, ease: 'power3.out' }, 0.35);
+      master.to('#c1Rule', { scaleX: 1, duration: 0.5, ease: 'power2.out' }, 0.65);
 
-      // Scene 3: overlap in 23.4 -> 24.6, main 24.6 -> 35.4, overlap out 35.4 -> 36.6
-      gsap.set('#clip3', { scale: 0.90, opacity: 0, transformOrigin: 'center center' });
-      master.to('#clip3', { scale: 1.00, opacity: 1, duration: 1.2, ease: 'power2.out' }, 23.4);
-      master.to('#clip3', { scale: 1.07, duration: 10.8, ease: 'none' }, 24.6);
-      master.to('#clip3', { scale: 1.10, duration: 1.2, ease: 'power1.in' }, 35.4);
-      master.to('#clip3', { opacity: 0, duration: 0.7, ease: 'power1.in' }, 35.4);
+      // Wave ripple 1
+      master.to('#wave1', { autoAlpha: 1, scale: 1, duration: 0.25, ease: 'power2.out' }, 0.85);
+      master.to('#wave2', { autoAlpha: 1, scale: 1, duration: 0.25, ease: 'power2.out' }, 1.0);
+      master.to('#wave3', { autoAlpha: 0.8, scale: 1, duration: 0.25, ease: 'power2.out' }, 1.15);
 
-      // Scene 4: overlap in 35.4 -> 36.6, main 36.6 -> 47.4, overlap out 47.4 -> 48.6
-      gsap.set('#clip4', { scale: 0.90, opacity: 0, transformOrigin: 'center center' });
-      master.to('#clip4', { scale: 1.00, opacity: 1, duration: 1.2, ease: 'power2.out' }, 35.4);
-      master.to('#clip4', { scale: 1.07, duration: 10.8, ease: 'none' }, 36.6);
-      master.to('#clip4', { scale: 1.10, duration: 1.2, ease: 'power1.in' }, 47.4);
-      master.to('#clip4', { opacity: 0, duration: 0.7, ease: 'power1.in' }, 47.4);
+      // Supporting line enters onto same baseline
+      master.to('#c1Sub', { y: 0, autoAlpha: 1, duration: CONFIG.RevealDuration, ease: 'power3.out' }, 1.65);
+      master.to('#c1Pills', { y: 0, autoAlpha: 1, duration: 0.35, ease: 'power2.out' }, 2.15);
 
-      // Scene 5: overlap in 47.4 -> 48.6, main 48.6 -> 60.0
-      gsap.set('#clip5', { scale: 0.90, opacity: 0, transformOrigin: 'center center' });
-      master.to('#clip5', { scale: 1.00, opacity: 1, duration: 1.2, ease: 'power2.out' }, 47.4);
-      master.to('#clip5', { scale: 1.07, duration: 11.4, ease: 'none' }, 48.6);
+      // Signature 108% pulse on ERAY (3 frames up, 5 frames down)
+      master.to('#c1Hero', { scale: CONFIG.HeroScale, transformOrigin: 'left center', duration: CONFIG.PulseUpDuration, ease: 'power2.out' }, 2.75);
+      master.to('#c1Hero', { scale: 1, duration: CONFIG.PulseDownDuration, ease: 'power2.inOut' }, 2.75 + CONFIG.PulseUpDuration);
 
-      // LAYER 3: Card-contained Ken Burns on Illustrations (1.03 -> 1.09 + small x/y drift)
-      gsap.set(['#img1', '#img2', '#img3', '#img4', '#img5'], { scale: 1.03, transformOrigin: 'center center' });
-      master.to('#img1', { scale: 1.09, x: -14, y: -8, duration: 12.6, ease: 'none' }, 0);
-      master.to('#img2', { scale: 1.09, x: 14,  y: -6, duration: 13.2, ease: 'none' }, 11.4);
-      master.to('#img3', { scale: 1.09, x: -12, y: 10, duration: 13.2, ease: 'none' }, 23.4);
-      master.to('#img4', { scale: 1.09, x: 12,  y: 8,  duration: 13.2, ease: 'none' }, 35.4);
-      master.to('#img5', { scale: 1.09, x: -10, y: -10, duration: 12.6, ease: 'none' }, 47.4);
+      // Exit Clip 1 cleanly before Clip 2
+      master.to('#clip1', { opacity: 0, y: -30, duration: 0.35, ease: 'power2.in' }, 4.6);
+
+      // =========================================================
+      // CLIP 2 (5.0s -> 10.0s): "AWOOD" + Focus Icon + 0.5s Pause
+      // =========================================================
+      gsap.set('#c2IconWrap', { scale: 0.6, autoAlpha: 0 });
+      gsap.set('#c2Ring', { rotation: -45, transformOrigin: 'center center' });
+      gsap.set('#c2Spark', { scale: 0.4, transformOrigin: 'center center' });
+      gsap.set('#c2Hero', { y: 190, autoAlpha: 0 });
+      gsap.set('#c2Rule', { scaleX: 0, transformOrigin: 'center center' });
+      gsap.set('#c2Sub', { y: 75, autoAlpha: 0 });
+
+      master.to('#clip2', { opacity: 1, duration: 0.2, ease: 'none' }, 5.0);
+      master.to('#c2IconWrap', { scale: 1, autoAlpha: 1, duration: 0.35, ease: 'back.out(1.7)' }, 5.05);
+      master.to('#c2Ring', { rotation: 45, duration: 1.4, ease: 'power1.out' }, 5.1);
+      master.to('#c2Spark', { scale: 1, duration: 0.4, ease: 'back.out(2)' }, 5.2);
+
+      master.to('#c2Hero', { y: 0, autoAlpha: 1, duration: CONFIG.RevealDuration, ease: 'power3.out' }, 5.3);
+      master.to('#c2Rule', { scaleX: 1, duration: 0.45, ease: 'power2.out' }, 5.55);
+      master.to('#c2Sub', { y: 0, autoAlpha: 1, duration: CONFIG.RevealDuration, ease: 'power3.out' }, 5.9);
+
+      // Hero 108% pulse on AWOOD + spark rotation
+      master.to('#c2Hero', { scale: CONFIG.HeroScale, transformOrigin: 'center center', duration: CONFIG.PulseUpDuration, ease: 'power2.out' }, 6.7);
+      master.to('#c2Hero', { scale: 1, duration: CONFIG.PulseDownDuration, ease: 'power2.inOut' }, 6.7 + CONFIG.PulseUpDuration);
+      master.to('#c2Spark', { rotation: 90, duration: 0.45, ease: 'power2.out' }, 6.7);
+
+      // Hide supporting line -> leave AWOOD alone in stillness for >= 0.5s pause
+      master.to('#c2SubMask', { autoAlpha: 0, y: 14, duration: 0.28, ease: 'power2.in' }, 7.85);
+      master.to('#c2Rule', { scaleX: 0.35, duration: 0.35, ease: 'power2.inOut' }, 7.95);
+
+      // Exit Clip 2
+      master.to('#clip2', { opacity: 0, scale: 0.96, duration: 0.35, ease: 'power2.in' }, 9.6);
+
+      // =========================================================
+      // CLIP 3 (10.0s -> 15.0s): "MIISAAN" + Balance Icon + Hold
+      // =========================================================
+      gsap.set('#c3IconWrap', { scale: 0.7, autoAlpha: 0 });
+      gsap.set('#c3Beam', { rotation: -14, transformOrigin: '42px 32px' });
+      gsap.set('#c3Hero', { y: -140, autoAlpha: 0 });
+      gsap.set('#c3Rule', { scaleX: 0, transformOrigin: 'center center' });
+      gsap.set('#c3Sub', { y: 70, autoAlpha: 0 });
+      gsap.set(['#bar1', '#bar2', '#bar3', '#bar4', '#bar5'], { scaleY: 0.18, transformOrigin: 'bottom center', autoAlpha: 0.3 });
+
+      master.to('#clip3', { opacity: 1, duration: 0.2, ease: 'none' }, 10.0);
+      master.to('#c3Rule', { scaleX: 1, duration: 0.45, ease: 'power2.out' }, 10.1);
+      master.to('#c3IconWrap', { scale: 1, autoAlpha: 1, duration: 0.35, ease: 'back.out(1.6)' }, 10.15);
+
+      // "MIISAAN" drops onto the baseline from above
+      master.to('#c3Hero', { y: 0, autoAlpha: 1, duration: CONFIG.RevealDuration, ease: 'power3.out' }, 10.4);
+      master.to('#c3Sub', { y: 0, autoAlpha: 1, duration: CONFIG.RevealDuration, ease: 'power3.out' }, 11.15);
+
+      // Balance beam levels to 0 + 108% pulse on MIISAAN + rhythm bars rise
+      master.to('#c3Beam', { rotation: 0, duration: 0.55, ease: 'elastic.out(1, 0.5)' }, 11.8);
+      master.to('#c3Hero', { scale: CONFIG.HeroScale, transformOrigin: 'center center', duration: CONFIG.PulseUpDuration, ease: 'power2.out' }, 12.1);
+      master.to('#c3Hero', { scale: 1, duration: CONFIG.PulseDownDuration, ease: 'power2.inOut' }, 12.1 + CONFIG.PulseUpDuration);
+
+      master.to('#bar1', { scaleY: 0.45, autoAlpha: 0.85, duration: 0.3, ease: 'power2.out' }, 12.15);
+      master.to('#bar2', { scaleY: 0.85, autoAlpha: 1,    duration: 0.3, ease: 'power2.out' }, 12.22);
+      master.to('#bar3', { scaleY: 1.0,  autoAlpha: 1,    duration: 0.3, ease: 'power2.out' }, 12.29);
+      master.to('#bar4', { scaleY: 0.72, autoAlpha: 1,    duration: 0.3, ease: 'power2.out' }, 12.36);
+      master.to('#bar5', { scaleY: 0.4,  autoAlpha: 0.85, duration: 0.3, ease: 'power2.out' }, 12.43);
+
+      // Signature footer reveal during final hold
+      master.to('#footerTag', { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 13.0);
     })();
   </script>
 </body>
 </html>
-<!-- render -->
