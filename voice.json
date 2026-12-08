@@ -1,15 +1,17 @@
 {
   "voice": "so-SO-MuuseNeural",
   "lines": [
-    { "start": 0, "text": "Hal farriin ayaa taleefankaaga soo gasha maalin walba." },
-    { "start": 5, "text": "Laakiin run miyaa mise waa sheeko la sameeyay?" },
-    { "start": 10, "text": "Wararka beenta ah si dhakhso ah ayay u faafaan." },
-    { "start": 15, "text": "Waxay kiciyaan cabsi iyo degdeg aan loo baahnayn." },
-    { "start": 20, "text": "Hubi halka ay xogtu ka timid ka hor." },
-    { "start": 26, "text": "Fiiri taariikhda iyo caddaynta qoraalka la socota." },
-    { "start": 32, "text": "Ereyga ugu muhiimsan waa inaad marka hore hubiso." },
-    { "start": 38, "text": "Ha ku degdegin inaad la wadaagto dadka kale." },
-    { "start": 44, "text": "Aamusnaan gaaban ka hor dirista waxay badbaadisaa sumcadda." },
-    { "start": 50.5, "text": "Hubi xogta ka hor intaadan rumaysan ama faafin." }
+    { "start": 0, "text": "Asbuucan dunida tiknoolajiyadda waxaa ruxay digniin culus." },
+    { "start": 5, "text": "Shirkadaha ugu waaweyn waxay ka digeen khatar cusub." },
+    { "start": 10, "text": "Eey-Aay cusub ayaa xallin karta xisaabta sirta internetka." },
+    { "start": 15, "text": "Xitaa hayadda En-Es-Eey waxay dalbatay tallaabo degdeg ah." },
+    { "start": 20, "text": "Sirta bangiyada iyo furayaashaadu halis ayay geli karaan." },
+    { "start": 25, "text": "Haddii aan la cusboonaysiin nidaamka difaaca xogta." },
+    { "start": 30, "text": "Maanta Maykoroosoft waxay dalbatay in la xakameeyo Eey-Aay-da." },
+    { "start": 35, "text": "Waxay sheegeen in qaar ka mid ahi khatar yihiin." },
+    { "start": 40, "text": "Xalku waa in loo guuro sir-qarin cusub." },
+    { "start": 45, "text": "Cusboonaysii aaladahaaga oo adkee furahaaga labaad." },
+    { "start": 50, "text": "Adduunku wuxuu u diyaar garoobayaa amniga sanadka cusub." },
+    { "start": 55, "text": "La wadaag saaxiibkaa si uu u ilaaliyo xogtiisa." }
   ]
 }

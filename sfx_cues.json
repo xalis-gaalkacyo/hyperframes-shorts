@@ -1,0 +1,21 @@
+{
+  "fps": 30,
+  "duration_sec": 60,
+  "cues": [
+    { "time": 0.15, "frame": 5, "type": "ui-pop", "openverse_query": "alert chime ui", "earshot_cmd": "earshot make \"crisp alert chime\" -o sfx/01_alert_pop.wav", "gain_db": -8 },
+    { "time": 1.30, "frame": 39, "type": "pill-tick", "openverse_query": "soft ui click", "earshot_cmd": "earshot make \"soft wooden click\" -o sfx/02_pill_tick.wav", "gain_db": -10 },
+    { "time": 9.55, "frame": 287, "type": "whoosh", "openverse_query": "fast whoosh transition", "earshot_cmd": "earshot make \"clean air whoosh\" -o sfx/03_whoosh_1.wav", "gain_db": -6 },
+    { "time": 11.40, "frame": 342, "type": "riser-meter", "openverse_query": "digital data sweep", "earshot_cmd": "earshot make \"rising tension sweep\" -o sfx/04_meter_sweep.wav", "gain_db": -9 },
+    { "time": 19.55, "frame": 587, "type": "whoosh", "openverse_query": "fast whoosh transition", "earshot_cmd": "earshot make \"clean air whoosh\" -o sfx/05_whoosh_2.wav", "gain_db": -6 },
+    { "time": 20.80, "frame": 624, "type": "card-hit", "openverse_query": "subtle thud ui", "earshot_cmd": "earshot make \"soft card thud\" -o sfx/06_card_1.wav", "gain_db": -9 },
+    { "time": 22.00, "frame": 660, "type": "card-hit", "openverse_query": "subtle thud ui", "earshot_cmd": "earshot make \"soft card thud\" -o sfx/07_card_2.wav", "gain_db": -9 },
+    { "time": 23.20, "frame": 696, "type": "card-hit", "openverse_query": "subtle thud ui", "earshot_cmd": "earshot make \"soft card thud\" -o sfx/08_card_3.wav", "gain_db": -9 },
+    { "time": 29.55, "frame": 887, "type": "whoosh", "openverse_query": "fast whoosh transition", "earshot_cmd": "earshot make \"clean air whoosh\" -o sfx/09_whoosh_3.wav", "gain_db": -6 },
+    { "time": 39.55, "frame": 1187, "type": "whoosh", "openverse_query": "fast whoosh transition", "earshot_cmd": "earshot make \"clean air whoosh\" -o sfx/10_whoosh_4.wav", "gain_db": -6 },
+    { "time": 41.30, "frame": 1239, "type": "check-pop", "openverse_query": "success pop ui", "earshot_cmd": "earshot make \"bright check pop\" -o sfx/11_check_1.wav", "gain_db": -9 },
+    { "time": 42.30, "frame": 1269, "type": "check-pop", "openverse_query": "success pop ui", "earshot_cmd": "earshot make \"bright check pop\" -o sfx/12_check_2.wav", "gain_db": -9 },
+    { "time": 43.30, "frame": 1299, "type": "check-pop", "openverse_query": "success pop ui", "earshot_cmd": "earshot make \"bright check pop\" -o sfx/13_check_3.wav", "gain_db": -9 },
+    { "time": 49.55, "frame": 1487, "type": "z-riser", "openverse_query": "cinematic riser impact", "earshot_cmd": "earshot make \"deep z push impact\" -o sfx/14_climax_hit.wav", "gain_db": -5 },
+    { "time": 50.45, "frame": 1514, "type": "climax-chime", "openverse_query": "warm bell chime", "earshot_cmd": "earshot make \"warm final chime\" -o sfx/15_final_chime.wav", "gain_db": -7 }
+  ]
+}

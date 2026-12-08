@@ -1,389 +1,632 @@
 <!DOCTYPE html>
 <html lang="so">
 <head>
-  <meta charset="UTF-8" />
-  <title>Xogta oo la Hubiyo — HyperFrames 9:16</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8">
+<title>Digniinta Sirta Internetka 2026</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-    html, body {
-      width: 1080px;
-      height: 1920px;
-      overflow: hidden;
-      background: #071630;
-      color: #FFFFFF;
-      font-family: 'DejaVu Sans', sans-serif;
-    }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #090d16;
+    font-family: 'DejaVu Sans', Arial, sans-serif;
+    color: #f8fafc;
+  }
 
-    #stage {
-      position: relative;
-      width: 1080px;
-      height: 1920px;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 34%, #113268 0%, #0A1E3F 58%, #061329 100%);
-    }
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 18% 14%, rgba(56, 189, 248, 0.16), transparent 46%),
+      radial-gradient(circle at 84% 78%, rgba(244, 63, 94, 0.14), transparent 48%),
+      radial-gradient(#1e293b 2px, transparent 2px),
+      #090d16;
+    background-size: 100% 100%, 100% 100%, 44px 44px, 100% 100%;
+  }
 
-    .dot-grid {
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 2px, transparent 2px);
-      background-size: 48px 48px;
-      opacity: 0.45;
-    }
+  /* Top synced caption banner (safe zone: top 136px) */
+  #captionBanner {
+    position: absolute;
+    top: 136px;
+    left: 64px;
+    right: 64px;
+    min-height: 144px;
+    background: #111827;
+    border: 2px solid rgba(56, 189, 248, 0.35);
+    border-radius: 32px;
+    padding: 24px 34px 28px 34px;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+    z-index: 50;
+    overflow: hidden;
+  }
 
-    #progressBar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 1080px;
-      height: 8px;
-      background: #63D2FF;
-      z-index: 30;
-    }
+  #captionMeta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
 
-    .top-tag {
-      position: absolute;
-      top: 72px;
-      left: 65px;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 5px;
-      color: rgba(255, 255, 255, 0.52);
-      z-index: 20;
-    }
+  #captionBadge {
+    display: inline-block;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 6px 16px;
+    border-radius: 999px;
+  }
 
-    .clip {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-    }
+  #captionTag {
+    font-size: 20px;
+    font-weight: 700;
+    color: #38bdf8;
+    letter-spacing: 1px;
+  }
 
-    .vector-layer {
-      position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-    }
+  #captionText {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.32;
+    color: #f8fafc;
+  }
 
-    .text-block {
-      position: absolute;
-      left: 65px;
-      right: 65px;
-      text-align: center;
-    }
+  #progressTrack {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 8px;
+    background: rgba(148, 163, 184, 0.2);
+  }
 
-    .mask-line {
-      overflow: hidden;
-      display: block;
-      padding-bottom: 14px;
-      margin-bottom: -14px;
-    }
+  #progressBar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #ef4444);
+  }
 
-    .mask-inner {
-      display: inline-block;
-    }
+  /* Scenes */
+  .clip {
+    position: absolute;
+    inset: 0;
+    padding: 332px 72px 280px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+  }
 
-    .hero-word {
-      font-size: 112px;
-      font-weight: 800;
-      letter-spacing: -3px;
-      line-height: 1.05;
-      color: #FFFFFF;
-    }
+  .card {
+    background: #111827;
+    border: 2px solid rgba(148, 163, 184, 0.18);
+    border-radius: 38px;
+    padding: 44px;
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+  }
 
-    .sub-line {
-      font-size: 52px;
-      font-weight: 500;
-      line-height: 1.3;
-      color: rgba(255, 255, 255, 0.78);
-    }
+  .eyebrow {
+    display: inline-block;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    color: #38bdf8;
+    margin-bottom: 18px;
+  }
 
-    .spot-pill {
-      display: inline-block;
-      padding: 18px 54px;
-      border-radius: 999px;
-      background: #FFFFFF;
-      color: #061329;
-      font-size: 124px;
-      font-weight: 800;
-      letter-spacing: -2px;
-      box-shadow: 0 0 60px rgba(99, 210, 255, 0.45);
-    }
+  .eyebrow.danger {
+    color: #fb7185;
+  }
 
-    .node-label {
-      font-size: 40px;
-      font-weight: 700;
-      fill: #FFFFFF;
-    }
+  .eyebrow.success {
+    color: #34d399;
+  }
 
-    /* Interactive Caption Bar */
-    #captionBox {
-      position: absolute;
-      left: 65px;
-      right: 65px;
-      bottom: 120px;
-      min-height: 160px;
-      background: rgba(6, 19, 41, 0.72);
-      border: 2px solid rgba(255, 255, 255, 0.24);
-      border-radius: 28px;
-      padding: 28px 34px;
-      display: flex;
-      align-items: center;
-      gap: 26px;
-      z-index: 25;
-    }
+  .heroTitle {
+    font-size: 74px;
+    font-weight: 700;
+    line-height: 1.12;
+    color: #ffffff;
+    margin-bottom: 26px;
+  }
 
-    #captionIconWrap {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: rgba(99, 210, 255, 0.16);
-      border: 2px solid #63D2FF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+  .sectionTitle {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.16;
+    color: #ffffff;
+    margin-bottom: 24px;
+  }
 
-    #captionText {
-      font-size: 42px;
-      font-weight: 600;
-      line-height: 1.32;
-      color: #FFFFFF;
-    }
-  </style>
+  .subText {
+    font-size: 32px;
+    line-height: 1.42;
+    color: #cbd5e1;
+  }
+
+  .pillRow {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+
+  .pill {
+    background: rgba(56, 189, 248, 0.14);
+    border: 2px solid rgba(56, 189, 248, 0.4);
+    color: #e0f2fe;
+    font-size: 26px;
+    font-weight: 700;
+    padding: 14px 24px;
+    border-radius: 999px;
+  }
+
+  .pill.red {
+    background: rgba(244, 63, 94, 0.16);
+    border-color: rgba(244, 63, 94, 0.45);
+    color: #ffe4e6;
+  }
+
+  .pill.green {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.45);
+    color: #d1fae5;
+  }
+
+  /* Scene 1 */
+  .s1IconWrap {
+    width: 170px;
+    height: 170px;
+    border-radius: 36px;
+    background: rgba(239, 68, 68, 0.14);
+    border: 2px solid rgba(239, 68, 68, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 34px;
+  }
+
+  /* Scene 2 */
+  .meterBox {
+    margin-top: 32px;
+    background: #0b1120;
+    border: 2px solid rgba(148, 163, 184, 0.2);
+    border-radius: 26px;
+    padding: 28px;
+  }
+
+  .meterHeader {
+    display: flex;
+    justify-content: space-between;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .meterTrack {
+    width: 100%;
+    height: 24px;
+    background: #1e293b;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .meterFill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #ef4444);
+  }
+
+  /* Scene 3 */
+  .stackList {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 12px;
+  }
+
+  .riskItem {
+    background: #111827;
+    border: 2px solid rgba(244, 63, 94, 0.28);
+    border-radius: 30px;
+    padding: 30px 34px;
+    display: flex;
+    align-items: center;
+    gap: 26px;
+  }
+
+  .riskDot {
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+    background: rgba(244, 63, 94, 0.16);
+    border: 2px solid rgba(244, 63, 94, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .riskTitle {
+    font-size: 34px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+  }
+
+  .riskDesc {
+    font-size: 25px;
+    color: #94a3b8;
+  }
+
+  /* Scene 4 */
+  .quoteCard {
+    background: #111827;
+    border-left: 10px solid #38bdf8;
+    border-radius: 32px;
+    padding: 46px;
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+  }
+
+  .quoteText {
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #f8fafc;
+    margin-bottom: 28px;
+  }
+
+  .quoteSource {
+    font-size: 26px;
+    font-weight: 700;
+    color: #38bdf8;
+  }
+
+  /* Scene 5 */
+  .shieldGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 26px;
+  }
+
+  .checkRow {
+    background: #0b1120;
+    border: 2px solid rgba(16, 185, 129, 0.35);
+    border-radius: 24px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 30px;
+    font-weight: 700;
+    color: #ecfdf5;
+  }
+
+  .checkBadge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #10b981;
+    color: #052e16;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Scene 6 */
+  .ctaCard {
+    background: linear-gradient(155deg, #111827 0%, #0f172a 100%);
+    border: 3px solid #34d399;
+    border-radius: 42px;
+    padding: 54px 44px;
+    text-align: center;
+    box-shadow: 0 28px 64px rgba(16, 185, 129, 0.22);
+  }
+
+  .ctaYear {
+    display: inline-block;
+    background: #10b981;
+    color: #022c22;
+    font-size: 28px;
+    font-weight: 700;
+    padding: 10px 28px;
+    border-radius: 999px;
+    margin-bottom: 26px;
+  }
+
+  .ctaTitle {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #ffffff;
+    margin-bottom: 24px;
+  }
+
+  .ctaSub {
+    font-size: 32px;
+    color: #a7f3d0;
+    font-weight: 700;
+  }
+</style>
 </head>
 <body>
-  <div id="stage"
-       data-composition-id="main"
-       data-start="0"
-       data-duration="60"
-       data-width="1080"
-       data-height="1920"
-       data-fps="30"
-       data-layout-allow-overlap>
+<div id="stage"
+     data-composition-id="main"
+     data-start="0"
+     data-duration="60"
+     data-width="1080"
+     data-height="1920"
+     data-fps="30"
+     data-layout-allow-overlap>
 
-    <div class="dot-grid" id="dotGrid"></div>
-    <div id="progressBar"></div>
-    <div class="top-tag">KINETIC TYPOGRAPHY · 9:16</div>
-
-    <!-- CLIP 1 (0 - 10s): Single Dot & Whisper -> Scale Zoom -->
-    <section class="clip" id="clip1" data-start="0" data-duration="10" data-layout-allow-overlap>
-      <svg class="vector-layer" viewBox="0 0 1080 1920">
-        <circle id="c1Halo" cx="540" cy="640" r="88" fill="none" stroke="#63D2FF" stroke-width="4" opacity="0.45" />
-        <circle id="c1Dot" cx="540" cy="640" r="22" fill="#FFFFFF" />
-        <line id="c1BaseLine" x1="180" y1="920" x2="900" y2="920" stroke="#FFFFFF" stroke-width="4" opacity="0.35" />
-      </svg>
-      <div class="text-block" style="top: 960px;">
-        <div class="mask-line"><span class="mask-inner hero-word" id="c1Word">Hal Farriin.</span></div>
-        <div class="mask-line" style="margin-top: 28px;"><span class="mask-inner sub-line" id="c1Sub">Run miyaa mise been?</span></div>
-      </div>
-    </section>
-
-    <!-- CLIP 2 (10 - 20s): Shake & Noise Dots -->
-    <section class="clip" id="clip2" data-start="10" data-duration="10" data-layout-allow-overlap>
-      <svg class="vector-layer" id="c2Svg" viewBox="0 0 1080 1920">
-        <circle cx="240" cy="480" r="14" fill="#FFFFFF" opacity="0.8" />
-        <circle cx="820" cy="440" r="18" fill="#63D2FF" opacity="0.85" />
-        <circle cx="360" cy="680" r="12" fill="#FFFFFF" opacity="0.65" />
-        <circle cx="740" cy="700" r="16" fill="#FFFFFF" opacity="0.9" />
-        <circle cx="540" cy="390" r="11" fill="#63D2FF" opacity="0.7" />
-        <line x1="240" y1="480" x2="820" y2="440" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="14 12" opacity="0.45" />
-        <line x1="360" y1="680" x2="740" y2="700" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="14 12" opacity="0.45" />
-      </svg>
-      <div class="text-block" id="c2TextWrap" style="top: 860px;">
-        <div class="mask-line"><span class="mask-inner hero-word" id="c2ShakeWord">BEEN. QAS.</span></div>
-        <div class="mask-line" style="margin-top: 28px;"><span class="mask-inner sub-line" id="c2Sub">Si dhakhso ah ayay u faafaan.</span></div>
-      </div>
-    </section>
-
-    <!-- CLIP 3 (20 - 32s): Dot Trace & Draw Line Animation -->
-    <section class="clip" id="clip3" data-start="20" data-duration="12" data-layout-allow-overlap>
-      <svg class="vector-layer" viewBox="0 0 1080 1920">
-        <path d="M 210 520 L 540 760 L 870 520" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="6" />
-        <path id="c3TracePath" d="M 210 520 L 540 760 L 870 520" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-        <circle id="c3Node1" cx="210" cy="520" r="20" fill="#FFFFFF" />
-        <circle id="c3Node2" cx="540" cy="760" r="20" fill="#63D2FF" opacity="0.3" />
-        <circle id="c3Node3" cx="870" cy="520" r="20" fill="#FFFFFF" opacity="0.3" />
-        <circle id="c3Tracer" cx="210" cy="520" r="28" fill="#63D2FF" opacity="0.45" />
-        <text x="210" y="465" text-anchor="middle" class="node-label">Xigasho</text>
-        <text x="540" y="835" text-anchor="middle" class="node-label">Taariikh</text>
-        <text x="870" y="465" text-anchor="middle" class="node-label">Caddeyn</text>
-      </svg>
-      <div class="text-block" style="top: 980px;">
-        <div class="mask-line"><span class="mask-inner hero-word" id="c3Hero" style="font-size: 92px;">Raadraac Xogta</span></div>
-        <div class="mask-line" style="margin-top: 26px;"><span class="mask-inner sub-line" id="c3Sub">Xariiqda runta ah raac.</span></div>
-      </div>
-    </section>
-
-    <!-- CLIP 4 (32 - 44s): Scale Zoom & Spot Word -->
-    <section class="clip" id="clip4" data-start="32" data-duration="12" data-layout-allow-overlap>
-      <svg class="vector-layer" viewBox="0 0 1080 1920">
-        <g id="c4Compass">
-          <circle cx="540" cy="580" r="130" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="5" stroke-dasharray="18 14" />
-          <circle cx="540" cy="580" r="74" fill="none" stroke="#FFFFFF" stroke-width="6" />
-          <line x1="370" y1="580" x2="450" y2="580" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
-          <line x1="630" y1="580" x2="710" y2="580" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
-          <line x1="540" y1="410" x2="540" y2="490" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
-          <line x1="540" y1="670" x2="540" y2="750" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
-          <circle cx="540" cy="580" r="16" fill="#63D2FF" />
-        </g>
-      </svg>
-      <div class="text-block" style="top: 880px;">
-        <div class="mask-line"><span class="mask-inner spot-pill" id="c4Spot">HUBI</span></div>
-        <div class="mask-line" style="margin-top: 38px;"><span class="mask-inner sub-line" id="c4Sub">Ha degdegin intaadan faafin.</span></div>
-      </div>
-    </section>
-
-    <!-- CLIP 5 (44 - 50.5s): Pause / Stillness -->
-    <section class="clip" id="clip5" data-start="44" data-duration="6.5" data-layout-allow-overlap>
-      <svg class="vector-layer" viewBox="0 0 1080 1920">
-        <circle cx="540" cy="640" r="14" fill="#FFFFFF" opacity="0.8" />
-        <line id="c5Line" x1="280" y1="900" x2="800" y2="900" stroke="rgba(255,255,255,0.3)" stroke-width="4" />
-      </svg>
-      <div class="text-block" style="top: 760px;">
-        <div class="mask-line"><span class="mask-inner sub-line" id="c5Wait" style="font-size: 72px; color: #FFFFFF;">Sug…</span></div>
-      </div>
-    </section>
-
-    <!-- CLIP 6 (50.5 - 60s): Climax Draw Line & Check Star -->
-    <section class="clip" id="clip6" data-start="50.5" data-duration="9.5" data-layout-allow-overlap>
-      <svg class="vector-layer" viewBox="0 0 1080 1920">
-        <circle cx="540" cy="540" r="96" fill="none" stroke="#63D2FF" stroke-width="6" />
-        <path id="c6Check" d="M 495 542 L 528 576 L 592 504" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-        <line id="c6DrawLine" x1="120" y1="1030" x2="960" y2="1030" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" />
-        <circle id="c6Dot" cx="120" cy="1030" r="14" fill="#63D2FF" />
-      </svg>
-      <div class="text-block" style="top: 760px;">
-        <div class="mask-line"><span class="mask-inner hero-word" id="c6Hero">Xogtaada Hubi.</span></div>
-        <div class="mask-line" style="margin-top: 84px;"><span class="mask-inner sub-line" id="c6Sub">Runta ayaa ka xoog badan degdegga.</span></div>
-      </div>
-    </section>
-
-    <!-- Interactive Caption Box -->
-    <div id="captionBox">
-      <div id="captionIconWrap">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <circle id="capDot" cx="12" cy="12" r="5" fill="#FFFFFF" />
-        </svg>
-      </div>
-      <div id="captionText">Hal farriin ayaa taleefankaaga soo gasha maalin walba.</div>
+  <!-- Synced Caption Banner -->
+  <div id="captionBanner">
+    <div id="captionMeta">
+      <span id="captionBadge">VIRAL TREND • DIS 2026</span>
+      <span id="captionTag">AMNIGA DIGITALKA</span>
+    </div>
+    <div id="captionText">Asbuucan dunida tiknoolajiyadda waxaa ruxay digniin culus.</div>
+    <div id="progressTrack">
+      <div id="progressBar"></div>
     </div>
   </div>
 
-  <script src="gsap.min.js"></script>
-  <script>
-    const TOTAL_DURATION = 60;
-    const CAPTIONS = [
-      { start: 0, text: "Hal farriin ayaa taleefankaaga soo gasha maalin walba." },
-      { start: 5, text: "Laakiin run miyaa mise waa sheeko la sameeyay?" },
-      { start: 10, text: "Wararka beenta ah si dhakhso ah ayay u faafaan." },
-      { start: 15, text: "Waxay kiciyaan cabsi iyo degdeg aan loo baahnayn." },
-      { start: 20, text: "Hubi halka ay xogtu ka timid ka hor." },
-      { start: 26, text: "Fiiri taariikhda iyo caddaynta qoraalka la socota." },
-      { start: 32, text: "Ereyga ugu muhiimsan waa inaad marka hore hubiso." },
-      { start: 38, text: "Ha ku degdegin inaad la wadaagto dadka kale." },
-      { start: 44, text: "Aamusnaan gaaban ka hor dirista waxay badbaadisaa sumcadda." },
-      { start: 50.5, text: "Hubi xogta ka hor intaadan rumaysan ama faafin." }
-    ];
+  <!-- Scene 1: Viral Hook (0s - 10s) -->
+  <section class="clip" id="clip1" data-start="0" data-duration="10" data-layout-allow-overlap>
+    <div class="card" id="s1Card">
+      <div class="s1IconWrap" id="s1Icon">
+        <svg width="88" height="88" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+        </svg>
+      </div>
+      <div class="eyebrow danger" id="s1Eyebrow">DIGNIIN DEGDEG AH</div>
+      <h1 class="heroTitle" id="s1Title">AI Waxay Jabin Kartaa Sirta Internetka</h1>
+      <p class="subText" id="s1Sub">Shirkadaha ugu waaweyn ee AI iyo hay'adaha amniga ayaa asbuucan soo saaray digniin naadir ah.</p>
+      <div class="pillRow" id="s1Pills">
+        <span class="pill red">CNN Business</span>
+        <span class="pill">Washington Post</span>
+      </div>
+    </div>
+  </section>
 
-    window.__timelines = window.__timelines || {};
-    const master = gsap.timeline({ paused: true });
-    window.__timelines['main'] = master;
+  <!-- Scene 2: The AI Math Breakthrough (10s - 20s) -->
+  <section class="clip" id="clip2" data-start="10" data-duration="10" data-layout-allow-overlap>
+    <div class="card" id="s2Card">
+      <div class="eyebrow" id="s2Eyebrow">MAXAA DHACAY ASBUUCAN?</div>
+      <h2 class="sectionTitle" id="s2Title">Horumar Cusub oo Xisaabta AI ah</h2>
+      <p class="subText" id="s2Sub">Warbixinno cusub ayaa muujiyay in AI horumarsan ay halis gelin karto furayaasha sir-qarinta ee hadda la adeegsado.</p>
+      <div class="meterBox" id="s2Meter">
+        <div class="meterHeader">
+          <span>Awoodda Sir-Qarinta Hore</span>
+          <span id="s2Pct" style="color:#fb7185;">HALIS SARE</span>
+        </div>
+        <div class="meterTrack">
+          <div class="meterFill" id="s2MeterFill"></div>
+        </div>
+      </div>
+      <div class="pillRow" id="s2Pills">
+        <span class="pill">NSA Digniin</span>
+        <span class="pill red">Encryption Hore</span>
+      </div>
+    </div>
+  </section>
 
-    // Progress Bar
-    gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
-    master.to('#progressBar', { scaleX: 1, duration: TOTAL_DURATION, ease: 'none' }, 0);
+  <!-- Scene 3: What Is At Risk (20s - 30s) -->
+  <section class="clip" id="clip3" data-start="20" data-duration="10" data-layout-allow-overlap>
+    <div class="eyebrow danger" id="s3Eyebrow">MAXAA HALIS KU JIRA?</div>
+    <h2 class="sectionTitle" id="s3Title">Xogtaada Gaarka ah</h2>
+    <div class="stackList">
+      <div class="riskItem" id="s3Item1">
+        <div class="riskDot">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2.2">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+          </svg>
+        </div>
+        <div>
+          <div class="riskTitle">Bangiyada iyo Lacagta</div>
+          <div class="riskDesc">Xawilaadaha iyo xogta kaararka internetka</div>
+        </div>
+      </div>
+      <div class="riskItem" id="s3Item2">
+        <div class="riskDot">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2.2">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="riskTitle">Furayaasha iyo Akoonnada</div>
+          <div class="riskDesc">Iimayllada, baraha bulshada iyo kaydka</div>
+        </div>
+      </div>
+      <div class="riskItem" id="s3Item3">
+        <div class="riskDot">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2.2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="riskTitle">Fariimaha Gaarka ah</div>
+          <div class="riskDesc">Xiriirka qarsoon ee shirkadaha iyo dadka</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    // Captions & Icon micro-pulse
-    CAPTIONS.forEach((cap, idx) => {
-      if (idx > 0) {
-        master.set('#captionText', { textContent: cap.text }, cap.start);
-        master.fromTo('#captionText',
-          { y: 18, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out', immediateRender: false },
-          cap.start
-        );
-      }
-      master.fromTo('#captionIconWrap',
-        { scale: 1 },
-        { scale: 1.18, duration: 0.16, yoyo: true, repeat: 1, ease: 'power1.out', immediateRender: false },
+  <!-- Scene 4: Microsoft Proposal (30s - 40s) -->
+  <section class="clip" id="clip4" data-start="30" data-duration="10" data-layout-allow-overlap>
+    <div class="quoteCard" id="s4Card">
+      <div class="eyebrow" id="s4Eyebrow">8 DISAAMBAR 2026 • MICROSOFT</div>
+      <div class="quoteText" id="s4Quote">"Dawladuhu waa inay xaddidaan in shirkadaha gaarka ahi haystaan AI-da ugu khatarta badan."</div>
+      <div class="quoteSource" id="s4Source">— Brad Smith, Madaxweynaha Microsoft</div>
+      <div class="pillRow" id="s4Pills">
+        <span class="pill">Sharci Cusub</span>
+        <span class="pill red">Xakameyn Degdeg ah</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 5: The Solution (40s - 50s) -->
+  <section class="clip" id="clip5" data-start="40" data-duration="10" data-layout-allow-overlap>
+    <div class="card" id="s5Card">
+      <div class="eyebrow success" id="s5Eyebrow">XALKA IYO DIFAACA</div>
+      <h2 class="sectionTitle" id="s5Title">U Guur Sir-Qarin Cusub</h2>
+      <p class="subText" id="s5Sub">Khubarada amnigu waxay ku talinayaan saddex tallaabo oo degdeg ah:</p>
+      <div class="shieldGrid">
+        <div class="checkRow" id="s5Row1">
+          <span class="checkBadge">1</span>
+          <span>Post-Quantum Encryption</span>
+        </div>
+        <div class="checkRow" id="s5Row2">
+          <span class="checkBadge">2</span>
+          <span>Cusboonaysii Apps-ka &amp; Browser-ka</span>
+        </div>
+        <div class="checkRow" id="s5Row3">
+          <span class="checkBadge">3</span>
+          <span>Shid Xaqiijinta Labaad (2FA)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 6: Climax & CTA (50s - 60s) -->
+  <section class="clip" id="clip6" data-start="50" data-duration="10" data-layout-allow-overlap>
+    <div class="ctaCard" id="s6Card">
+      <div class="ctaYear" id="s6Badge">AMNIGA 2027</div>
+      <h2 class="ctaTitle" id="s6Title">Ilaali Xogtaada Maanta</h2>
+      <p class="ctaSub" id="s6Sub">La wadaag saaxiibkaa oo ka dig khatartan cusub</p>
+    </div>
+  </section>
+
+</div>
+
+<script src="gsap.min.js"></script>
+<script>
+  gsap.defaults({ force3D: true });
+
+  const TOTAL_DURATION = 60;
+  const CAPTIONS = [
+    { start: 0, text: "Asbuucan dunida tiknoolajiyadda waxaa ruxay digniin culus." },
+    { start: 5, text: "Shirkadaha ugu waaweyn waxay ka digeen khatar cusub." },
+    { start: 10, text: "Eey-Aay cusub ayaa xallin karta xisaabta sirta internetka." },
+    { start: 15, text: "Xitaa hayadda En-Es-Eey waxay dalbatay tallaabo degdeg ah." },
+    { start: 20, text: "Sirta bangiyada iyo furayaashaadu halis ayay geli karaan." },
+    { start: 25, text: "Haddii aan la cusboonaysiin nidaamka difaaca xogta." },
+    { start: 30, text: "Maanta Maykoroosoft waxay dalbatay in la xakameeyo Eey-Aay-da." },
+    { start: 35, text: "Waxay sheegeen in qaar ka mid ahi khatar yihiin." },
+    { start: 40, text: "Xalku waa in loo guuro sir-qarin cusub." },
+    { start: 45, text: "Cusboonaysii aaladahaaga oo adkee furahaaga labaad." },
+    { start: 50, text: "Adduunku wuxuu u diyaar garoobayaa amniga sanadka cusub." },
+    { start: 55, text: "La wadaag saaxiibkaa si uu u ilaaliyo xogtiisa." }
+  ];
+
+  const master = gsap.timeline({ paused: true });
+  window.__timelines = window.__timelines || {};
+  window.__timelines['main'] = master;
+
+  // Initial state: only clip1 visible, progressBar at 0
+  gsap.set('.clip', { opacity: 0, x: 0, scale: 1 });
+  gsap.set('#clip1', { opacity: 1 });
+  gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
+  gsap.set('#s2MeterFill', { scaleX: 0.15, transformOrigin: 'left center' });
+
+  // Global progress bar
+  master.to('#progressBar', { scaleX: 1, duration: TOTAL_DURATION, ease: 'none' }, 0);
+
+  // Synced captions
+  CAPTIONS.forEach((cap, idx) => {
+    if (idx > 0) {
+      master.set('#captionText', { textContent: cap.text }, cap.start);
+      master.fromTo('#captionText',
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out', immediateRender: false },
         cap.start
       );
-    });
-
-    // Helper for 8-frame line reveal
-    const REVEAL_DUR = 8 / 30;
-    function revealLine(target, time) {
-      gsap.set(target, { y: 130, opacity: 0 });
-      master.to(target, { y: 0, opacity: 1, duration: REVEAL_DUR, ease: 'power3.out' }, time);
     }
+  });
 
-    // --- CLIP 1 (0 - 10s) ---
-    master.to('#clip1', { opacity: 1, duration: 0.3 }, 0);
-    master.to('#clip1', { opacity: 0, duration: 0.3 }, 9.7);
-    master.fromTo('#c1Halo', { scale: 0.8, transformOrigin: '50% 50%' }, { scale: 1.35, duration: 2.2, repeat: 3, yoyo: true, ease: 'sine.inOut' }, 0);
-    revealLine('#c1Word', 0.4);
-    revealLine('#c1Sub', 2.2);
-    master.to('#c1Word', { scale: 1.16, duration: 0.9, ease: 'power2.inOut', transformOrigin: 'center center' }, 5.0);
+  // --- SCENE 1 (0s - 10s) ---
+  master.fromTo('#s1Icon', { scale: 0.5, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.55, ease: 'back.out(1.6)' }, 0.15);
+  master.fromTo('#s1Eyebrow', { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, ease: 'power4.out' }, 0.35);
+  master.fromTo('#s1Title', { y: 36, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.65, ease: 'power4.out' }, 0.5);
+  master.fromTo('#s1Sub', { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, ease: 'power3.out' }, 0.85);
+  master.fromTo('#s1Pills .pill', { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, stagger: 0.12, ease: 'back.out(1.4)' }, 1.3);
 
-    // --- CLIP 2 (10 - 20s): Shake & Noise ---
-    master.to('#clip2', { opacity: 1, duration: 0.3 }, 10);
-    master.to('#clip2', { opacity: 0, duration: 0.3 }, 19.7);
-    revealLine('#c2ShakeWord', 10.3);
-    revealLine('#c2Sub', 12.0);
-    const shakeOffsets = [-14, 14, -10, 10, -7, 7, -4, 4, 0];
-    shakeOffsets.forEach((dx, i) => {
-      master.to('#c2TextWrap', { x: dx, duration: 0.06, ease: 'none' }, 11.2 + i * 0.06);
-      master.to('#c2Svg', { x: -dx * 0.7, duration: 0.06, ease: 'none' }, 11.2 + i * 0.06);
-    });
-    shakeOffsets.forEach((dx, i) => {
-      master.to('#c2TextWrap', { x: dx, duration: 0.06, ease: 'none' }, 15.6 + i * 0.06);
-    });
+  // Vector Law Exit LEFT (9.55s -> 10.0s)
+  master.to('#clip1', { x: -1080, duration: 0.45, ease: 'power4.in' }, 9.55);
+  master.set('#clip1', { opacity: 0 }, 10.0);
 
-    // --- CLIP 3 (20 - 32s): Dot Trace & Draw Line ---
-    const tracePath = document.getElementById('c3TracePath');
-    const traceLen = tracePath.getTotalLength();
-    gsap.set('#c3TracePath', { strokeDasharray: traceLen, strokeDashoffset: traceLen });
-    master.to('#clip3', { opacity: 1, duration: 0.3 }, 20);
-    master.to('#clip3', { opacity: 0, duration: 0.3 }, 31.7);
-    revealLine('#c3Hero', 20.5);
-    revealLine('#c3Sub', 26.0);
-    master.to('#c3TracePath', { strokeDashoffset: 0, duration: 6.0, ease: 'power1.inOut' }, 21.0);
-    master.to('#c3Tracer', { attr: { cx: 540, cy: 760 }, duration: 3.0, ease: 'power1.inOut' }, 21.0);
-    master.to('#c3Tracer', { attr: { cx: 870, cy: 520 }, duration: 3.0, ease: 'power1.inOut' }, 24.0);
-    master.to('#c3Node2', { opacity: 1, duration: 0.25 }, 24.0);
-    master.to('#c3Node3', { opacity: 1, duration: 0.25 }, 27.0);
+  // --- SCENE 2 (10s - 20s) ---
+  master.set('#clip2', { opacity: 1, x: 540 }, 10.0);
+  master.to('#clip2', { x: 0, duration: 0.55, ease: 'power4.out' }, 10.0);
+  master.fromTo('#s2Eyebrow', { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, ease: 'power4.out', immediateRender: false }, 10.25);
+  master.fromTo('#s2Title', { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, ease: 'power4.out', immediateRender: false }, 10.4);
+  master.fromTo('#s2Sub', { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, ease: 'power3.out', immediateRender: false }, 10.7);
+  master.to('#s2MeterFill', { scaleX: 0.94, duration: 2.2, ease: 'power3.inOut' }, 11.4);
+  master.fromTo('#s2Pills .pill', { scale: 0.85, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, stagger: 0.12, ease: 'back.out(1.4)', immediateRender: false }, 12.2);
 
-    // --- CLIP 4 (32 - 44s): Scale Zoom & Spot Word ---
-    master.to('#clip4', { opacity: 1, duration: 0.3 }, 32);
-    master.to('#clip4', { opacity: 0, duration: 0.3 }, 43.7);
-    revealLine('#c4Spot', 32.3);
-    revealLine('#c4Sub', 35.0);
-    master.to('#c4Compass', { rotation: 180, transformOrigin: '540px 580px', duration: 11.0, ease: 'none' }, 32.2);
-    master.to('#c4Spot', { scale: 1.08, duration: 0.1, transformOrigin: 'center center' }, 34.0);
-    master.to('#c4Spot', { scale: 1.0, duration: 0.17, transformOrigin: 'center center' }, 34.1);
-    master.to('#dotGrid', { scale: 1.08, duration: 4.0, ease: 'power1.inOut' }, 32.5);
+  // Exit LEFT (19.55s -> 20.0s)
+  master.to('#clip2', { x: -1080, duration: 0.45, ease: 'power4.in' }, 19.55);
+  master.set('#clip2', { opacity: 0 }, 20.0);
 
-    // --- CLIP 5 (44 - 50.5s): Pause / Stillness ---
-    master.to('#clip5', { opacity: 1, duration: 0.3 }, 44);
-    master.to('#clip5', { opacity: 0, duration: 0.3 }, 50.2);
-    revealLine('#c5Wait', 44.3);
-    master.to('#dotGrid', { scale: 1.0, duration: 1.2, ease: 'power2.out' }, 44.0);
+  // --- SCENE 3 (20s - 30s) ---
+  master.set('#clip3', { opacity: 1, x: 540 }, 20.0);
+  master.to('#clip3', { x: 0, duration: 0.55, ease: 'power4.out' }, 20.0);
+  master.fromTo('#s3Eyebrow', { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35, ease: 'power4.out', immediateRender: false }, 20.25);
+  master.fromTo('#s3Title', { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, ease: 'power4.out', immediateRender: false }, 20.4);
+  master.fromTo('#s3Item1', { x: 80, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.5, ease: 'power4.out', immediateRender: false }, 20.8);
+  master.fromTo('#s3Item2', { x: 80, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.5, ease: 'power4.out', immediateRender: false }, 22.0);
+  master.fromTo('#s3Item3', { x: 80, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.5, ease: 'power4.out', immediateRender: false }, 23.2);
 
-    // --- CLIP 6 (50.5 - 60s): Climax Draw Line & Check ---
-    gsap.set('#c6DrawLine', { strokeDasharray: 840, strokeDashoffset: 840 });
-    gsap.set('#c6Check', { strokeDasharray: 180, strokeDashoffset: 180 });
-    master.to('#clip6', { opacity: 1, duration: 0.3 }, 50.5);
-    revealLine('#c6Hero', 50.8);
-    revealLine('#c6Sub', 52.8);
-    master.to('#c6Check', { strokeDashoffset: 0, duration: 0.8, ease: 'power2.out' }, 51.2);
-    master.to('#c6DrawLine', { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut' }, 51.5);
-    master.to('#c6Dot', { attr: { cx: 960 }, duration: 2.2, ease: 'power2.inOut' }, 51.5);
-  </script>
+  // Exit LEFT (29.55s -> 30.0s)
+  master.to('#clip3', { x: -1080, duration: 0.45, ease: 'power4.in' }, 29.55);
+  master.set('#clip3', { opacity: 0 }, 30.0);
+
+  // --- SCENE 4 (30s - 40s) ---
+  master.set('#clip4', { opacity: 1, x: 540 }, 30.0);
+  master.to('#clip4', { x: 0, duration: 0.55, ease: 'power4.out' }, 30.0);
+  master.fromTo('#s4Eyebrow', { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, ease: 'power4.out', immediateRender: false }, 30.25);
+  master.fromTo('#s4Quote', { y: 32, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.65, ease: 'power4.out', immediateRender: false }, 30.45);
+  master.fromTo('#s4Source', { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, ease: 'power3.out', immediateRender: false }, 31.1);
+  master.fromTo('#s4Pills .pill', { scale: 0.85, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, stagger: 0.12, ease: 'back.out(1.4)', immediateRender: false }, 31.7);
+
+  // Exit LEFT (39.55s -> 40.0s)
+  master.to('#clip4', { x: -1080, duration: 0.45, ease: 'power4.in' }, 39.55);
+  master.set('#clip4', { opacity: 0 }, 40.0);
+
+  // --- SCENE 5 (40s - 50s) ---
+  master.set('#clip5', { opacity: 1, x: 540 }, 40.0);
+  master.to('#clip5', { x: 0, duration: 0.55, ease: 'power4.out' }, 40.0);
+  master.fromTo('#s5Eyebrow', { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, ease: 'power4.out', immediateRender: false }, 40.25);
+  master.fromTo('#s5Title', { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, ease: 'power4.out', immediateRender: false }, 40.45);
+  master.fromTo('#s5Sub', { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, ease: 'power3.out', immediateRender: false }, 40.75);
+  master.fromTo('#s5Row1', { x: 60, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.45, ease: 'power4.out', immediateRender: false }, 41.3);
+  master.fromTo('#s5Row2', { x: 60, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.45, ease: 'power4.out', immediateRender: false }, 42.3);
+  master.fromTo('#s5Row3', { x: 60, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.45, ease: 'power4.out', immediateRender: false }, 43.3);
+
+  // Exit Z-forward push into Scene 6 climax (49.55s -> 50.0s)
+  master.to('#clip5', { scale: 1.25, opacity: 0, duration: 0.45, ease: 'power4.in' }, 49.55);
+
+  // --- SCENE 6: Climax (50s - 60s) with 0.4s stillness-before-climax ---
+  master.set('#clip6', { opacity: 1, scale: 0.85 }, 50.0);
+  master.to('#clip6', { scale: 1, duration: 0.6, ease: 'power4.out' }, 50.0);
+  master.fromTo('#s6Badge', { scale: 0.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.45, ease: 'back.out(1.6)', immediateRender: false }, 50.45);
+  master.fromTo('#s6Title', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, ease: 'power4.out', immediateRender: false }, 51.0);
+  master.fromTo('#s6Sub', { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, ease: 'power3.out', immediateRender: false }, 51.55);
+</script>
 </body>
 </html>
