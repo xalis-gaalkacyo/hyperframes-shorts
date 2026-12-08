@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, initial-scale=1.0" />
-<title>Xuska Alle iyo Xasilloonida Qalbiga — HyperFrames</title>
+<title>Samafalka Waalidka — Diini HyperFrames (9:16)</title>
 <style>
   @font-face {
     font-family: 'Noto Naskh Arabic';
@@ -28,9 +28,9 @@
     width: 1080px;
     height: 1920px;
     overflow: hidden;
-    background: #031316;
+    background: #070D1F;
     font-family: 'DejaVu Sans', sans-serif;
-    color: #f8f1e2;
+    color: #FFFFFF;
   }
 
   #stage {
@@ -38,36 +38,10 @@
     width: 1080px;
     height: 1920px;
     overflow: hidden;
-    background: linear-gradient(180deg, #031316 0%, #052220 48%, #072c26 100%);
+    background: radial-gradient(circle at 50% 42%, #15254D 0%, #0D1733 48%, #070D1F 100%);
   }
 
-  /* Ambient background layers */
-  .bg-glow {
-    position: absolute;
-    left: 90px;
-    top: 460px;
-    width: 900px;
-    height: 900px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(26, 100, 78, 0.52) 0%, rgba(12, 58, 46, 0.22) 48%, rgba(3, 19, 22, 0) 75%);
-    pointer-events: none;
-  }
-
-  .bg-lattice {
-    position: absolute;
-    inset: 0;
-    opacity: 0.11;
-    pointer-events: none;
-  }
-
-  .bg-vignette {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0) 48%, rgba(2, 10, 12, 0.72) 100%);
-    pointer-events: none;
-  }
-
-  #particlesLayer {
+  #starfield {
     position: absolute;
     inset: 0;
     pointer-events: none;
@@ -76,24 +50,29 @@
   .star-dot {
     position: absolute;
     border-radius: 50%;
-    background: #ffe8a0;
+    background: #FFFFFF;
   }
 
-  .gold-dust {
+  .star-sparkle {
     position: absolute;
-    border-radius: 50%;
-    background: #ecc464;
+    pointer-events: none;
   }
 
-  /* Top Safe-Zone UI */
+  .bg-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, rgba(7, 13, 31, 0) 45%, rgba(4, 7, 18, 0.72) 100%);
+    pointer-events: none;
+  }
+
   .progress-track {
     position: absolute;
-    top: 66px;
+    top: 46px;
     left: 80px;
     width: 920px;
-    height: 8px;
+    height: 6px;
     border-radius: 999px;
-    background: rgba(248, 241, 226, 0.14);
+    background: rgba(255, 255, 255, 0.14);
     overflow: hidden;
     z-index: 40;
   }
@@ -102,86 +81,126 @@
     width: 100%;
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #dea43e 0%, #ecc464 55%, #ffe8a0 100%);
+    background: linear-gradient(90deg, #9E7F45 0%, #D8B36A 55%, #F6DC9C 100%);
   }
 
-  #captionBox {
+  .top-header {
     position: absolute;
-    top: 98px;
-    left: 64px;
-    width: 952px;
-    min-height: 122px;
-    padding: 22px 34px;
-    border-radius: 26px;
-    background: rgba(5, 29, 27, 0.86);
-    border: 2px solid rgba(236, 196, 100, 0.42);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    top: 84px;
+    left: 80px;
+    width: 920px;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    z-index: 40;
+    gap: 10px;
+    z-index: 35;
   }
 
-  #captionText {
-    font-family: 'DejaVu Sans', sans-serif;
-    font-size: 33px;
+  .brand-title {
+    font-size: 36px;
     font-weight: 700;
-    line-height: 1.38;
-    color: #f8f1e2;
-    letter-spacing: 0.2px;
+    color: #D8B36A;
+    letter-spacing: 1.5px;
   }
 
-  .scene-stars {
-    position: absolute;
-    top: 248px;
-    left: 340px;
-    width: 400px;
-    height: 36px;
+  .brand-sub {
+    font-size: 22px;
+    font-weight: 700;
+    color: rgba(246, 220, 156, 0.78);
+    letter-spacing: 2px;
+  }
+
+  .gold-divider {
+    width: 360px;
+    height: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 26px;
-    z-index: 40;
+    gap: 12px;
   }
 
-  .scene-pip {
-    width: 22px;
-    height: 22px;
-    border-radius: 6px;
-    background: rgba(236, 196, 100, 0.22);
-    border: 2px solid rgba(236, 196, 100, 0.45);
+  .gold-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(216, 179, 106, 0) 0%, rgba(216, 179, 106, 0.9) 50%, rgba(216, 179, 106, 0) 100%);
   }
 
-  /* Clips */
   .clip {
     position: absolute;
     inset: 0;
     opacity: 0;
   }
 
-  /* Shared Typography & Cards */
   .pill-badge {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 28px;
+    justify-content: center;
+    padding: 12px 34px;
     border-radius: 999px;
-    background: rgba(236, 196, 100, 0.14);
-    border: 2px solid rgba(236, 196, 100, 0.52);
-    color: #ffe8a0;
-    font-family: 'DejaVu Sans', sans-serif;
+    background: rgba(216, 179, 106, 0.14);
+    border: 2px solid #D8B36A;
+    color: #F6DC9C;
     font-size: 24px;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 1.4px;
   }
 
-  .gold-text {
-    color: #ecc464;
+  .scene-wrap {
+    position: absolute;
+    top: 250px;
+    left: 65px;
+    width: 950px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
-  .cream-text {
-    color: #f8f1e2;
+  .arch-stage {
+    position: relative;
+    width: 860px;
+    height: 980px;
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .arch-svg {
+    position: absolute;
+    inset: 0;
+    width: 860px;
+    height: 980px;
+    pointer-events: none;
+  }
+
+  .parchment-card {
+    position: relative;
+    width: 730px;
+    min-height: 580px;
+    margin-top: 90px;
+    padding: 64px 50px 52px;
+    border-radius: 28px;
+    background: linear-gradient(180deg, #F5EBD8 0%, #EAD7B7 100%);
+    border: 3px solid #D8B36A;
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 24px;
+    z-index: 2;
+  }
+
+  .tape-strip {
+    position: absolute;
+    top: -22px;
+    left: 265px;
+    width: 200px;
+    height: 44px;
+    border-radius: 6px;
+    background: rgba(255, 248, 232, 0.48);
+    border: 1px solid rgba(216, 179, 106, 0.45);
   }
 
   .arabic-text {
@@ -191,360 +210,108 @@
     text-align: center;
   }
 
-  .card-panel {
-    background: rgba(7, 36, 33, 0.88);
-    border: 2px solid rgba(236, 196, 100, 0.38);
-    border-radius: 32px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.46);
-  }
-
-  .ornament-divider {
-    width: 460px;
-    height: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-  }
-
-  .divider-line {
-    flex: 1;
-    height: 2px;
-    background: linear-gradient(90deg, rgba(236, 196, 100, 0) 0%, rgba(236, 196, 100, 0.85) 50%, rgba(236, 196, 100, 0) 100%);
-  }
-
-  /* Scene 1: Intro */
-  .s1-wrap {
-    position: absolute;
-    top: 330px;
-    left: 70px;
-    width: 940px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .s1-emblem-box {
-    position: relative;
-    width: 460px;
-    height: 460px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 34px;
-  }
-
-  .s1-halo {
-    position: absolute;
-    inset: 0;
-  }
-
-  .s1-mosque {
-    position: relative;
-    width: 340px;
-    height: 340px;
-  }
-
-  .s1-title {
-    margin-top: 28px;
-    font-size: 64px;
+  .card-arabic {
+    font-size: 46px;
     font-weight: 700;
-    line-height: 1.22;
-    color: #ffe8a0;
+    line-height: 2.0;
+    color: #23252C;
   }
 
-  .s1-sub {
-    margin-top: 22px;
-    font-size: 34px;
-    line-height: 1.45;
-    color: #dfece7;
-    max-width: 820px;
-  }
-
-  /* Scene 2: Hadith Text */
-  .s2-wrap {
-    position: absolute;
-    top: 325px;
-    left: 65px;
-    width: 950px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .s2-hadith-card {
-    width: 950px;
-    padding: 46px 48px 42px;
-    margin-top: 24px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-  }
-
-  .s2-lead {
-    font-size: 40px;
-    font-weight: 700;
-    line-height: 1.9;
-    color: #ffe8a0;
-  }
-
-  .s2-matn-1 {
-    font-size: 56px;
-    font-weight: 700;
-    line-height: 1.95;
-    color: #f8f1e2;
-  }
-
-  .s2-matn-2 {
-    font-size: 56px;
-    font-weight: 700;
-    line-height: 1.95;
-    color: #ecc464;
-  }
-
-  .s2-source {
-    font-size: 25px;
-    font-weight: 700;
-    color: #b7d3c9;
-    letter-spacing: 0.6px;
-  }
-
-  .s2-trans-card {
-    width: 950px;
-    margin-top: 28px;
-    padding: 32px 42px;
-    border-radius: 28px;
-    background: rgba(236, 196, 100, 0.11);
-    border: 2px solid rgba(236, 196, 100, 0.45);
-    text-align: center;
-  }
-
-  .s2-trans-label {
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 1.8px;
-    color: #ecc464;
-    margin-bottom: 12px;
-  }
-
-  .s2-trans-text {
-    font-size: 35px;
-    font-weight: 700;
-    line-height: 1.44;
-    color: #f8f1e2;
-  }
-
-  /* Scene 3: Somali Explanation */
-  .s3-wrap {
-    position: absolute;
-    top: 325px;
-    left: 65px;
-    width: 950px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .s3-heading {
-    margin-top: 20px;
-    font-size: 48px;
-    font-weight: 700;
-    color: #ffe8a0;
-    text-align: center;
-  }
-
-  .s3-heart-box {
-    position: relative;
-    width: 240px;
-    height: 220px;
-    margin-top: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .s3-cards {
-    width: 950px;
-    margin-top: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-  }
-
-  .s3-card {
-    padding: 34px 38px;
-    display: flex;
-    align-items: flex-start;
-    gap: 28px;
-  }
-
-  .s3-num-badge {
-    flex-shrink: 0;
-    width: 78px;
-    height: 78px;
-    border-radius: 22px;
-    background: linear-gradient(135deg, #ecc464 0%, #dea43e 100%);
-    color: #031316;
-    font-size: 38px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 10px 26px rgba(236, 196, 100, 0.3);
-  }
-
-  .s3-card-title {
-    font-size: 35px;
-    font-weight: 700;
-    color: #ffe8a0;
-    margin-bottom: 10px;
-  }
-
-  .s3-card-desc {
-    font-size: 30px;
-    line-height: 1.45;
-    color: #e6f0ec;
-  }
-
-  /* Scene 4: Quran Verse in Uthmani Mushaf */
-  .s4-wrap {
-    position: absolute;
-    top: 315px;
-    left: 65px;
-    width: 950px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .s4-arch-container {
-    position: relative;
-    width: 900px;
-    height: 820px;
-    margin-top: 18px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 150px 78px 70px;
-  }
-
-  .s4-arch-svg {
-    position: absolute;
-    inset: 0;
-    width: 900px;
-    height: 820px;
-    pointer-events: none;
-  }
-
-  .s4-quran-verse {
-    position: relative;
-    font-size: 56px;
-    font-weight: 700;
-    line-height: 2.05;
-    color: #ffe8a0;
-    text-align: center;
-    z-index: 2;
-  }
-
-  .s4-ayah-num {
-    color: #ecc464;
-    font-size: 48px;
-    margin-right: 10px;
-  }
-
-  .s4-citation {
-    position: relative;
-    margin-top: 26px;
-    font-size: 27px;
-    font-weight: 700;
-    color: #b7d3c9;
-    letter-spacing: 0.8px;
-    z-index: 2;
-  }
-
-  .s4-meaning-box {
-    width: 920px;
-    margin-top: 24px;
-    padding: 28px 38px;
-    border-radius: 26px;
-    background: rgba(7, 36, 33, 0.88);
-    border: 2px solid rgba(236, 196, 100, 0.35);
-    text-align: center;
-  }
-
-  .s4-meaning-text {
+  .card-somali {
     font-size: 31px;
     font-weight: 700;
     line-height: 1.45;
-    color: #f8f1e2;
+    color: #3A3224;
   }
 
-  /* Scene 5: Closing */
-  .s5-wrap {
+  .card-ref {
+    font-size: 23px;
+    font-weight: 700;
+    color: #8A6A32;
+  }
+
+  .tasbih-stage {
+    position: relative;
+    width: 820px;
+    height: 820px;
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tasbih-svg {
     position: absolute;
-    top: 345px;
-    left: 70px;
-    width: 940px;
+    inset: 0;
+    width: 820px;
+    height: 820px;
+  }
+
+  .tasbih-center {
+    position: relative;
+    width: 500px;
+    text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
-  }
-
-  .s5-mandala {
-    width: 340px;
-    height: 340px;
-    margin-bottom: 34px;
-  }
-
-  .s5-dhikr-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
     gap: 20px;
-    margin-bottom: 38px;
+    z-index: 2;
   }
 
-  .s5-dhikr-pill {
-    padding: 18px 34px;
-    border-radius: 999px;
-    background: rgba(236, 196, 100, 0.16);
-    border: 2px solid #ecc464;
-    font-size: 32px;
+  .tasbih-arabic {
+    font-size: 48px;
     font-weight: 700;
-    color: #ffe8a0;
+    line-height: 1.95;
+    color: #FFFFFF;
   }
 
-  .s5-closing-title {
-    font-size: 52px;
+  .tasbih-somali {
+    font-size: 29px;
     font-weight: 700;
-    line-height: 1.3;
-    color: #f8f1e2;
-    max-width: 840px;
+    line-height: 1.42;
+    color: #F6DC9C;
   }
 
-  .s5-footer {
-    margin-top: 30px;
-    font-size: 26px;
-    color: #b7d3c9;
+  .action-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    text-align: left;
+  }
+
+  .action-item {
+    padding: 18px 24px;
+    border-radius: 18px;
+    background: rgba(13, 23, 51, 0.08);
+    border: 1.5px solid rgba(158, 127, 69, 0.45);
+    font-size: 28px;
     font-weight: 700;
+    color: #23252C;
   }
 
-  /* Safe-zone bottom subtle watermark */
-  .bottom-ref {
+  #captionBox {
     position: absolute;
-    bottom: 90px;
-    left: 80px;
-    width: 920px;
+    bottom: 270px;
+    left: 70px;
+    width: 940px;
+    min-height: 120px;
+    padding: 20px 32px;
+    border-radius: 22px;
+    background: rgba(13, 23, 51, 0.82);
+    border: 2px solid rgba(216, 179, 106, 0.44);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    font-size: 22px;
-    color: rgba(236, 196, 100, 0.55);
-    letter-spacing: 1.5px;
+    z-index: 40;
+  }
+
+  #captionText {
+    font-size: 33px;
     font-weight: 700;
-    z-index: 30;
+    line-height: 1.4;
+    color: #FFFFFF;
   }
 </style>
 </head>
@@ -558,210 +325,121 @@
      data-fps="30"
      data-layout-allow-overlap>
 
-  <!-- Background Layers -->
-  <div class="bg-glow" id="bgGlow"></div>
-
-  <svg class="bg-lattice" viewBox="0 0 1080 1920" width="1080" height="1920">
-    <defs>
-      <pattern id="islamicStar" width="216" height="216" patternUnits="userSpaceOnUse">
-        <g fill="none" stroke="#ecc464" stroke-width="1.6">
-          <rect x="44" y="44" width="128" height="128" />
-          <rect x="44" y="44" width="128" height="128" transform="rotate(45 108 108)" />
-          <circle cx="108" cy="108" r="22" />
-          <line x1="0" y1="108" x2="216" y2="108" stroke-opacity="0.35" />
-          <line x1="108" y1="0" x2="108" y2="216" stroke-opacity="0.35" />
-        </g>
-      </pattern>
-    </defs>
-    <rect width="1080" height="1920" fill="url(#islamicStar)" />
-  </svg>
-
-  <div id="particlesLayer"></div>
+  <div id="starfield"></div>
   <div class="bg-vignette"></div>
 
-  <!-- Top Safe-Zone Captions & Progress -->
   <div class="progress-track">
     <div id="progressBar"></div>
   </div>
 
+  <header class="top-header">
+    <div class="brand-title">XIKMAD &amp; RAAD</div>
+    <div class="gold-divider">
+      <div class="gold-line"></div>
+      <svg width="16" height="16" viewBox="0 0 16 16"><polygon points="8,0 16,8 8,16 0,8" fill="#D8B36A" /></svg>
+      <div class="gold-line"></div>
+    </div>
+    <div class="brand-sub">SAMAFALKA WAALIDKA</div>
+  </header>
+
+  <!-- SCENE 1: Quran Verse in Uthmani Mushaf (0s - 15s) -->
+  <section class="clip" id="clip1" data-start="0" data-duration="15" data-layout-allow-overlap>
+    <div class="scene-wrap">
+      <div class="pill-badge" id="s1Badge">QURAANKA KARIIMKA · AL-ISRAA 23</div>
+      <div class="arch-stage">
+        <svg class="arch-svg" viewBox="0 0 860 980" width="860" height="980">
+          <circle cx="430" cy="490" r="395" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-dasharray="4 16" />
+          <path id="archPath1" d="M60 940 L60 360 C60 150 430 40 430 40 C430 40 800 150 800 360 L800 940 Z"
+                fill="rgba(13, 23, 51, 0.45)" stroke="#D8B36A" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <div class="parchment-card" id="s1Card">
+          <div class="tape-strip"></div>
+          <div class="arabic-text card-arabic">وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوٓا۟ إِلَّآ إِيَّاهُ وَبِٱلْوَٰلِدَيْنِ إِحْسَٰنًا ۚ ۝٢٣</div>
+          <div class="gold-divider" style="width:280px;">
+            <div class="gold-line"></div>
+            <svg width="14" height="14" viewBox="0 0 16 16"><polygon points="8,0 16,8 8,16 0,8" fill="#9E7F45" /></svg>
+            <div class="gold-line"></div>
+          </div>
+          <div class="card-somali">“Rabbigaa wuxuu amray inaad Isaga oo keliya caabuddaan, waalidkiinna u samafashaan.”</div>
+          <div class="card-ref">Suuradda Al-Israa · Aayadda 23</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 2: Hadith on Parchment Card (15s - 30s) -->
+  <section class="clip" id="clip2" data-start="15" data-duration="15" data-layout-allow-overlap>
+    <div class="scene-wrap">
+      <div class="pill-badge" id="s2Badge">XADIISKA NABIGA ﷺ</div>
+      <div class="arch-stage">
+        <svg class="arch-svg" viewBox="0 0 860 980" width="860" height="980">
+          <circle cx="430" cy="490" r="395" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-dasharray="4 16" />
+          <path id="archPath2" d="M60 940 L60 360 C60 150 430 40 430 40 C430 40 800 150 800 360 L800 940 Z"
+                fill="rgba(13, 23, 51, 0.45)" stroke="#D8B36A" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <div class="parchment-card" id="s2Card">
+          <div class="tape-strip"></div>
+          <div class="arabic-text card-arabic">«أُمُّكَ، ثُمَّ أُمُّكَ، ثُمَّ أُمُّكَ، ثُمَّ أَبُوكَ»</div>
+          <div class="gold-divider" style="width:280px;">
+            <div class="gold-line"></div>
+            <svg width="14" height="14" viewBox="0 0 16 16"><polygon points="8,0 16,8 8,16 0,8" fill="#9E7F45" /></svg>
+            <div class="gold-line"></div>
+          </div>
+          <div class="card-somali">“Qofka uga mudan samafalka waa hooyadaa saddex jeer, kadibna aabbahaa.”</div>
+          <div class="card-ref">Saxiixul Bukhaari (5971) &amp; Muslim (2548)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 3: 33-Bead Tasbih Ring + Dua for Parents (30s - 45s) -->
+  <section class="clip" id="clip3" data-start="30" data-duration="15" data-layout-allow-overlap>
+    <div class="scene-wrap">
+      <div class="pill-badge" id="s3Badge">DUCADA WAALIDKA · AL-ISRAA 24</div>
+      <div class="tasbih-stage">
+        <svg class="tasbih-svg" id="tasbihSvg" viewBox="0 0 820 820" width="820" height="820">
+          <circle cx="410" cy="410" r="336" fill="none" stroke="rgba(216,179,106,0.28)" stroke-width="3" />
+          <g id="beadsGroup"></g>
+        </svg>
+        <div class="tasbih-center" id="s3Center">
+          <div class="arabic-text tasbih-arabic">رَّبِّ ٱرْحَمْهُمَا كَمَا رَبَّيَانِى صَغِيرًا ۝٢٤</div>
+          <div class="tasbih-somali">“Rabbiyoow u naxariiso sida ay ii soo koriyeen anigoo yar.”</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 4: Closing Action Card (45s - 60s) -->
+  <section class="clip" id="clip4" data-start="45" data-duration="15" data-layout-allow-overlap>
+    <div class="scene-wrap">
+      <div class="pill-badge" id="s4Badge">SIDA LOOGU SAMAFALO</div>
+      <div class="arch-stage">
+        <svg class="arch-svg" viewBox="0 0 860 980" width="860" height="980">
+          <circle cx="430" cy="490" r="395" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-dasharray="4 16" />
+          <path id="archPath4" d="M60 940 L60 360 C60 150 430 40 430 40 C430 40 800 150 800 360 L800 940 Z"
+                fill="rgba(13, 23, 51, 0.45)" stroke="#D8B36A" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <div class="parchment-card" id="s4Card">
+          <div class="tape-strip"></div>
+          <div class="action-list">
+            <div class="action-item" id="act1">1. Hadal debecsan iyo ixtiraam joogto ah</div>
+            <div class="action-item" id="act2">2. U adeegid iyo adeecid farxad leh</div>
+            <div class="action-item" id="act3">3. Duco joogto ah nolol iyo geeri kadib</div>
+          </div>
+          <div class="gold-divider" style="width:280px;">
+            <div class="gold-line"></div>
+            <svg width="14" height="14" viewBox="0 0 16 16"><polygon points="8,0 16,8 8,16 0,8" fill="#9E7F45" /></svg>
+            <div class="gold-line"></div>
+          </div>
+          <div class="card-ref">Raallinimada Alle waxay ku jirtaa raallinimada waalidka</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div id="captionBox">
-    <div id="captionText">Ma doonaysaa qalbi xasilloon iyo nolol barakaysan?</div>
+    <div id="captionText">Samafalka waalidku waa furaha naxariista iyo barakada.</div>
   </div>
-
-  <div class="scene-stars" id="sceneStars">
-    <div class="scene-pip" id="pip1"></div>
-    <div class="scene-pip" id="pip2"></div>
-    <div class="scene-pip" id="pip3"></div>
-    <div class="scene-pip" id="pip4"></div>
-    <div class="scene-pip" id="pip5"></div>
-  </div>
-
-  <!-- SCENE 1: 0s - 10s -->
-  <section class="clip" id="clip1" data-start="0" data-duration="10" data-layout-allow-overlap>
-    <div class="s1-wrap">
-      <div class="s1-emblem-box">
-        <svg class="s1-halo" id="s1Halo" viewBox="0 0 460 460" width="460" height="460">
-          <g fill="none" stroke="#ecc464" stroke-width="2.5" stroke-opacity="0.55">
-            <rect x="95" y="95" width="270" height="270" />
-            <rect x="95" y="95" width="270" height="270" transform="rotate(45 230 230)" />
-            <circle cx="230" cy="230" r="198" stroke-dasharray="10 10" />
-          </g>
-        </svg>
-        <svg class="s1-mosque" id="s1Mosque" viewBox="0 0 340 340" width="340" height="340">
-          <defs>
-            <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ffe8a0" />
-              <stop offset="100%" stop-color="#dea43e" />
-            </linearGradient>
-          </defs>
-          <!-- Crescent -->
-          <path d="M170 28 C156 36 154 55 166 66 C158 64 150 56 150 45 C150 34 159 26 170 28 Z" fill="#ffe8a0" />
-          <line x1="170" y1="54" x2="170" y2="76" stroke="#ecc464" stroke-width="4" />
-          <!-- Main Dome -->
-          <path d="M84 185 C84 115 170 74 170 74 C170 74 256 115 256 185 Z" fill="#0d4a3c" stroke="url(#goldGrad)" stroke-width="4" />
-          <!-- Minarets -->
-          <rect x="44" y="138" width="24" height="142" rx="4" fill="#09382e" stroke="#ecc464" stroke-width="3" />
-          <path d="M40 138 L56 104 L72 138 Z" fill="url(#goldGrad)" />
-          <rect x="272" y="138" width="24" height="142" rx="4" fill="#09382e" stroke="#ecc464" stroke-width="3" />
-          <path d="M268 138 L284 104 L300 138 Z" fill="url(#goldGrad)" />
-          <!-- Base & Arch Door -->
-          <rect x="68" y="185" width="204" height="95" rx="6" fill="#083027" stroke="url(#goldGrad)" stroke-width="3.5" />
-          <path d="M140 280 L140 226 C140 206 170 194 170 194 C170 194 200 206 200 226 L200 280 Z" fill="#031316" stroke="#ffe8a0" stroke-width="3" />
-          <line x1="28" y1="280" x2="312" y2="280" stroke="#ecc464" stroke-width="4" stroke-linecap="round" />
-        </svg>
-      </div>
-
-      <div class="pill-badge" id="s1Badge">MAWDUUC DIINI · XADIIS &amp; QURAAN</div>
-      <h1 class="s1-title" id="s1Title">Xuska Alle &amp; Xasilloonida Qalbiga</h1>
-      <p class="s1-sub" id="s1Sub">Naska xadiiska, fasirkiisa Af-Soomaali, iyo aayad Quraan ah oo farta Cusmaaniga ku qoran.</p>
-    </div>
-  </section>
-
-  <!-- SCENE 2: 10s - 25s -->
-  <section class="clip" id="clip2" data-start="10" data-duration="15" data-layout-allow-overlap>
-    <div class="s2-wrap">
-      <div class="pill-badge" id="s2Badge">NASKA XADIISKA SHARAFTA LEH</div>
-
-      <div class="card-panel s2-hadith-card" id="s2HadithCard">
-        <div class="arabic-text s2-lead" id="s2Lead">قَالَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ:</div>
-
-        <div class="ornament-divider" id="s2Div">
-          <div class="divider-line"></div>
-          <svg width="24" height="24" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" fill="#ecc464" transform="rotate(45 12 12)" /></svg>
-          <div class="divider-line"></div>
-        </div>
-
-        <div class="arabic-text s2-matn-1" id="s2Matn1">«يَقُولُ اللَّهُ تَعَالَى: أَنَا عِنْدَ ظَنِّ عَبْدِي بِي،</div>
-        <div class="arabic-text s2-matn-2" id="s2Matn2">وَأَنَا مَعَهُ إِذَا ذَكَرَنِي»</div>
-
-        <div class="s2-source" id="s2Source">Saxiixul Bukhaari (7405) &amp; Saxiixul Muslim (2675)</div>
-      </div>
-
-      <div class="s2-trans-card" id="s2TransCard">
-        <div class="s2-trans-label">MACNAHA GUUD (AF-SOOMAALI)</div>
-        <div class="s2-trans-text">“Alle wuxuu yiri: Waxaan ahay sida addoonkaygu ii maleeyo, waanan la jiraa markuu i xuso.”</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SCENE 3: 25s - 40s -->
-  <section class="clip" id="clip3" data-start="25" data-duration="15" data-layout-allow-overlap>
-    <div class="s3-wrap">
-      <div class="pill-badge" id="s3Badge">FASIRKA XADIISKA · AF-SOOMAALI</div>
-      <h2 class="s3-heading" id="s3Heading">Laba Cashar oo Qalbiga Dhisa</h2>
-
-      <div class="s3-heart-box">
-        <svg id="s3PulseRing" viewBox="0 0 240 220" width="240" height="220" style="position:absolute;inset:0;">
-          <circle cx="120" cy="110" r="82" fill="none" stroke="#ecc464" stroke-width="2.5" stroke-opacity="0.55" />
-          <circle cx="120" cy="110" r="102" fill="none" stroke="#ffe8a0" stroke-width="1.5" stroke-opacity="0.3" />
-        </svg>
-        <svg id="s3Heart" viewBox="0 0 120 110" width="120" height="110">
-          <path d="M60 98 C60 98 14 68 14 36 C14 19 27 8 42 8 C51 8 57 13 60 19 C63 13 69 8 78 8 C93 8 106 19 106 36 C106 68 60 98 60 98 Z"
-                fill="#0d4a3c" stroke="#ecc464" stroke-width="4" />
-        </svg>
-      </div>
-
-      <div class="s3-cards">
-        <div class="card-panel s3-card" id="s3Card1">
-          <div class="s3-num-badge">1</div>
-          <div>
-            <div class="s3-card-title">Malaha Wanaagsan ee Alle</div>
-            <div class="s3-card-desc">Addoonku markuu Alle ka filo naxariis, aqbal, iyo gargaar, Alle wuxuu ugu abaalgudaa wanaaggaas.</div>
-          </div>
-        </div>
-
-        <div class="card-panel s3-card" id="s3Card2">
-          <div class="s3-num-badge">2</div>
-          <div>
-            <div class="s3-card-title">La-jirka Gaarka ah ee Xuska</div>
-            <div class="s3-card-desc">Markaad carabka iyo qalbiga ku xusto Alle, Ilaahay baa kuu dhow, ku ilaaliya, kuna xasiliya.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SCENE 4: 40s - 55s -->
-  <section class="clip" id="clip4" data-start="40" data-duration="15" data-layout-allow-overlap>
-    <div class="s4-wrap">
-      <div class="pill-badge" id="s4Badge">QURAANKA KARIIMKA · FARTA CUSMAANIGA</div>
-
-      <div class="s4-arch-container">
-        <svg class="s4-arch-svg" viewBox="0 0 900 820" width="900" height="820">
-          <defs>
-            <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0b3c32" stop-opacity="0.88" />
-              <stop offset="100%" stop-color="#041c19" stop-opacity="0.94" />
-            </linearGradient>
-          </defs>
-          <path id="s4ArchFill" d="M60 800 L60 310 C60 120 450 30 450 30 C450 30 840 120 840 310 L840 800 Z"
-                fill="url(#archFill)" />
-          <path id="s4ArchStroke" d="M60 800 L60 310 C60 120 450 30 450 30 C450 30 840 120 840 310 L840 800 Z"
-                fill="none" stroke="#ecc464" stroke-width="4.5" stroke-linecap="round" />
-          <path id="s4ArchInner" d="M84 780 L84 318 C84 146 450 62 450 62 C450 62 816 146 816 318 L816 780 Z"
-                fill="none" stroke="#ffe8a0" stroke-width="1.8" stroke-opacity="0.45" />
-        </svg>
-
-        <div class="arabic-text s4-quran-verse" id="s4Verse">
-          ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ
-          <span class="s4-ayah-num">۝٢٨</span>
-        </div>
-
-        <div class="s4-citation" id="s4Citation">Suuradda Ar-Racd · Aayadda 28</div>
-      </div>
-
-      <div class="s4-meaning-box" id="s4Meaning">
-        <div class="s4-meaning-text">“Kuwa rumeeyayee quluubtoodu ku xasisho xuska Alle; ogoow, xuska Alle ayay quluubtu ku xasishaa.”</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SCENE 5: 55s - 60s -->
-  <section class="clip" id="clip5" data-start="55" data-duration="5" data-layout-allow-overlap>
-    <div class="s5-wrap">
-      <svg class="s5-mandala" id="s5Mandala" viewBox="0 0 340 340" width="340" height="340">
-        <g fill="none" stroke="#ecc464" stroke-width="3">
-          <rect x="65" y="65" width="210" height="210" />
-          <rect x="65" y="65" width="210" height="210" transform="rotate(45 170 170)" />
-          <rect x="95" y="95" width="150" height="150" stroke="#ffe8a0" stroke-opacity="0.7" />
-          <rect x="95" y="95" width="150" height="150" stroke="#ffe8a0" stroke-opacity="0.7" transform="rotate(45 170 170)" />
-          <circle cx="170" cy="170" r="146" stroke-dasharray="8 8" stroke-opacity="0.6" />
-          <circle cx="170" cy="170" r="32" fill="#0d4a3c" stroke="#ffe8a0" />
-        </g>
-      </svg>
-
-      <div class="s5-dhikr-row" id="s5Pills">
-        <div class="s5-dhikr-pill">Subxaanallaah</div>
-        <div class="s5-dhikr-pill">Alxamdulillaah</div>
-        <div class="s5-dhikr-pill">Allaahu Akbar</div>
-      </div>
-
-      <div class="s5-closing-title" id="s5Title">Xuska Alle ha noqdo wehelkaaga maalin walba</div>
-      <div class="s5-footer" id="s5Footer">Saxiixul Bukhaari 7405 · Suuradda Ar-Racd 28</div>
-    </div>
-  </section>
-
-  <div class="bottom-ref">XADIIS &amp; QURAAN · XUSKA ALLE</div>
 </div>
 
 <script src="gsap.min.js"></script>
@@ -773,81 +451,66 @@
   const master = gsap.timeline({ paused: true });
   window.__timelines['main'] = master;
 
-  // Deterministic particles (no Math.random, no Date.now)
-  const particlesLayer = document.getElementById('particlesLayer');
-  const starEls = [];
-  for (let i = 0; i < 32; i++) {
-    const el = document.createElement('div');
-    el.className = 'star-dot';
-    const x = ((i * 197 + 43) % 1020) + 30;
-    const y = ((i * 313 + 71) % 1760) + 80;
+  // Deterministic starfield
+  const starfield = document.getElementById('starfield');
+  for (let i = 0; i < 42; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'star-dot';
+    dot.style.left = (((i * 211 + 37) % 1020) + 30) + 'px';
+    dot.style.top = (((i * 347 + 61) % 1820) + 50) + 'px';
     const sz = 2 + (i % 3) * 1.5;
-    el.style.left = x + 'px';
-    el.style.top = y + 'px';
-    el.style.width = sz + 'px';
-    el.style.height = sz + 'px';
-    particlesLayer.appendChild(el);
-    starEls.push(el);
+    dot.style.width = sz + 'px';
+    dot.style.height = sz + 'px';
+    starfield.appendChild(dot);
+    gsap.set(dot, { opacity: 0.2 });
+    master.to(dot, { opacity: 0.9, duration: 2.5, repeat: 11, yoyo: true, ease: 'sine.inOut' }, (i % 6) * 0.4);
   }
 
-  const dustEls = [];
-  for (let j = 0; j < 18; j++) {
-    const el = document.createElement('div');
-    el.className = 'gold-dust';
-    const x = ((j * 251 + 88) % 980) + 50;
-    const y = ((j * 389 + 120) % 1620) + 150;
-    const sz = 4 + (j % 4) * 2;
-    el.style.left = x + 'px';
-    el.style.top = y + 'px';
-    el.style.width = sz + 'px';
-    el.style.height = sz + 'px';
-    particlesLayer.appendChild(el);
-    dustEls.push(el);
+  for (let j = 0; j < 10; j++) {
+    const sp = document.createElement('div');
+    sp.className = 'star-sparkle';
+    sp.style.left = (((j * 293 + 95) % 940) + 70) + 'px';
+    sp.style.top = (((j * 419 + 140) % 1600) + 120) + 'px';
+    sp.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z" fill="#F6DC9C"/></svg>';
+    starfield.appendChild(sp);
+    gsap.set(sp, { opacity: 0.25, scale: 0.7 });
+    master.to(sp, { opacity: 0.95, scale: 1.15, duration: 3.0, repeat: 9, yoyo: true, ease: 'sine.inOut' }, (j % 4) * 0.6);
   }
 
-  // Deterministic ambient twinkle & float across 60s
-  starEls.forEach((el, idx) => {
-    const phase = (idx % 6) * 0.5;
-    gsap.set(el, { opacity: 0.2 });
-    master.to(el, {
-      opacity: 0.85,
-      duration: 2.5,
-      repeat: 11,
-      yoyo: true,
-      ease: 'sine.inOut'
-    }, phase);
-  });
+  // 33-Bead Tasbih Ring
+  const beadsGroup = document.getElementById('beadsGroup');
+  const beadEls = [];
+  const totalBeads = 33;
+  const cx = 410, cy = 410, r = 336;
+  let beadsHtml = '';
+  for (let b = 0; b < totalBeads; b++) {
+    const angle = (-Math.PI / 2) + (b / totalBeads) * Math.PI * 2;
+    const bx = (cx + Math.cos(angle) * r).toFixed(1);
+    const by = (cy + Math.sin(angle) * r).toFixed(1);
+    const rad = b % 11 === 0 ? '14' : '11';
+    beadsHtml += `<circle cx="${bx}" cy="${by}" r="${rad}" fill="#1A2542" stroke="#D8B36A" stroke-width="2.5" />`;
+  }
+  beadsGroup.innerHTML = beadsHtml;
+  beadsGroup.querySelectorAll('circle').forEach(c => beadEls.push(c));
 
-  dustEls.forEach((el, idx) => {
-    gsap.set(el, { opacity: 0.28, y: 0 });
-    master.to(el, {
-      y: -90 - (idx % 3) * 35,
-      opacity: 0.65,
-      duration: 12,
-      repeat: 4,
-      yoyo: true,
-      ease: 'sine.inOut'
-    }, (idx % 5) * 0.8);
-  });
-
-  // Progress bar (single linear scaleX tween)
+  // Progress bar
   gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
   master.to('#progressBar', { scaleX: 1, duration: TOTAL_DURATION, ease: 'none' }, 0);
 
-  // Captions (every window >= 4.5s, each 5.0s)
-    const CAPTIONS = [
-    { start: 0, text: "Ma doonaysaa qalbi xasilloon iyo nolol barakaysan?" },
-    { start: 5, text: "Maanta waxaan baranaynaa xadiis weyn oo qalbiga dejiya." },
-    { start: 10, text: "Nebi Muxammad naxariis iyo nabadgelyo korkiisa ha ahaatee." },
-    { start: 15, text: "Wuxuu yiri Alle sareeyee wuxuu inoo sheegay hadal weyn." },
-    { start: 20, text: "Waxaan ahay sida addoonkaygu ii maleeyo waanan la jiraa." },
-    { start: 25, text: "Xadiiskan wuxuu ina barayaa laba arrimood oo muhiim ah." },
-    { start: 30, text: "Kow, Alle ka filo khayr iyo gargaar joogto ah." },
-    { start: 35, text: "Laba, markaad Alle xusto, Ilaahay baa ku garab taagan." },
-    { start: 40, text: "Quraanka kariimka ah wuxuu xoojinayaa macnaha xadiiskan sharafta leh." },
-    { start: 45, text: "Suuradda Racad waxay caddeysay in xuska Alle qalbiga dejiyo." },
-    { start: 50, text: "Xaqiiqatan, xuska Alle ayay quluubtu ku xasishaa oo deggaan." },
-    { start: 55, text: "Xuska Alle badi maalin walba si qalbigaagu u xasilo." }
+  // Double-quoted CAPTIONS (every window 5.0s >= 4.5s, <= 9 words)
+  const CAPTIONS = [
+    { start: 0,  text: "Samafalka waalidku waa furaha naxariista iyo barakada." },
+    { start: 5,  text: "Alle wuxuu amray cibaadadiisa kadib in waalidka la wanaajiyo." },
+    { start: 10, text: "Xitaa hadal xun ama cod kor ah ha oran." },
+    { start: 15, text: "Nin baa Nabiga weydiiyay cidda samafalka ugu mudan." },
+    { start: 20, text: "Wuxuu yiri hooyadaa saddex jeer, kadibna aabbahaa weyn." },
+    { start: 25, text: "Hooyadu waxay mudan tahay xushmad iyo jacayl gaar ah." },
+    { start: 30, text: "Hadalkooda u debci, garabkaagana u raarici naxariis darteed." },
+    { start: 35, text: "Mar walba ugu ducee ducadan Quraanka ku soo aroortay." },
+    { start: 40, text: "Rabbiyoow u naxariiso sida ay ii soo koriyeen yaraantii." },
+    { start: 45, text: "U adeeg waalidkaa intay nool yihiin fursad qaali ah." },
+    { start: 50, text: "Raallinimada Alle waxay ku xiran tahay raallinimada waalidkaa." },
+    { start: 55, text: "Alle ha xafido waalidkeen, kuwa dhintayna ha u naxariisto." }
   ];
 
   CAPTIONS.forEach((cap, idx) => {
@@ -861,101 +524,49 @@
     }
   });
 
-  // Scene indicator pips
-  const PIP_TIMES = [0, 10, 25, 40, 55];
-  PIP_TIMES.forEach((t, idx) => {
-    master.to('#pip' + (idx + 1), {
-      backgroundColor: '#ecc464',
-      borderColor: '#ffe8a0',
-      scale: 1.2,
-      duration: 0.35,
-      ease: 'back.out(2)'
-    }, t);
+  // Scene 1: 0s - 15s
+  gsap.set('#archPath1', { strokeDasharray: 2600, strokeDashoffset: 2600 });
+  gsap.set('#clip1', { opacity: 1 });
+  gsap.set(['#s1Badge', '#s1Card'], { autoAlpha: 0, y: 30 });
+  master.to('#s1Badge', { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.2)
+        .to('#archPath1', { strokeDashoffset: 0, duration: 1.5, ease: 'power2.inOut' }, 0.3)
+        .to('#s1Card', { autoAlpha: 1, y: 0, duration: 0.85, ease: 'back.out(1.2)' }, 0.9)
+        .to('#clip1', { opacity: 0, y: -28, duration: 0.5, ease: 'power2.in' }, 14.5);
+
+  // Scene 2: 15s - 30s
+  gsap.set('#archPath2', { strokeDasharray: 2600, strokeDashoffset: 2600 });
+  gsap.set('#clip2', { opacity: 0, y: 24 });
+  gsap.set(['#s2Badge', '#s2Card'], { autoAlpha: 0, y: 30 });
+  master.to('#clip2', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 15.0)
+        .to('#s2Badge', { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 15.2)
+        .to('#archPath2', { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' }, 15.3)
+        .to('#s2Card', { autoAlpha: 1, y: 0, duration: 0.85, ease: 'back.out(1.2)' }, 15.9)
+        .to('#clip2', { opacity: 0, y: -28, duration: 0.5, ease: 'power2.in' }, 29.5);
+
+  // Scene 3: 30s - 45s (33-Bead Tasbih Ring)
+  gsap.set('#clip3', { opacity: 0, y: 24 });
+  gsap.set(['#s3Badge', '#tasbihSvg', '#s3Center'], { autoAlpha: 0, scale: 0.92, transformOrigin: '50% 50%' });
+  master.to('#clip3', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 30.0)
+        .to(['#s3Badge', '#tasbihSvg', '#s3Center'], { autoAlpha: 1, scale: 1, duration: 0.7, ease: 'power2.out' }, 30.2);
+
+  beadEls.forEach((bead, idx) => {
+    const t = 30.8 + idx * 0.4;
+    master.to(bead, { fill: '#F6DC9C', stroke: '#FFFFFF', duration: 0.25, ease: 'power2.out' }, t);
   });
 
-  // =========================================================
-  // SCENE 1: 0s - 10s
-  // =========================================================
-  gsap.set('#clip1', { opacity: 1 });
-  gsap.set(['#s1Badge', '#s1Title', '#s1Sub'], { autoAlpha: 0, y: 28 });
-  gsap.set('#s1Mosque', { autoAlpha: 0, scale: 0.72 });
-  gsap.set('#s1Halo', { autoAlpha: 0, scale: 0.65, rotation: 0, transformOrigin: '50% 50%' });
+  master.to('#clip3', { opacity: 0, y: -28, duration: 0.5, ease: 'power2.in' }, 44.5);
 
-  master.to('#s1Halo', { autoAlpha: 1, scale: 1, duration: 1.0, ease: 'power2.out' }, 0.1)
-        .to('#s1Halo', { rotation: 36, duration: 9.5, ease: 'none' }, 0.2)
-        .to('#s1Mosque', { autoAlpha: 1, scale: 1, duration: 0.9, ease: 'back.out(1.5)' }, 0.3)
-        .to('#s1Badge', { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.9)
-        .to('#s1Title', { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 1.4)
-        .to('#s1Sub', { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 2.2)
-        .to('#clip1', { opacity: 0, y: -30, duration: 0.55, ease: 'power2.in' }, 9.45);
-
-  // =========================================================
-  // SCENE 2: 10s - 25s (Hadith Text)
-  // =========================================================
-  gsap.set('#clip2', { opacity: 0, y: 24 });
-  gsap.set(['#s2Badge', '#s2HadithCard', '#s2TransCard'], { autoAlpha: 0, y: 28 });
-  gsap.set(['#s2Lead', '#s2Div', '#s2Matn1', '#s2Matn2', '#s2Source'], { autoAlpha: 0, y: 20 });
-
-  master.to('#clip2', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 10.0)
-        .to('#s2Badge', { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 10.2)
-        .to('#s2HadithCard', { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 10.5)
-        .to('#s2Lead', { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 11.0)
-        .to('#s2Div', { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 11.6)
-        .to('#s2Matn1', { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 13.5)
-        .to('#s2Matn2', { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 16.5)
-        .to('#s2Source', { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 18.0)
-        .to('#s2TransCard', { autoAlpha: 1, y: 0, duration: 0.75, ease: 'power2.out' }, 19.8)
-        .to('#clip2', { opacity: 0, y: -30, duration: 0.55, ease: 'power2.in' }, 24.45);
-
-  // =========================================================
-  // SCENE 3: 25s - 40s (Somali Explanation)
-  // =========================================================
-  gsap.set('#clip3', { opacity: 0, y: 24 });
-  gsap.set(['#s3Badge', '#s3Heading', '#s3Card1', '#s3Card2'], { autoAlpha: 0, y: 30 });
-  gsap.set('#s3Heart', { autoAlpha: 0, scale: 0.7, transformOrigin: '50% 50%' });
-  gsap.set('#s3PulseRing', { autoAlpha: 0, scale: 0.8, transformOrigin: '50% 50%' });
-
-  master.to('#clip3', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 25.0)
-        .to('#s3Badge', { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 25.2)
-        .to('#s3Heading', { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 25.6)
-        .to('#s3Heart', { autoAlpha: 1, scale: 1, duration: 0.7, ease: 'back.out(1.7)' }, 26.2)
-        .to('#s3PulseRing', { autoAlpha: 0.85, scale: 1.15, duration: 1.6, repeat: 6, yoyo: true, ease: 'sine.inOut' }, 26.8)
-        .to('#s3Card1', { autoAlpha: 1, y: 0, duration: 0.75, ease: 'power2.out' }, 29.8)
-        .to('#s3Card2', { autoAlpha: 1, y: 0, duration: 0.75, ease: 'power2.out' }, 34.8)
-        .to('#clip3', { opacity: 0, y: -30, duration: 0.55, ease: 'power2.in' }, 39.45);
-
-  // =========================================================
-  // SCENE 4: 40s - 55s (Quran Verse - Uthmani Mushaf)
-  // =========================================================
-  const archPath = document.getElementById('s4ArchStroke');
-  const archLen = 2400;
-  gsap.set(archPath, { strokeDasharray: archLen, strokeDashoffset: archLen });
-  gsap.set(['#s4ArchFill', '#s4ArchInner'], { autoAlpha: 0 });
+  // Scene 4: 45s - 60s
+  gsap.set('#archPath4', { strokeDasharray: 2600, strokeDashoffset: 2600 });
   gsap.set('#clip4', { opacity: 0, y: 24 });
-  gsap.set(['#s4Badge', '#s4Verse', '#s4Citation', '#s4Meaning'], { autoAlpha: 0, y: 24 });
-
-  master.to('#clip4', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 40.0)
-        .to('#s4Badge', { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 40.2)
-        .to(archPath, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, 40.5)
-        .to(['#s4ArchFill', '#s4ArchInner'], { autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 41.2)
-        .to('#s4Verse', { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 42.2)
-        .to('#s4Citation', { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 43.4)
-        .to('#s4Meaning', { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 45.2)
-        .to('#clip4', { opacity: 0, y: -30, duration: 0.55, ease: 'power2.in' }, 54.45);
-
-  // =========================================================
-  // SCENE 5: 55s - 60s (Closing)
-  // =========================================================
-  gsap.set('#clip5', { opacity: 0, y: 24 });
-  gsap.set('#s5Mandala', { autoAlpha: 0, scale: 0.7, rotation: 0, transformOrigin: '50% 50%' });
-  gsap.set(['#s5Pills', '#s5Title', '#s5Footer'], { autoAlpha: 0, y: 24 });
-
-  master.to('#clip5', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 55.0)
-        .to('#s5Mandala', { autoAlpha: 1, scale: 1, duration: 0.8, ease: 'back.out(1.5)' }, 55.2)
-        .to('#s5Mandala', { rotation: 45, duration: 4.6, ease: 'none' }, 55.2)
-        .to('#s5Pills', { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 55.8)
-        .to('#s5Title', { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 56.4)
-        .to('#s5Footer', { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 57.0);
+  gsap.set(['#s4Badge', '#s4Card', '#act1', '#act2', '#act3'], { autoAlpha: 0, y: 26 });
+  master.to('#clip4', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 45.0)
+        .to('#s4Badge', { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 45.2)
+        .to('#archPath4', { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' }, 45.3)
+        .to('#s4Card', { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 45.8)
+        .to('#act1', { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 46.4)
+        .to('#act2', { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 49.5)
+        .to('#act3', { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 52.5);
 })();
 </script>
 </body>
