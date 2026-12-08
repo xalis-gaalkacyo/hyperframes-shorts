@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
-  <title>Awoodda Erayga — Kinetic Typography (9:16)</title>
+  <title>Doodle &amp; UI Sketch — Naqshadda Suulka (9:16)</title>
   <style>
     * {
       box-sizing: border-box;
@@ -15,10 +15,9 @@
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background-color: #381525;
+      background: #FAF7ED;
       font-family: 'DejaVu Sans', Arial, sans-serif;
-      color: #FFF1D9;
-      -webkit-font-smoothing: antialiased;
+      color: #20395A;
     }
 
     #stage {
@@ -26,252 +25,212 @@
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 44%, #4B1D32 0%, #381525 65%, #290E1B 100%);
+      background-color: #FAF7ED;
+      background-image: radial-gradient(rgba(32, 57, 90, 0.16) 2.2px, transparent 2.2px);
+      background-size: 36px 36px;
     }
 
-    /* Subtle static grid texture (no CSS transform) */
-    .bg-grid {
+    .clip {
       position: absolute;
       inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(255, 241, 217, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 241, 217, 0.03) 1px, transparent 1px);
-      background-size: 72px 72px;
+      width: 1080px;
+      height: 1920px;
       pointer-events: none;
     }
 
     /* Top Progress Bar */
-    #progressBar {
+    #progressTrack {
       position: absolute;
       top: 0;
       left: 0;
       width: 1080px;
       height: 10px;
-      background-color: #FF9351;
+      background: rgba(32, 57, 90, 0.1);
       z-index: 50;
     }
 
-    /* Top Synced Caption Banner (9:16 safe zone) */
-    #captionWrap {
-      position: absolute;
-      top: 110px;
-      left: 65px;
-      right: 65px;
-      display: flex;
-      justify-content: center;
-      z-index: 40;
+    #progressBar {
+      width: 1080px;
+      height: 10px;
+      background: #20395A;
     }
 
-    #captionBox {
-      background-color: rgba(28, 9, 18, 0.78);
-      border: 2px solid rgba(255, 147, 81, 0.45);
-      border-left: 8px solid #FF9351;
-      border-radius: 18px;
-      padding: 26px 36px;
-      max-width: 950px;
+    /* Top Caption Banner (Safe Zone) */
+    #captionWrap {
+      position: absolute;
+      top: 72px;
+      left: 64px;
+      width: 952px;
+      min-height: 132px;
+      padding: 24px 34px;
+      background: #FAF7ED;
+      border: 4px solid #20395A;
+      border-radius: 22px;
+      box-shadow: 8px 8px 0px rgba(32, 57, 90, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      z-index: 40;
     }
 
     #captionText {
       font-family: 'DejaVu Sans', Arial, sans-serif;
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 700;
-      line-height: 1.38;
-      color: #FFF1D9;
-      letter-spacing: 0.2px;
+      line-height: 1.35;
+      color: #20395A;
     }
 
-    /* Clips */
-    .clip {
+    /* Main Question Title */
+    #questionLabel {
       position: absolute;
-      inset: 0;
-      padding: 0 65px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      top: 248px;
+      left: 90px;
+      width: 900px;
+      text-align: center;
+      font-size: 46px;
+      font-weight: 800;
+      color: #20395A;
+      letter-spacing: -0.5px;
+      opacity: 0;
     }
 
-    /* Mask containers for baseline reveal */
-    .mask-line {
-      overflow: hidden;
-      display: block;
-      padding: 10px 0;
+    /* Sketch SVG Layer */
+    svg.sketch-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: visible;
     }
 
-    .baseline-rule {
-      width: 100%;
-      height: 5px;
-      background-color: #FF9351;
-      border-radius: 3px;
-      margin: 24px 0;
+    .ink-main {
+      fill: none;
+      stroke: #20395A;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
-    /* Clip 1: Whisper in corner -> supporting line on baseline */
-    #clip1 {
-      justify-content: flex-start;
-      padding-top: 560px;
+    .ink-guide {
+      fill: none;
+      stroke: #20395A;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.72;
     }
 
-    .c1-row {
-      display: flex;
-      align-items: center;
-      gap: 28px;
+    .ink-red {
+      fill: none;
+      stroke: #A73B36;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
-    .c1-icon-box {
+    .ink-yellow {
+      fill: none;
+      stroke: #FFD263;
+      stroke-width: 44;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.82;
+    }
+
+    /* Handwritten / Sketch Annotations */
+    .sketch-note {
+      position: absolute;
+      font-family: 'DejaVu Sans', Arial, sans-serif;
+      font-weight: 800;
+      opacity: 0;
+    }
+
+    #oldBtnText {
+      top: 423px;
+      left: 694px;
+      width: 120px;
+      text-align: center;
+      font-size: 24px;
+      color: #20395A;
+    }
+
+    #redNote {
+      top: 495px;
+      left: 552px;
+      font-size: 38px;
+      color: #A73B36;
+    }
+
+    #thumbZoneLabel {
+      top: 1365px;
+      left: 240px;
+      width: 600px;
+      text-align: center;
+      font-size: 28px;
+      color: rgba(32, 57, 90, 0.68);
+    }
+
+    #newBtnLabel {
+      top: 1222px;
+      left: 260px;
+      width: 560px;
+      text-align: center;
+      font-size: 40px;
+      font-weight: 800;
+      color: #20395A;
+      letter-spacing: 1px;
+    }
+
+    #successBadge {
+      position: absolute;
+      top: 1445px;
+      left: 290px;
+      width: 500px;
+      padding: 18px 28px;
+      background: #FFD263;
+      border: 4px solid #20395A;
+      border-radius: 18px;
+      text-align: center;
+      font-size: 34px;
+      font-weight: 800;
+      color: #20395A;
+      opacity: 0;
+    }
+
+    #takeawayBox {
+      position: absolute;
+      top: 1585px;
+      left: 110px;
+      width: 860px;
+      text-align: center;
+      font-size: 36px;
+      font-weight: 800;
+      color: #20395A;
+      opacity: 0;
+    }
+
+    /* Pen & Tap Pointer Cursors (no CSS transform!) */
+    #penCursor {
+      position: absolute;
+      top: 0;
+      left: 0;
       width: 110px;
       height: 110px;
-      border-radius: 26px;
-      background-color: rgba(255, 147, 81, 0.14);
-      border: 2px solid rgba(255, 147, 81, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      z-index: 45;
+      opacity: 0;
     }
 
-    .c1-hero {
-      font-size: 104px;
-      font-weight: 800;
-      color: #FF9351;
-      letter-spacing: 3px;
-      display: inline-block;
-    }
-
-    .c1-sub {
-      font-size: 54px;
-      font-weight: 600;
-      color: #FFF1D9;
-      line-height: 1.35;
-      display: inline-block;
-    }
-
-    .c1-pill-row {
-      display: flex;
-      gap: 18px;
-      margin-top: 44px;
-    }
-
-    .tag-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 26px;
-      border-radius: 999px;
-      background-color: rgba(255, 241, 217, 0.08);
-      border: 1.5px solid rgba(255, 241, 217, 0.22);
-      font-size: 28px;
-      font-weight: 600;
-      color: #FFF1D9;
-    }
-
-    /* Clip 2: Hero Scale + Focus Icon + Stillness Pause */
-    #clip2 {
-      align-items: center;
-      text-align: center;
-      padding-top: 80px;
-    }
-
-    .c2-icon-wrap {
-      width: 156px;
-      height: 156px;
-      border-radius: 40px;
-      background-color: rgba(255, 147, 81, 0.14);
-      border: 2.5px solid #FF9351;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 48px;
-    }
-
-    .c2-hero {
-      font-size: 184px;
-      font-weight: 900;
-      color: #FF9351;
-      letter-spacing: 6px;
-      line-height: 1.05;
-      display: inline-block;
-    }
-
-    .c2-sub {
-      font-size: 50px;
-      font-weight: 600;
-      color: #FFF1D9;
-      line-height: 1.35;
-      margin-top: 26px;
-      display: inline-block;
-    }
-
-    /* Clip 3: Weight / Balance + Drops onto Baseline */
-    #clip3 {
-      align-items: center;
-      text-align: center;
-      padding-top: 60px;
-    }
-
-    .c3-icon-wrap {
-      width: 150px;
-      height: 150px;
-      border-radius: 999px;
-      background-color: rgba(255, 241, 217, 0.09);
-      border: 2.5px solid rgba(255, 241, 217, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 42px;
-    }
-
-    .c3-hero {
-      font-size: 152px;
-      font-weight: 900;
-      color: #FFF1D9;
-      letter-spacing: 5px;
-      line-height: 1.08;
-      display: inline-block;
-    }
-
-    .c3-hero-accent {
-      color: #FF9351;
-    }
-
-    .c3-sub {
-      font-size: 48px;
-      font-weight: 600;
-      color: #FFF1D9;
-      line-height: 1.4;
-      margin-top: 18px;
-      display: inline-block;
-    }
-
-    .c3-bars {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 16px;
-      height: 76px;
-      margin-top: 52px;
-    }
-
-    .rhythm-bar {
-      width: 14px;
-      height: 72px;
-      border-radius: 7px;
-      background-color: #FF9351;
-    }
-
-    /* Bottom Footer Signature (9:16 safe zone) */
-    #footerTag {
+    #tapCursor {
       position: absolute;
-      bottom: 160px;
-      left: 65px;
-      right: 65px;
-      text-align: center;
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      color: rgba(255, 147, 81, 0.9);
-      z-index: 30;
+      top: 0;
+      left: 0;
+      width: 84px;
+      height: 84px;
+      z-index: 46;
+      opacity: 0;
     }
   </style>
 </head>
@@ -279,264 +238,359 @@
   <div id="stage"
        data-composition-id="main"
        data-start="0"
-       data-duration="15"
+       data-duration="30"
        data-width="1080"
        data-height="1920"
        data-fps="30"
        data-layout-allow-overlap>
 
-    <div class="bg-grid"></div>
-    <div id="progressBar"></div>
-
-    <!-- Synced Top Caption Banner -->
-    <div id="captionWrap">
-      <div id="captionBox">
-        <div id="captionText">Hal eray oo deggan wuxuu beddelaa qalbiga.</div>
-      </div>
+    <!-- Progress Bar -->
+    <div id="progressTrack">
+      <div id="progressBar"></div>
     </div>
 
-    <!-- CLIP 1: 0s - 5s (Eray / Whisper) -->
-    <section id="clip1" class="clip" data-start="0" data-duration="5" data-layout-allow-overlap>
-      <div class="c1-row">
-        <div class="c1-icon-box" id="c1IconBox">
-          <!-- Sound-wave / Whisper SVG Icon -->
-          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="16" cy="32" r="6" fill="#FF9351" />
-            <path id="wave1" d="M28 22C32.5 26.5 32.5 37.5 28 42" stroke="#FFF1D9" stroke-width="4.5" stroke-linecap="round" />
-            <path id="wave2" d="M38 14C46 23 46 41 38 50" stroke="#FF9351" stroke-width="4.5" stroke-linecap="round" />
-            <path id="wave3" d="M48 8C58 20 58 44 48 56" stroke="#FFF1D9" stroke-width="4" stroke-linecap="round" opacity="0.7" />
-          </svg>
-        </div>
-        <div class="mask-line">
-          <span class="c1-hero" id="c1Hero">ERAY</span>
-        </div>
-      </div>
+    <!-- Top Caption Banner -->
+    <div id="captionWrap">
+      <div id="captionText">Markaad shaashad cusub furto, halkee baad taabataa?</div>
+    </div>
 
-      <div class="baseline-rule" id="c1Rule"></div>
+    <!-- CLIP 1: Base Sketch Paper, Phone Frame, Product Card & Tiny Corner Button -->
+    <section id="clip1" class="clip" data-start="0" data-duration="30" data-layout-allow-overlap>
+      <div id="questionLabel">Halkee la taabanayaa?</div>
 
-      <div class="mask-line">
-        <span class="c1-sub" id="c1Sub">oo deggan, cod hoose...</span>
-      </div>
+      <svg class="sketch-layer" viewBox="0 0 1080 1920">
+        <!-- Yellow Highlighter Sweeps (behind text) -->
+        <path id="hlBtn" class="ink-yellow" d="M 350 1244 Q 540 1236 730 1246" />
+        <path id="hlRule" class="ink-yellow" d="M 190 1608 Q 540 1598 890 1608" />
 
-      <div class="c1-pill-row" id="c1Pills">
-        <div class="tag-pill">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="9" stroke="#FF9351" stroke-width="2.5" />
-            <circle cx="12" cy="12" r="3.5" fill="#FF9351" />
-          </svg>
-          <span>Bilowga Fikradda</span>
-        </div>
-        <div class="tag-pill">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M5 12H19M13 6L19 12L13 18" stroke="#FFF1D9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span>Xarakaad &amp; Laxan</span>
-        </div>
-      </div>
+        <!-- Phone Outer Frame (hand-drawn slightly organic rounded rect) -->
+        <path id="phoneFrame" class="ink-main"
+              d="M 225 355 Q 540 349 855 355 Q 885 356 886 388 Q 892 885 886 1382 Q 885 1414 855 1415 Q 540 1421 225 1415 Q 195 1414 194 1382 Q 188 885 194 388 Q 195 356 225 355 Z" />
+
+        <!-- Top App Bar Line -->
+        <path id="headerLine" class="ink-guide" d="M 210 492 Q 540 488 870 492" />
+
+        <!-- Brand Squiggle on Top Left -->
+        <path id="brandSketch" class="ink-main" d="M 245 436 Q 290 416 335 436 Q 375 452 415 432" />
+
+        <!-- Product Image Box -->
+        <path id="cardBox" class="ink-main"
+              d="M 255 545 Q 540 540 825 545 Q 835 725 825 905 Q 540 910 255 905 Q 245 725 255 545 Z" />
+        <!-- Simple Mountain / Picture Doodle inside Box -->
+        <path id="cardDoodle" class="ink-guide"
+              d="M 295 855 L 435 695 L 545 810 L 655 660 L 785 855" />
+        <circle id="cardSun" class="ink-guide" cx="370" cy="635" r="34" />
+
+        <!-- Two Description Lines -->
+        <path id="descLine1" class="ink-main" d="M 260 975 Q 530 970 795 976" />
+        <path id="descLine2" class="ink-guide" d="M 260 1038 Q 450 1034 625 1039" />
+
+        <!-- Tiny Corner Button (Flawed First Attempt) -->
+        <g id="oldButtonGroup">
+          <path id="oldBtnPath" class="ink-main"
+                d="M 690 402 Q 754 399 818 402 Q 824 434 818 466 Q 754 469 690 466 Q 684 434 690 402 Z" />
+        </g>
+      </svg>
+
+      <div id="oldBtnText" class="sketch-note">Dalbo</div>
     </section>
 
-    <!-- CLIP 2: 5s - 10s (Awood / Hero Scale + Pause) -->
-    <section id="clip2" class="clip" data-start="5" data-duration="5" data-layout-allow-overlap>
-      <div class="c2-icon-wrap" id="c2IconWrap">
-        <!-- Focus / Spark SVG Icon -->
-        <svg width="88" height="88" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle id="c2Ring" cx="44" cy="44" r="32" stroke="#FFF1D9" stroke-width="4" stroke-dasharray="12 8" />
-          <path id="c2Spark" d="M44 16L49.5 38.5L72 44L49.5 49.5L44 72L38.5 49.5L16 44L38.5 38.5L44 16Z" fill="#FF9351" />
+    <!-- CLIP 2: Red Diagnosis, Search Path, Circle & Strike-Through -->
+    <section id="clip2" class="clip" data-start="5" data-duration="25" data-layout-allow-overlap>
+      <svg class="sketch-layer" viewBox="0 0 1080 1920">
+        <!-- Dashed Thumb Search Path from Bottom to Top-Right -->
+        <path id="searchArc" class="ink-red" stroke-dasharray="16 14"
+              d="M 520 1250 Q 430 850 695 485" />
+
+        <!-- Red Circle around Tiny Corner Button -->
+        <path id="redCircle" class="ink-red"
+              d="M 665 434 C 665 376, 845 374, 848 434 C 850 494, 668 498, 665 434 Z" />
+
+        <!-- Red Strike-Through Line -->
+        <path id="redStrike" class="ink-red" d="M 662 478 L 848 392" />
+      </svg>
+
+      <div id="redNote" class="sketch-note">Meel fog!</div>
+    </section>
+
+    <!-- CLIP 3: Thumb-Zone Redraw, New Wide Button, Tap Ripple & Confirmation -->
+    <section id="clip3" class="clip" data-start="15" data-duration="15" data-layout-allow-overlap>
+      <svg class="sketch-layer" viewBox="0 0 1080 1920">
+        <!-- Thumb Zone Dashed Guide -->
+        <path id="thumbGuide" class="ink-guide" stroke-dasharray="10 12"
+              d="M 245 1135 Q 540 1126 835 1135" />
+
+        <!-- New Wide Pill Button in Thumb Zone -->
+        <path id="newBtnPath" class="ink-main"
+              d="M 285 1185 Q 540 1178 795 1185 Q 832 1188 832 1245 Q 832 1302 795 1305 Q 540 1312 285 1305 Q 248 1302 248 1245 Q 248 1188 285 1185 Z" />
+
+        <!-- Play / Action Triangle inside Button -->
+        <path id="btnIcon" class="ink-main" d="M 332 1223 L 368 1245 L 332 1267 Z" />
+
+        <!-- Hand-Drawn Ink Ripples on Tap -->
+        <ellipse id="ripple1" class="ink-main" cx="540" cy="1245" rx="315" ry="74" opacity="0" />
+        <ellipse id="ripple2" class="ink-guide" cx="540" cy="1245" rx="360" ry="96" opacity="0" />
+      </svg>
+
+      <div id="thumbZoneLabel" class="sketch-note">Aagga Suulka (Thumb Zone)</div>
+      <div id="newBtnLabel" class="sketch-note">DALBO HADDA</div>
+      <div id="successBadge">Waa la helay!</div>
+      <div id="takeawayBox">Gacanta u dhowee, indhaha u muuji.</div>
+    </section>
+
+    <!-- CLIP 4: Pen Nib & Tap Pointer Overlay -->
+    <section id="clip4" class="clip" data-start="0" data-duration="30" data-layout-allow-overlap>
+      <!-- Fountain / Sketch Pen Nib SVG (tip at bottom-left x:10, y:100) -->
+      <div id="penCursor">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <path d="M 10 100 L 28 62 L 82 8 L 102 28 L 48 82 Z"
+                fill="#FAF7ED" stroke="#20395A" stroke-width="5" stroke-linejoin="round" />
+          <path d="M 10 100 L 24 86" stroke="#20395A" stroke-width="5" stroke-linecap="round" />
+          <path d="M 70 20 L 90 40" stroke="#A73B36" stroke-width="5" stroke-linecap="round" />
         </svg>
       </div>
 
-      <div class="mask-line">
-        <span class="c2-hero" id="c2Hero">AWOOD</span>
-      </div>
-
-      <div class="baseline-rule" id="c2Rule" style="width: 720px;"></div>
-
-      <div class="mask-line" id="c2SubMask">
-        <span class="c2-sub" id="c2Sub">isla eraygii baa weynaaday</span>
-      </div>
-    </section>
-
-    <!-- CLIP 3: 10s - 15s (Miisaan / Climax & Hold) -->
-    <section id="clip3" class="clip" data-start="10" data-duration="5" data-layout-allow-overlap>
-      <div class="c3-icon-wrap" id="c3IconWrap">
-        <!-- Balance Scale / Rhythm SVG Icon -->
-        <svg width="84" height="84" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M42 18V66" stroke="#FFF1D9" stroke-width="4.5" stroke-linecap="round" />
-          <path d="M28 66H56" stroke="#FF9351" stroke-width="5" stroke-linecap="round" />
-          <g id="c3Beam">
-            <path d="M16 32H68" stroke="#FF9351" stroke-width="5" stroke-linecap="round" />
-            <circle cx="16" cy="32" r="6" fill="#FFF1D9" />
-            <circle cx="68" cy="32" r="6" fill="#FFF1D9" />
-          </g>
-          <circle cx="42" cy="18" r="5" fill="#FF9351" />
+      <!-- Tap Finger / Pointer SVG -->
+      <div id="tapCursor">
+        <svg width="84" height="84" viewBox="0 0 84 84">
+          <circle cx="42" cy="42" r="22" fill="#FFD263" stroke="#20395A" stroke-width="5" />
+          <circle cx="42" cy="42" r="8" fill="#20395A" />
         </svg>
       </div>
-
-      <div class="mask-line">
-        <span class="c3-hero" id="c3Hero">MIIS<span class="c3-hero-accent">AAN</span></span>
-      </div>
-
-      <div class="baseline-rule" id="c3Rule" style="width: 780px;"></div>
-
-      <div class="mask-line">
-        <span class="c3-sub" id="c3Sub">Aamusnaanta baa hadalka xoojisa</span>
-      </div>
-
-      <div class="c3-bars" id="c3Bars">
-        <div class="rhythm-bar" id="bar1"></div>
-        <div class="rhythm-bar" id="bar2"></div>
-        <div class="rhythm-bar" id="bar3"></div>
-        <div class="rhythm-bar" id="bar4"></div>
-        <div class="rhythm-bar" id="bar5"></div>
-      </div>
     </section>
-
-    <div id="footerTag">KINETIC TYPOGRAPHY  •  AF-SOOMAALI</div>
   </div>
 
   <script src="gsap.min.js"></script>
   <script>
-    (function () {
-      const CONFIG = {
-        TOTAL_DURATION: 15,
-        FPS: 30,
-        HeroScale: 1.08,
-        RevealDuration: 8 / 30,     // 8 frames @ 30fps
-        PulseUpDuration: 3 / 30,    // 3 frames @ 30fps
-        PulseDownDuration: 5 / 30,  // 5 frames @ 30fps
-        PauseDuration: 0.5
-      };
+    // =========================================================================
+    // TUNABLE DOODLE & HYPERFRAMES CONFIGURATION
+    // =========================================================================
+    const TOTAL_DURATION = 30;
+    const FPS = 30;
 
-      const CAPTIONS = [
-        { start: 0.0,  text: "Hal eray oo deggan wuxuu beddelaa qalbiga." },
-        { start: 5.0,  text: "Marka diiradda la saaro wuxuu yeeshaa awood." },
-        { start: 10.0, text: "Aamusnaanta ka dambaysa baa miisaan siisa hadalka." }
-      ];
+    // Doodle style tuning keys
+    const ButtonAnchor = { x: 540, y: 1245 }; // Center of new thumb-zone button
+    const StrokeSpeed = 1.0;                  // Multiplier for pen drawing speed
+    const PenLiftFrames = 5;                  // ~0.17s lift pause at 30fps
 
-      // Deterministic paused timeline for HyperFrames
-      const master = gsap.timeline({ paused: true });
-      window.__timelines = window.__timelines || {};
-      window.__timelines['main'] = master;
+    const COLORS = {
+      paper: '#FAF7ED',
+      ink: '#20395A',
+      highlight: '#FFD263',
+      correction: '#A73B36'
+    };
 
-      // Initial states (never use autoAlpha on .clip elements; opacity/y/scale only)
-      gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
-      gsap.set('#clip1', { opacity: 1 });
-      gsap.set('#clip2', { opacity: 0 });
-      gsap.set('#clip3', { opacity: 0 });
-      gsap.set('#footerTag', { autoAlpha: 0, y: 18 });
+    const CAPTIONS = [
+      { start: 0.0,  text: 'Markaad shaashad cusub furto, halkee baad taabataa?' },
+      { start: 5.0,  text: 'Badhanka yar wuxuu ku dhuuntay geeska sare.' },
+      { start: 10.0, text: 'Suulkaagu ma gaaro, indhuhuna way ka lumaan.' },
+      { start: 15.0, text: 'Aan tirtirno, oo hoos u soo dejinno.' },
+      { start: 20.0, text: 'Hadda taabo! Mawjadda khadku way jawaabtay.' },
+      { start: 25.0, text: 'Naqshad wanaagsan waa mid gacanta u dhow.' }
+    ];
 
-      // Top linear progress bar
-      master.to('#progressBar', {
-        scaleX: 1,
-        duration: CONFIG.TOTAL_DURATION,
-        ease: 'none'
-      }, 0);
+    // Helper: prepare SVG path for stroke-dashoffset drawing
+    function prepStroke(selector) {
+      const el = document.querySelector(selector);
+      const len = el.getTotalLength();
+      gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
+      return len;
+    }
 
-      // Timeline-driven captions (all windows >= 5.0s)
-      CAPTIONS.forEach((cap, idx) => {
-        if (idx > 0) {
-          master.set('#captionText', { textContent: cap.text }, cap.start);
-        }
-        master.fromTo('#captionBox',
-          { y: 14, opacity: 0.25 },
-          { y: 0, opacity: 1, duration: 0.32, ease: 'power2.out', immediateRender: false },
-          cap.start
-        );
-      });
+    // Offset so pen tip (10, 100) lands cleanly on target (x, y)
+    function penPos(x, y) {
+      return { x: x - 10, y: y - 100 };
+    }
 
-      // =========================================================
-      // CLIP 1 (0.0s -> 5.0s): "ERAY" + Whisper Icon + Baseline
-      // =========================================================
-      gsap.set('#c1IconBox', { scale: 0.7, autoAlpha: 0 });
-      gsap.set('#c1Hero', { y: 120, autoAlpha: 0 });
-      gsap.set('#c1Rule', { scaleX: 0, transformOrigin: 'left center' });
-      gsap.set('#c1Sub', { y: 80, autoAlpha: 0 });
-      gsap.set('#c1Pills', { y: 24, autoAlpha: 0 });
-      gsap.set(['#wave1', '#wave2', '#wave3'], { autoAlpha: 0.2, scale: 0.85, transformOrigin: 'left center' });
+    const liftSec = PenLiftFrames / FPS;
 
-      master.to('#c1IconBox', { scale: 1, autoAlpha: 1, duration: 0.35, ease: 'back.out(1.6)' }, 0.25);
-      master.to('#c1Hero', { y: 0, autoAlpha: 1, duration: CONFIG.RevealDuration, ease: 'power3.out' }, 0.35);
-      master.to('#c1Rule', { scaleX: 1, duration: 0.5, ease: 'power2.out' }, 0.65);
+    // Prepare all hand-drawn strokes
+    prepStroke('#phoneFrame');
+    prepStroke('#headerLine');
+    prepStroke('#brandSketch');
+    prepStroke('#cardBox');
+    prepStroke('#cardDoodle');
+    prepStroke('#cardSun');
+    prepStroke('#descLine1');
+    prepStroke('#descLine2');
+    prepStroke('#oldBtnPath');
+    prepStroke('#redCircle');
+    prepStroke('#redStrike');
+    prepStroke('#thumbGuide');
+    prepStroke('#newBtnPath');
+    prepStroke('#btnIcon');
+    prepStroke('#hlBtn');
+    prepStroke('#hlRule');
 
-      // Wave ripple 1
-      master.to('#wave1', { autoAlpha: 1, scale: 1, duration: 0.25, ease: 'power2.out' }, 0.85);
-      master.to('#wave2', { autoAlpha: 1, scale: 1, duration: 0.25, ease: 'power2.out' }, 1.0);
-      master.to('#wave3', { autoAlpha: 0.8, scale: 1, duration: 0.25, ease: 'power2.out' }, 1.15);
+    // Initial states
+    gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
+    gsap.set('#searchArc', { opacity: 0 });
+    gsap.set('#penCursor', { ...penPos(225, 355), opacity: 0 });
+    gsap.set('#tapCursor', { x: ButtonAnchor.x - 42, y: ButtonAnchor.y - 42, scale: 0.8, opacity: 0 });
+    gsap.set(['#ripple1', '#ripple2'], { transformOrigin: 'center center', scale: 0.75, opacity: 0 });
 
-      // Supporting line enters onto same baseline
-      master.to('#c1Sub', { y: 0, autoAlpha: 1, duration: CONFIG.RevealDuration, ease: 'power3.out' }, 1.65);
-      master.to('#c1Pills', { y: 0, autoAlpha: 1, duration: 0.35, ease: 'power2.out' }, 2.15);
+    // =========================================================================
+    // MASTER DETERMINISTIC TIMELINE
+    // =========================================================================
+    const master = gsap.timeline({ paused: true });
 
-      // Signature 108% pulse on ERAY (3 frames up, 5 frames down)
-      master.to('#c1Hero', { scale: CONFIG.HeroScale, transformOrigin: 'left center', duration: CONFIG.PulseUpDuration, ease: 'power2.out' }, 2.75);
-      master.to('#c1Hero', { scale: 1, duration: CONFIG.PulseDownDuration, ease: 'power2.inOut' }, 2.75 + CONFIG.PulseUpDuration);
+    // Progress bar linear over 30s
+    master.to('#progressBar', { scaleX: 1, duration: TOTAL_DURATION, ease: 'none' }, 0);
 
-      // Exit Clip 1 cleanly before Clip 2
-      master.to('#clip1', { opacity: 0, y: -30, duration: 0.35, ease: 'power2.in' }, 4.6);
+    // Caption updates (start >= 4.5s intervals)
+    for (let i = 1; i < CAPTIONS.length; i++) {
+      const c = CAPTIONS[i];
+      master.set('#captionText', { textContent: c.text }, c.start);
+      master.fromTo('#captionText',
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out', immediateRender: false },
+        c.start
+      );
+    }
 
-      // =========================================================
-      // CLIP 2 (5.0s -> 10.0s): "AWOOD" + Focus Icon + 0.5s Pause
-      // =========================================================
-      gsap.set('#c2IconWrap', { scale: 0.6, autoAlpha: 0 });
-      gsap.set('#c2Ring', { rotation: -45, transformOrigin: 'center center' });
-      gsap.set('#c2Spark', { scale: 0.4, transformOrigin: 'center center' });
-      gsap.set('#c2Hero', { y: 190, autoAlpha: 0 });
-      gsap.set('#c2Rule', { scaleX: 0, transformOrigin: 'center center' });
-      gsap.set('#c2Sub', { y: 75, autoAlpha: 0 });
+    // -------------------------------------------------------------------------
+    // SCENE 1 (0.0s – 5.0s): Draw Phone Wireframe, Card & Tiny Corner Button
+    // -------------------------------------------------------------------------
+    master.to('#penCursor', { opacity: 1, duration: 0.2 }, 0.1);
 
-      master.to('#clip2', { opacity: 1, duration: 0.2, ease: 'none' }, 5.0);
-      master.to('#c2IconWrap', { scale: 1, autoAlpha: 1, duration: 0.35, ease: 'back.out(1.7)' }, 5.05);
-      master.to('#c2Ring', { rotation: 45, duration: 1.4, ease: 'power1.out' }, 5.1);
-      master.to('#c2Spark', { scale: 1, duration: 0.4, ease: 'back.out(2)' }, 5.2);
+    // Draw Phone Frame (clockwise around 4 corners)
+    master.to('#phoneFrame', { strokeDashoffset: 0, duration: 1.4 / StrokeSpeed, ease: 'power1.inOut' }, 0.2);
+    master.to('#penCursor', { ...penPos(886, 355), duration: 0.35, ease: 'power1.inOut' }, 0.2);
+    master.to('#penCursor', { ...penPos(886, 1415), duration: 0.4, ease: 'power1.inOut' }, 0.55);
+    master.to('#penCursor', { ...penPos(194, 1415), duration: 0.35, ease: 'power1.inOut' }, 0.95);
+    master.to('#penCursor', { ...penPos(225, 355), duration: 0.3, ease: 'power1.inOut' }, 1.3);
 
-      master.to('#c2Hero', { y: 0, autoAlpha: 1, duration: CONFIG.RevealDuration, ease: 'power3.out' }, 5.3);
-      master.to('#c2Rule', { scaleX: 1, duration: 0.45, ease: 'power2.out' }, 5.55);
-      master.to('#c2Sub', { y: 0, autoAlpha: 1, duration: CONFIG.RevealDuration, ease: 'power3.out' }, 5.9);
+    // Lift pen -> Header line & Brand squiggle
+    master.to('#penCursor', { ...penPos(210, 492), duration: liftSec }, 1.65);
+    master.to('#headerLine', { strokeDashoffset: 0, duration: 0.45, ease: 'power1.out' }, 1.82);
+    master.to('#penCursor', { ...penPos(870, 492), duration: 0.45, ease: 'power1.out' }, 1.82);
 
-      // Hero 108% pulse on AWOOD + spark rotation
-      master.to('#c2Hero', { scale: CONFIG.HeroScale, transformOrigin: 'center center', duration: CONFIG.PulseUpDuration, ease: 'power2.out' }, 6.7);
-      master.to('#c2Hero', { scale: 1, duration: CONFIG.PulseDownDuration, ease: 'power2.inOut' }, 6.7 + CONFIG.PulseUpDuration);
-      master.to('#c2Spark', { rotation: 90, duration: 0.45, ease: 'power2.out' }, 6.7);
+    master.to('#penCursor', { ...penPos(245, 436), duration: liftSec }, 2.3);
+    master.to('#brandSketch', { strokeDashoffset: 0, duration: 0.35, ease: 'power1.out' }, 2.47);
+    master.to('#penCursor', { ...penPos(415, 432), duration: 0.35, ease: 'power1.out' }, 2.47);
 
-      // Hide supporting line -> leave AWOOD alone in stillness for >= 0.5s pause
-      master.to('#c2SubMask', { autoAlpha: 0, y: 14, duration: 0.28, ease: 'power2.in' }, 7.85);
-      master.to('#c2Rule', { scaleX: 0.35, duration: 0.35, ease: 'power2.inOut' }, 7.95);
+    // Card Box & Doodle
+    master.to('#penCursor', { ...penPos(255, 545), duration: liftSec }, 2.85);
+    master.to('#cardBox', { strokeDashoffset: 0, duration: 0.75, ease: 'power1.inOut' }, 3.02);
+    master.to('#penCursor', { ...penPos(825, 905), duration: 0.4, ease: 'power1.inOut' }, 3.02);
+    master.to('#penCursor', { ...penPos(255, 545), duration: 0.35, ease: 'power1.inOut' }, 3.42);
+    master.to('#cardDoodle', { strokeDashoffset: 0, duration: 0.45, ease: 'power1.out' }, 3.78);
+    master.to('#cardSun', { strokeDashoffset: 0, duration: 0.25, ease: 'power1.out' }, 3.9);
 
-      // Exit Clip 2
-      master.to('#clip2', { opacity: 0, scale: 0.96, duration: 0.35, ease: 'power2.in' }, 9.6);
+    // Description lines & Tiny Corner Button
+    master.to('#descLine1', { strokeDashoffset: 0, duration: 0.35, ease: 'power1.out' }, 4.15);
+    master.to('#descLine2', { strokeDashoffset: 0, duration: 0.3, ease: 'power1.out' }, 4.35);
 
-      // =========================================================
-      // CLIP 3 (10.0s -> 15.0s): "MIISAAN" + Balance Icon + Hold
-      // =========================================================
-      gsap.set('#c3IconWrap', { scale: 0.7, autoAlpha: 0 });
-      gsap.set('#c3Beam', { rotation: -14, transformOrigin: '42px 32px' });
-      gsap.set('#c3Hero', { y: -140, autoAlpha: 0 });
-      gsap.set('#c3Rule', { scaleX: 0, transformOrigin: 'center center' });
-      gsap.set('#c3Sub', { y: 70, autoAlpha: 0 });
-      gsap.set(['#bar1', '#bar2', '#bar3', '#bar4', '#bar5'], { scaleY: 0.18, transformOrigin: 'bottom center', autoAlpha: 0.3 });
+    master.to('#penCursor', { ...penPos(690, 402), duration: liftSec }, 4.45);
+    master.to('#oldBtnPath', { strokeDashoffset: 0, duration: 0.4, ease: 'power1.inOut' }, 4.62);
+    master.to('#penCursor', { ...penPos(818, 466), duration: 0.4, ease: 'power1.inOut' }, 4.62);
+    master.to('#oldBtnText', { opacity: 1, duration: 0.25 }, 4.75);
 
-      master.to('#clip3', { opacity: 1, duration: 0.2, ease: 'none' }, 10.0);
-      master.to('#c3Rule', { scaleX: 1, duration: 0.45, ease: 'power2.out' }, 10.1);
-      master.to('#c3IconWrap', { scale: 1, autoAlpha: 1, duration: 0.35, ease: 'back.out(1.6)' }, 10.15);
+    // Question Label pops in
+    master.fromTo('#questionLabel',
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.45, ease: 'back.out(1.4)' },
+      4.55
+    );
 
-      // "MIISAAN" drops onto the baseline from above
-      master.to('#c3Hero', { y: 0, autoAlpha: 1, duration: CONFIG.RevealDuration, ease: 'power3.out' }, 10.4);
-      master.to('#c3Sub', { y: 0, autoAlpha: 1, duration: CONFIG.RevealDuration, ease: 'power3.out' }, 11.15);
+    // -------------------------------------------------------------------------
+    // SCENE 2 (5.0s – 15.0s): Search, Red Circle Diagnosis & Strike-Through
+    // -------------------------------------------------------------------------
+    // Pen moves down to bottom thumb area, then searches up to the corner
+    master.to('#penCursor', { ...penPos(520, 1250), duration: 0.55, ease: 'power2.inOut' }, 5.2);
+    master.to('#searchArc', { opacity: 0.85, duration: 0.55 }, 6.0);
+    master.to('#penCursor', { ...penPos(695, 485), duration: 1.0, ease: 'power2.inOut' }, 6.0);
 
-      // Balance beam levels to 0 + 108% pulse on MIISAAN + rhythm bars rise
-      master.to('#c3Beam', { rotation: 0, duration: 0.55, ease: 'elastic.out(1, 0.5)' }, 11.8);
-      master.to('#c3Hero', { scale: CONFIG.HeroScale, transformOrigin: 'center center', duration: CONFIG.PulseUpDuration, ease: 'power2.out' }, 12.1);
-      master.to('#c3Hero', { scale: 1, duration: CONFIG.PulseDownDuration, ease: 'power2.inOut' }, 12.1 + CONFIG.PulseUpDuration);
+    // Draw Red Circle around tiny button
+    master.to('#penCursor', { ...penPos(665, 434), duration: liftSec }, 7.2);
+    master.to('#redCircle', { strokeDashoffset: 0, duration: 0.75, ease: 'power1.inOut' }, 7.4);
+    master.to('#penCursor', { ...penPos(848, 434), duration: 0.38, ease: 'power1.inOut' }, 7.4);
+    master.to('#penCursor', { ...penPos(665, 434), duration: 0.37, ease: 'power1.inOut' }, 7.78);
 
-      master.to('#bar1', { scaleY: 0.45, autoAlpha: 0.85, duration: 0.3, ease: 'power2.out' }, 12.15);
-      master.to('#bar2', { scaleY: 0.85, autoAlpha: 1,    duration: 0.3, ease: 'power2.out' }, 12.22);
-      master.to('#bar3', { scaleY: 1.0,  autoAlpha: 1,    duration: 0.3, ease: 'power2.out' }, 12.29);
-      master.to('#bar4', { scaleY: 0.72, autoAlpha: 1,    duration: 0.3, ease: 'power2.out' }, 12.36);
-      master.to('#bar5', { scaleY: 0.4,  autoAlpha: 0.85, duration: 0.3, ease: 'power2.out' }, 12.43);
+    // Write "Meel fog!" note
+    master.fromTo('#redNote',
+      { opacity: 0, scale: 0.85 },
+      { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.5)' },
+      8.4
+    );
 
-      // Signature footer reveal during final hold
-      master.to('#footerTag', { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 13.0);
-    })();
+    // Pause briefly for viewer to read diagnosis (9.0s – 11.2s)
+    // Strike through the tiny button with one crisp red line
+    master.to('#penCursor', { ...penPos(662, 478), duration: liftSec }, 11.2);
+    master.to('#redStrike', { strokeDashoffset: 0, duration: 0.45, ease: 'power2.out' }, 11.4);
+    master.to('#penCursor', { ...penPos(848, 392), duration: 0.45, ease: 'power2.out' }, 11.4);
+
+    // Fade first attempt & diagnosis into faint thinking remnants (24% opacity)
+    master.to(['#oldButtonGroup', '#oldBtnText', '#searchArc', '#redCircle', '#redStrike', '#redNote'],
+      { opacity: 0.24, duration: 0.65, ease: 'power1.out' },
+      13.2
+    );
+
+    // -------------------------------------------------------------------------
+    // SCENE 3 (15.0s – 20.0s): Draw New Wide Button in Thumb Zone
+    // -------------------------------------------------------------------------
+    master.to('#penCursor', { ...penPos(245, 1135), duration: 0.45, ease: 'power2.inOut' }, 15.0);
+    master.to('#thumbGuide', { strokeDashoffset: 0, duration: 0.55, ease: 'power1.out' }, 15.45);
+    master.to('#penCursor', { ...penPos(835, 1135), duration: 0.55, ease: 'power1.out' }, 15.45);
+    master.to('#thumbZoneLabel', { opacity: 1, duration: 0.35 }, 15.8);
+
+    // Draw wide pill button
+    master.to('#penCursor', { ...penPos(285, 1185), duration: liftSec }, 16.3);
+    master.to('#newBtnPath', { strokeDashoffset: 0, duration: 1.25, ease: 'power1.inOut' }, 16.5);
+    master.to('#penCursor', { ...penPos(832, 1245), duration: 0.6, ease: 'power1.inOut' }, 16.5);
+    master.to('#penCursor', { ...penPos(248, 1245), duration: 0.65, ease: 'power1.inOut' }, 17.1);
+
+    // Draw icon & reveal "DALBO HADDA"
+    master.to('#penCursor', { ...penPos(332, 1223), duration: liftSec }, 17.85);
+    master.to('#btnIcon', { strokeDashoffset: 0, duration: 0.4, ease: 'power1.out' }, 18.05);
+    master.fromTo('#newBtnLabel',
+      { opacity: 0, x: -12 },
+      { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out' },
+      18.3
+    );
+
+    // -------------------------------------------------------------------------
+    // SCENE 4 (20.0s – 25.0s): Pen -> Tap Pointer, Press, Ink Ripple & Badge
+    // -------------------------------------------------------------------------
+    master.to('#penCursor', { opacity: 0, duration: 0.25 }, 19.8);
+    master.to('#tapCursor', { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(1.6)' }, 20.0);
+
+    // Press animation on tap cursor & button
+    master.to('#tapCursor', { scale: 0.78, duration: 0.18, ease: 'power2.in' }, 20.8);
+    master.to('#tapCursor', { scale: 1.0, duration: 0.25, ease: 'back.out(2)' }, 20.98);
+
+    // Ink ripples radiate out
+    master.to('#ripple1', { opacity: 0.85, scale: 1.08, duration: 0.7, ease: 'power2.out' }, 20.95);
+    master.to('#ripple1', { opacity: 0, duration: 0.45 }, 21.65);
+    master.to('#ripple2', { opacity: 0.65, scale: 1.16, duration: 0.85, ease: 'power2.out' }, 21.15);
+    master.to('#ripple2', { opacity: 0, duration: 0.45 }, 22.0);
+
+    // Success Badge pops in
+    master.fromTo('#successBadge',
+      { opacity: 0, y: 16, scale: 0.92 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: 'back.out(1.6)' },
+      22.2
+    );
+
+    // -------------------------------------------------------------------------
+    // SCENE 5 (25.0s – 30.0s): Yellow Highlighter Sweep & Final Takeaway
+    // -------------------------------------------------------------------------
+    master.to('#tapCursor', { opacity: 0, duration: 0.3 }, 24.8);
+
+    // Highlight behind DALBO HADDA
+    master.to('#hlBtn', { strokeDashoffset: 0, duration: 0.65, ease: 'power2.out' }, 25.1);
+
+    // Reveal takeaway rule & sweep yellow highlight behind it
+    master.fromTo('#takeawayBox',
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' },
+      25.7
+    );
+    master.to('#hlRule', { strokeDashoffset: 0, duration: 0.75, ease: 'power2.out' }, 26.2);
+
+    // Register deterministic timeline for HyperFrames
+    window.__timelines = window.__timelines || {};
+    window.__timelines['main'] = master;
   </script>
 </body>
 </html>
