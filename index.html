@@ -2,7 +2,7 @@
 <html lang="so">
 <head>
   <meta charset="UTF-8" />
-  <title>Samirka iyo Tawakalka Alle — HyperFrames 9:16</title>
+  <title>Xikmad Soomaali — Kinetic Typography 9:16</title>
   <style>
     * {
       box-sizing: border-box;
@@ -14,9 +14,9 @@
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background: #E8EFEB;
+      background: #0B1F3A;
       font-family: 'DejaVu Sans', sans-serif;
-      color: #132D2B;
+      color: #FFFFFF;
     }
 
     #stage {
@@ -24,253 +24,221 @@
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background-color: #E8EFEB;
-      background-image: radial-gradient(#BDD0C8 2px, transparent 2px);
-      background-size: 32px 32px;
+      background: linear-gradient(180deg, #0D2547 0%, #091A33 100%);
     }
 
-    /* Top Persistent Header + Caption Banner */
-    #topHud {
+    /* Minimal Top Label & Synced Caption Area */
+    #topLabel {
       position: absolute;
-      top: 48px;
-      left: 56px;
-      right: 56px;
-      z-index: 50;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    #brandRow {
+      top: 72px;
+      left: 84px;
+      right: 84px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 8px;
+      z-index: 40;
     }
 
-    .brandPill {
+    .tagLeft {
       display: inline-flex;
       align-items: center;
       gap: 14px;
-      background: #FAFCF9;
-      border: 2px solid #C8DDD5;
-      border-radius: 999px;
-      padding: 12px 26px;
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 700;
-      color: #006B57;
-      letter-spacing: 0.4px;
+      letter-spacing: 2px;
+      color: rgba(255, 255, 255, 0.78);
+      text-transform: uppercase;
     }
 
-    .brandDot {
+    .yellowSpot {
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: #006B57;
+      background: #FACC15;
     }
 
-    .timePill {
-      background: #132D2B;
-      color: #FAFCF9;
-      border-radius: 999px;
-      padding: 12px 26px;
-      font-size: 24px;
+    .tagRight {
+      font-size: 22px;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
+      color: #FACC15;
     }
 
-    #captionBanner {
-      background: #132D2B;
-      color: #FAFCF9;
-      border-radius: 28px;
-      padding: 28px 34px;
-      min-height: 132px;
+    /* Clean Bottom Caption Zone */
+    #captionZone {
+      position: absolute;
+      left: 84px;
+      right: 84px;
+      bottom: 120px;
+      min-height: 110px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      box-shadow: 0 16px 36px rgba(19, 45, 43, 0.14);
+      z-index: 40;
+      border-top: 2px solid rgba(255, 255, 255, 0.14);
+      padding-top: 28px;
     }
 
     #captionText {
       font-family: 'DejaVu Sans', sans-serif;
-      font-size: 38px;
-      font-weight: 700;
-      line-height: 1.35;
-      color: #FAFCF9;
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #F8FAFC;
     }
 
-    /* Progress Bar */
+    /* Minimal Bottom Progress Bar */
     #progressTrack {
       position: absolute;
-      left: 56px;
-      right: 56px;
-      bottom: 52px;
-      height: 12px;
-      background: #CFE0D9;
+      left: 84px;
+      right: 84px;
+      bottom: 68px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.14);
       border-radius: 999px;
       overflow: hidden;
-      z-index: 50;
+      z-index: 40;
     }
 
     #progressBar {
       width: 100%;
       height: 100%;
-      background: #006B57;
+      background: #FACC15;
       border-radius: 999px;
     }
 
-    /* Clips */
+    /* Clips: absolute, zero autoAlpha/visibility/display */
     .clip {
       position: absolute;
       inset: 0;
-      padding: 290px 56px 96px 56px;
+      padding: 240px 84px 270px 84px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      justify-content: center;
       opacity: 0;
     }
 
-    /* Bento Grid Cards */
-    .bentoCard {
-      background: #FAFCF9;
-      border: 2px solid #C8DDD5;
-      border-radius: 28px;
-      padding: 36px;
-      box-shadow: 0 12px 30px rgba(19, 45, 43, 0.06);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    /* Kinetic Typography Helpers */
+    .maskLine {
+      overflow: hidden;
+      padding: 6px 0;
     }
 
-    .bentoCard.hero {
-      background: #FAFCF9;
-      border: 3px solid #006B57;
-      box-shadow: 0 20px 44px rgba(0, 107, 87, 0.12);
-    }
-
-    .bentoCard.emerald {
-      background: #006B57;
-      border: 2px solid #006B57;
-      color: #FAFCF9;
-    }
-
-    .bentoRow {
-      display: flex;
-      gap: 24px;
-      width: 100%;
-    }
-
-    .bentoHalf {
-      flex: 1;
-    }
-
-    .cardTag {
-      display: inline-block;
-      align-self: flex-start;
-      background: #E8EFEB;
-      color: #006B57;
-      font-size: 24px;
-      font-weight: 700;
-      padding: 10px 22px;
-      border-radius: 999px;
-      margin-bottom: 20px;
-      letter-spacing: 0.5px;
-    }
-
-    .bentoCard.emerald .cardTag {
-      background: rgba(250, 252, 249, 0.18);
-      color: #FAFCF9;
-    }
-
-    .cardTitle {
-      font-family: 'DejaVu Sans', sans-serif;
-      font-size: 54px;
+    .heroWord {
+      font-size: 108px;
       font-weight: 800;
-      line-height: 1.2;
-      color: #132D2B;
-      margin-bottom: 18px;
+      line-height: 1.12;
+      color: #FFFFFF;
+      letter-spacing: -1px;
     }
 
-    .bentoCard.emerald .cardTitle {
-      color: #FAFCF9;
+    .heroWord.yellow {
+      color: #FACC15;
+      display: inline-block;
     }
 
-    .cardSub {
-      font-family: 'DejaVu Sans', sans-serif;
-      font-size: 34px;
+    .subLine {
+      font-size: 44px;
       font-weight: 500;
       line-height: 1.45;
-      color: #2D4F4B;
+      color: rgba(255, 255, 255, 0.88);
     }
 
-    .bentoCard.emerald .cardSub {
-      color: #E8EFEB;
+    .subLine strong {
+      color: #FACC15;
+      font-weight: 800;
     }
 
-    /* Vocalized Arabic Quran & Hadith Text */
-    .arabicBox {
-      direction: rtl;
-      unicode-bidi: isolate;
-      text-align: center;
-      font-family: 'Noto Naskh Arabic', 'Amiri', 'DejaVu Sans', serif;
-      font-size: 62px;
+    .kicker {
+      font-size: 26px;
       font-weight: 700;
-      line-height: 1.85;
-      color: #132D2B;
-      background: #F1F6F4;
-      border: 2px solid #D3E4DD;
-      border-radius: 24px;
-      padding: 36px 34px;
-      margin: 12px 0 24px 0;
+      letter-spacing: 2.5px;
+      color: #FACC15;
+      text-transform: uppercase;
+      margin-bottom: 24px;
     }
 
-    .arabicBox.hadith {
-      font-size: 50px;
-      line-height: 1.8;
-      padding: 32px 30px;
-    }
-
-    .arabicRef {
-      font-family: 'DejaVu Sans', sans-serif;
-      font-size: 28px;
-      font-weight: 700;
-      color: #006B57;
-      text-align: center;
-      letter-spacing: 0.4px;
-    }
-
-    .stepBadge {
-      width: 58px;
-      height: 58px;
-      border-radius: 18px;
-      background: #006B57;
-      color: #FAFCF9;
+    /* Join Point Line & Dot */
+    .joinRow {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 30px;
-      font-weight: 800;
-      margin-bottom: 16px;
+      width: 100%;
+      margin: 44px 0;
     }
 
-    .statNum {
-      font-size: 68px;
+    .joinDot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FACC15;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 8px rgba(250, 204, 21, 0.18);
+    }
+
+    .joinDot.white {
+      background: #FFFFFF;
+      box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.14);
+    }
+
+    .joinLine {
+      height: 3px;
+      flex: 1;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .joinLine.yellow {
+      background: #FACC15;
+    }
+
+    /* Minimal Icon Wrap */
+    .iconSlot {
+      width: 96px;
+      height: 96px;
+      margin-bottom: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    /* Vertical Join Connector */
+    .nodeBlock {
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+    }
+
+    .nodeTrack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 14px;
+    }
+
+    .vLine {
+      width: 3px;
+      height: 130px;
+      background: rgba(255, 255, 255, 0.35);
+      margin: 10px 0;
+    }
+
+    .nodeTextTitle {
+      font-size: 52px;
       font-weight: 800;
-      color: #006B57;
-      line-height: 1.1;
+      color: #FFFFFF;
+      line-height: 1.2;
       margin-bottom: 10px;
     }
 
-    .bentoCard.emerald .statNum {
-      color: #FAFCF9;
+    .nodeTextTitle.yellow {
+      color: #FACC15;
     }
 
-    .crescentWrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
+    .nodeTextDesc {
+      font-size: 34px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.4;
     }
   </style>
 </head>
@@ -278,157 +246,142 @@
   <div id="stage"
        data-composition-id="main"
        data-start="0"
-       data-duration="120"
+       data-duration="60"
        data-width="1080"
        data-height="1920"
        data-fps="30"
        data-layout-allow-overlap>
 
-    <!-- Persistent Top HUD & Synced Somali Captions -->
-    <div id="topHud">
-      <div id="brandRow">
-        <div class="brandPill">
-          <span class="brandDot"></span>
-          <span>FARIIN ISLAAMI AH</span>
-        </div>
-        <div class="timePill">SAMIR &amp; TAWAKAL</div>
+    <!-- Persistent Top Bar -->
+    <div id="topLabel">
+      <div class="tagLeft">
+        <span class="yellowSpot"></span>
+        <span>Xikmad Soomaali</span>
       </div>
-      <div id="captionBanner">
-        <div id="captionText">Ku soo dhawoow fariin qalbiga dejisa.</div>
-      </div>
+      <div class="tagRight">MURTI &amp; SHARAX</div>
     </div>
 
-    <!-- SCENE 1: 0s - 24s (Intro Bento Grid) -->
-    <section class="clip" id="clip1" data-start="0" data-duration="24" data-layout-allow-overlap>
-      <div class="bentoCard hero c1-hero" style="flex: 1.35;">
-        <div class="crescentWrap">
-          <svg width="110" height="110" viewBox="0 0 110 110" fill="none">
-            <circle cx="55" cy="55" r="52" fill="#E8EFEB" stroke="#006B57" stroke-width="3"/>
-            <path d="M63 26C47 28 35 41 35 57C35 74 49 87 66 87C73 87 79 85 84 81C71 81 60 70 60 56C60 43 69 32 80 29C75 27 69 25 63 26Z" fill="#006B57"/>
-            <circle cx="76" cy="44" r="5" fill="#006B57"/>
-          </svg>
-        </div>
-        <span class="cardTag" style="align-self: center;">MAWDUUCA MAANTA</span>
-        <div class="cardTitle" style="text-align: center; font-size: 64px;">Samirka iyo Tawakalka Alle</div>
-        <div class="cardSub" style="text-align: center;">Sidee qalbigaagu u xasili karaa marka ay adkaato nolosha adduunku?</div>
+    <!-- SCENE 1: 0s - 15s (The Proverb - Clean Kinetic Typography) -->
+    <section class="clip" id="clip1" data-start="0" data-duration="15" data-layout-allow-overlap>
+      <div class="kicker c1-kicker">Xikmadda Maanta</div>
+
+      <div class="maskLine">
+        <div class="heroWord c1-w1">Biyo</div>
+      </div>
+      <div class="maskLine">
+        <div class="heroWord yellow c1-w2">sacabbadaadaa</div>
+      </div>
+      <div class="maskLine">
+        <div class="heroWord c1-w3">looga dhergaa.</div>
       </div>
 
-      <div class="bentoRow c1-row" style="flex: 0.9;">
-        <div class="bentoCard bentoHalf c1-sub1">
-          <div class="stepBadge">01</div>
-          <div class="cardTitle" style="font-size: 40px;">Quraanka</div>
-          <div class="cardSub" style="font-size: 28px;">Aayado xoojinaya iimaanka iyo rajada qalbiga.</div>
+      <div class="joinRow c1-join">
+        <span class="joinDot c1-dot1"></span>
+        <div class="joinLine c1-line"></div>
+        <span class="joinDot white c1-dot2"></span>
+      </div>
+
+      <div class="maskLine">
+        <div class="subLine c1-sub">Maahmaah qoto dheer oo ka hadlaysa <strong>is-ku-filnaanshaha</strong>.</div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: 15s - 30s (Meaning 1 - Self-Reliance + Minimal Icon) -->
+    <section class="clip" id="clip2" data-start="15" data-duration="15" data-layout-allow-overlap>
+      <div class="iconSlot c2-icon">
+        <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
+          <path d="M44 14C44 14 24 37 24 52C24 63 33 72 44 72C55 72 64 63 64 52C64 37 44 14 44 14Z" stroke="#FACC15" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="44" cy="53" r="6" fill="#FFFFFF"/>
+        </svg>
+      </div>
+
+      <div class="kicker c2-kicker">Macnaha Koowaad</div>
+
+      <div class="maskLine">
+        <div class="heroWord c2-w1" style="font-size: 86px;">Ha sugin</div>
+      </div>
+      <div class="maskLine">
+        <div class="heroWord yellow c2-w2" style="font-size: 86px;">gacan kale.</div>
+      </div>
+
+      <div class="joinRow">
+        <span class="joinDot c2-dot1"></span>
+        <div class="joinLine yellow c2-line"></div>
+        <span class="joinDot c2-dot2"></span>
+      </div>
+
+      <div class="maskLine">
+        <div class="subLine c2-sub">Waxaad adigu tabcato ayaa <strong>harraadkaaga</strong> bi'iya.</div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: 30s - 45s (Meaning 2 - Join Point Line & Dot Progression) -->
+    <section class="clip" id="clip3" data-start="30" data-duration="15" data-layout-allow-overlap>
+      <div class="kicker c3-kicker">Sharaxaadda Qoto Dheer</div>
+
+      <div class="nodeBlock">
+        <div class="nodeTrack">
+          <span class="joinDot white c3-d1"></span>
+          <div class="vLine c3-vl1"></div>
+          <span class="joinDot c3-d2"></span>
+          <div class="vLine c3-vl2"></div>
+          <span class="joinDot white c3-d3"></span>
         </div>
-        <div class="bentoCard emerald bentoHalf c1-sub2">
-          <div class="stepBadge" style="background: rgba(250,252,249,0.2);">02</div>
-          <div class="cardTitle" style="font-size: 40px;">Xadiiska</div>
-          <div class="cardSub" style="font-size: 28px;">Dardaarankii Nabiga (NNKH) ee xaalad kasta.</div>
+
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 68px;">
+          <div class="c3-n1">
+            <div class="nodeTextTitle">1. Sugitaanka</div>
+            <div class="nodeTextDesc">Inaad dad kale sugto waxay keentaa dib u dhac.</div>
+          </div>
+
+          <div class="c3-n2">
+            <div class="nodeTextTitle yellow">2. Dadaalkaaga</div>
+            <div class="nodeTextDesc">Xooggaaga iyo maskaxdaada ayaa furaha guusha ah.</div>
+          </div>
+
+          <div class="c3-n3">
+            <div class="nodeTextTitle">3. Sharaftaada</div>
+            <div class="nodeTextDesc">Qofka isku tashadaa wuxuu helaa xorriyad dhab ah.</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SCENE 2: 24s - 48s (Quran 1: Al-Baqarah 2:153) -->
-    <section class="clip" id="clip2" data-start="24" data-duration="24" data-layout-allow-overlap>
-      <div class="bentoCard hero c2-hero" style="flex: 1.45;">
-        <span class="cardTag">QURAANKA KARIIMKA • SUURATUL BAQARAH 2:153</span>
-        <div class="arabicBox c2-arabic">
-          يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ
-        </div>
-        <div class="arabicRef">Suuratul Al-Baqarah — Aayadda 153</div>
+    <!-- SCENE 4: 45s - 60s (Takeaway - Clean Spotlight) -->
+    <section class="clip" id="clip4" data-start="45" data-duration="15" data-layout-allow-overlap>
+      <div class="iconSlot c4-icon">
+        <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
+          <circle cx="44" cy="44" r="32" stroke="#FFFFFF" stroke-width="4" stroke-opacity="0.45"/>
+          <path d="M44 20V44L60 54" stroke="#FACC15" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="44" cy="44" r="5" fill="#FACC15"/>
+        </svg>
       </div>
 
-      <div class="bentoRow c2-row" style="flex: 0.8;">
-        <div class="bentoCard bentoHalf c2-sub1">
-          <span class="cardTag">KAALMO DOONASHADA</span>
-          <div class="cardTitle" style="font-size: 38px;">Samir &amp; Salaad</div>
-          <div class="cardSub" style="font-size: 28px;">Labada furaha ah ee lagu wajaho dhibaatooyinka nolosha.</div>
-        </div>
-        <div class="bentoCard emerald bentoHalf c2-sub2">
-          <span class="cardTag">BALLANKA ALLE</span>
-          <div class="cardTitle" style="font-size: 38px;">Alle waa kula jiraa</div>
-          <div class="cardSub" style="font-size: 28px;">Qofka samra waxaa la jira gargaarka iyo naxariista Alle.</div>
-        </div>
-      </div>
-    </section>
+      <div class="kicker c4-kicker">Fariinta Ugu Dambeysa</div>
 
-    <!-- SCENE 3: 48s - 72s (Quran 2: Ash-Sharh 94:5-6) -->
-    <section class="clip" id="clip3" data-start="48" data-duration="24" data-layout-allow-overlap>
-      <div class="bentoCard hero c3-hero" style="flex: 1.35;">
-        <span class="cardTag">QURAANKA KARIIMKA • SUURATUL SHARX 94:5-6</span>
-        <div class="arabicBox c3-arabic" style="font-size: 70px;">
-          فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا
-        </div>
-        <div class="arabicRef">Suuratul Ash-Sharx — Aayadaha 5 &amp; 6</div>
+      <div class="maskLine">
+        <div class="heroWord yellow c4-w1" style="font-size: 96px;">Maanta bilow.</div>
+      </div>
+      <div class="maskLine">
+        <div class="heroWord c4-w2" style="font-size: 76px;">Isku kalsoonow.</div>
       </div>
 
-      <div class="bentoRow c3-row" style="flex: 0.85;">
-        <div class="bentoCard bentoHalf c3-sub1">
-          <div class="statNum">01</div>
-          <div class="cardTitle" style="font-size: 38px;">Hal Culeys</div>
-          <div class="cardSub" style="font-size: 28px;">Culeysku waa mid kooban oo waqti leh, waligiisna ma waaro.</div>
-        </div>
-        <div class="bentoCard emerald bentoHalf c3-sub2">
-          <div class="statNum">02</div>
-          <div class="cardTitle" style="font-size: 38px;">Laba Fudeyd</div>
-          <div class="cardSub" style="font-size: 28px;">Hal dhib kama adkaado laba fudeyd oo xagga Alle ka yimaada.</div>
-        </div>
+      <div class="joinRow">
+        <span class="joinDot c4-dot1"></span>
+        <div class="joinLine c4-line"></div>
+        <span class="joinDot c4-dot2"></span>
+      </div>
+
+      <div class="maskLine">
+        <div class="subLine c4-sub">Tallaabo kasta oo aad qaaddo waxay dhisaysaa <strong>mustaqbalkaaga</strong>.</div>
       </div>
     </section>
 
-    <!-- SCENE 4: 72s - 96s (Hadith: Sahih Muslim 2999) -->
-    <section class="clip" id="clip4" data-start="72" data-duration="24" data-layout-allow-overlap>
-      <div class="bentoCard hero c4-hero" style="flex: 1.55;">
-        <span class="cardTag">XADIISKA NABIGA (NNKH) • SAXIIXU MUSLIM 2999</span>
-        <div class="arabicBox hadith c4-arabic">
-          عَجَبًا لِأَمْرِ الْمُؤْمِنِ، إِنَّ أَمْرَهُ كُلَّهُ خَيْرٌ، وَلَيْسَ ذَاكَ لِأَحَدٍ إِلَّا لِلْمُؤْمِنِ، إِنْ أَصَابَتْهُ سَرَّاءُ شَكَرَ فَكَانَ خَيْرًا لَهُ، وَإِنْ أَصَابَتْهُ ضَرَّاءُ صَبَرَ فَكَانَ خَيْرًا لَهُ
-        </div>
-        <div class="arabicRef">Saxiixu Muslim — Xadiiska Suhayb (RA)</div>
-      </div>
+    <!-- Synced Captions & Progress Bar -->
+    <div id="captionZone">
+      <div id="captionText">Xikmadda Soomaalidu waxay xambaarsan tahay cashar nololeed.</div>
+    </div>
 
-      <div class="bentoRow c4-row" style="flex: 0.72;">
-        <div class="bentoCard bentoHalf c4-sub1">
-          <div class="cardTitle" style="font-size: 38px;">Marka Barwaaqo Timid</div>
-          <div class="cardSub" style="font-size: 28px;">Wuu ku mahadnaqaa (Shukri), ajarna wuu ka helaa.</div>
-        </div>
-        <div class="bentoCard emerald bentoHalf c4-sub2">
-          <div class="cardTitle" style="font-size: 38px;">Marka Dhib Timid</div>
-          <div class="cardSub" style="font-size: 28px;">Wuu ku samraa (Sabr), khayrna way u noqotaa.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SCENE 5: 96s - 120s (Quran 3: At-Talaq 65:3 & Closing) -->
-    <section class="clip" id="clip5" data-start="96" data-duration="24" data-layout-allow-overlap>
-      <div class="bentoCard hero c5-hero" style="flex: 1.25;">
-        <span class="cardTag">QURAANKA KARIIMKA • SUURATUL DALAAQ 65:3</span>
-        <div class="arabicBox c5-arabic" style="font-size: 68px;">
-          وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ
-        </div>
-        <div class="arabicRef">Suuratul At-Talaaq — Aayadda 3</div>
-      </div>
-
-      <div class="bentoCard emerald c5-mid" style="flex: 0.65;">
-        <div class="cardTitle" style="font-size: 42px;">Alle ayaa ku filan qofka talo saarta</div>
-        <div class="cardSub" style="font-size: 30px;">Dadaal samee, ducada badi, natiijadana Alle u daa.</div>
-      </div>
-
-      <div class="bentoRow c5-row" style="flex: 0.55;">
-        <div class="bentoCard bentoHalf c5-sub1">
-          <div class="cardTitle" style="font-size: 34px; margin-bottom: 8px;">1. Samir</div>
-          <div class="cardSub" style="font-size: 26px;">Qalbiga adkee</div>
-        </div>
-        <div class="bentoCard bentoHalf c5-sub2">
-          <div class="cardTitle" style="font-size: 34px; margin-bottom: 8px;">2. Salaad</div>
-          <div class="cardSub" style="font-size: 26px;">Alle u noqo</div>
-        </div>
-        <div class="bentoCard bentoHalf c5-sub3">
-          <div class="cardTitle" style="font-size: 34px; margin-bottom: 8px;">3. Tawakal</div>
-          <div class="cardSub" style="font-size: 26px;">Ku kalsoonow</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bottom Progress Bar -->
     <div id="progressTrack">
       <div id="progressBar"></div>
     </div>
@@ -436,96 +389,101 @@
 
   <script src="gsap.min.js"></script>
   <script>
-    const TOTAL_DURATION = 120;
+    const TOTAL_DURATION = 60;
 
     const CAPTIONS = [
-      { start: 0,   text: "Ku soo dhawoow fariin qalbiga dejisa." },
-      { start: 6,   text: "Noloshu waxay leedahay maalmo farxad iyo dhibba." },
-      { start: 12,  text: "Mu'minku wuxuu xasilooni ka helaa xuska Alle." },
-      { start: 18,  text: "Aan eegno hanuunka Quraanka iyo Xadiiska Nabiga." },
-      { start: 24,  text: "Alle wuxuu yiri: Ku kaalmaysta samirka iyo salaadda." },
-      { start: 30,  text: "Marka culeys ku yimaado, u carar salaaddaada." },
-      { start: 36,  text: "Samirku ma aha tabar darri, waa awood qalbi." },
-      { start: 42,  text: "Hubaal Alle wuxuu la jiraa dadka samra." },
-      { start: 48,  text: "Suuratul Sharx waxay ina baraysaa rajo weyn." },
-      { start: 54,  text: "Culeys kasta waxaa la socda fudeyd degdeg ah." },
-      { start: 60,  text: "Hal dhib ma jabin karo laba fudeyd." },
-      { start: 66,  text: "Naxariista Alle way ka weyn tahay werwerkaaga." },
-      { start: 72,  text: "Nabiga NNKH wuxuu ammaanay xaaladda qofka mu'minka." },
-      { start: 78,  text: "Arrinkiisa oo dhan waa khayr xaalad kasta." },
-      { start: 84,  text: "Haddii nimco hesho wuu mahadnaqaa, khayr bay noqotaa." },
-      { start: 90,  text: "Haddii dhib gaaro wuu samraa, khayr bay noqotaa." },
-      { start: 96,  text: "Qofkii Alle tala saarta, Alle ayaa ku filan." },
-      { start: 102, text: "Dadaalkaaga bixi, natiijadana u daa Rabbigaaga." },
-      { start: 108, text: "Ilaahow quluubteena ku xasili samir iyo iimaan." },
-      { start: 114, text: "La wadaag walaalahaa fariintan khayrka leh." }
+      { start: 0,  text: "Xikmadda Soomaalidu waxay xambaarsan tahay cashar nololeed." },
+      { start: 5,  text: "Biyo sacabbadaadaa looga dhergaa, waa murti qoto dheer." },
+      { start: 10, text: "Waxay ina baraysaa qiimaha is-ku-filnaanshaha dhabta ah." },
+      { start: 15, text: "Ha sugin in qof kale kuu qabto hawshaada." },
+      { start: 20, text: "Waxaad adigu tabcato ayaa harraadkaaga bi'in kara." },
+      { start: 25, text: "Gacantaada oo aad ku shaqaysato waa sharaf weyn." },
+      { start: 30, text: "Sugitaanka dadka kale wuxuu keenaa dib u dhac." },
+      { start: 35, text: "Markaad dadaasho, adigaa gacanta ku haya natiijada." },
+      { start: 40, text: "Qofka isku tashadaa wuxuu helaa xorriyad iyo kalsooni." },
+      { start: 45, text: "Maanta ka bilow meesha aad hadda joogto." },
+      { start: 50, text: "Tallaabo yar oo joogto ah baa buuro dhaqaajisa." },
+      { start: 55, text: "Isku kalsoonow, dadaal, mustaqbalkana adigaa dhisanaya." }
     ];
 
     window.__timelines = window.__timelines || {};
     const master = gsap.timeline({ paused: true });
     window.__timelines['main'] = master;
 
-    // Progress Bar (linear over full 120s)
+    // Linear Progress Bar
     gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
     master.to('#progressBar', { scaleX: 1, duration: TOTAL_DURATION, ease: 'none' }, 0);
 
-    // Synced Caption Timeline (every window >= 6s)
+    // Synced Captions (every window = 5.0s >= 4.5s)
     CAPTIONS.forEach((cap, idx) => {
       if (idx > 0) {
         master.set('#captionText', { textContent: cap.text }, cap.start);
         master.fromTo('#captionText',
-          { y: 16, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out', immediateRender: false },
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.4, ease: 'power2.out', immediateRender: false },
           cap.start
         );
       }
     });
 
-    // Helper for Bento Scene Choreography (no autoAlpha on .clip!)
-    // Scene 1: 0s - 24s
+    // Scene 1: 0s - 15s (Kinetic Typography + Join Line & Dot)
     master.set('#clip1', { opacity: 1 }, 0);
-    master.from('.c1-hero', { y: 40, scale: 0.96, opacity: 0, duration: 0.8, ease: 'power3.out' }, 0.2);
-    master.from('.c1-sub1', { y: 36, opacity: 0, duration: 0.7, ease: 'power2.out' }, 0.7);
-    master.from('.c1-sub2', { y: 36, opacity: 0, duration: 0.7, ease: 'power2.out' }, 0.95);
-    master.to('.c1-hero', { scale: 1.015, duration: 10, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 2);
-    master.to('#clip1', { opacity: 0, y: -30, duration: 0.6, ease: 'power2.in' }, 23.4);
+    master.from('.c1-kicker', { y: 20, opacity: 0, duration: 0.5, ease: 'power2.out' }, 0.2);
+    master.from('.c1-w1', { y: 120, duration: 0.55, ease: 'power3.out' }, 0.6);
+    master.from('.c1-w2', { y: 120, duration: 0.6, ease: 'power3.out' }, 1.2);
+    // Yellow pulse emphasis once
+    master.to('.c1-w2', { scale: 1.07, transformOrigin: 'left center', duration: 0.16, ease: 'power2.out', yoyo: true, repeat: 1 }, 2.1);
+    master.from('.c1-w3', { y: 120, duration: 0.6, ease: 'power3.out' }, 2.5);
+    // Join line & dot draw
+    gsap.set('.c1-line', { scaleX: 0, transformOrigin: 'left center' });
+    master.from('.c1-dot1', { scale: 0, duration: 0.35, ease: 'back.out(2)' }, 3.4);
+    master.to('.c1-line', { scaleX: 1, duration: 0.7, ease: 'power2.inOut' }, 3.6);
+    master.from('.c1-dot2', { scale: 0, duration: 0.35, ease: 'back.out(2)' }, 4.25);
+    master.from('.c1-sub', { y: 60, opacity: 0, duration: 0.6, ease: 'power2.out' }, 4.7);
+    master.to('#clip1', { opacity: 0, y: -28, duration: 0.5, ease: 'power2.in' }, 14.5);
 
-    // Scene 2: 24s - 48s
-    master.fromTo('#clip2', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', immediateRender: false }, 24);
-    master.from('.c2-hero', { scale: 0.95, opacity: 0, duration: 0.75, ease: 'power3.out', immediateRender: false }, 24.2);
-    master.from('.c2-arabic', { y: 20, opacity: 0, duration: 0.8, ease: 'power2.out', immediateRender: false }, 24.6);
-    master.from('.c2-sub1', { y: 30, opacity: 0, duration: 0.65, ease: 'power2.out', immediateRender: false }, 25.1);
-    master.from('.c2-sub2', { y: 30, opacity: 0, duration: 0.65, ease: 'power2.out', immediateRender: false }, 25.4);
-    master.to('.c2-hero', { scale: 1.012, duration: 10, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 26);
-    master.to('#clip2', { opacity: 0, y: -30, duration: 0.6, ease: 'power2.in' }, 47.4);
+    // Scene 2: 15s - 30s
+    master.fromTo('#clip2', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', immediateRender: false }, 15);
+    master.from('.c2-icon', { scale: 0.7, opacity: 0, duration: 0.6, ease: 'back.out(1.7)', immediateRender: false }, 15.2);
+    master.from('.c2-kicker', { y: 18, opacity: 0, duration: 0.45, ease: 'power2.out', immediateRender: false }, 15.5);
+    master.from('.c2-w1', { y: 100, duration: 0.55, ease: 'power3.out', immediateRender: false }, 15.9);
+    master.from('.c2-w2', { y: 100, duration: 0.55, ease: 'power3.out', immediateRender: false }, 16.4);
+    master.to('.c2-w2', { scale: 1.07, transformOrigin: 'left center', duration: 0.16, ease: 'power2.out', yoyo: true, repeat: 1 }, 17.3);
+    gsap.set('.c2-line', { scaleX: 0, transformOrigin: 'left center' });
+    master.from('.c2-dot1', { scale: 0, duration: 0.35, ease: 'back.out(2)', immediateRender: false }, 17.8);
+    master.to('.c2-line', { scaleX: 1, duration: 0.7, ease: 'power2.inOut' }, 18.0);
+    master.from('.c2-dot2', { scale: 0, duration: 0.35, ease: 'back.out(2)', immediateRender: false }, 18.65);
+    master.from('.c2-sub', { y: 60, opacity: 0, duration: 0.6, ease: 'power2.out', immediateRender: false }, 19.1);
+    master.to('#clip2', { opacity: 0, y: -28, duration: 0.5, ease: 'power2.in' }, 29.5);
 
-    // Scene 3: 48s - 72s
-    master.fromTo('#clip3', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', immediateRender: false }, 48);
-    master.from('.c3-hero', { scale: 0.95, opacity: 0, duration: 0.75, ease: 'power3.out', immediateRender: false }, 48.2);
-    master.from('.c3-arabic', { y: 20, opacity: 0, duration: 0.8, ease: 'power2.out', immediateRender: false }, 48.6);
-    master.from('.c3-sub1', { x: -24, opacity: 0, duration: 0.65, ease: 'power2.out', immediateRender: false }, 49.1);
-    master.from('.c3-sub2', { x: 24, opacity: 0, duration: 0.65, ease: 'power2.out', immediateRender: false }, 49.4);
-    master.to('.c3-sub2', { scale: 1.02, duration: 9, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 51);
-    master.to('#clip3', { opacity: 0, y: -30, duration: 0.6, ease: 'power2.in' }, 71.4);
+    // Scene 3: 30s - 45s (Vertical Join Point Line & Dots)
+    master.fromTo('#clip3', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', immediateRender: false }, 30);
+    master.from('.c3-kicker', { y: 18, opacity: 0, duration: 0.45, ease: 'power2.out', immediateRender: false }, 30.2);
+    gsap.set('.c3-vl1', { scaleY: 0, transformOrigin: 'top center' });
+    gsap.set('.c3-vl2', { scaleY: 0, transformOrigin: 'top center' });
+    master.from('.c3-d1', { scale: 0, duration: 0.35, ease: 'back.out(2)', immediateRender: false }, 30.7);
+    master.from('.c3-n1', { x: 30, opacity: 0, duration: 0.55, ease: 'power2.out', immediateRender: false }, 30.9);
+    master.to('.c3-vl1', { scaleY: 1, duration: 0.6, ease: 'power2.inOut' }, 33.5);
+    master.from('.c3-d2', { scale: 0, duration: 0.35, ease: 'back.out(2)', immediateRender: false }, 34.0);
+    master.from('.c3-n2', { x: 30, opacity: 0, duration: 0.55, ease: 'power2.out', immediateRender: false }, 34.2);
+    master.to('.c3-n2 .nodeTextTitle', { scale: 1.06, transformOrigin: 'left center', duration: 0.16, ease: 'power2.out', yoyo: true, repeat: 1 }, 35.2);
+    master.to('.c3-vl2', { scaleY: 1, duration: 0.6, ease: 'power2.inOut' }, 37.5);
+    master.from('.c3-d3', { scale: 0, duration: 0.35, ease: 'back.out(2)', immediateRender: false }, 38.0);
+    master.from('.c3-n3', { x: 30, opacity: 0, duration: 0.55, ease: 'power2.out', immediateRender: false }, 38.2);
+    master.to('#clip3', { opacity: 0, y: -28, duration: 0.5, ease: 'power2.in' }, 44.5);
 
-    // Scene 4: 72s - 96s
-    master.fromTo('#clip4', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', immediateRender: false }, 72);
-    master.from('.c4-hero', { scale: 0.95, opacity: 0, duration: 0.75, ease: 'power3.out', immediateRender: false }, 72.2);
-    master.from('.c4-arabic', { y: 20, opacity: 0, duration: 0.85, ease: 'power2.out', immediateRender: false }, 72.6);
-    master.from('.c4-sub1', { y: 30, opacity: 0, duration: 0.65, ease: 'power2.out', immediateRender: false }, 73.2);
-    master.from('.c4-sub2', { y: 30, opacity: 0, duration: 0.65, ease: 'power2.out', immediateRender: false }, 73.5);
-    master.to('.c4-hero', { scale: 1.012, duration: 10, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 74);
-    master.to('#clip4', { opacity: 0, y: -30, duration: 0.6, ease: 'power2.in' }, 95.4);
-
-    // Scene 5: 96s - 120s
-    master.fromTo('#clip5', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', immediateRender: false }, 96);
-    master.from('.c5-hero', { scale: 0.95, opacity: 0, duration: 0.75, ease: 'power3.out', immediateRender: false }, 96.2);
-    master.from('.c5-arabic', { y: 20, opacity: 0, duration: 0.8, ease: 'power2.out', immediateRender: false }, 96.6);
-    master.from('.c5-mid', { y: 28, opacity: 0, duration: 0.7, ease: 'power2.out', immediateRender: false }, 97.2);
-    master.from('.c5-sub1', { y: 24, opacity: 0, duration: 0.5, ease: 'power2.out', immediateRender: false }, 97.7);
-    master.from('.c5-sub2', { y: 24, opacity: 0, duration: 0.5, ease: 'power2.out', immediateRender: false }, 97.95);
-    master.from('.c5-sub3', { y: 24, opacity: 0, duration: 0.5, ease: 'power2.out', immediateRender: false }, 98.2);
-    master.to('.c5-mid', { scale: 1.015, duration: 9, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 99);
+    // Scene 4: 45s - 60s
+    master.fromTo('#clip4', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', immediateRender: false }, 45);
+    master.from('.c4-icon', { scale: 0.7, opacity: 0, duration: 0.6, ease: 'back.out(1.7)', immediateRender: false }, 45.2);
+    master.from('.c4-kicker', { y: 18, opacity: 0, duration: 0.45, ease: 'power2.out', immediateRender: false }, 45.5);
+    master.from('.c4-w1', { y: 110, duration: 0.55, ease: 'power3.out', immediateRender: false }, 45.9);
+    master.to('.c4-w1', { scale: 1.07, transformOrigin: 'left center', duration: 0.16, ease: 'power2.out', yoyo: true, repeat: 1 }, 46.8);
+    master.from('.c4-w2', { y: 100, duration: 0.55, ease: 'power3.out', immediateRender: false }, 47.2);
+    gsap.set('.c4-line', { scaleX: 0, transformOrigin: 'left center' });
+    master.from('.c4-dot1', { scale: 0, duration: 0.35, ease: 'back.out(2)', immediateRender: false }, 48.0);
+    master.to('.c4-line', { scaleX: 1, duration: 0.7, ease: 'power2.inOut' }, 48.2);
+    master.from('.c4-dot2', { scale: 0, duration: 0.35, ease: 'back.out(2)', immediateRender: false }, 48.85);
+    master.from('.c4-sub', { y: 60, opacity: 0, duration: 0.6, ease: 'power2.out', immediateRender: false }, 49.3);
   </script>
 </body>
 </html>
