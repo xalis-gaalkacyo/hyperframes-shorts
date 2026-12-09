@@ -1,17 +1,53 @@
 {
   "voice": "so-SO-MuuseNeural",
   "lines": [
-    { "start": 0, "text": "Asbuucan dunida tiknoolajiyadda waxaa ruxay digniin culus." },
-    { "start": 5, "text": "Shirkadaha ugu waaweyn waxay ka digeen khatar cusub." },
-    { "start": 10, "text": "Eey-Aay cusub ayaa xallin karta xisaabta sirta internetka." },
-    { "start": 15, "text": "Xitaa hayadda En-Es-Eey waxay dalbatay tallaabo degdeg ah." },
-    { "start": 20, "text": "Sirta bangiyada iyo furayaashaadu halis ayay geli karaan." },
-    { "start": 25, "text": "Haddii aan la cusboonaysiin nidaamka difaaca xogta." },
-    { "start": 30, "text": "Maanta Maykoroosoft waxay dalbatay in la xakameeyo Eey-Aay-da." },
-    { "start": 35, "text": "Waxay sheegeen in qaar ka mid ahi khatar yihiin." },
-    { "start": 40, "text": "Xalku waa in loo guuro sir-qarin cusub." },
-    { "start": 45, "text": "Cusboonaysii aaladahaaga oo adkee furahaaga labaad." },
-    { "start": 50, "text": "Adduunku wuxuu u diyaar garoobayaa amniga sanadka cusub." },
-    { "start": 55, "text": "La wadaag saaxiibkaa si uu u ilaaliyo xogtiisa." }
+    {
+      "start": 0,
+      "text": "Gudin yar buur weyn maalintii hal taako qoddaa."
+    },
+    {
+      "start": 6,
+      "text": "Baaruuddu dhagaxa way jebisaa, laakiin buurta way dillaacisaa."
+    },
+    {
+      "start": 12,
+      "text": "Waxaa la xiraa saxan bir ah oo wareegaya."
+    },
+    {
+      "start": 18,
+      "text": "Ciddiyo haydaroolik ah baa qabsada, jaakna horay u riixaa."
+    },
+    {
+      "start": 24,
+      "text": "Qaadayaal baa burburka u dhiiba suunka dhaqaaqa."
+    },
+    {
+      "start": 30,
+      "text": "Gaashaan bir ah baa mashiinka ka ilaaliya dumidda."
+    },
+    {
+      "start": 36,
+      "text": "Gacan robot ah baa giraan shub ah dhigta."
+    },
+    {
+      "start": 42,
+      "text": "Dhererkeedu waa boqol mitir, maalintiina shan iyo toban."
+    },
+    {
+      "start": 48,
+      "text": "Qol dhoobo cadaadis leh baa biyaha celiya."
+    },
+    {
+      "start": 54,
+      "text": "Bool wareegta baa dhoobada si joogto ah u saarta."
+    },
+    {
+      "start": 60,
+      "text": "Laysar sax ah baa mugdiga ku haga."
+    },
+    {
+      "start": 66,
+      "text": "Buurtu way dillaacdaa, qorraxda ayaana loo soo baxaa."
+    }
   ]
 }
