@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1080, initial-scale=1.0" />
-  <title>TBM 3D Explainer - Forma + HyperFrames</title>
+  <title>TBM 3D Explainer - Creamy HyperFrames</title>
   <script src="gsap.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -11,33 +11,29 @@
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background: #070610;
+      background-color: #FAF6EE;
       font-family: 'DejaVu Sans', sans-serif;
-      color: #f8fafc;
+      color: #1E293B;
     }
     #stage {
       position: relative;
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 38%, #120e24 0%, #070610 78%);
+      background-color: #FAF6EE;
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.72) 0%, rgba(242, 233, 216, 0.85) 100%),
+        radial-gradient(#D5C9B4 2px, transparent 2px);
+      background-size: 100% 100%, 34px 34px;
     }
-    #webgl-canvas, #hud-svg {
+    #scene-canvas {
       position: absolute;
       inset: 0;
       width: 1080px;
       height: 1920px;
       display: block;
-    }
-    #webgl-canvas { z-index: 1; }
-    .vignette {
-      position: absolute;
-      inset: 0;
       z-index: 2;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(7, 6, 16, 0.72) 100%);
     }
-    #hud-svg { z-index: 3; pointer-events: none; }
     .clip {
       position: absolute;
       inset: 0;
@@ -45,147 +41,101 @@
       pointer-events: none;
       opacity: 0;
     }
-    .beat-badge {
+    .top-card {
       position: absolute;
-      top: 110px;
-      left: 76px;
-      right: 76px;
+      top: 104px;
+      left: 72px;
+      right: 72px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 18px 28px;
-      border-radius: 20px;
-      background: rgba(18, 14, 36, 0.82);
-      border: 2px solid rgba(139, 92, 246, 0.45);
+      padding: 22px 32px;
+      border-radius: 24px;
+      background: #FFFFFF;
+      border: 2px solid rgba(30, 41, 59, 0.12);
+      box-shadow: 0 18px 40px rgba(30, 41, 59, 0.10);
     }
-    .beat-num {
-      font-size: 28px;
+    .beat-pill {
+      padding: 8px 18px;
+      border-radius: 14px;
+      background: #1E293B;
+      color: #FAF6EE;
+      font-size: 26px;
       font-weight: 700;
-      color: #22d3ee;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
     }
     .beat-title {
       font-size: 32px;
       font-weight: 700;
-      color: #f8fafc;
+      color: #1E293B;
+    }
+    .metric-tag {
+      position: absolute;
+      top: 230px;
+      left: 72px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+      font-size: 24px;
+      font-weight: 700;
     }
     .caption-box {
       position: absolute;
-      bottom: 270px;
-      left: 76px;
-      right: 76px;
+      bottom: 245px;
+      left: 72px;
+      right: 72px;
       z-index: 6;
       text-align: center;
       pointer-events: none;
     }
     #captionText {
       display: inline-block;
-      padding: 22px 34px;
-      border-radius: 24px;
-      background: rgba(10, 8, 22, 0.88);
-      border: 2px solid rgba(34, 211, 238, 0.5);
-      font-size: 40px;
+      padding: 24px 36px;
+      border-radius: 26px;
+      background: #FFFFFF;
+      border: 2px solid rgba(30, 41, 59, 0.14);
+      box-shadow: 0 20px 48px rgba(30, 41, 59, 0.14);
+      font-size: 38px;
       font-weight: 700;
       line-height: 1.45;
-      color: #f8fafc;
+      color: #0F172A;
     }
     .progress-track {
       position: absolute;
       bottom: 120px;
-      left: 76px;
-      right: 76px;
-      height: 10px;
-      border-radius: 6px;
-      background: rgba(148, 163, 184, 0.22);
+      left: 72px;
+      right: 72px;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.12);
       z-index: 7;
       overflow: hidden;
     }
     #progressBar {
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, #8b5cf6, #22d3ee, #10b981);
+      background: linear-gradient(90deg, #D97706, #2563EB, #059669);
     }
   </style>
 </head>
 <body>
   <div id="stage" data-composition-id="main" data-start="0" data-duration="72" data-width="1080" data-height="1920" data-fps="30" data-layout-allow-overlap>
-    <canvas id="webgl-canvas" width="1080" height="1920"></canvas>
-    <div class="vignette"></div>
+    <canvas id="scene-canvas" width="1080" height="1920"></canvas>
 
-    <svg id="hud-svg" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="6" result="blur" />
-          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
-      </defs>
-      <g opacity="0.55" stroke="#8b5cf6" stroke-width="4">
-        <path d="M56 170 L56 100 L126 100" />
-        <path d="M1024 170 L1024 100 L954 100" />
-        <path d="M56 1680 L56 1750 L126 1750" />
-        <path d="M1024 1680 L1024 1750 L954 1750" />
-      </g>
-      <g id="svg-beat-1" opacity="0" filter="url(#glow)">
-        <line x1="200" y1="1380" x2="880" y2="1380" stroke="#f59e0b" stroke-width="5" stroke-dasharray="14 10" />
-        <text x="540" y="1350" fill="#f59e0b" font-size="30" font-weight="700" text-anchor="middle">0.2m / DAY vs KILOMETERS</text>
-      </g>
-      <g id="svg-beat-2" opacity="0" filter="url(#glow)">
-        <circle cx="540" cy="880" r="240" stroke="#f43f5e" stroke-width="5" stroke-dasharray="18 14" />
-        <circle cx="540" cy="880" r="340" stroke="#f59e0b" stroke-width="3" stroke-dasharray="10 14" />
-      </g>
-      <g id="svg-beat-3" opacity="0" filter="url(#glow)">
-        <circle cx="540" cy="880" r="310" stroke="#22d3ee" stroke-width="4" stroke-dasharray="24 12" />
-        <path d="M540 530 A350 350 0 0 1 890 880" stroke="#8b5cf6" stroke-width="8" stroke-linecap="round" />
-      </g>
-      <g id="svg-beat-4" opacity="0" filter="url(#glow)">
-        <path d="M160 880 L300 880 M920 880 L780 880" stroke="#10b981" stroke-width="10" stroke-linecap="round" />
-        <text x="540" y="1360" fill="#10b981" font-size="30" font-weight="700" text-anchor="middle">HYDRAULIC GRIP + THRUST</text>
-      </g>
-      <g id="svg-beat-5" opacity="0" filter="url(#glow)">
-        <path d="M280 1120 L800 1120" stroke="#f59e0b" stroke-width="8" stroke-dasharray="20 12" />
-        <text x="540" y="1180" fill="#f59e0b" font-size="28" font-weight="700" text-anchor="middle">MUCK CONVEYOR FLOW</text>
-      </g>
-      <g id="svg-beat-6" opacity="0" filter="url(#glow)">
-        <path d="M220 680 Q540 460 860 680" stroke="#8b5cf6" stroke-width="8" fill="none" />
-        <text x="540" y="540" fill="#a78bfa" font-size="28" font-weight="700" text-anchor="middle">STEEL SHIELD LOAD ARCH</text>
-      </g>
-      <g id="svg-beat-7" opacity="0" filter="url(#glow)">
-        <circle cx="540" cy="880" r="280" stroke="#22d3ee" stroke-width="8" stroke-dasharray="140 20" />
-        <text x="540" y="1240" fill="#22d3ee" font-size="28" font-weight="700" text-anchor="middle">PRECAST CONCRETE RING</text>
-      </g>
-      <g id="svg-beat-8" opacity="0" filter="url(#glow)">
-        <rect x="140" y="1280" width="800" height="72" rx="16" fill="rgba(18,14,36,0.85)" stroke="#8b5cf6" stroke-width="3" />
-        <text x="540" y="1326" fill="#22d3ee" font-size="30" font-weight="700" text-anchor="middle">100m+ LENGTH  |  15m / DAY</text>
-      </g>
-      <g id="svg-beat-9" opacity="0" filter="url(#glow)">
-        <circle cx="540" cy="880" r="260" stroke="#22d3ee" stroke-width="6" />
-        <text x="540" y="1220" fill="#22d3ee" font-size="28" font-weight="700" text-anchor="middle">EPB BALANCED PRESSURE</text>
-      </g>
-      <g id="svg-beat-10" opacity="0" filter="url(#glow)">
-        <line x1="340" y1="1060" x2="740" y2="700" stroke="#10b981" stroke-width="6" stroke-dasharray="14 10" />
-      </g>
-      <g id="svg-beat-11" opacity="0" filter="url(#glow)">
-        <line x1="180" y1="880" x2="900" y2="880" stroke="#10b981" stroke-width="6" />
-        <circle cx="540" cy="880" r="44" stroke="#10b981" stroke-width="4" />
-      </g>
-      <g id="svg-beat-12" opacity="0" filter="url(#glow)">
-        <circle cx="540" cy="880" r="340" stroke="#f59e0b" stroke-width="8" />
-        <text x="540" y="1320" fill="#f59e0b" font-size="34" font-weight="700" text-anchor="middle">BREAKTHROUGH</text>
-      </g>
-    </svg>
-
-    <section class="clip" id="clip1" data-start="0" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">01 / 12</span><span class="beat-title">Gudinta Hore</span></div></section>
-    <section class="clip" id="clip2" data-start="6" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">02 / 12</span><span class="beat-title">Qarxinta Baaruudda</span></div></section>
-    <section class="clip" id="clip3" data-start="12" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">03 / 12</span><span class="beat-title">Saxanka Birta Wareega</span></div></section>
-    <section class="clip" id="clip4" data-start="18" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">04 / 12</span><span class="beat-title">Ciddiyaha &amp; Jaakagga</span></div></section>
-    <section class="clip" id="clip5" data-start="24" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">05 / 12</span><span class="beat-title">Suunka Burburka</span></div></section>
-    <section class="clip" id="clip6" data-start="30" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">06 / 12</span><span class="beat-title">Gaashaanka Birta</span></div></section>
-    <section class="clip" id="clip7" data-start="36" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">07 / 12</span><span class="beat-title">Giraanta Shubka</span></div></section>
-    <section class="clip" id="clip8" data-start="42" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">08 / 12</span><span class="beat-title">Mashiin Boqol Mitir</span></div></section>
-    <section class="clip" id="clip9" data-start="48" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">09 / 12</span><span class="beat-title">Qolka Cadaadiska</span></div></section>
-    <section class="clip" id="clip10" data-start="54" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">10 / 12</span><span class="beat-title">Boolka Dhoobada</span></div></section>
-    <section class="clip" id="clip11" data-start="60" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">11 / 12</span><span class="beat-title">Hagidda Laysarka</span></div></section>
-    <section class="clip" id="clip12" data-start="66" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">12 / 12</span><span class="beat-title">U Soo Bixid Qorraxda</span></div></section>
+    <section class="clip" id="clip1" data-start="0" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">01 / 12</span><span class="beat-title">Gudinta Hore</span></div><div class="metric-tag">0.2m / MAALIN vs BUUR</div></section>
+    <section class="clip" id="clip2" data-start="6" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">02 / 12</span><span class="beat-title">Qarxinta Baaruudda</span></div><div class="metric-tag">DHAGAXA WAA LA QARXIYAA</div></section>
+    <section class="clip" id="clip3" data-start="12" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">03 / 12</span><span class="beat-title">Saxanka Birta Wareega</span></div><div class="metric-tag">CUTTERHEAD + DISCS</div></section>
+    <section class="clip" id="clip4" data-start="18" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">04 / 12</span><span class="beat-title">Ciddiyaha &amp; Jaakagga</span></div><div class="metric-tag">HYDRAULIC GRIP + THRUST</div></section>
+    <section class="clip" id="clip5" data-start="24" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">05 / 12</span><span class="beat-title">Suunka Burburka</span></div><div class="metric-tag">SCOOPS + CONVEYOR</div></section>
+    <section class="clip" id="clip6" data-start="30" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">06 / 12</span><span class="beat-title">Gaashaanka Birta</span></div><div class="metric-tag">STEEL SHIELD ARCH</div></section>
+    <section class="clip" id="clip7" data-start="36" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">07 / 12</span><span class="beat-title">Giraanta Shubka</span></div><div class="metric-tag">ROBOTIC ERECTOR ARM</div></section>
+    <section class="clip" id="clip8" data-start="42" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">08 / 12</span><span class="beat-title">Mashiin Boqol Mitir</span></div><div class="metric-tag">100m+ | 15m / MAALIN</div></section>
+    <section class="clip" id="clip9" data-start="48" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">09 / 12</span><span class="beat-title">Qolka Cadaadiska</span></div><div class="metric-tag">EPB MUD &amp; WATER SEAL</div></section>
+    <section class="clip" id="clip10" data-start="54" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">10 / 12</span><span class="beat-title">Boolka Dhoobada</span></div><div class="metric-tag">SCREW CONVEYOR</div></section>
+    <section class="clip" id="clip11" data-start="60" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">11 / 12</span><span class="beat-title">Hagidda Laysarka</span></div><div class="metric-tag">LASER ALIGNMENT</div></section>
+    <section class="clip" id="clip12" data-start="66" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">12 / 12</span><span class="beat-title">U Soo Bixid Qorraxda</span></div><div class="metric-tag">BREAKTHROUGH</div></section>
 
     <div class="caption-box">
       <div id="captionText">Gudin yar buur weyn maalintii hal taako qoddaa.</div>
@@ -210,155 +160,327 @@
       { start: 66, text: "Buurtu way dillaacdaa, qorraxda ayaana loo soo baxaa." }
     ];
 
-    // Self-contained Deterministic 3D Software Projection Engine (Zero External Dependencies)
-    const canvas = document.getElementById('webgl-canvas');
+    const canvas = document.getElementById('scene-canvas');
     const ctx = canvas.getContext('2d');
     const W = 1080, H = 1920;
 
-    const cam = { x: 0, y: 1.2, z: 8.2 };
-    const state = {
-      pickScale: 0.001, pickRotZ: 0,
-      blastScale: 0.001, blastRotZ: 0,
-      cutterScale: 0.001, cutterRotZ: 0, cutterZ: 0,
-      bodyScale: 0.001, bodyRotY: 0
-    };
+    // Deterministic timeline-driven state (0..12 beats)
+    const S = { t: 0 };
 
-    function rotX(p, a) {
-      const c = Math.cos(a), s = Math.sin(a);
-      return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c];
-    }
-    function rotY(p, a) {
-      const c = Math.cos(a), s = Math.sin(a);
-      return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c];
-    }
-    function rotZ(p, a) {
-      const c = Math.cos(a), s = Math.sin(a);
-      return [p[0] * c - p[1] * s, p[0] * s + p[1] * c, p[2]];
-    }
-    function project(p) {
-      // Camera transform (lookAt 0,0,0)
-      const dx = p[0] - cam.x, dy = p[1] - cam.y, dz = p[2] - cam.z;
-      const yaw = Math.atan2(-cam.x, cam.z);
-      const pitch = Math.atan2(cam.y, Math.sqrt(cam.x * cam.x + cam.z * cam.z));
-      let q = rotY([dx, dy, dz], -yaw);
-      q = rotX(q, pitch);
-      const z = -q[2];
-      if (z <= 0.2) return null;
-      const f = 1400 / z;
-      return { x: W * 0.5 + q[0] * f, y: H * 0.46 - q[1] * f, z };
+    function hash(n) {
+      const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+      return x - Math.floor(x);
     }
 
-    function makeBox(w, h, d, tx, ty, tz, rz, fill, stroke) {
-      const hw = w / 2, hh = h / 2, hd = d / 2;
-      const verts = [
-        [-hw,-hh,-hd],[hw,-hh,-hd],[hw,hh,-hd],[-hw,hh,-hd],
-        [-hw,-hh, hd],[hw,-hh, hd],[hw,hh, hd],[-hw,hh, hd]
-      ].map(v => {
-        let p = rotZ(v, rz || 0);
-        return [p[0] + tx, p[1] + ty, p[2] + tz];
-      });
-      const faces = [
-        [0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[0,3,7,4],[1,2,6,5]
-      ];
-      return { verts, faces, fill, stroke };
+    function roundRect(x, y, w, h, r, fill, stroke, lw = 4) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.lineWidth = lw; ctx.strokeStyle = stroke; ctx.stroke(); }
     }
 
-    function makeRing(r, depth, segs, tx, ty, tz, rz, fill, stroke) {
-      const verts = [], faces = [];
-      for (let i = 0; i < segs; i++) {
-        const a = (i / segs) * Math.PI * 2;
-        const x = Math.cos(a) * r, y = Math.sin(a) * r;
-        verts.push(rotZ([x, y, -depth / 2], rz || 0).map((v, k) => v + [tx, ty, tz][k]));
-        verts.push(rotZ([x, y,  depth / 2], rz || 0).map((v, k) => v + [tx, ty, tz][k]));
-      }
-      for (let i = 0; i < segs; i++) {
-        const n = (i + 1) % segs;
-        faces.push([i * 2, n * 2, n * 2 + 1, i * 2 + 1]);
-      }
-      return { verts, faces, fill, stroke };
+    // 3D Isometric-Perspective Box helper (always centered & crisp)
+    function drawBox3D(x, y, w, h, dx, dy, frontCol, sideCol, topCol, strokeCol = '#1E293B') {
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = strokeCol;
+      ctx.lineJoin = 'round';
+      // Top face
+      ctx.beginPath();
+      ctx.moveTo(x, y); ctx.lineTo(x + dx, y + dy);
+      ctx.lineTo(x + w + dx, y + dy); ctx.lineTo(x + w, y);
+      ctx.closePath();
+      ctx.fillStyle = topCol; ctx.fill(); ctx.stroke();
+      // Side face
+      ctx.beginPath();
+      ctx.moveTo(x + w, y); ctx.lineTo(x + w + dx, y + dy);
+      ctx.lineTo(x + w + dx, y + h + dy); ctx.lineTo(x + w, y + h);
+      ctx.closePath();
+      ctx.fillStyle = sideCol; ctx.fill(); ctx.stroke();
+      // Front face
+      ctx.beginPath();
+      ctx.rect(x, y, w, h);
+      ctx.fillStyle = frontCol; ctx.fill(); ctx.stroke();
     }
 
-    function drawMesh(mesh, scale, groupRotY, groupRotZ, groupZ) {
-      if (scale <= 0.01) return [];
-      const tVerts = mesh.verts.map(v => {
-        let p = [v[0] * scale, v[1] * scale, v[2] * scale];
-        if (groupRotZ) p = rotZ(p, groupRotZ);
-        if (groupRotY) p = rotY(p, groupRotY);
-        if (groupZ) p[2] += groupZ;
-        return p;
-      });
-      const out = [];
-      for (const f of mesh.faces) {
-        const pts = f.map(idx => project(tVerts[idx]));
-        if (pts.some(p => !p)) continue;
-        const avgZ = pts.reduce((s, p) => s + p.z, 0) / pts.length;
-        out.push({ pts, z: avgZ, fill: mesh.fill, stroke: mesh.stroke });
+    // Elevated white card frame in center stage
+    function drawStageCard(titleBadge) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(30, 41, 59, 0.14)';
+      ctx.shadowBlur = 42;
+      ctx.shadowOffsetY = 18;
+      roundRect(72, 310, 936, 1140, 38, '#FFFFFF', 'rgba(30, 41, 59, 0.12)', 3);
+      ctx.restore();
+      // Inner subtle blueprint grid inside card
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(72, 310, 936, 1140, 38);
+      ctx.clip();
+      ctx.strokeStyle = 'rgba(30, 41, 59, 0.045)';
+      ctx.lineWidth = 2;
+      for (let gx = 120; gx < 1000; gx += 60) {
+        ctx.beginPath(); ctx.moveTo(gx, 310); ctx.lineTo(gx, 1450); ctx.stroke();
       }
-      return out;
+      for (let gy = 360; gy < 1450; gy += 60) {
+        ctx.beginPath(); ctx.moveTo(72, gy); ctx.lineTo(1008, gy); ctx.stroke();
+      }
+      ctx.restore();
     }
 
-    function render3D() {
-      ctx.clearRect(0, 0, W, H);
-
-      // Draw 3D Grid Floor
-      ctx.lineWidth = 1.5;
-      for (let i = -8; i <= 8; i++) {
-        const p1 = project([i * 1.1, -2.2, -9]), p2 = project([i * 1.1, -2.2, 9]);
-        if (p1 && p2) {
-          ctx.strokeStyle = i === 0 ? 'rgba(139,92,246,0.55)' : 'rgba(30,27,75,0.75)';
-          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
-        }
-        const q1 = project([-9, -2.2, i * 1.1]), q2 = project([9, -2.2, i * 1.1]);
-        if (q1 && q2) {
-          ctx.strokeStyle = 'rgba(30,27,75,0.75)';
-          ctx.beginPath(); ctx.moveTo(q1.x, q1.y); ctx.lineTo(q2.x, q2.y); ctx.stroke();
-        }
-      }
-
-      const polys = [];
-
-      // 1. Pickaxe + Rock
-      if (state.pickScale > 0.01) {
-        polys.push(...drawMesh(makeBox(0.18, 2.2, 0.18, 0, 0, 0, 0, 'rgba(245,158,11,0.55)', '#fef3c7'), state.pickScale, 0.3, state.pickRotZ, 0));
-        polys.push(...drawMesh(makeBox(1.6, 0.24, 0.24, 0, 0.95, 0, 0, 'rgba(148,163,184,0.6)', '#22d3ee'), state.pickScale, 0.3, state.pickRotZ, 0));
-        polys.push(...drawMesh(makeBox(1.8, 2.2, 1.4, 1.35, 0, -0.5, 0.25, 'rgba(51,65,85,0.65)', '#8b5cf6'), state.pickScale, 0.2, 0, 0));
-      }
-
-      // 2. Blast Shards
-      if (state.blastScale > 0.01) {
-        for (let i = 0; i < 6; i++) {
-          const a = (i / 6) * Math.PI * 2;
-          polys.push(...drawMesh(makeBox(0.55, 0.55, 0.55, Math.cos(a) * 1.1, Math.sin(a) * 1.1, 0, a, 'rgba(244,63,94,0.58)', '#f59e0b'), state.blastScale, 0.2, state.blastRotZ, 0));
-        }
-      }
-
-      // 3. Cutterhead + Spokes
-      if (state.cutterScale > 0.01) {
-        polys.push(...drawMesh(makeRing(1.7, 0.45, 20, 0, 0, 0, 0, 'rgba(30,41,59,0.72)', '#22d3ee'), state.cutterScale, 0, state.cutterRotZ, state.cutterZ));
-        for (let i = 0; i < 6; i++) {
-          polys.push(...drawMesh(makeBox(3.2, 0.22, 0.5, 0, 0, 0, (i * Math.PI) / 6, 'rgba(139,92,246,0.55)', '#22d3ee'), state.cutterScale, 0, state.cutterRotZ, state.cutterZ));
-        }
-      }
-
-      // 4. Shield + Concrete Ring + Laser
-      if (state.bodyScale > 0.01) {
-        polys.push(...drawMesh(makeRing(1.85, 3.6, 18, 0, 0, 0, 0, 'rgba(49,46,129,0.35)', '#8b5cf6'), state.bodyScale, state.bodyRotY, 0, 0));
-        polys.push(...drawMesh(makeRing(1.62, 0.5, 18, 0, 0, -1.2, 0, 'rgba(15,23,42,0.72)', '#22d3ee'), state.bodyScale, state.bodyRotY, 0, 0));
-        polys.push(...drawMesh(makeBox(0.08, 0.08, 6.2, 0, 0, 0, 0, 'rgba(16,185,129,0.9)', '#10b981'), state.bodyScale, state.bodyRotY, 0, 0));
-      }
-
-      // Painter's algorithm sort (back to front)
-      polys.sort((a, b) => b.z - a.z);
-      ctx.lineWidth = 2.5;
-      for (const poly of polys) {
+    // Mountain Cutaway Tunnel Wall (shared context so every scene feels grounded)
+    function drawMountainCutaway(tunnelProgress, rockShake = 0, darkMode = false) {
+      ctx.save();
+      ctx.translate(rockShake, 0);
+      // Mountain exterior mass on right
+      drawBox3D(580, 460, 340, 820, 44, -36, darkMode ? '#1E293B' : '#8D7B68', darkMode ? '#0F172A' : '#6B5B4B', darkMode ? '#334155' : '#A4907C');
+      // Strata lines
+      ctx.strokeStyle = darkMode ? 'rgba(148,163,184,0.22)' : 'rgba(60, 45, 30, 0.28)';
+      ctx.lineWidth = 3;
+      for (let sy = 560; sy <= 1180; sy += 110) {
         ctx.beginPath();
-        ctx.moveTo(poly.pts[0].x, poly.pts[0].y);
-        for (let i = 1; i < poly.pts.length; i++) ctx.lineTo(poly.pts[i].x, poly.pts[i].y);
-        ctx.closePath();
-        ctx.fillStyle = poly.fill;
-        ctx.fill();
-        ctx.strokeStyle = poly.stroke;
+        ctx.moveTo(590, sy);
+        ctx.bezierCurveTo(690, sy - 24, 790, sy + 24, 910, sy - 10);
         ctx.stroke();
+      }
+      // Carved tunnel bore
+      const boreW = 360 * tunnelProgress;
+      if (boreW > 10) {
+        roundRect(140, 680, 440 + boreW * 0.45, 390, 28, darkMode ? '#0F172A' : '#E2D9C8', '#1E293B', 4);
+      }
+      ctx.restore();
+    }
+
+    function drawCutterhead(cx, cy, r, angle) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+      // Outer steel disc
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fillStyle = '#334155';
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = '#0F172A';
+      ctx.stroke();
+      // Radial spokes + disc cutters
+      for (let i = 0; i < 6; i++) {
+        ctx.save();
+        ctx.rotate((i * Math.PI) / 3);
+        roundRect(-18, -r + 12, 36, r * 2 - 24, 10, '#64748B', '#0F172A', 3);
+        // Sharp disc cutters
+        roundRect(-24, -r + 28, 48, 22, 6, '#F59E0B', '#0F172A', 3);
+        roundRect(-24, r - 50, 48, 22, 6, '#F59E0B', '#0F172A', 3);
+        ctx.restore();
+      }
+      // Center hub
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.24, 0, Math.PI * 2);
+      ctx.fillStyle = '#2563EB';
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawRockParticles(cx, cy, phase, count, color = '#786858') {
+      for (let i = 0; i < count; i++) {
+        const p = (phase + hash(i * 3.1)) % 1;
+        const ang = (hash(i * 7.3) - 0.5) * 2.4;
+        const dist = p * 210;
+        const px = cx - Math.cos(ang) * dist;
+        const py = cy + Math.sin(ang) * dist + p * p * 120;
+        const sz = 10 + hash(i * 11.7) * 14;
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(p * 6 + i);
+        roundRect(-sz / 2, -sz / 2, sz, sz, 3, color, '#1E293B', 2);
+        ctx.restore();
+      }
+    }
+
+    function renderScene() {
+      ctx.clearRect(0, 0, W, H);
+      drawStageCard();
+
+      const t = S.t;
+      const beat = Math.min(11, Math.floor(t / 6));
+      const localT = (t % 6) / 6; // 0..1 inside each 6s beat
+
+      if (beat === 0) {
+        // 01: Pickaxe vs Mountain
+        drawMountainCutaway(0.05, Math.sin(localT * Math.PI * 10) * 3);
+        const swing = Math.sin(localT * Math.PI * 6) * 0.45;
+        ctx.save();
+        ctx.translate(420, 880);
+        ctx.rotate(swing);
+        roundRect(-16, -180, 32, 340, 12, '#D97706', '#1E293B', 4);
+        roundRect(-130, -210, 260, 44, 14, '#64748B', '#1E293B', 4);
+        ctx.restore();
+        drawRockParticles(565, 760, localT * 3, 10);
+      } else if (beat === 1) {
+        // 02: Dynamite & Explosion
+        const boom = Math.max(0, (localT - 0.35) / 0.65);
+        drawMountainCutaway(0.25, boom > 0 ? Math.sin(boom * 40) * 10 * (1 - boom) : 0);
+        if (localT < 0.4) {
+          // Dynamite sticks
+          for (let i = 0; i < 3; i++) {
+            drawBox3D(450, 740 + i * 75, 130, 36, 14, -10, '#DC2626', '#991B1B', '#EF4444');
+          }
+        } else {
+          // Shockwave + flying rocks
+          ctx.beginPath();
+          ctx.arc(570, 860, boom * 320, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(220, 38, 38, ${1 - boom})`;
+          ctx.lineWidth = 12;
+          ctx.stroke();
+          drawRockParticles(580, 860, boom, 18, '#6B5B4B');
+        }
+      } else if (beat === 2) {
+        // 03: Rotating Cutterhead
+        drawMountainCutaway(0.45 + localT * 0.2, Math.sin(t * 25) * 2);
+        drawBox3D(190, 720, 320, 310, 28, -24, '#475569', '#334155', '#64748B');
+        drawCutterhead(560, 875, 175, localT * Math.PI * 6);
+        drawRockParticles(560, 875, localT * 4, 14);
+      } else if (beat === 3) {
+        // 04: Hydraulic Grippers + Thrust Jacks
+        drawMountainCutaway(0.75);
+        const grip = Math.sin(Math.min(1, localT * 2) * Math.PI * 0.5);
+        const push = localT * 55;
+        // Tunnel walls
+        roundRect(140, 620, 490, 40, 10, '#64748B', '#1E293B', 3);
+        roundRect(140, 1080, 490, 40, 10, '#64748B', '#1E293B', 3);
+        // Gripper pads extending up & down
+        roundRect(240, 660 + (1 - grip) * 60, 130, 55, 10, '#059669', '#1E293B', 4);
+        roundRect(240, 1025 - (1 - grip) * 60, 130, 55, 10, '#059669', '#1E293B', 4);
+        // Thrust jacks pushing cutterhead
+        roundRect(350, 790, 120 + push, 34, 8, '#2563EB', '#1E293B', 3);
+        roundRect(350, 915, 120 + push, 34, 8, '#2563EB', '#1E293B', 3);
+        drawBox3D(190 + push * 0.4, 730, 180, 280, 22, -18, '#475569', '#334155', '#64748B');
+        drawCutterhead(540 + push, 870, 155, localT * Math.PI * 4);
+      } else if (beat === 4) {
+        // 05: Rim Scoops & Conveyor Belt
+        drawMountainCutaway(0.85);
+        drawBox3D(180, 720, 390, 310, 26, -22, '#E2E8F0', '#CBD5E1', '#F8FAFC');
+        // Conveyor belt inside machine belly
+        roundRect(150, 920, 430, 42, 18, '#1E293B', '#0F172A', 4);
+        for (let i = 0; i < 6; i++) {
+          const rx = 540 - ((localT * 420 + i * 70) % 390);
+          roundRect(rx, 892, 28, 24, 6, '#D97706', '#1E293B', 3);
+        }
+        drawCutterhead(580, 875, 155, localT * Math.PI * 5);
+      } else if (beat === 5) {
+        // 06: Steel Shield Protecting from Roof Collapse
+        drawMountainCutaway(0.9);
+        // Heavy Steel Cylinder Shield
+        drawBox3D(210, 700, 400, 340, 32, -26, '#3B82F6', '#1D4ED8', '#60A5FA');
+        // Falling roof boulders bouncing off shield
+        for (let i = 0; i < 5; i++) {
+          const fy = 450 + ((localT * 360 + i * 70) % 230);
+          const fx = 250 + i * 75;
+          roundRect(fx, fy, 42, 38, 10, '#786858', '#1E293B', 3);
+        }
+        drawCutterhead(620, 870, 150, localT * Math.PI * 4);
+      } else if (beat === 6) {
+        // 07: Robotic Erector Arm + Concrete Ring
+        drawMountainCutaway(0.95);
+        // Existing concrete rings
+        for (let r = 0; r < 3; r++) {
+          roundRect(160 + r * 62, 690, 54, 360, 12, '#CBD5E1', '#1E293B', 4);
+        }
+        // Robotic arm rotating and placing segment
+        const armAng = -0.7 + localT * 1.4;
+        ctx.save();
+        ctx.translate(450, 870);
+        ctx.rotate(armAng);
+        roundRect(-18, -160, 36, 170, 10, '#D97706', '#1E293B', 4);
+        roundRect(-55, -195, 110, 40, 10, '#94A3B8', '#1E293B', 4);
+        ctx.restore();
+        drawCutterhead(660, 870, 145, localT * Math.PI * 3);
+      } else if (beat === 7) {
+        // 08: 100m+ TBM Train + Snail Comparison
+        drawMountainCutaway(1.0);
+        // Full 100m TBM train silhouette
+        for (let c = 0; c < 4; c++) {
+          drawBox3D(120 + c * 118, 760, 104, 210, 18, -14, c === 3 ? '#2563EB' : '#475569', '#1E293B', '#64748B');
+        }
+        drawCutterhead(610, 865, 130, localT * Math.PI * 3);
+        // Scale comparison bar below
+        roundRect(140, 1120, 780, 120, 24, '#FEF3C7', '#F59E0B', 3);
+        ctx.fillStyle = '#92400E';
+        ctx.font = 'bold 34px DejaVu Sans';
+        ctx.textAlign = 'center';
+        ctx.fillText('100+ METERS   |   15m / DAY', 530, 1192);
+      } else if (beat === 8) {
+        // 09: Pressurized Mud Chamber (EPB)
+        drawMountainCutaway(0.95);
+        // Sealed bulkhead chamber filled with pressurized mud/water
+        roundRect(420, 710, 190, 320, 16, '#0EA5E9', '#1E293B', 4);
+        for (let i = 0; i < 12; i++) {
+          const px = 445 + ((hash(i * 5) * 140 + localT * 80) % 140);
+          const py = 740 + ((hash(i * 9) * 260 + Math.sin(localT * 8 + i) * 20) % 260);
+          ctx.beginPath();
+          ctx.arc(px, py, 10, 0, Math.PI * 2);
+          ctx.fillStyle = i % 2 === 0 ? '#BAE6FD' : '#78350F';
+          ctx.fill();
+        }
+        // Opposing pressure arrows
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 34px DejaVu Sans';
+        ctx.textAlign = 'center';
+        ctx.fillText('EPB', 515, 882);
+        drawCutterhead(635, 870, 150, localT * Math.PI * 4);
+      } else if (beat === 9) {
+        // 10: Helical Screw Conveyor
+        drawMountainCutaway(0.95);
+        drawBox3D(420, 710, 180, 320, 22, -18, '#334155', '#1E293B', '#475569');
+        // Inclined Screw Pipe
+        ctx.save();
+        ctx.translate(460, 960);
+        ctx.rotate(-0.55);
+        roundRect(-290, -34, 340, 68, 16, '#E2E8F0', '#1E293B', 4);
+        // Animated helix spirals
+        ctx.strokeStyle = '#059669';
+        ctx.lineWidth = 8;
+        for (let sx = -260; sx < 20; sx += 44) {
+          const offset = (localT * 88) % 44;
+          ctx.beginPath();
+          ctx.moveTo(sx + offset, -26);
+          ctx.lineTo(sx + offset + 22, 26);
+          ctx.stroke();
+        }
+        ctx.restore();
+        drawCutterhead(625, 870, 145, localT * Math.PI * 4);
+      } else if (beat === 10) {
+        // 11: Laser Guidance in Dark Tunnel
+        drawMountainCutaway(0.95, 0, true);
+        drawBox3D(420, 720, 210, 300, 24, -18, '#334155', '#1E293B', '#475569');
+        // Emerald Laser Beam
+        ctx.strokeStyle = '#10B981';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(150, 870);
+        ctx.lineTo(520, 870);
+        ctx.stroke();
+        // Laser target reticle
+        ctx.beginPath();
+        ctx.arc(520, 870, 34 + Math.sin(localT * 12) * 5, 0, Math.PI * 2);
+        ctx.strokeStyle = '#34D399';
+        ctx.lineWidth = 5;
+        ctx.stroke();
+        drawCutterhead(650, 870, 145, localT * Math.PI * 4);
+      } else {
+        // 12: Breakthrough into Sunlight!
+        const emerge = Math.min(1, localT * 1.2);
+        // Golden Sunburst on the right
+        const sunGrad = ctx.createRadialGradient(800, 840, 30, 800, 840, 420);
+        sunGrad.addColorStop(0, 'rgba(251, 191, 36, 0.95)');
+        sunGrad.addColorStop(0.5, 'rgba(245, 158, 11, 0.35)');
+        sunGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+        ctx.fillStyle = sunGrad;
+        ctx.fillRect(100, 340, 880, 1080);
+
+        drawMountainCutaway(1.0);
+        drawBox3D(240 + emerge * 180, 720, 340, 300, 26, -20, '#2563EB', '#1D4ED8', '#60A5FA');
+        drawCutterhead(600 + emerge * 180, 870, 155, localT * Math.PI * 5);
+        drawRockParticles(660 + emerge * 120, 870, localT * 2, 16, '#D97706');
       }
     }
 
@@ -369,47 +491,20 @@
 
     gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
     master.to('#progressBar', { scaleX: 1, duration: TOTAL_DURATION, ease: 'none' }, 0);
+    master.to(S, { t: TOTAL_DURATION, duration: TOTAL_DURATION, ease: 'none' }, 0);
 
     CAPTIONS.forEach((cap, idx) => {
       const t = cap.start;
       const clipSel = `#clip${idx + 1}`;
-      const svgSel = `#svg-beat-${idx + 1}`;
-      master.to(clipSel, { opacity: 1, duration: 0.35 }, t);
-      master.to(svgSel, { opacity: 1, duration: 0.35 }, t);
-      master.to(clipSel, { opacity: 0, duration: 0.35 }, t + 5.65);
-      master.to(svgSel, { opacity: 0, duration: 0.35 }, t + 5.65);
+      master.to(clipSel, { opacity: 1, duration: 0.3 }, t);
+      master.to(clipSel, { opacity: 0, duration: 0.3 }, t + 5.7);
 
       master.set('#captionText', { textContent: cap.text }, t);
-      master.fromTo('#captionText', { y: 18, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.35, immediateRender: false }, t);
+      master.fromTo('#captionText', { y: 16, opacity: 0.45 }, { y: 0, opacity: 1, duration: 0.35, immediateRender: false }, t);
     });
 
-    // Beat 1 (0-6s)
-    master.to(state, { pickScale: 1, duration: 0.5 }, 0);
-    master.to(state, { pickRotZ: -0.45, repeat: 5, yoyo: true, duration: 0.8 }, 0.5);
-    master.to(state, { pickScale: 0.001, duration: 0.4 }, 5.6);
-
-    // Beat 2 (6-12s)
-    master.to(state, { blastScale: 1, duration: 0.4 }, 6);
-    master.to(state, { blastScale: 1.9, duration: 4.8 }, 6.4);
-    master.to(state, { blastRotZ: Math.PI * 1.5, duration: 5.2 }, 6.2);
-    master.to(state, { blastScale: 0.001, duration: 0.4 }, 11.6);
-
-    // Beats 3-5 (12-30s)
-    master.to(state, { cutterScale: 1, duration: 0.5 }, 12);
-    master.to(state, { cutterRotZ: Math.PI * 6, duration: 18, ease: 'none' }, 12);
-    master.to(cam, { x: 2.2, y: 1.6, z: 7.4, duration: 6 }, 18);
-    master.to(cam, { x: -2.0, y: 1.0, z: 7.8, duration: 6 }, 24);
-
-    // Beats 6-12 (30-72s)
-    master.to(state, { bodyScale: 1, duration: 0.6 }, 30);
-    master.to(state, { cutterZ: 1.85, duration: 0.8 }, 30);
-    master.to(state, { cutterRotZ: Math.PI * 14, duration: 42, ease: 'none' }, 30);
-    master.to(state, { bodyRotY: 0.35, duration: 12 }, 36);
-    master.to(cam, { x: 0, y: 1.2, z: 9.2, duration: 12 }, 48);
-    master.to(cam, { x: 0, y: 0.6, z: 5.6, duration: 12 }, 60);
-
-    master.eventCallback('onUpdate', render3D);
-    render3D();
+    master.eventCallback('onUpdate', renderScene);
+    renderScene();
   </script>
 </body>
 </html>
