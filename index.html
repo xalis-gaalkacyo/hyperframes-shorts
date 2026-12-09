@@ -2,38 +2,43 @@
 <html lang="so" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=1080, initial-scale=1.0" />
-  <title>TBM 3D Explainer - Creamy HyperFrames</title>
+  <meta name="viewport" content="1080, initial-scale=1.0" />
+  <title>Laptop 3D Forma Ad - HyperFrames</title>
   <script src="gsap.min.js"></script>
+  <script src="three.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background-color: #FAF6EE;
+      background: #070610;
       font-family: 'DejaVu Sans', sans-serif;
-      color: #1E293B;
+      color: #f8fafc;
     }
     #stage {
       position: relative;
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background-color: #FAF6EE;
-      background-image:
-        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.72) 0%, rgba(242, 233, 216, 0.85) 100%),
-        radial-gradient(#D5C9B4 2px, transparent 2px);
-      background-size: 100% 100%, 34px 34px;
+      background: radial-gradient(circle at 50% 42%, #171230 0%, #070610 78%);
     }
-    #scene-canvas {
+    #webgl-canvas, #hud-svg {
       position: absolute;
       inset: 0;
       width: 1080px;
       height: 1920px;
       display: block;
-      z-index: 2;
     }
+    #webgl-canvas { z-index: 1; }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(7, 6, 16, 0.72) 100%);
+    }
+    #hud-svg { z-index: 3; pointer-events: none; }
     .clip {
       position: absolute;
       inset: 0;
@@ -41,49 +46,45 @@
       pointer-events: none;
       opacity: 0;
     }
-    .top-card {
+    .brand-bar {
       position: absolute;
-      top: 104px;
+      top: 106px;
       left: 72px;
       right: 72px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 22px 32px;
-      border-radius: 24px;
-      background: #FFFFFF;
-      border: 2px solid rgba(30, 41, 59, 0.12);
-      box-shadow: 0 18px 40px rgba(30, 41, 59, 0.10);
+      padding: 20px 30px;
+      border-radius: 22px;
+      background: rgba(18, 14, 36, 0.84);
+      border: 2px solid rgba(139, 92, 246, 0.45);
     }
-    .beat-pill {
-      padding: 8px 18px;
-      border-radius: 14px;
-      background: #1E293B;
-      color: #FAF6EE;
+    .brand-tag {
       font-size: 26px;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      color: #22d3ee;
+      letter-spacing: 1px;
     }
     .beat-title {
       font-size: 32px;
       font-weight: 700;
-      color: #1E293B;
+      color: #f8fafc;
     }
-    .metric-tag {
+    .spec-pill {
       position: absolute;
       top: 230px;
       left: 72px;
-      padding: 10px 22px;
+      padding: 10px 24px;
       border-radius: 999px;
-      background: #FEF3C7;
-      border: 2px solid #F59E0B;
-      color: #92400E;
+      background: rgba(34, 211, 238, 0.14);
+      border: 2px solid rgba(34, 211, 238, 0.55);
+      color: #67e8f9;
       font-size: 24px;
       font-weight: 700;
     }
     .caption-box {
       position: absolute;
-      bottom: 245px;
+      bottom: 255px;
       left: 72px;
       right: 72px;
       z-index: 6;
@@ -93,396 +94,208 @@
     #captionText {
       display: inline-block;
       padding: 24px 36px;
-      border-radius: 26px;
-      background: #FFFFFF;
-      border: 2px solid rgba(30, 41, 59, 0.14);
-      box-shadow: 0 20px 48px rgba(30, 41, 59, 0.14);
+      border-radius: 24px;
+      background: rgba(10, 8, 22, 0.88);
+      border: 2px solid rgba(34, 211, 238, 0.52);
       font-size: 38px;
       font-weight: 700;
       line-height: 1.45;
-      color: #0F172A;
+      color: #f8fafc;
     }
     .progress-track {
       position: absolute;
       bottom: 120px;
       left: 72px;
       right: 72px;
-      height: 12px;
+      height: 10px;
       border-radius: 999px;
-      background: rgba(30, 41, 59, 0.12);
+      background: rgba(148, 163, 184, 0.2);
       z-index: 7;
       overflow: hidden;
     }
     #progressBar {
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, #D97706, #2563EB, #059669);
+      background: linear-gradient(90deg, #8b5cf6, #22d3ee, #10b981);
     }
   </style>
 </head>
 <body>
-  <div id="stage" data-composition-id="main" data-start="0" data-duration="72" data-width="1080" data-height="1920" data-fps="30" data-layout-allow-overlap>
-    <canvas id="scene-canvas" width="1080" height="1920"></canvas>
+  <div id="stage" data-composition-id="main" data-start="0" data-duration="60" data-width="1080" data-height="1920" data-fps="30" data-layout-allow-overlap>
+    <canvas id="webgl-canvas" width="1080" height="1920"></canvas>
+    <div class="vignette"></div>
 
-    <section class="clip" id="clip1" data-start="0" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">01 / 12</span><span class="beat-title">Gudinta Hore</span></div><div class="metric-tag">0.2m / MAALIN vs BUUR</div></section>
-    <section class="clip" id="clip2" data-start="6" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">02 / 12</span><span class="beat-title">Qarxinta Baaruudda</span></div><div class="metric-tag">DHAGAXA WAA LA QARXIYAA</div></section>
-    <section class="clip" id="clip3" data-start="12" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">03 / 12</span><span class="beat-title">Saxanka Birta Wareega</span></div><div class="metric-tag">CUTTERHEAD + DISCS</div></section>
-    <section class="clip" id="clip4" data-start="18" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">04 / 12</span><span class="beat-title">Ciddiyaha &amp; Jaakagga</span></div><div class="metric-tag">HYDRAULIC GRIP + THRUST</div></section>
-    <section class="clip" id="clip5" data-start="24" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">05 / 12</span><span class="beat-title">Suunka Burburka</span></div><div class="metric-tag">SCOOPS + CONVEYOR</div></section>
-    <section class="clip" id="clip6" data-start="30" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">06 / 12</span><span class="beat-title">Gaashaanka Birta</span></div><div class="metric-tag">STEEL SHIELD ARCH</div></section>
-    <section class="clip" id="clip7" data-start="36" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">07 / 12</span><span class="beat-title">Giraanta Shubka</span></div><div class="metric-tag">ROBOTIC ERECTOR ARM</div></section>
-    <section class="clip" id="clip8" data-start="42" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">08 / 12</span><span class="beat-title">Mashiin Boqol Mitir</span></div><div class="metric-tag">100m+ | 15m / MAALIN</div></section>
-    <section class="clip" id="clip9" data-start="48" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">09 / 12</span><span class="beat-title">Qolka Cadaadiska</span></div><div class="metric-tag">EPB MUD &amp; WATER SEAL</div></section>
-    <section class="clip" id="clip10" data-start="54" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">10 / 12</span><span class="beat-title">Boolka Dhoobada</span></div><div class="metric-tag">SCREW CONVEYOR</div></section>
-    <section class="clip" id="clip11" data-start="60" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">11 / 12</span><span class="beat-title">Hagidda Laysarka</span></div><div class="metric-tag">LASER ALIGNMENT</div></section>
-    <section class="clip" id="clip12" data-start="66" data-duration="6" data-layout-allow-overlap><div class="top-card"><span class="beat-pill">12 / 12</span><span class="beat-title">U Soo Bixid Qorraxda</span></div><div class="metric-tag">BREAKTHROUGH</div></section>
+    <svg id="hud-svg" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="6" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <!-- Corner Reticles -->
+      <g opacity="0.5" stroke="#8b5cf6" stroke-width="4">
+        <path d="M56 170 L56 100 L126 100" />
+        <path d="M1024 170 L1024 100 L954 100" />
+        <path d="M56 1680 L56 1750 L126 1750" />
+        <path d="M1024 1680 L1024 1750 L954 1750" />
+      </g>
+      <!-- Orbit Halo Ring -->
+      <ellipse cx="540" cy="1180" rx="340" ry="90" stroke="rgba(34,211,238,0.28)" stroke-width="3" stroke-dasharray="18 12" />
+      <g id="svg-beat-5" opacity="0" filter="url(#glow)">
+        <circle cx="540" cy="860" r="290" stroke="#22d3ee" stroke-width="4" stroke-dasharray="28 16" />
+        <text x="540" y="1330" fill="#22d3ee" font-size="30" font-weight="700" text-anchor="middle">ULTRA-FAST NVMe + AI CHIP</text>
+      </g>
+      <g id="svg-beat-6" opacity="0" filter="url(#glow)">
+        <rect x="310" y="1280" width="460" height="58" rx="16" stroke="#10b981" stroke-width="4" fill="rgba(16,185,129,0.12)" />
+        <text x="540" y="1319" fill="#34d399" font-size="28" font-weight="700" text-anchor="middle">100% BATTERY | 18 HOURS</text>
+      </g>
+      <g id="svg-beat-7" opacity="0" filter="url(#glow)">
+        <path d="M240 1120 Q540 1240 840 1120" stroke="#22d3ee" stroke-width="6" stroke-dasharray="16 10" />
+        <text x="540" y="1320" fill="#67e8f9" font-size="28" font-weight="700" text-anchor="middle">SILENT THERMAL FLOW</text>
+      </g>
+      <g id="svg-beat-10" opacity="0" filter="url(#glow)">
+        <rect x="280" y="1270" width="520" height="72" rx="20" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="4" />
+        <text x="540" y="1318" fill="#fbbf24" font-size="34" font-weight="700" text-anchor="middle">DALBO HADDA</text>
+      </g>
+    </svg>
+
+    <section class="clip" id="clip1" data-start="0" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Laptop Casri Ah</span></div><div class="spec-pill">01 / 10 | FURITAAN</div></section>
+    <section class="clip" id="clip2" data-start="6" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Bir Khafiif Ah</span></div><div class="spec-pill">02 / 10 | 1.1 KG</div></section>
+    <section class="clip" id="clip3" data-start="12" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Shaashad 4K OLED</span></div><div class="spec-pill">03 / 10 | MIDABBO NOOL</div></section>
+    <section class="clip" id="clip4" data-start="18" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Kiboodh Iftiin Leh</span></div><div class="spec-pill">04 / 10 | BACKLIT KEYS</div></section>
+    <section class="clip" id="clip5" data-start="24" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Xawaare Sare</span></div><div class="spec-pill">05 / 10 | PRO CHIP</div></section>
+    <section class="clip" id="clip6" data-start="30" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Bateri Maalin Dhan</span></div><div class="spec-pill">06 / 10 | 18 SAAC</div></section>
+    <section class="clip" id="clip7" data-start="36" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Qaboojin Aamusan</span></div><div class="spec-pill">07 / 10 | ZERO NOISE</div></section>
+    <section class="clip" id="clip8" data-start="42" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Shaqo &amp; Hal-abuur</span></div><div class="spec-pill">08 / 10 | PRO WORKFLOW</div></section>
+    <section class="clip" id="clip9" data-start="48" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Tayo &amp; Qiimo Wacan</span></div><div class="spec-pill">09 / 10 | PREMIUM BUILD</div></section>
+    <section class="clip" id="clip10" data-start="54" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Dalbo Maanta</span></div><div class="spec-pill">10 / 10 | DAMAANAD BUUXDA</div></section>
 
     <div class="caption-box">
-      <div id="captionText">Gudin yar buur weyn maalintii hal taako qoddaa.</div>
+      <div id="captionText">Ma raadinaysaa laptop khafiif ah oo awood badan?</div>
     </div>
     <div class="progress-track"><div id="progressBar"></div></div>
   </div>
 
   <script>
-    const TOTAL_DURATION = 72;
+    const TOTAL_DURATION = 60;
     const CAPTIONS = [
-      { start: 0, text: "Gudin yar buur weyn maalintii hal taako qoddaa." },
-      { start: 6, text: "Baaruuddu dhagaxa way jebisaa, laakiin buurta way dillaacisaa." },
-      { start: 12, text: "Waxaa la xiraa saxan bir ah oo wareegaya." },
-      { start: 18, text: "Ciddiyo haydaroolik ah baa qabsada, jaakna horay u riixaa." },
-      { start: 24, text: "Qaadayaal baa burburka u dhiiba suunka dhaqaaqa." },
-      { start: 30, text: "Gaashaan bir ah baa mashiinka ka ilaaliya dumidda." },
-      { start: 36, text: "Gacan robot ah baa giraan shub ah dhigta." },
-      { start: 42, text: "Dhererkeedu waa boqol mitir, maalintiina shan iyo toban." },
-      { start: 48, text: "Qol dhoobo cadaadis leh baa biyaha celiya." },
-      { start: 54, text: "Bool wareegta baa dhoobada si joogto ah u saarta." },
-      { start: 60, text: "Laysar sax ah baa mugdiga ku haga." },
-      { start: 66, text: "Buurtu way dillaacdaa, qorraxda ayaana loo soo baxaa." }
+      { start: 0, text: "Ma raadinaysaa laptop khafiif ah oo awood badan?" },
+      { start: 6, text: "Naqshad bir ah oo fudud meel kasta u qaado." },
+      { start: 12, text: "Shaashad dhalaalaysa oo midabbo nool kuu soo bandhigaysa." },
+      { start: 18, text: "Kiboodh iftiimaya oo habeenkii shaqada kuu fududeeya." },
+      { start: 24, text: "Xawaare sare oo barnaamij kasta ilbiriqsi ku fura." },
+      { start: 30, text: "Bateri kuu shaqaynaya maalin dhan adigoon koronto raadin." },
+      { start: 36, text: "Qaboojin aamusan oo marnaba kululayn intaad shaqaynayso." },
+      { start: 42, text: "Ku habboon naqshadeeyaha, ardayga, iyo ganacsadaha casriga ah." },
+      { start: 48, text: "Qiimo ku qanciya iyo tayo muddo dheer jirta." },
+      { start: 54, text: "Dalbo maanta oo hel damaanad buuxda iyo gaarsiin." }
     ];
 
-    const canvas = document.getElementById('scene-canvas');
-    const ctx = canvas.getContext('2d');
-    const W = 1080, H = 1920;
+    // Three.js WebGL Setup (preserveDrawingBuffer: true for deterministic HyperFrames capture)
+    const canvas = document.getElementById('webgl-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.setSize(1080, 1920, false);
 
-    // Deterministic timeline-driven state (0..12 beats)
-    const S = { t: 0 };
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.1, 100);
+    camera.position.set(0, 1.8, 7.6);
+    camera.lookAt(0, 0.15, 0);
 
-    function hash(n) {
-      const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
-      return x - Math.floor(x);
+    // Lighting
+    scene.add(new THREE.AmbientLight(0xc4b5fd, 0.85));
+    const keyLight = new THREE.DirectionalLight(0x22d3ee, 2.0);
+    keyLight.position.set(4, 6, 5);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x8b5cf6, 1.6);
+    rimLight.position.set(-5, 3, -4);
+    scene.add(rimLight);
+    const warmLight = new THREE.PointLight(0xf59e0b, 1.2, 14);
+    warmLight.position.set(0, 2.5, 4);
+    scene.add(warmLight);
+
+    function withEdges(mesh, edgeColor = 0x22d3ee, opacity = 0.82) {
+      mesh.add(new THREE.LineSegments(
+        new THREE.EdgesGeometry(mesh.geometry),
+        new THREE.LineBasicMaterial({ color: edgeColor, transparent: true, opacity })
+      ));
+      return mesh;
     }
 
-    function roundRect(x, y, w, h, r, fill, stroke, lw = 4) {
-      ctx.beginPath();
-      ctx.roundRect(x, y, w, h, r);
-      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-      if (stroke) { ctx.lineWidth = lw; ctx.strokeStyle = stroke; ctx.stroke(); }
-    }
+    // Subtle 3D Grid Floor
+    const grid = new THREE.GridHelper(16, 16, 0x8b5cf6, 0x1e1b4b);
+    grid.position.y = -1.6;
+    scene.add(grid);
 
-    // 3D Isometric-Perspective Box helper (always centered & crisp)
-    function drawBox3D(x, y, w, h, dx, dy, frontCol, sideCol, topCol, strokeCol = '#1E293B') {
-      ctx.lineWidth = 3.5;
-      ctx.strokeStyle = strokeCol;
-      ctx.lineJoin = 'round';
-      // Top face
-      ctx.beginPath();
-      ctx.moveTo(x, y); ctx.lineTo(x + dx, y + dy);
-      ctx.lineTo(x + w + dx, y + dy); ctx.lineTo(x + w, y);
-      ctx.closePath();
-      ctx.fillStyle = topCol; ctx.fill(); ctx.stroke();
-      // Side face
-      ctx.beginPath();
-      ctx.moveTo(x + w, y); ctx.lineTo(x + w + dx, y + dy);
-      ctx.lineTo(x + w + dx, y + h + dy); ctx.lineTo(x + w, y + h);
-      ctx.closePath();
-      ctx.fillStyle = sideCol; ctx.fill(); ctx.stroke();
-      // Front face
-      ctx.beginPath();
-      ctx.rect(x, y, w, h);
-      ctx.fillStyle = frontCol; ctx.fill(); ctx.stroke();
-    }
+    // Orbit Ring under Laptop
+    const orbitRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.4, 0.03, 12, 64),
+      new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.45 })
+    );
+    orbitRing.rotation.x = Math.PI / 2;
+    orbitRing.position.y = -1.1;
+    scene.add(orbitRing);
 
-    // Elevated white card frame in center stage
-    function drawStageCard(titleBadge) {
-      ctx.save();
-      ctx.shadowColor = 'rgba(30, 41, 59, 0.14)';
-      ctx.shadowBlur = 42;
-      ctx.shadowOffsetY = 18;
-      roundRect(72, 310, 936, 1140, 38, '#FFFFFF', 'rgba(30, 41, 59, 0.12)', 3);
-      ctx.restore();
-      // Inner subtle blueprint grid inside card
-      ctx.save();
-      ctx.beginPath();
-      ctx.roundRect(72, 310, 936, 1140, 38);
-      ctx.clip();
-      ctx.strokeStyle = 'rgba(30, 41, 59, 0.045)';
-      ctx.lineWidth = 2;
-      for (let gx = 120; gx < 1000; gx += 60) {
-        ctx.beginPath(); ctx.moveTo(gx, 310); ctx.lineTo(gx, 1450); ctx.stroke();
-      }
-      for (let gy = 360; gy < 1450; gy += 60) {
-        ctx.beginPath(); ctx.moveTo(72, gy); ctx.lineTo(1008, gy); ctx.stroke();
-      }
-      ctx.restore();
-    }
+    // Procedural 3D Laptop Rig (centered at 0,0,0)
+    const laptopRig = new THREE.Group();
+    scene.add(laptopRig);
 
-    // Mountain Cutaway Tunnel Wall (shared context so every scene feels grounded)
-    function drawMountainCutaway(tunnelProgress, rockShake = 0, darkMode = false) {
-      ctx.save();
-      ctx.translate(rockShake, 0);
-      // Mountain exterior mass on right
-      drawBox3D(580, 460, 340, 820, 44, -36, darkMode ? '#1E293B' : '#8D7B68', darkMode ? '#0F172A' : '#6B5B4B', darkMode ? '#334155' : '#A4907C');
-      // Strata lines
-      ctx.strokeStyle = darkMode ? 'rgba(148,163,184,0.22)' : 'rgba(60, 45, 30, 0.28)';
-      ctx.lineWidth = 3;
-      for (let sy = 560; sy <= 1180; sy += 110) {
-        ctx.beginPath();
-        ctx.moveTo(590, sy);
-        ctx.bezierCurveTo(690, sy - 24, 790, sy + 24, 910, sy - 10);
-        ctx.stroke();
-      }
-      // Carved tunnel bore
-      const boreW = 360 * tunnelProgress;
-      if (boreW > 10) {
-        roundRect(140, 680, 440 + boreW * 0.45, 390, 28, darkMode ? '#0F172A' : '#E2D9C8', '#1E293B', 4);
-      }
-      ctx.restore();
-    }
+    // 1. Base Chassis
+    const baseMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7, roughness: 0.25 });
+    const baseMesh = withEdges(new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.14, 2.2), baseMat), 0x22d3ee, 0.75);
+    laptopRig.add(baseMesh);
 
-    function drawCutterhead(cx, cy, r, angle) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(angle);
-      // Outer steel disc
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.fillStyle = '#334155';
-      ctx.fill();
-      ctx.lineWidth = 5;
-      ctx.strokeStyle = '#0F172A';
-      ctx.stroke();
-      // Radial spokes + disc cutters
-      for (let i = 0; i < 6; i++) {
-        ctx.save();
-        ctx.rotate((i * Math.PI) / 3);
-        roundRect(-18, -r + 12, 36, r * 2 - 24, 10, '#64748B', '#0F172A', 3);
-        // Sharp disc cutters
-        roundRect(-24, -r + 28, 48, 22, 6, '#F59E0B', '#0F172A', 3);
-        roundRect(-24, r - 50, 48, 22, 6, '#F59E0B', '#0F172A', 3);
-        ctx.restore();
-      }
-      // Center hub
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 0.24, 0, Math.PI * 2);
-      ctx.fillStyle = '#2563EB';
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-    }
+    // Trackpad
+    const trackpad = withEdges(new THREE.Mesh(
+      new THREE.BoxGeometry(1.05, 0.02, 0.68),
+      new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.5, roughness: 0.3 })
+    ), 0x8b5cf6, 0.9);
+    trackpad.position.set(0, 0.075, 0.65);
+    laptopRig.add(trackpad);
 
-    function drawRockParticles(cx, cy, phase, count, color = '#786858') {
-      for (let i = 0; i < count; i++) {
-        const p = (phase + hash(i * 3.1)) % 1;
-        const ang = (hash(i * 7.3) - 0.5) * 2.4;
-        const dist = p * 210;
-        const px = cx - Math.cos(ang) * dist;
-        const py = cy + Math.sin(ang) * dist + p * p * 120;
-        const sz = 10 + hash(i * 11.7) * 14;
-        ctx.save();
-        ctx.translate(px, py);
-        ctx.rotate(p * 6 + i);
-        roundRect(-sz / 2, -sz / 2, sz, sz, 3, color, '#1E293B', 2);
-        ctx.restore();
+    // Glowing Keyboard Deck (5 rows of keys)
+    const keyMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x4c1d95, emissiveIntensity: 0.55 });
+    for (let r = 0; r < 5; r++) {
+      for (let c = 0; c < 11; c++) {
+        const key = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.03, 0.17), keyMat);
+        key.position.set(-1.2 + c * 0.24, 0.08, -0.78 + r * 0.22);
+        laptopRig.add(key);
       }
     }
 
-    function renderScene() {
-      ctx.clearRect(0, 0, W, H);
-      drawStageCard();
+    // 2. Hinge & Display Lid Pivot
+    const lidPivot = new THREE.Group();
+    lidPivot.position.set(0, 0.07, -1.08);
+    laptopRig.add(lidPivot);
 
-      const t = S.t;
-      const beat = Math.min(11, Math.floor(t / 6));
-      const localT = (t % 6) / 6; // 0..1 inside each 6s beat
+    const lidMesh = withEdges(new THREE.Mesh(
+      new THREE.BoxGeometry(3.2, 2.05, 0.09),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.75, roughness: 0.22 })
+    ), 0x8b5cf6, 0.85);
+    lidMesh.position.set(0, 1.025, 0);
+    lidPivot.add(lidMesh);
 
-      if (beat === 0) {
-        // 01: Pickaxe vs Mountain
-        drawMountainCutaway(0.05, Math.sin(localT * Math.PI * 10) * 3);
-        const swing = Math.sin(localT * Math.PI * 6) * 0.45;
-        ctx.save();
-        ctx.translate(420, 880);
-        ctx.rotate(swing);
-        roundRect(-16, -180, 32, 340, 12, '#D97706', '#1E293B', 4);
-        roundRect(-130, -210, 260, 44, 14, '#64748B', '#1E293B', 4);
-        ctx.restore();
-        drawRockParticles(565, 760, localT * 3, 10);
-      } else if (beat === 1) {
-        // 02: Dynamite & Explosion
-        const boom = Math.max(0, (localT - 0.35) / 0.65);
-        drawMountainCutaway(0.25, boom > 0 ? Math.sin(boom * 40) * 10 * (1 - boom) : 0);
-        if (localT < 0.4) {
-          // Dynamite sticks
-          for (let i = 0; i < 3; i++) {
-            drawBox3D(450, 740 + i * 75, 130, 36, 14, -10, '#DC2626', '#991B1B', '#EF4444');
-          }
-        } else {
-          // Shockwave + flying rocks
-          ctx.beginPath();
-          ctx.arc(570, 860, boom * 320, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(220, 38, 38, ${1 - boom})`;
-          ctx.lineWidth = 12;
-          ctx.stroke();
-          drawRockParticles(580, 860, boom, 18, '#6B5B4B');
-        }
-      } else if (beat === 2) {
-        // 03: Rotating Cutterhead
-        drawMountainCutaway(0.45 + localT * 0.2, Math.sin(t * 25) * 2);
-        drawBox3D(190, 720, 320, 310, 28, -24, '#475569', '#334155', '#64748B');
-        drawCutterhead(560, 875, 175, localT * Math.PI * 6);
-        drawRockParticles(560, 875, localT * 4, 14);
-      } else if (beat === 3) {
-        // 04: Hydraulic Grippers + Thrust Jacks
-        drawMountainCutaway(0.75);
-        const grip = Math.sin(Math.min(1, localT * 2) * Math.PI * 0.5);
-        const push = localT * 55;
-        // Tunnel walls
-        roundRect(140, 620, 490, 40, 10, '#64748B', '#1E293B', 3);
-        roundRect(140, 1080, 490, 40, 10, '#64748B', '#1E293B', 3);
-        // Gripper pads extending up & down
-        roundRect(240, 660 + (1 - grip) * 60, 130, 55, 10, '#059669', '#1E293B', 4);
-        roundRect(240, 1025 - (1 - grip) * 60, 130, 55, 10, '#059669', '#1E293B', 4);
-        // Thrust jacks pushing cutterhead
-        roundRect(350, 790, 120 + push, 34, 8, '#2563EB', '#1E293B', 3);
-        roundRect(350, 915, 120 + push, 34, 8, '#2563EB', '#1E293B', 3);
-        drawBox3D(190 + push * 0.4, 730, 180, 280, 22, -18, '#475569', '#334155', '#64748B');
-        drawCutterhead(540 + push, 870, 155, localT * Math.PI * 4);
-      } else if (beat === 4) {
-        // 05: Rim Scoops & Conveyor Belt
-        drawMountainCutaway(0.85);
-        drawBox3D(180, 720, 390, 310, 26, -22, '#E2E8F0', '#CBD5E1', '#F8FAFC');
-        // Conveyor belt inside machine belly
-        roundRect(150, 920, 430, 42, 18, '#1E293B', '#0F172A', 4);
-        for (let i = 0; i < 6; i++) {
-          const rx = 540 - ((localT * 420 + i * 70) % 390);
-          roundRect(rx, 892, 28, 24, 6, '#D97706', '#1E293B', 3);
-        }
-        drawCutterhead(580, 875, 155, localT * Math.PI * 5);
-      } else if (beat === 5) {
-        // 06: Steel Shield Protecting from Roof Collapse
-        drawMountainCutaway(0.9);
-        // Heavy Steel Cylinder Shield
-        drawBox3D(210, 700, 400, 340, 32, -26, '#3B82F6', '#1D4ED8', '#60A5FA');
-        // Falling roof boulders bouncing off shield
-        for (let i = 0; i < 5; i++) {
-          const fy = 450 + ((localT * 360 + i * 70) % 230);
-          const fx = 250 + i * 75;
-          roundRect(fx, fy, 42, 38, 10, '#786858', '#1E293B', 3);
-        }
-        drawCutterhead(620, 870, 150, localT * Math.PI * 4);
-      } else if (beat === 6) {
-        // 07: Robotic Erector Arm + Concrete Ring
-        drawMountainCutaway(0.95);
-        // Existing concrete rings
-        for (let r = 0; r < 3; r++) {
-          roundRect(160 + r * 62, 690, 54, 360, 12, '#CBD5E1', '#1E293B', 4);
-        }
-        // Robotic arm rotating and placing segment
-        const armAng = -0.7 + localT * 1.4;
-        ctx.save();
-        ctx.translate(450, 870);
-        ctx.rotate(armAng);
-        roundRect(-18, -160, 36, 170, 10, '#D97706', '#1E293B', 4);
-        roundRect(-55, -195, 110, 40, 10, '#94A3B8', '#1E293B', 4);
-        ctx.restore();
-        drawCutterhead(660, 870, 145, localT * Math.PI * 3);
-      } else if (beat === 7) {
-        // 08: 100m+ TBM Train + Snail Comparison
-        drawMountainCutaway(1.0);
-        // Full 100m TBM train silhouette
-        for (let c = 0; c < 4; c++) {
-          drawBox3D(120 + c * 118, 760, 104, 210, 18, -14, c === 3 ? '#2563EB' : '#475569', '#1E293B', '#64748B');
-        }
-        drawCutterhead(610, 865, 130, localT * Math.PI * 3);
-        // Scale comparison bar below
-        roundRect(140, 1120, 780, 120, 24, '#FEF3C7', '#F59E0B', 3);
-        ctx.fillStyle = '#92400E';
-        ctx.font = 'bold 34px DejaVu Sans';
-        ctx.textAlign = 'center';
-        ctx.fillText('100+ METERS   |   15m / DAY', 530, 1192);
-      } else if (beat === 8) {
-        // 09: Pressurized Mud Chamber (EPB)
-        drawMountainCutaway(0.95);
-        // Sealed bulkhead chamber filled with pressurized mud/water
-        roundRect(420, 710, 190, 320, 16, '#0EA5E9', '#1E293B', 4);
-        for (let i = 0; i < 12; i++) {
-          const px = 445 + ((hash(i * 5) * 140 + localT * 80) % 140);
-          const py = 740 + ((hash(i * 9) * 260 + Math.sin(localT * 8 + i) * 20) % 260);
-          ctx.beginPath();
-          ctx.arc(px, py, 10, 0, Math.PI * 2);
-          ctx.fillStyle = i % 2 === 0 ? '#BAE6FD' : '#78350F';
-          ctx.fill();
-        }
-        // Opposing pressure arrows
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = 'bold 34px DejaVu Sans';
-        ctx.textAlign = 'center';
-        ctx.fillText('EPB', 515, 882);
-        drawCutterhead(635, 870, 150, localT * Math.PI * 4);
-      } else if (beat === 9) {
-        // 10: Helical Screw Conveyor
-        drawMountainCutaway(0.95);
-        drawBox3D(420, 710, 180, 320, 22, -18, '#334155', '#1E293B', '#475569');
-        // Inclined Screw Pipe
-        ctx.save();
-        ctx.translate(460, 960);
-        ctx.rotate(-0.55);
-        roundRect(-290, -34, 340, 68, 16, '#E2E8F0', '#1E293B', 4);
-        // Animated helix spirals
-        ctx.strokeStyle = '#059669';
-        ctx.lineWidth = 8;
-        for (let sx = -260; sx < 20; sx += 44) {
-          const offset = (localT * 88) % 44;
-          ctx.beginPath();
-          ctx.moveTo(sx + offset, -26);
-          ctx.lineTo(sx + offset + 22, 26);
-          ctx.stroke();
-        }
-        ctx.restore();
-        drawCutterhead(625, 870, 145, localT * Math.PI * 4);
-      } else if (beat === 10) {
-        // 11: Laser Guidance in Dark Tunnel
-        drawMountainCutaway(0.95, 0, true);
-        drawBox3D(420, 720, 210, 300, 24, -18, '#334155', '#1E293B', '#475569');
-        // Emerald Laser Beam
-        ctx.strokeStyle = '#10B981';
-        ctx.lineWidth = 8;
-        ctx.beginPath();
-        ctx.moveTo(150, 870);
-        ctx.lineTo(520, 870);
-        ctx.stroke();
-        // Laser target reticle
-        ctx.beginPath();
-        ctx.arc(520, 870, 34 + Math.sin(localT * 12) * 5, 0, Math.PI * 2);
-        ctx.strokeStyle = '#34D399';
-        ctx.lineWidth = 5;
-        ctx.stroke();
-        drawCutterhead(650, 870, 145, localT * Math.PI * 4);
-      } else {
-        // 12: Breakthrough into Sunlight!
-        const emerge = Math.min(1, localT * 1.2);
-        // Golden Sunburst on the right
-        const sunGrad = ctx.createRadialGradient(800, 840, 30, 800, 840, 420);
-        sunGrad.addColorStop(0, 'rgba(251, 191, 36, 0.95)');
-        sunGrad.addColorStop(0.5, 'rgba(245, 158, 11, 0.35)');
-        sunGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
-        ctx.fillStyle = sunGrad;
-        ctx.fillRect(100, 340, 880, 1080);
+    // Glowing Display Screen
+    const screenMat = new THREE.MeshStandardMaterial({
+      color: 0x0f172a,
+      emissive: 0x22d3ee,
+      emissiveIntensity: 0.65,
+      roughness: 0.15
+    });
+    const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.94, 1.8), screenMat);
+    screenMesh.position.set(0, 1.04, 0.05);
+    lidPivot.add(screenMesh);
 
-        drawMountainCutaway(1.0);
-        drawBox3D(240 + emerge * 180, 720, 340, 300, 26, -20, '#2563EB', '#1D4ED8', '#60A5FA');
-        drawCutterhead(600 + emerge * 180, 870, 155, localT * Math.PI * 5);
-        drawRockParticles(660 + emerge * 120, 870, localT * 2, 16, '#D97706');
-      }
-    }
+    // Screen UI geometric accents
+    const screenRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.48, 0.03, 12, 36),
+      new THREE.MeshBasicMaterial({ color: 0xf8fafc })
+    );
+    screenRing.position.set(0, 1.04, 0.06);
+    lidPivot.add(screenRing);
+
+    // Start with lid slightly closed, then open smoothly
+    lidPivot.rotation.x = 1.35;
 
     // Master Deterministic Timeline
     const master = gsap.timeline({ paused: true });
@@ -491,20 +304,46 @@
 
     gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
     master.to('#progressBar', { scaleX: 1, duration: TOTAL_DURATION, ease: 'none' }, 0);
-    master.to(S, { t: TOTAL_DURATION, duration: TOTAL_DURATION, ease: 'none' }, 0);
 
+    // 1. Breath Animation (continuous 20-cycle smooth float + glow pulse across 60s)
+    master.to(laptopRig.position, { y: 0.24, duration: 1.5, repeat: 39, yoyo: true, ease: 'sine.inOut' }, 0);
+    master.to(screenMat, { emissiveIntensity: 1.05, duration: 1.5, repeat: 39, yoyo: true, ease: 'sine.inOut' }, 0);
+    master.to(orbitRing.scale, { x: 1.08, y: 1.08, duration: 1.5, repeat: 39, yoyo: true, ease: 'sine.inOut' }, 0);
+
+    // 2. Lid Opening + 360 Orbit Choreography (always keeping laptop dead-center)
+    master.to(lidPivot.rotation, { x: -0.22, duration: 3.5, ease: 'power2.out' }, 0.5);
+    // Smooth continuous orbit over 60s (2 full 360-degree showcase turns + dynamic tilt)
+    master.to(laptopRig.rotation, { y: Math.PI * 4, duration: TOTAL_DURATION, ease: 'none' }, 0);
+    master.to(laptopRig.rotation, { x: 0.25, duration: 10, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 0);
+    master.to(screenRing.rotation, { z: Math.PI * 8, duration: TOTAL_DURATION, ease: 'none' }, 0);
+
+    // Camera distance breath (zooms in slightly on keyboard/screen beats, never off-screen)
+    master.to(camera.position, { y: 2.3, z: 6.4, duration: 6, ease: 'sine.inOut' }, 18);
+    master.to(camera.position, { y: 1.6, z: 7.4, duration: 6, ease: 'sine.inOut' }, 24);
+    master.to(camera.position, { y: 1.9, z: 6.6, duration: 6, ease: 'sine.inOut' }, 48);
+
+    // Clips, SVG overlays, and Captions
     CAPTIONS.forEach((cap, idx) => {
       const t = cap.start;
       const clipSel = `#clip${idx + 1}`;
-      master.to(clipSel, { opacity: 1, duration: 0.3 }, t);
-      master.to(clipSel, { opacity: 0, duration: 0.3 }, t + 5.7);
+      master.to(clipSel, { opacity: 1, duration: 0.35 }, t);
+      master.to(clipSel, { opacity: 0, duration: 0.35 }, t + 5.65);
+
+      const svgBeat = document.getElementById(`svg-beat-${idx + 1}`);
+      if (svgBeat) {
+        master.to(`#svg-beat-${idx + 1}`, { opacity: 1, duration: 0.35 }, t);
+        master.to(`#svg-beat-${idx + 1}`, { opacity: 0, duration: 0.35 }, t + 5.65);
+      }
 
       master.set('#captionText', { textContent: cap.text }, t);
       master.fromTo('#captionText', { y: 16, opacity: 0.45 }, { y: 0, opacity: 1, duration: 0.35, immediateRender: false }, t);
     });
 
-    master.eventCallback('onUpdate', renderScene);
-    renderScene();
+    master.eventCallback('onUpdate', () => {
+      camera.lookAt(0, 0.15, 0);
+      renderer.render(scene, camera);
+    });
+    renderer.render(scene, camera);
   </script>
 </body>
 </html>
