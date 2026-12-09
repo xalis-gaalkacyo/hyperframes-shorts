@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=1080, initial-scale=1.0" />
   <title>TBM 3D Explainer - Forma + HyperFrames</title>
   <script src="gsap.min.js"></script>
-  <script src="three.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -120,14 +119,12 @@
           <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
         </filter>
       </defs>
-      <!-- Corner reticles -->
       <g opacity="0.55" stroke="#8b5cf6" stroke-width="4">
         <path d="M56 170 L56 100 L126 100" />
         <path d="M1024 170 L1024 100 L954 100" />
         <path d="M56 1680 L56 1750 L126 1750" />
         <path d="M1024 1680 L1024 1750 L954 1750" />
       </g>
-      <!-- Beat SVG overlays -->
       <g id="svg-beat-1" opacity="0" filter="url(#glow)">
         <line x1="200" y1="1380" x2="880" y2="1380" stroke="#f59e0b" stroke-width="5" stroke-dasharray="14 10" />
         <text x="540" y="1350" fill="#f59e0b" font-size="30" font-weight="700" text-anchor="middle">0.2m / DAY vs KILOMETERS</text>
@@ -177,11 +174,10 @@
       </g>
     </svg>
 
-    <!-- 12 HyperFrames Clips -->
     <section class="clip" id="clip1" data-start="0" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">01 / 12</span><span class="beat-title">Gudinta Hore</span></div></section>
     <section class="clip" id="clip2" data-start="6" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">02 / 12</span><span class="beat-title">Qarxinta Baaruudda</span></div></section>
     <section class="clip" id="clip3" data-start="12" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">03 / 12</span><span class="beat-title">Saxanka Birta Wareega</span></div></section>
-    <section class="clip" id="clip4" data-start="18" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">04 / 12</span><span class="beat-title">Ciddiyaha & Jaakagga</span></div></section>
+    <section class="clip" id="clip4" data-start="18" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">04 / 12</span><span class="beat-title">Ciddiyaha &amp; Jaakagga</span></div></section>
     <section class="clip" id="clip5" data-start="24" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">05 / 12</span><span class="beat-title">Suunka Burburka</span></div></section>
     <section class="clip" id="clip6" data-start="30" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">06 / 12</span><span class="beat-title">Gaashaanka Birta</span></div></section>
     <section class="clip" id="clip7" data-start="36" data-duration="6" data-layout-allow-overlap><div class="beat-badge"><span class="beat-num">07 / 12</span><span class="beat-title">Giraanta Shubka</span></div></section>
@@ -214,88 +210,157 @@
       { start: 66, text: "Buurtu way dillaacdaa, qorraxda ayaana loo soo baxaa." }
     ];
 
-    // Three.js Deterministic Setup
+    // Self-contained Deterministic 3D Software Projection Engine (Zero External Dependencies)
     const canvas = document.getElementById('webgl-canvas');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(1);
-    renderer.setSize(1080, 1920, false);
+    const ctx = canvas.getContext('2d');
+    const W = 1080, H = 1920;
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, 1080 / 1920, 0.1, 100);
-    camera.position.set(0, 1.2, 8.2);
-    camera.lookAt(0, 0, 0);
+    const cam = { x: 0, y: 1.2, z: 8.2 };
+    const state = {
+      pickScale: 0.001, pickRotZ: 0,
+      blastScale: 0.001, blastRotZ: 0,
+      cutterScale: 0.001, cutterRotZ: 0, cutterZ: 0,
+      bodyScale: 0.001, bodyRotY: 0
+    };
 
-    scene.add(new THREE.AmbientLight(0xc4b5fd, 0.75));
-    const keyLight = new THREE.DirectionalLight(0x22d3ee, 1.8);
-    keyLight.position.set(4, 6, 5);
-    scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0x8b5cf6, 1.4);
-    rimLight.position.set(-5, -2, 4);
-    scene.add(rimLight);
-
-    function withEdges(mesh, edgeColor = 0x22d3ee) {
-      const edges = new THREE.LineSegments(
-        new THREE.EdgesGeometry(mesh.geometry),
-        new THREE.LineBasicMaterial({ color: edgeColor, transparent: true, opacity: 0.85 })
-      );
-      mesh.add(edges);
-      return mesh;
+    function rotX(p, a) {
+      const c = Math.cos(a), s = Math.sin(a);
+      return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c];
+    }
+    function rotY(p, a) {
+      const c = Math.cos(a), s = Math.sin(a);
+      return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c];
+    }
+    function rotZ(p, a) {
+      const c = Math.cos(a), s = Math.sin(a);
+      return [p[0] * c - p[1] * s, p[0] * s + p[1] * c, p[2]];
+    }
+    function project(p) {
+      // Camera transform (lookAt 0,0,0)
+      const dx = p[0] - cam.x, dy = p[1] - cam.y, dz = p[2] - cam.z;
+      const yaw = Math.atan2(-cam.x, cam.z);
+      const pitch = Math.atan2(cam.y, Math.sqrt(cam.x * cam.x + cam.z * cam.z));
+      let q = rotY([dx, dy, dz], -yaw);
+      q = rotX(q, pitch);
+      const z = -q[2];
+      if (z <= 0.2) return null;
+      const f = 1400 / z;
+      return { x: W * 0.5 + q[0] * f, y: H * 0.46 - q[1] * f, z };
     }
 
-    // Tunnel Grid Floor
-    const grid = new THREE.GridHelper(18, 18, 0x8b5cf6, 0x1e1b4b);
-    grid.position.y = -2.2;
-    scene.add(grid);
-
-    // Group 1: Pickaxe + Rock
-    const gPickaxe = new THREE.Group();
-    const handle = withEdges(new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.2, 0.16), new THREE.MeshStandardMaterial({ color: 0xf59e0b })), 0xfef3c7);
-    const blade = withEdges(new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.22, 0.22), new THREE.MeshStandardMaterial({ color: 0x94a3b8 })), 0x22d3ee);
-    blade.position.y = 0.95;
-    gPickaxe.add(handle, blade);
-    const rockWall = withEdges(new THREE.Mesh(new THREE.IcosahedronGeometry(1.35, 0), new THREE.MeshStandardMaterial({ color: 0x334155 })), 0x8b5cf6);
-    rockWall.position.set(1.2, 0, -0.5);
-    gPickaxe.add(rockWall);
-    gPickaxe.scale.set(0.001, 0.001, 0.001);
-    scene.add(gPickaxe);
-
-    // Group 2: Dynamite & Shards
-    const gBlast = new THREE.Group();
-    for (let i = 0; i < 6; i++) {
-      const shard = withEdges(new THREE.Mesh(new THREE.OctahedronGeometry(0.45, 0), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0x7f1d1d })), 0xf59e0b);
-      const a = (i / 6) * Math.PI * 2;
-      shard.position.set(Math.cos(a) * 1.1, Math.sin(a) * 1.1, 0);
-      gBlast.add(shard);
+    function makeBox(w, h, d, tx, ty, tz, rz, fill, stroke) {
+      const hw = w / 2, hh = h / 2, hd = d / 2;
+      const verts = [
+        [-hw,-hh,-hd],[hw,-hh,-hd],[hw,hh,-hd],[-hw,hh,-hd],
+        [-hw,-hh, hd],[hw,-hh, hd],[hw,hh, hd],[-hw,hh, hd]
+      ].map(v => {
+        let p = rotZ(v, rz || 0);
+        return [p[0] + tx, p[1] + ty, p[2] + tz];
+      });
+      const faces = [
+        [0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[0,3,7,4],[1,2,6,5]
+      ];
+      return { verts, faces, fill, stroke };
     }
-    gBlast.scale.set(0.001, 0.001, 0.001);
-    scene.add(gBlast);
 
-    // Group 3: Cutterhead + Discs
-    const gCutter = new THREE.Group();
-    const disc = withEdges(new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.7, 0.45, 24), new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 })), 0x22d3ee);
-    disc.rotation.x = Math.PI / 2;
-    gCutter.add(disc);
-    for (let i = 0; i < 6; i++) {
-      const spoke = withEdges(new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.22, 0.55), new THREE.MeshStandardMaterial({ color: 0x8b5cf6 })), 0x22d3ee);
-      spoke.rotation.z = (i * Math.PI) / 6;
-      gCutter.add(spoke);
+    function makeRing(r, depth, segs, tx, ty, tz, rz, fill, stroke) {
+      const verts = [], faces = [];
+      for (let i = 0; i < segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        const x = Math.cos(a) * r, y = Math.sin(a) * r;
+        verts.push(rotZ([x, y, -depth / 2], rz || 0).map((v, k) => v + [tx, ty, tz][k]));
+        verts.push(rotZ([x, y,  depth / 2], rz || 0).map((v, k) => v + [tx, ty, tz][k]));
+      }
+      for (let i = 0; i < segs; i++) {
+        const n = (i + 1) % segs;
+        faces.push([i * 2, n * 2, n * 2 + 1, i * 2 + 1]);
+      }
+      return { verts, faces, fill, stroke };
     }
-    gCutter.scale.set(0.001, 0.001, 0.001);
-    scene.add(gCutter);
 
-    // Group 4: Shield + Rings + Screw + Laser
-    const gBody = new THREE.Group();
-    const shield = withEdges(new THREE.Mesh(new THREE.CylinderGeometry(1.85, 1.85, 3.6, 20, 1, true), new THREE.MeshStandardMaterial({ color: 0x312e81, transparent: true, opacity: 0.55, side: THREE.DoubleSide })), 0x8b5cf6);
-    shield.rotation.x = Math.PI / 2;
-    gBody.add(shield);
-    const ring = withEdges(new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.22, 10, 24), new THREE.MeshStandardMaterial({ color: 0x0f172a })), 0x22d3ee);
-    ring.position.z = -1.2;
-    gBody.add(ring);
-    const laser = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 6.5, 8), new THREE.MeshBasicMaterial({ color: 0x10b981 }));
-    laser.rotation.x = Math.PI / 2;
-    gBody.add(laser);
-    gBody.scale.set(0.001, 0.001, 0.001);
-    scene.add(gBody);
+    function drawMesh(mesh, scale, groupRotY, groupRotZ, groupZ) {
+      if (scale <= 0.01) return [];
+      const tVerts = mesh.verts.map(v => {
+        let p = [v[0] * scale, v[1] * scale, v[2] * scale];
+        if (groupRotZ) p = rotZ(p, groupRotZ);
+        if (groupRotY) p = rotY(p, groupRotY);
+        if (groupZ) p[2] += groupZ;
+        return p;
+      });
+      const out = [];
+      for (const f of mesh.faces) {
+        const pts = f.map(idx => project(tVerts[idx]));
+        if (pts.some(p => !p)) continue;
+        const avgZ = pts.reduce((s, p) => s + p.z, 0) / pts.length;
+        out.push({ pts, z: avgZ, fill: mesh.fill, stroke: mesh.stroke });
+      }
+      return out;
+    }
+
+    function render3D() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Draw 3D Grid Floor
+      ctx.lineWidth = 1.5;
+      for (let i = -8; i <= 8; i++) {
+        const p1 = project([i * 1.1, -2.2, -9]), p2 = project([i * 1.1, -2.2, 9]);
+        if (p1 && p2) {
+          ctx.strokeStyle = i === 0 ? 'rgba(139,92,246,0.55)' : 'rgba(30,27,75,0.75)';
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        }
+        const q1 = project([-9, -2.2, i * 1.1]), q2 = project([9, -2.2, i * 1.1]);
+        if (q1 && q2) {
+          ctx.strokeStyle = 'rgba(30,27,75,0.75)';
+          ctx.beginPath(); ctx.moveTo(q1.x, q1.y); ctx.lineTo(q2.x, q2.y); ctx.stroke();
+        }
+      }
+
+      const polys = [];
+
+      // 1. Pickaxe + Rock
+      if (state.pickScale > 0.01) {
+        polys.push(...drawMesh(makeBox(0.18, 2.2, 0.18, 0, 0, 0, 0, 'rgba(245,158,11,0.55)', '#fef3c7'), state.pickScale, 0.3, state.pickRotZ, 0));
+        polys.push(...drawMesh(makeBox(1.6, 0.24, 0.24, 0, 0.95, 0, 0, 'rgba(148,163,184,0.6)', '#22d3ee'), state.pickScale, 0.3, state.pickRotZ, 0));
+        polys.push(...drawMesh(makeBox(1.8, 2.2, 1.4, 1.35, 0, -0.5, 0.25, 'rgba(51,65,85,0.65)', '#8b5cf6'), state.pickScale, 0.2, 0, 0));
+      }
+
+      // 2. Blast Shards
+      if (state.blastScale > 0.01) {
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          polys.push(...drawMesh(makeBox(0.55, 0.55, 0.55, Math.cos(a) * 1.1, Math.sin(a) * 1.1, 0, a, 'rgba(244,63,94,0.58)', '#f59e0b'), state.blastScale, 0.2, state.blastRotZ, 0));
+        }
+      }
+
+      // 3. Cutterhead + Spokes
+      if (state.cutterScale > 0.01) {
+        polys.push(...drawMesh(makeRing(1.7, 0.45, 20, 0, 0, 0, 0, 'rgba(30,41,59,0.72)', '#22d3ee'), state.cutterScale, 0, state.cutterRotZ, state.cutterZ));
+        for (let i = 0; i < 6; i++) {
+          polys.push(...drawMesh(makeBox(3.2, 0.22, 0.5, 0, 0, 0, (i * Math.PI) / 6, 'rgba(139,92,246,0.55)', '#22d3ee'), state.cutterScale, 0, state.cutterRotZ, state.cutterZ));
+        }
+      }
+
+      // 4. Shield + Concrete Ring + Laser
+      if (state.bodyScale > 0.01) {
+        polys.push(...drawMesh(makeRing(1.85, 3.6, 18, 0, 0, 0, 0, 'rgba(49,46,129,0.35)', '#8b5cf6'), state.bodyScale, state.bodyRotY, 0, 0));
+        polys.push(...drawMesh(makeRing(1.62, 0.5, 18, 0, 0, -1.2, 0, 'rgba(15,23,42,0.72)', '#22d3ee'), state.bodyScale, state.bodyRotY, 0, 0));
+        polys.push(...drawMesh(makeBox(0.08, 0.08, 6.2, 0, 0, 0, 0, 'rgba(16,185,129,0.9)', '#10b981'), state.bodyScale, state.bodyRotY, 0, 0));
+      }
+
+      // Painter's algorithm sort (back to front)
+      polys.sort((a, b) => b.z - a.z);
+      ctx.lineWidth = 2.5;
+      for (const poly of polys) {
+        ctx.beginPath();
+        ctx.moveTo(poly.pts[0].x, poly.pts[0].y);
+        for (let i = 1; i < poly.pts.length; i++) ctx.lineTo(poly.pts[i].x, poly.pts[i].y);
+        ctx.closePath();
+        ctx.fillStyle = poly.fill;
+        ctx.fill();
+        ctx.strokeStyle = poly.stroke;
+        ctx.stroke();
+      }
+    }
 
     // Master Deterministic Timeline
     const master = gsap.timeline({ paused: true });
@@ -305,7 +370,6 @@
     gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
     master.to('#progressBar', { scaleX: 1, duration: TOTAL_DURATION, ease: 'none' }, 0);
 
-    // Clip visibility + SVG beat overlays + Captions
     CAPTIONS.forEach((cap, idx) => {
       const t = cap.start;
       const clipSel = `#clip${idx + 1}`;
@@ -319,39 +383,33 @@
       master.fromTo('#captionText', { y: 18, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.35, immediateRender: false }, t);
     });
 
-    // 3D Choreography across the 72s timeline
-    // Beat 1 (0-6s): Pickaxe
-    master.to(gPickaxe.scale, { x: 1, y: 1, z: 1, duration: 0.5 }, 0);
-    master.to(gPickaxe.rotation, { z: -0.45, repeat: 5, yoyo: true, duration: 0.8 }, 0.5);
-    master.to(gPickaxe.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.4 }, 5.6);
+    // Beat 1 (0-6s)
+    master.to(state, { pickScale: 1, duration: 0.5 }, 0);
+    master.to(state, { pickRotZ: -0.45, repeat: 5, yoyo: true, duration: 0.8 }, 0.5);
+    master.to(state, { pickScale: 0.001, duration: 0.4 }, 5.6);
 
-    // Beat 2 (6-12s): Blast
-    master.to(gBlast.scale, { x: 1, y: 1, z: 1, duration: 0.4 }, 6);
-    master.to(gBlast.scale, { x: 1.9, y: 1.9, z: 1.9, duration: 4.8 }, 6.4);
-    master.to(gBlast.rotation, { z: Math.PI * 1.5, duration: 5.2 }, 6.2);
-    master.to(gBlast.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.4 }, 11.6);
+    // Beat 2 (6-12s)
+    master.to(state, { blastScale: 1, duration: 0.4 }, 6);
+    master.to(state, { blastScale: 1.9, duration: 4.8 }, 6.4);
+    master.to(state, { blastRotZ: Math.PI * 1.5, duration: 5.2 }, 6.2);
+    master.to(state, { blastScale: 0.001, duration: 0.4 }, 11.6);
 
-    // Beats 3-5 (12-30s): Cutterhead spinning
-    master.to(gCutter.scale, { x: 1, y: 1, z: 1, duration: 0.5 }, 12);
-    master.to(gCutter.rotation, { z: Math.PI * 6, duration: 18, ease: 'none' }, 12);
-    master.to(camera.position, { x: 2.2, y: 1.6, z: 7.4, duration: 6 }, 18);
-    master.to(camera.position, { x: -2.0, y: 1.0, z: 7.8, duration: 6 }, 24);
+    // Beats 3-5 (12-30s)
+    master.to(state, { cutterScale: 1, duration: 0.5 }, 12);
+    master.to(state, { cutterRotZ: Math.PI * 6, duration: 18, ease: 'none' }, 12);
+    master.to(cam, { x: 2.2, y: 1.6, z: 7.4, duration: 6 }, 18);
+    master.to(cam, { x: -2.0, y: 1.0, z: 7.8, duration: 6 }, 24);
 
-    // Beats 6-12 (30-72s): Shield, Concrete Ring, Laser, Breakthrough
-    master.to(gBody.scale, { x: 1, y: 1, z: 1, duration: 0.6 }, 30);
-    master.to(gCutter.position, { z: 1.85, duration: 0.8 }, 30);
-    master.to(gCutter.rotation, { z: Math.PI * 14, duration: 42, ease: 'none' }, 30);
-    master.to(gBody.rotation, { y: 0.35, duration: 12 }, 36);
-    master.to(camera.position, { x: 0, y: 1.2, z: 9.2, duration: 12 }, 48);
-    master.to(camera.position, { x: 0, y: 0.6, z: 5.6, duration: 12 }, 60);
+    // Beats 6-12 (30-72s)
+    master.to(state, { bodyScale: 1, duration: 0.6 }, 30);
+    master.to(state, { cutterZ: 1.85, duration: 0.8 }, 30);
+    master.to(state, { cutterRotZ: Math.PI * 14, duration: 42, ease: 'none' }, 30);
+    master.to(state, { bodyRotY: 0.35, duration: 12 }, 36);
+    master.to(cam, { x: 0, y: 1.2, z: 9.2, duration: 12 }, 48);
+    master.to(cam, { x: 0, y: 0.6, z: 5.6, duration: 12 }, 60);
 
-    master.eventCallback('onUpdate', () => {
-      camera.lookAt(0, 0, 0);
-      renderer.render(scene, camera);
-    });
-
-    // Initial render at t=0
-    renderer.render(scene, camera);
+    master.eventCallback('onUpdate', render3D);
+    render3D();
   </script>
 </body>
 </html>
