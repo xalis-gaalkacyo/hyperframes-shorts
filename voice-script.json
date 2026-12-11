@@ -1,50 +1,62 @@
 [
   {
-    "id": "s01",
-    "text": "Nin baa saxaraha socday isagoo keligiis ah."
+    "id": "s01_a",
+    "start": 0,
+    "text": "Maalin baa nin muslim ah waddo marayey."
   },
   {
-    "id": "s02",
-    "text": "Wuxuu daruur ka maqlay waraabi beerta hebel."
+    "id": "s01_b",
+    "start": 5,
+    "text": "Wuxuu ku socday niyad wanaagsan iyo xasillooni."
   },
   {
-    "id": "s03",
-    "text": "Daruurtii baa dhaqaaqday oo dhagaxyo ku da'day."
+    "id": "s02_a",
+    "start": 10,
+    "text": "Dhexda waddada wuxuu ku arkay laan qodax leh."
   },
   {
-    "id": "s04",
-    "text": "Biyihii oo dhan hal tog bay galeen."
+    "id": "s02_b",
+    "start": 15,
+    "text": "Wuxuu gartay inay dadka socotada ah dhibayso."
   },
   {
-    "id": "s05",
-    "text": "Ninkii baa biyihii raacay ilaa beer cagaaran."
+    "id": "s03_a",
+    "start": 20,
+    "text": "Isagoon ka labalabeyn ayuu u foorarsaday laantii."
   },
   {
-    "id": "s06",
-    "text": "Wuxuu arkay beeraley biyaha yaambo ku weecinaya."
+    "id": "s03_b",
+    "start": 25,
+    "text": "Wuxuu go'aansaday inuu waddada ka nadiifiyo dhibka."
   },
   {
-    "id": "s07",
-    "text": "Wuxuu weydiiyay magaciisa iyo waxa uu falo."
+    "id": "s04_a",
+    "start": 30,
+    "text": "Laantii qodaxda ahayd ayuu geeska waddada u leexiyey."
   },
   {
-    "id": "s08",
-    "text": "Magacii daruurta laga yeeray ayuu sheegay."
+    "id": "s04_b",
+    "start": 35,
+    "text": "Waddadii waxay noqotay mid nabad ah oo furan."
   },
   {
-    "id": "s09",
-    "text": "Saddex meelood baan u qaybiyaa midhaha beerta."
+    "id": "s05_a",
+    "start": 40,
+    "text": "Camalkan yar awgiis Ilaahay baa uga mahadceliyey."
   },
   {
-    "id": "s10",
-    "text": "Sadaqo iyo reerkayga iyo dib u beerid."
+    "start": 45,
+    "id": "s05_b",
+    "text": "Ilaahay wuu u dembi dhaafay, jannadana wuu geliyey."
   },
   {
-    "id": "s11",
-    "text": "Sadaqadu waxay keentaa barako iyo badbaado."
+    "id": "s06_a",
+    "start": 50,
+    "text": "Ha yareysan fal wanaagsan oo yar waligaa."
   },
   {
-    "id": "s12",
-    "text": "Allah wuxuu labanlaabaa abaalmarinta dadka wax bixiya."
+    "id": "s06_b",
+    "start": 55,
+    "text": "Xadiiskan waxaa weriyey Bukhaari iyo Muslim, dorar.net."
   }
 ]
