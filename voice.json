@@ -1,17 +1,53 @@
 {
   "voice": "so-SO-MuuseNeural",
   "lines": [
-    {"start": 0, "text": "Nin baa waddo marayay isagoo deggan."},
-    {"start": 5, "text": "Wuxuu arkay laan qodax leh oo taalla."},
-    {"start": 10, "text": "Laantu waxay dhibaysay dadka waddada maraya."},
-    {"start": 15, "text": "Qofna ma uusan joojin inuu qaado."},
-    {"start": 20, "text": "Ninkii wuxuu yiri dadka aan ka fogeeyo."},
-    {"start": 25, "text": "Wuxuu laantii u qaaday dhinaca waddada."},
-    {"start": 30, "text": "Waddadii waxay noqotay mid nadiif oo ammaan ah."},
-    {"start": 35, "text": "Camalkan yar wuxuu lahaa ajar weyn."},
-    {"start": 40, "text": "Alle wuu uga mahadceliyay naxariistaas yar."},
-    {"start": 45, "text": "Sababtaas darteed buu Jannada ku galay."},
-    {"start": 50, "text": "Xadiis Saxiix ah oo ku yaalla Muslim."},
-    {"start": 55, "text": "Ha yaraysan camal kasta oo wanaagsan."}
+    {
+      "start": 0,
+      "text": "Nin baa saxaraha socday isagoo keligiis ah."
+    },
+    {
+      "start": 5,
+      "text": "Wuxuu daruur ka maqlay waraabi beerta hebel."
+    },
+    {
+      "start": 10,
+      "text": "Daruurtii baa dhaqaaqday oo dhagaxyo ku da'day."
+    },
+    {
+      "start": 15,
+      "text": "Biyihii oo dhan hal tog bay galeen."
+    },
+    {
+      "start": 20,
+      "text": "Ninkii baa biyihii raacay ilaa beer cagaaran."
+    },
+    {
+      "start": 25,
+      "text": "Wuxuu arkay beeraley biyaha yaambo ku weecinaya."
+    },
+    {
+      "start": 30,
+      "text": "Wuxuu weydiiyay magaciisa iyo waxa uu falo."
+    },
+    {
+      "start": 35,
+      "text": "Magacii daruurta laga yeeray ayuu sheegay."
+    },
+    {
+      "start": 40,
+      "text": "Saddex meelood baan u qaybiyaa midhaha beerta."
+    },
+    {
+      "start": 45,
+      "text": "Sadaqo iyo reerkayga iyo dib u beerid."
+    },
+    {
+      "start": 50,
+      "text": "Sadaqadu waxay keentaa barako iyo badbaado."
+    },
+    {
+      "start": 55,
+      "text": "Allah wuxuu labanlaabaa abaalmarinta dadka wax bixiya."
+    }
   ]
 }

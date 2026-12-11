@@ -1,323 +1,382 @@
 <!DOCTYPE html>
 <html lang="so">
 <head>
-  <meta charset="UTF-8" />
-  <title>Laanta Waddada - Xadiis Saxiix ah</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 1080px;
-      height: 1920px;
-      overflow: hidden;
-      background: #14181f;
-      font-family: 'DejaVu Sans', sans-serif;
-    }
-    #stage {
-      position: relative;
-      width: 1080px;
-      height: 1920px;
-      overflow: hidden;
-      background: #1b212c;
-    }
-    .clip {
-      position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      overflow: hidden;
-      opacity: 0;
-    }
-    .bg-layer {
-      position: absolute;
-      left: -50px;
-      top: -89px;
-      width: 1180px;
-      height: 2098px;
-      object-fit: cover;
-    }
-    .char-layer {
-      position: absolute;
-      bottom: 290px;
-      height: 1040px;
-      width: auto;
-    }
-    .prop-branch {
-      position: absolute;
-      width: 440px;
-      height: auto;
-    }
-    .prop-lantern {
-      position: absolute;
-      top: 0;
-      right: 70px;
-      width: 190px;
-      height: auto;
-    }
-    .title-card {
-      position: absolute;
-      top: 170px;
-      left: 72px;
-      right: 72px;
-      padding: 34px 40px;
-      border-radius: 28px;
-      background: rgba(20, 26, 36, 0.84);
-      border: 2px solid rgba(229, 185, 92, 0.72);
-      text-align: center;
-      color: #fdf6e7;
-    }
-    .title-badge {
-      display: inline-block;
-      padding: 8px 22px;
-      border-radius: 999px;
-      background: rgba(229, 185, 92, 0.22);
-      color: #f3cd74;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      margin-bottom: 14px;
-    }
-    .title-main {
-      font-size: 56px;
-      font-weight: 800;
-      line-height: 1.15;
-      color: #ffffff;
-    }
-    .end-card {
-      position: absolute;
-      top: 480px;
-      left: 80px;
-      right: 80px;
-      padding: 56px 48px;
-      border-radius: 34px;
-      background: rgba(18, 24, 34, 0.90);
-      border: 3px solid rgba(229, 185, 92, 0.82);
-      text-align: center;
-      color: #fdf6e7;
-    }
-    .end-label {
-      font-size: 26px;
-      font-weight: 700;
-      color: #f3cd74;
-      letter-spacing: 2px;
-      margin-bottom: 18px;
-    }
-    .end-quote {
-      font-size: 46px;
-      font-weight: 800;
-      line-height: 1.3;
-      color: #ffffff;
-      margin-bottom: 26px;
-    }
-    .end-source {
-      display: inline-block;
-      padding: 12px 28px;
-      border-radius: 999px;
-      background: rgba(229, 185, 92, 0.2);
-      border: 1.5px solid rgba(229, 185, 92, 0.65);
-      font-size: 26px;
-      font-weight: 700;
-      color: #f7dc94;
-    }
-    #captionBox {
-      position: absolute;
-      left: 56px;
-      right: 56px;
-      bottom: 110px;
-      padding: 26px 34px;
-      border-radius: 26px;
-      background: rgba(16, 21, 30, 0.84);
-      border: 2px solid rgba(255, 255, 255, 0.16);
-      text-align: center;
-      z-index: 40;
-    }
-    #captionText {
-      font-family: 'DejaVu Sans', sans-serif;
-      font-size: 40px;
-      font-weight: 700;
-      line-height: 1.32;
-      color: #fdf8ee;
-    }
-    #progressTrack {
-      position: absolute;
-      left: 56px;
-      right: 56px;
-      bottom: 62px;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.2);
-      overflow: hidden;
-      z-index: 41;
-    }
-    #progressBar {
-      width: 100%;
-      height: 100%;
-      background: #e5b95c;
-      border-radius: 999px;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>Ninkii iyo Daruurtii — Saxiix Muslim 2984</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #141210;
+    font-family: 'DejaVu Sans', 'Noto Naskh Arabic', sans-serif;
+  }
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #1a1612;
+  }
+  .clip {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    opacity: 0;
+  }
+  .bg-plate {
+    position: absolute;
+    top: -40px;
+    left: -30px;
+    width: 1140px;
+    height: 2000px;
+    object-fit: cover;
+  }
+  .char-layer {
+    position: absolute;
+    bottom: 290px;
+    height: 980px;
+    width: auto;
+  }
+  .prop-layer {
+    position: absolute;
+    width: auto;
+  }
+  .scrim-top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 460px;
+    background: linear-gradient(180deg, rgba(16, 14, 12, 0.72) 0%, rgba(16, 14, 12, 0) 100%);
+    pointer-events: none;
+  }
+  .scrim-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 520px;
+    background: linear-gradient(0deg, rgba(16, 14, 12, 0.82) 0%, rgba(16, 14, 12, 0) 100%);
+    pointer-events: none;
+  }
+  .title-card {
+    position: absolute;
+    top: 130px;
+    left: 70px;
+    right: 70px;
+    padding: 32px 38px;
+    border-radius: 28px;
+    background: rgba(20, 26, 24, 0.78);
+    border: 2px solid rgba(235, 195, 110, 0.55);
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    padding: 8px 22px;
+    border-radius: 999px;
+    background: rgba(235, 195, 110, 0.2);
+    border: 1px solid rgba(235, 195, 110, 0.65);
+    color: #f4d68c;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+  }
+  .title-main {
+    color: #ffffff;
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .arabic-quote {
+    direction: rtl;
+    color: #f7dc94;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.55;
+    margin-top: 8px;
+  }
+  .split-cards {
+    position: absolute;
+    top: 170px;
+    left: 64px;
+    right: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .split-card {
+    padding: 22px 28px;
+    border-radius: 22px;
+    background: rgba(18, 28, 22, 0.84);
+    border: 2px solid rgba(235, 195, 110, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .split-num {
+    color: #f4d68c;
+    font-size: 36px;
+    font-weight: 800;
+  }
+  .split-label {
+    color: #ffffff;
+    font-size: 34px;
+    font-weight: 700;
+  }
+  .ayah-card {
+    position: absolute;
+    top: 150px;
+    left: 64px;
+    right: 64px;
+    padding: 36px 40px;
+    border-radius: 30px;
+    background: rgba(16, 24, 22, 0.88);
+    border: 2px solid rgba(235, 195, 110, 0.65);
+    text-align: center;
+  }
+  .ayah-arabic {
+    direction: rtl;
+    color: #f8dfa0;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.75;
+    margin: 16px 0;
+  }
+  .ayah-ref {
+    color: #d7e3dc;
+    font-size: 26px;
+    font-weight: 600;
+  }
+  #captionWrap {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    bottom: 185px;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 40;
+  }
+  #captionPill {
+    max-width: 952px;
+    padding: 24px 36px;
+    border-radius: 28px;
+    background: rgba(14, 18, 20, 0.82);
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    text-align: center;
+  }
+  #captionText {
+    color: #ffffff;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  #progressTrack {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    bottom: 135px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    overflow: hidden;
+    z-index: 40;
+  }
+  #progressBar {
+    width: 100%;
+    height: 100%;
+    background: #f4d68c;
+  }
+</style>
 </head>
 <body>
-  <div id="stage"
-       data-composition-id="main"
-       data-start="0"
-       data-duration="60"
-       data-width="1080"
-       data-height="1920"
-       data-fps="30"
-       data-layout-allow-overlap>
+<div id="stage"
+     data-composition-id="main"
+     data-start="0"
+     data-duration="60"
+     data-width="1080"
+     data-height="1920"
+     data-fps="30"
+     data-layout-allow-overlap>
 
-    <!-- Scene 1: Man walking on village road -->
-    <section id="clip1" class="clip" data-start="0" data-duration="10" data-layout-allow-overlap>
-      <img id="s1Bg" class="bg-layer" src="layers/bg_road.webp" alt="" />
-      <img id="s1Char" class="char-layer" style="left: 250px;" src="layers/char_walk.webp" alt="" />
-      <img id="s1Branch" class="prop-branch" style="left: 520px; bottom: 295px;" src="layers/prop_branch.webp" alt="" />
-      <div id="s1Title" class="title-card">
-        <div class="title-badge">QISO SAXIIX AH</div>
-        <div class="title-main">Laanta Waddada</div>
-      </div>
-    </section>
-
-    <!-- Scene 2: The thorny branch blocking the path -->
-    <section id="clip2" class="clip" data-start="10" data-duration="10" data-layout-allow-overlap>
-      <img id="s2Bg" class="bg-layer" src="layers/bg_road.webp" alt="" />
-      <img id="s2Char" class="char-layer" style="left: 140px;" src="layers/char_stand.webp" alt="" />
-      <img id="s2Branch" class="prop-branch" style="left: 440px; bottom: 290px; width: 520px;" src="layers/prop_branch.webp" alt="" />
-    </section>
-
-    <!-- Scene 3: Bending to lift the branch aside -->
-    <section id="clip3" class="clip" data-start="20" data-duration="10" data-layout-allow-overlap>
-      <img id="s3Bg" class="bg-layer" src="layers/bg_road.webp" alt="" />
-      <img id="s3Char" class="char-layer" style="left: 190px; height: 980px;" src="layers/char_bend.webp" alt="" />
-      <img id="s3Branch" class="prop-branch" style="left: 500px; bottom: 285px;" src="layers/prop_branch.webp" alt="" />
-    </section>
-
-    <!-- Scene 4: Clean path & great reward -->
-    <section id="clip4" class="clip" data-start="30" data-duration="10" data-layout-allow-overlap>
-      <img id="s4Bg" class="bg-layer" src="layers/bg_road.webp" alt="" />
-      <img id="s4Char" class="char-layer" style="left: 350px;" src="layers/char_stand.webp" alt="" />
-    </section>
-
-    <!-- Scene 5: Garden courtyard & Allah's mercy -->
-    <section id="clip5" class="clip" data-start="40" data-duration="10" data-layout-allow-overlap>
-      <img id="s5Bg" class="bg-layer" src="layers/bg_garden.webp" alt="" />
-      <img id="s5Char" class="char-layer" style="left: 340px;" src="layers/char_stand.webp" alt="" />
-      <img id="s5Lantern" class="prop-lantern" src="layers/prop_lantern.webp" alt="" />
-    </section>
-
-    <!-- Scene 6: End Card & Hadith Citation -->
-    <section id="clip6" class="clip" data-start="50" data-duration="10" data-layout-allow-overlap>
-      <img id="s6Bg" class="bg-layer" src="layers/bg_garden.webp" alt="" />
-      <img id="s6Lantern" class="prop-lantern" src="layers/prop_lantern.webp" alt="" />
-      <div id="s6EndCard" class="end-card">
-        <div class="end-label">XADIIS SAXIIX AH</div>
-        <div class="end-quote">Ha yaraysan camal kasta oo wanaagsan</div>
-        <div class="end-source">Saxiix Muslim: 1914</div>
-      </div>
-    </section>
-
-    <div id="captionBox">
-      <div id="captionText">Nin baa waddo marayay isagoo deggan.</div>
+  <!-- SCENE 1: Desert & Voice from the Cloud (0 - 10s) -->
+  <section id="clip1" class="clip" data-start="0" data-duration="10" data-layout-allow-overlap>
+    <img id="s1_bg" class="bg-plate" src="layers/bg_desert.webp" alt="" />
+    <img id="s1_cloud" class="prop-layer" src="layers/prop_cloud.webp" style="top: 430px; left: 260px; height: 420px;" alt="" />
+    <img id="s1_char" class="char-layer" src="layers/char_traveler_walk.webp" style="left: 330px;" alt="" />
+    <div class="scrim-top"></div>
+    <div class="scrim-bottom"></div>
+    <div id="s1_title" class="title-card">
+      <div class="badge">QISO SAXIIX AH • MUSLIM 2984</div>
+      <div class="title-main">Ninkii iyo Daruurtii</div>
+      <div class="arabic-quote">«اسْقِ حَدِيقَةَ فُلَانٍ»</div>
     </div>
-    <div id="progressTrack">
-      <div id="progressBar"></div>
+  </section>
+
+  <!-- SCENE 2: Rain on Rocky Ground (10 - 20s) -->
+  <section id="clip2" class="clip" data-start="10" data-duration="10" data-layout-allow-overlap>
+    <img id="s2_bg" class="bg-plate" src="layers/bg_rocky_stream.webp" alt="" />
+    <img id="s2_cloud" class="prop-layer" src="layers/prop_cloud.webp" style="top: 140px; left: 210px; height: 500px;" alt="" />
+    <div class="scrim-top"></div>
+    <div class="scrim-bottom"></div>
+  </section>
+
+  <!-- SCENE 3: Following the Water to the Garden (20 - 30s) -->
+  <section id="clip3" class="clip" data-start="20" data-duration="10" data-layout-allow-overlap>
+    <img id="s3_bg" class="bg-plate" src="layers/bg_garden.webp" alt="" />
+    <img id="s3_farmer" class="char-layer" src="layers/char_farmer_hoe.webp" style="left: 440px;" alt="" />
+    <img id="s3_traveler" class="char-layer" src="layers/char_traveler_walk.webp" style="left: 110px;" alt="" />
+    <div class="scrim-top"></div>
+    <div class="scrim-bottom"></div>
+  </section>
+
+  <!-- SCENE 4: The Question & The Name (30 - 40s) -->
+  <section id="clip4" class="clip" data-start="30" data-duration="10" data-layout-allow-overlap>
+    <img id="s4_bg" class="bg-plate" src="layers/bg_garden.webp" alt="" />
+    <img id="s4_traveler" class="char-layer" src="layers/char_traveler_talk.webp" style="left: 120px;" alt="" />
+    <img id="s4_farmer" class="char-layer" src="layers/char_farmer_hoe.webp" style="left: 470px;" alt="" />
+    <div class="scrim-top"></div>
+    <div class="scrim-bottom"></div>
+    <div id="s4_card" class="title-card">
+      <div class="badge">SU'AASHII IYO JAWAABTII</div>
+      <div class="arabic-quote">«يَا عَبْدَ اللَّهِ، مَا اسْمُكَ؟»</div>
+    </div>
+  </section>
+
+  <!-- SCENE 5: Dividing Harvest into Three (40 - 50s) -->
+  <section id="clip5" class="clip" data-start="40" data-duration="10" data-layout-allow-overlap>
+    <img id="s5_bg" class="bg-plate" src="layers/bg_garden.webp" alt="" />
+    <img id="s5_farmer" class="char-layer" src="layers/char_farmer_basket.webp" style="left: 330px;" alt="" />
+    <div class="scrim-top"></div>
+    <div class="scrim-bottom"></div>
+    <div id="s5_cards" class="split-cards">
+      <div class="split-card"><span class="split-num">1/3</span><span class="split-label">Sadaqo Dadka Masaakiinta</span></div>
+      <div class="split-card"><span class="split-num">1/3</span><span class="split-label">Quudinta Qoyska &amp; Carruurta</span></div>
+      <div class="split-card"><span class="split-num">1/3</span><span class="split-label">Dib-u-Beeridda Beerta</span></div>
+    </div>
+  </section>
+
+  <!-- SCENE 6: Quranic Ayah & End Card (50 - 60s) -->
+  <section id="clip6" class="clip" data-start="50" data-duration="10" data-layout-allow-overlap>
+    <img id="s6_bg" class="bg-plate" src="layers/bg_garden.webp" alt="" />
+    <img id="s6_wheat" class="prop-layer" src="layers/prop_wheat.webp" style="bottom: 340px; left: 325px; height: 640px;" alt="" />
+    <div class="scrim-top"></div>
+    <div class="scrim-bottom"></div>
+    <div id="s6_ayah" class="ayah-card">
+      <div class="badge">SUURATUL BAQARAH 2:261</div>
+      <div class="ayah-arabic">﴿مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ فِي كُلِّ سُنۢبُلَةٍ مِّائَةُ حَبَّةٍ﴾</div>
+      <div class="ayah-ref">Saxiix Muslim 2984a • Barakada Sadaqada</div>
+    </div>
+  </section>
+
+  <!-- Synced Somali Caption Pill -->
+  <div id="captionWrap">
+    <div id="captionPill">
+      <div id="captionText">Nin baa saxaraha socday isagoo keligiis ah.</div>
     </div>
   </div>
 
-  <script src="gsap.min.js"></script>
-  <script>
-    /* TIMING-CONFIG-START */
-    const TIMING = {
-      totalDuration: 60,
-      fade: 0.6,
-      scenes: [
-        { id: "clip1", start: 0, duration: 10 },
-        { id: "clip2", start: 10, duration: 10 },
-        { id: "clip3", start: 20, duration: 10 },
-        { id: "clip4", start: 30, duration: 10 },
-        { id: "clip5", start: 40, duration: 10 },
-        { id: "clip6", start: 50, duration: 10 }
-      ]
-    };
-    /* TIMING-CONFIG-END */
+  <!-- Linear Progress Bar -->
+  <div id="progressTrack">
+    <div id="progressBar"></div>
+  </div>
 
-    const CAPTIONS = [
-      { start: 0, text: "Nin baa waddo marayay isagoo deggan." },
-      { start: 5, text: "Wuxuu arkay laan qodax leh oo taalla." },
-      { start: 10, text: "Laantu waxay dhibaysay dadka waddada maraya." },
-      { start: 15, text: "Qofna ma uusan joojin inuu qaado." },
-      { start: 20, text: "Ninkii wuxuu yiri dadka aan ka fogeeyo." },
-      { start: 25, text: "Wuxuu laantii u qaaday dhinaca waddada." },
-      { start: 30, text: "Waddadii waxay noqotay mid nadiif oo ammaan ah." },
-      { start: 35, text: "Camalkan yar wuxuu lahaa ajar weyn." },
-      { start: 40, text: "Alle wuu uga mahadceliyay naxariistaas yar." },
-      { start: 45, text: "Sababtaas darteed buu Jannada ku galay." },
-      { start: 50, text: "Xadiis Saxiix ah oo ku yaalla Muslim." },
-      { start: 55, text: "Ha yaraysan camal kasta oo wanaagsan." }
-    ];
+</div>
 
-    const master = gsap.timeline({ paused: true });
-    window.__timelines = window.__timelines || {};
-    window.__timelines["main"] = master;
+<script src="gsap.min.js"></script>
+<script>
+// TIMING-CONFIG-START
+const TIMING = {
+  totalDuration: 60,
+  fade: 0.6,
+  scenes: [
+    { id: "#clip1", start: 0,  duration: 10 },
+    { id: "#clip2", start: 10, duration: 10 },
+    { id: "#clip3", start: 20, duration: 10 },
+    { id: "#clip4", start: 30, duration: 10 },
+    { id: "#clip5", start: 40, duration: 10 },
+    { id: "#clip6", start: 50, duration: 10 }
+  ]
+};
+// TIMING-CONFIG-END
 
-    gsap.set("#progressBar", { scaleX: 0, transformOrigin: "left center" });
-    master.to("#progressBar", { scaleX: 1, duration: TIMING.totalDuration, ease: "none" }, 0);
+const CAPTIONS = [
+  { start: 0,  text: "Nin baa saxaraha socday isagoo keligiis ah." },
+  { start: 5,  text: "Wuxuu daruur ka maqlay waraabi beerta hebel." },
+  { start: 10, text: "Daruurtii baa dhaqaaqday oo dhagaxyo ku da'day." },
+  { start: 15, text: "Biyihii oo dhan hal tog bay galeen." },
+  { start: 20, text: "Ninkii baa biyihii raacay ilaa beer cagaaran." },
+  { start: 25, text: "Wuxuu arkay beeraley biyaha yaambo ku weecinaya." },
+  { start: 30, text: "Wuxuu weydiiyay magaciisa iyo waxa uu falo." },
+  { start: 35, text: "Magacii daruurta laga yeeray ayuu sheegay." },
+  { start: 40, text: "Saddex meelood baan u qaybiyaa midhaha beerta." },
+  { start: 45, text: "Sadaqo iyo reerkayga iyo dib u beerid." },
+  { start: 50, text: "Sadaqadu waxay keentaa barako iyo badbaado." },
+  { start: 55, text: "Allah wuxuu labanlaabaa abaalmarinta dadka wax bixiya." }
+];
 
-    // Scene 1: Walk pose static, background drifts past to imply walking
-    master.set("#clip1", { opacity: 1 }, 0);
-    master.fromTo("#s1Bg", { x: 14, scale: 1.0 }, { x: -14, scale: 1.04, duration: 10, ease: "none" }, 0);
-    master.fromTo("#s1Char", { x: -16 }, { x: 16, duration: 10, ease: "none" }, 0);
-    master.fromTo("#s1Branch", { x: 28 }, { x: -28, duration: 10, ease: "none" }, 0);
-    master.fromTo("#s1Title", { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "power2.out" }, 0.3);
-    master.to("#s1Title", { autoAlpha: 0, duration: 0.6, ease: "power2.in" }, 4.2);
-    master.to("#clip1", { opacity: 0, duration: TIMING.fade, ease: "none" }, 10 - TIMING.fade);
+const master = gsap.timeline({ paused: true });
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = master;
 
-    // Scene 2: Thorny branch on the path
-    master.fromTo("#clip2", { opacity: 0 }, { opacity: 1, duration: TIMING.fade, ease: "none" }, 10 - TIMING.fade);
-    master.fromTo("#s2Bg", { x: -14, scale: 1.03 }, { x: 14, scale: 1.06, duration: 10, ease: "none" }, 10);
-    master.fromTo("#s2Char", { x: -14 }, { x: 14, duration: 10, ease: "none" }, 10);
-    master.fromTo("#s2Branch", { x: -30 }, { x: 30, duration: 10, ease: "none" }, 10);
-    master.to("#clip2", { opacity: 0, duration: TIMING.fade, ease: "none" }, 20 - TIMING.fade);
+gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
+master.to('#progressBar', { scaleX: 1, duration: TIMING.totalDuration, ease: 'none' }, 0);
 
-    // Scene 3: Bending to move branch aside
-    master.fromTo("#clip3", { opacity: 0 }, { opacity: 1, duration: TIMING.fade, ease: "none" }, 20 - TIMING.fade);
-    master.fromTo("#s3Bg", { x: 12, scale: 1.02 }, { x: -12, scale: 1.05, duration: 10, ease: "none" }, 20);
-    master.fromTo("#s3Char", { x: -16 }, { x: 16, duration: 10, ease: "none" }, 20);
-    master.fromTo("#s3Branch", { x: -20 }, { x: 32, duration: 10, ease: "none" }, 20);
-    master.to("#clip3", { opacity: 0, duration: TIMING.fade, ease: "none" }, 30 - TIMING.fade);
+// Scene crossfades (opacity only on .clip)
+TIMING.scenes.forEach((sc, idx) => {
+  if (idx === 0) {
+    gsap.set(sc.id, { opacity: 1 });
+  } else {
+    gsap.set(sc.id, { opacity: 0 });
+    master.to(sc.id, { opacity: 1, duration: TIMING.fade, ease: 'power1.inOut' }, sc.start);
+  }
+  if (idx < TIMING.scenes.length - 1) {
+    master.to(sc.id, { opacity: 0, duration: TIMING.fade, ease: 'power1.inOut' }, sc.start + sc.duration - TIMING.fade);
+  }
+});
 
-    // Scene 4: Clean safe road
-    master.fromTo("#clip4", { opacity: 0 }, { opacity: 1, duration: TIMING.fade, ease: "none" }, 30 - TIMING.fade);
-    master.fromTo("#s4Bg", { x: -14, scale: 1.0 }, { x: 14, scale: 1.04, duration: 10, ease: "none" }, 30);
-    master.fromTo("#s4Char", { x: 18 }, { x: -18, duration: 10, ease: "none" }, 30);
-    master.to("#clip4", { opacity: 0, duration: TIMING.fade, ease: "none" }, 40 - TIMING.fade);
+// Pure horizontal parallax drift + slight bg zoom (no floating/bobbing characters)
+// Scene 1
+master.fromTo('#s1_bg',    { x: -14, scale: 1.03 }, { x: 14, scale: 1.07, duration: 10, ease: 'none' }, 0);
+master.fromTo('#s1_char',  { x: -18 }, { x: 18, duration: 10, ease: 'none' }, 0);
+master.fromTo('#s1_cloud', { x: 30 },  { x: -30, duration: 10, ease: 'none' }, 0);
+master.fromTo('#s1_title', { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 0.2);
 
-    // Scene 5: Garden & hanging lantern sway
-    master.fromTo("#clip5", { opacity: 0 }, { opacity: 1, duration: TIMING.fade, ease: "none" }, 40 - TIMING.fade);
-    master.fromTo("#s5Bg", { x: 14, scale: 1.0 }, { x: -14, scale: 1.04, duration: 10, ease: "none" }, 40);
-    master.fromTo("#s5Char", { x: -18 }, { x: 18, duration: 10, ease: "none" }, 40);
-    gsap.set("#s5Lantern", { transformOrigin: "top center", rotation: -2 });
-    master.to("#s5Lantern", { rotation: 2, duration: 3.3, yoyo: true, repeat: 2, ease: "sine.inOut" }, 40);
-    master.to("#clip5", { opacity: 0, duration: TIMING.fade, ease: "none" }, 50 - TIMING.fade);
+// Scene 2
+master.fromTo('#s2_bg',    { x: 14, scale: 1.03 }, { x: -14, scale: 1.07, duration: 10, ease: 'none' }, 10);
+master.fromTo('#s2_cloud', { x: -30 }, { x: 30, duration: 10, ease: 'none' }, 10);
 
-    // Scene 6: End Card & Source Citation
-    master.fromTo("#clip6", { opacity: 0 }, { opacity: 1, duration: TIMING.fade, ease: "none" }, 50 - TIMING.fade);
-    master.fromTo("#s6Bg", { x: -12, scale: 1.02 }, { x: 12, scale: 1.05, duration: 10, ease: "none" }, 50);
-    gsap.set("#s6Lantern", { transformOrigin: "top center", rotation: 2 });
-    master.to("#s6Lantern", { rotation: -2, duration: 3.3, yoyo: true, repeat: 2, ease: "sine.inOut" }, 50);
-    master.fromTo("#s6EndCard", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: "power2.out" }, 50.4);
+// Scene 3
+master.fromTo('#s3_bg',       { x: -14, scale: 1.03 }, { x: 14, scale: 1.07, duration: 10, ease: 'none' }, 20);
+master.fromTo('#s3_traveler', { x: -18 }, { x: 18, duration: 10, ease: 'none' }, 20);
+master.fromTo('#s3_farmer',   { x: 18 },  { x: -18, duration: 10, ease: 'none' }, 20);
 
-    // Timeline-driven Captions
-    CAPTIONS.forEach((cap, idx) => {
-      if (idx > 0) {
-        master.set("#captionText", { textContent: cap.text }, cap.start);
-      }
-      master.fromTo(
-        "#captionText",
-        { autoAlpha: 0, y: 8 },
-        { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out", immediateRender: false },
-        cap.start
-      );
-    });
-  </script>
+// Scene 4
+master.fromTo('#s4_bg',       { x: 14, scale: 1.03 }, { x: -14, scale: 1.07, duration: 10, ease: 'none' }, 30);
+master.fromTo('#s4_traveler', { x: -18 }, { x: 18, duration: 10, ease: 'none' }, 30);
+master.fromTo('#s4_farmer',   { x: 18 },  { x: -18, duration: 10, ease: 'none' }, 30);
+master.fromTo('#s4_card',     { autoAlpha: 0, y: -14 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 30.4);
+
+// Scene 5
+master.fromTo('#s5_bg',     { x: -14, scale: 1.03 }, { x: 14, scale: 1.07, duration: 10, ease: 'none' }, 40);
+master.fromTo('#s5_farmer', { x: -18 }, { x: 18, duration: 10, ease: 'none' }, 40);
+master.fromTo('#s5_cards .split-card', { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.6, stagger: 0.9, ease: 'power2.out' }, 40.5);
+
+// Scene 6
+master.fromTo('#s6_bg',    { x: 14, scale: 1.03 }, { x: -14, scale: 1.07, duration: 10, ease: 'none' }, 50);
+master.fromTo('#s6_wheat', { x: -30 }, { x: 30, duration: 10, ease: 'none' }, 50);
+master.fromTo('#s6_ayah',  { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 50.4);
+
+// Timeline-driven captions
+CAPTIONS.forEach((cap, idx) => {
+  if (idx > 0) {
+    master.set('#captionText', { textContent: cap.text }, cap.start);
+    master.fromTo('#captionPill', { opacity: 0.35, y: 8 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out', immediateRender: false }, cap.start);
+  }
+});
+</script>
 </body>
 </html>

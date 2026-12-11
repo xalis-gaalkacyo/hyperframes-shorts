@@ -1,8 +1,50 @@
 [
-  {"id": "s01", "text": "Nin baa waddo marayay isagoo deggan. Wuxuu arkay laan qodax leh oo taalla."},
-  {"id": "s02", "text": "Laantu waxay dhibaysay dadka waddada maraya. Qofna ma uusan joojin inuu qaado."},
-  {"id": "s03", "text": "Ninkii wuxuu yiri dadka aan ka fogeeyo. Wuxuu laantii u qaaday dhinaca waddada."},
-  {"id": "s04", "text": "Waddadii waxay noqotay mid nadiif oo ammaan ah. Camalkan yar wuxuu lahaa ajar weyn."},
-  {"id": "s05", "text": "Alle wuu uga mahadceliyay naxariistaas yar. Sababtaas darteed buu Jannada ku galay."},
-  {"id": "s06", "text": "Xadiis Saxiix ah oo ku yaalla Muslim. Ha yaraysan camal kasta oo wanaagsan."}
+  {
+    "id": "s01",
+    "text": "Nin baa saxaraha socday isagoo keligiis ah."
+  },
+  {
+    "id": "s02",
+    "text": "Wuxuu daruur ka maqlay waraabi beerta hebel."
+  },
+  {
+    "id": "s03",
+    "text": "Daruurtii baa dhaqaaqday oo dhagaxyo ku da'day."
+  },
+  {
+    "id": "s04",
+    "text": "Biyihii oo dhan hal tog bay galeen."
+  },
+  {
+    "id": "s05",
+    "text": "Ninkii baa biyihii raacay ilaa beer cagaaran."
+  },
+  {
+    "id": "s06",
+    "text": "Wuxuu arkay beeraley biyaha yaambo ku weecinaya."
+  },
+  {
+    "id": "s07",
+    "text": "Wuxuu weydiiyay magaciisa iyo waxa uu falo."
+  },
+  {
+    "id": "s08",
+    "text": "Magacii daruurta laga yeeray ayuu sheegay."
+  },
+  {
+    "id": "s09",
+    "text": "Saddex meelood baan u qaybiyaa midhaha beerta."
+  },
+  {
+    "id": "s10",
+    "text": "Sadaqo iyo reerkayga iyo dib u beerid."
+  },
+  {
+    "id": "s11",
+    "text": "Sadaqadu waxay keentaa barako iyo badbaado."
+  },
+  {
+    "id": "s12",
+    "text": "Allah wuxuu labanlaabaa abaalmarinta dadka wax bixiya."
+  }
 ]
