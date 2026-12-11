@@ -1,11 +1,17 @@
 {
   "voice": "so-SO-MuuseNeural",
   "lines": [
-    { "start": 0, "text": "Gabar ardayad Soomaali ah waxay xambaarsan tahay riyo." },
-    { "start": 5, "text": "Subax kasta waxay ku bilowdaa dedaal iyo akhris." },
-    { "start": 10, "text": "Caqabadaha nolosha kama hor istaagaan yoolkeeda sare." },
-    { "start": 15, "text": "Tallaabo tallaabo ayay dhibcaheedu kor ugu kacaan." },
-    { "start": 20, "text": "Aqoonteedu waxay dhisaysaa bulsho xooggan oo horumarta." },
-    { "start": 25, "text": "Guusha gabadha waxbarata waa iftiinka mustaqbalka Soomaaliya." }
+    {"start": 0, "text": "Nin baa waddo marayay isagoo deggan."},
+    {"start": 5, "text": "Wuxuu arkay laan qodax leh oo taalla."},
+    {"start": 10, "text": "Laantu waxay dhibaysay dadka waddada maraya."},
+    {"start": 15, "text": "Qofna ma uusan joojin inuu qaado."},
+    {"start": 20, "text": "Ninkii wuxuu yiri dadka aan ka fogeeyo."},
+    {"start": 25, "text": "Wuxuu laantii u qaaday dhinaca waddada."},
+    {"start": 30, "text": "Waddadii waxay noqotay mid nadiif oo ammaan ah."},
+    {"start": 35, "text": "Camalkan yar wuxuu lahaa ajar weyn."},
+    {"start": 40, "text": "Alle wuu uga mahadceliyay naxariistaas yar."},
+    {"start": 45, "text": "Sababtaas darteed buu Jannada ku galay."},
+    {"start": 50, "text": "Xadiis Saxiix ah oo ku yaalla Muslim."},
+    {"start": 55, "text": "Ha yaraysan camal kasta oo wanaagsan."}
   ]
 }
