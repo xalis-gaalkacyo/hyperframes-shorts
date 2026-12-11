@@ -1,45 +1,17 @@
 {
   "voice": "so-SO-MuuseNeural",
   "lines": [
-    {
-      "start": 0,
-      "text": "Ma raadinaysaa laptop khafiif ah oo awood badan?"
-    },
-    {
-      "start": 6,
-      "text": "Naqshad bir ah oo fudud meel kasta u qaado."
-    },
-    {
-      "start": 12,
-      "text": "Shaashad dhalaalaysa oo midabbo nool kuu soo bandhigaysa."
-    },
-    {
-      "start": 18,
-      "text": "Kiboodh iftiimaya oo habeenkii shaqada kuu fududeeya."
-    },
-    {
-      "start": 24,
-      "text": "Xawaare sare oo barnaamij kasta ilbiriqsi ku fura."
-    },
-    {
-      "start": 30,
-      "text": "Bateri kuu shaqaynaya maalin dhan adigoon koronto raadin."
-    },
-    {
-      "start": 36,
-      "text": "Qaboojin aamusan oo marnaba kululayn intaad shaqaynayso."
-    },
-    {
-      "start": 42,
-      "text": "Ku habboon naqshadeeyaha, ardayga, iyo ganacsadaha casriga ah."
-    },
-    {
-      "start": 48,
-      "text": "Qiimo ku qanciya iyo tayo muddo dheer jirta."
-    },
-    {
-      "start": 54,
-      "text": "Dalbo maanta oo hel damaanad buuxda iyo gaarsiin."
-    }
+    { "start": 0,  "text": "Maalinta Jimcaha waa ciidda toddobaadlaha ah ee Muslimiinta." },
+    { "start": 5,  "text": "Alle wuxuu amray in loo degdego xuska Eebbe." },
+    { "start": 10, "text": "Marka la eedaamo joojiya ganacsiga oo u kaca masjidka." },
+    { "start": 15, "text": "Nebigu wuxuu yiri waa maalinta ugu khayrka badan." },
+    { "start": 20, "text": "Qofkii qubeysta oo masjidka u kallaha wuxuu helaa ajar." },
+    { "start": 25, "text": "Tallaabo kasta waxaa loogu qoraa ajar sanad dhan ah." },
+    { "start": 30, "text": "Jimcaha waxaa ku jirta saacad ducada la aqbalo." },
+    { "start": 35, "text": "Badiya saliga Nebiga Muxammad maalinta barakaysan ee Jimcaha." },
+    { "start": 40, "text": "Akhriya Suuradda Al-Kahfi si iftiin idiinku noqoto." },
+    { "start": 45, "text": "Aan ku xusno Alle tasbiixda iyo saliga Nebiga." },
+    { "start": 50, "text": "Allaahumma salli calaa Muxammad wa calaa aali Muxammad." },
+    { "start": 55, "text": "Alle ha naga aqbalo salaadda Jimcaha iyo ducadeenna." }
   ]
 }

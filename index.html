@@ -1,349 +1,627 @@
 <!DOCTYPE html>
-<html lang="so" dir="ltr">
+<html lang="so">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="1080, initial-scale=1.0" />
-  <title>Laptop 3D Forma Ad - HyperFrames</title>
-  <script src="gsap.min.js"></script>
-  <script src="three.min.js"></script>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 1080px;
-      height: 1920px;
-      overflow: hidden;
-      background: #070610;
-      font-family: 'DejaVu Sans', sans-serif;
-      color: #f8fafc;
-    }
-    #stage {
-      position: relative;
-      width: 1080px;
-      height: 1920px;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 42%, #171230 0%, #070610 78%);
-    }
-    #webgl-canvas, #hud-svg {
-      position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      display: block;
-    }
-    #webgl-canvas { z-index: 1; }
-    .vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(7, 6, 16, 0.72) 100%);
-    }
-    #hud-svg { z-index: 3; pointer-events: none; }
-    .clip {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      pointer-events: none;
-      opacity: 0;
-    }
-    .brand-bar {
-      position: absolute;
-      top: 106px;
-      left: 72px;
-      right: 72px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 30px;
-      border-radius: 22px;
-      background: rgba(18, 14, 36, 0.84);
-      border: 2px solid rgba(139, 92, 246, 0.45);
-    }
-    .brand-tag {
-      font-size: 26px;
-      font-weight: 700;
-      color: #22d3ee;
-      letter-spacing: 1px;
-    }
-    .beat-title {
-      font-size: 32px;
-      font-weight: 700;
-      color: #f8fafc;
-    }
-    .spec-pill {
-      position: absolute;
-      top: 230px;
-      left: 72px;
-      padding: 10px 24px;
-      border-radius: 999px;
-      background: rgba(34, 211, 238, 0.14);
-      border: 2px solid rgba(34, 211, 238, 0.55);
-      color: #67e8f9;
-      font-size: 24px;
-      font-weight: 700;
-    }
-    .caption-box {
-      position: absolute;
-      bottom: 255px;
-      left: 72px;
-      right: 72px;
-      z-index: 6;
-      text-align: center;
-      pointer-events: none;
-    }
-    #captionText {
-      display: inline-block;
-      padding: 24px 36px;
-      border-radius: 24px;
-      background: rgba(10, 8, 22, 0.88);
-      border: 2px solid rgba(34, 211, 238, 0.52);
-      font-size: 38px;
-      font-weight: 700;
-      line-height: 1.45;
-      color: #f8fafc;
-    }
-    .progress-track {
-      position: absolute;
-      bottom: 120px;
-      left: 72px;
-      right: 72px;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.2);
-      z-index: 7;
-      overflow: hidden;
-    }
-    #progressBar {
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, #8b5cf6, #22d3ee, #10b981);
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, initial-scale=1.0" />
+<title>Fadliga Salaadda Jimcaha</title>
+<style>
+  @font-face {
+    font-family: 'Noto Naskh Arabic';
+    src: url('fonts/NotoNaskhArabic-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Noto Naskh Arabic';
+    src: url('fonts/NotoNaskhArabic-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #8A5E14;
+    font-family: 'DejaVu Sans', sans-serif;
+    color: #FFFFFF;
+  }
+
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 40%, #F7DF94 0%, #D9A844 46%, #8F6214 82%, #593A08 100%);
+  }
+
+  #starfield {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .star-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: #FFFDF2;
+  }
+
+  .star-sparkle {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .bg-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, rgba(255, 244, 200, 0) 42%, rgba(44, 26, 3, 0.56) 100%);
+    pointer-events: none;
+  }
+
+  /* Progress Bar */
+  .progress-track {
+    position: absolute;
+    top: 46px;
+    left: 80px;
+    width: 920px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(44, 26, 3, 0.28);
+    overflow: hidden;
+    z-index: 40;
+  }
+
+  #progressBar {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #4A2E05 0%, #FFF3C4 60%, #FFFFFF 100%);
+  }
+
+  /* Persistent Top Header */
+  .top-header {
+    position: absolute;
+    top: 84px;
+    left: 80px;
+    width: 920px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 35;
+  }
+
+  .brand-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: #2B1A03;
+    letter-spacing: 1.5px;
+    text-shadow: 0 2px 10px rgba(255, 248, 220, 0.65);
+  }
+
+  .brand-sub {
+    font-size: 22px;
+    font-weight: 700;
+    color: #3D2505;
+    letter-spacing: 2px;
+  }
+
+  .gold-divider {
+    width: 360px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .gold-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(74, 46, 5, 0) 0%, rgba(74, 46, 5, 0.85) 50%, rgba(74, 46, 5, 0) 100%);
+  }
+
+  /* Clips */
+  .clip {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  /* Pill Badge */
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 36px;
+    border-radius: 999px;
+    background: rgba(43, 26, 3, 0.86);
+    border: 2px solid #FFF0BE;
+    color: #F9E3A0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    box-shadow: 0 8px 24px rgba(43, 26, 3, 0.25);
+  }
+
+  /* Arch + Parchment Card Scenes */
+  .arch-wrap {
+    position: absolute;
+    top: 250px;
+    left: 65px;
+    width: 950px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .arch-stage {
+    position: relative;
+    width: 860px;
+    height: 980px;
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .arch-svg {
+    position: absolute;
+    inset: 0;
+    width: 860px;
+    height: 980px;
+    pointer-events: none;
+  }
+
+  .parchment-card {
+    position: relative;
+    width: 740px;
+    min-height: 580px;
+    margin-top: 86px;
+    padding: 64px 50px 52px;
+    border-radius: 28px;
+    background: linear-gradient(180deg, #FFF8EA 0%, #F2E2C2 100%);
+    border: 3px solid #8A5E14;
+    box-shadow: 0 28px 65px rgba(43, 26, 3, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 24px;
+    z-index: 2;
+  }
+
+  .tape-strip {
+    position: absolute;
+    top: -22px;
+    left: 270px;
+    width: 200px;
+    height: 44px;
+    border-radius: 6px;
+    background: rgba(255, 250, 235, 0.58);
+    border: 1px solid rgba(138, 94, 20, 0.45);
+  }
+
+  .arabic-text {
+    font-family: 'Noto Naskh Arabic', 'DejaVu Sans', serif;
+    direction: rtl;
+    unicode-bidi: isolate;
+    text-align: center;
+  }
+
+  .card-arabic {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.9;
+    color: #23252C;
+  }
+
+  .card-somali {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #3A2910;
+  }
+
+  .card-ref {
+    font-size: 23px;
+    font-weight: 700;
+    color: #7A5312;
+  }
+
+  .highlight-chip {
+    display: inline-block;
+    padding: 10px 26px;
+    border-radius: 999px;
+    background: rgba(216, 168, 68, 0.22);
+    border: 2px solid #9E7022;
+    color: #4A2E05;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  /* Scene 4: 33-Bead Tasbih Ring */
+  .tasbih-wrap {
+    position: absolute;
+    top: 250px;
+    left: 65px;
+    width: 950px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tasbih-stage {
+    position: relative;
+    width: 780px;
+    height: 780px;
+    margin-top: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tasbih-svg {
+    position: absolute;
+    inset: 0;
+    width: 780px;
+    height: 780px;
+  }
+
+  .tasbih-center {
+    position: relative;
+    width: 490px;
+    min-height: 300px;
+    padding: 36px 28px;
+    border-radius: 999px;
+    background: rgba(43, 26, 3, 0.86);
+    border: 2px solid #F6DC9C;
+    box-shadow: 0 18px 44px rgba(43, 26, 3, 0.38);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    z-index: 2;
+  }
+
+  .tasbih-arabic {
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.8;
+    color: #FFFFFF;
+  }
+
+  .tasbih-somali {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #F6DC9C;
+  }
+
+  /* Lower Caption Safe Zone */
+  #captionBox {
+    position: absolute;
+    bottom: 270px;
+    left: 70px;
+    width: 940px;
+    min-height: 120px;
+    padding: 20px 32px;
+    border-radius: 22px;
+    background: rgba(43, 26, 3, 0.88);
+    border: 2px solid rgba(255, 240, 190, 0.65);
+    box-shadow: 0 12px 30px rgba(43, 26, 3, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 40;
+  }
+
+  #captionText {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #FFFFFF;
+  }
+</style>
 </head>
 <body>
-  <div id="stage" data-composition-id="main" data-start="0" data-duration="60" data-width="1080" data-height="1920" data-fps="30" data-layout-allow-overlap>
-    <canvas id="webgl-canvas" width="1080" height="1920"></canvas>
-    <div class="vignette"></div>
+<div id="stage"
+     data-composition-id="main"
+     data-start="0"
+     data-duration="60"
+     data-width="1080"
+     data-height="1920"
+     data-fps="30"
+     data-layout-allow-overlap>
 
-    <svg id="hud-svg" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="6" result="blur" />
-          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
-      </defs>
-      <!-- Corner Reticles -->
-      <g opacity="0.5" stroke="#8b5cf6" stroke-width="4">
-        <path d="M56 170 L56 100 L126 100" />
-        <path d="M1024 170 L1024 100 L954 100" />
-        <path d="M56 1680 L56 1750 L126 1750" />
-        <path d="M1024 1680 L1024 1750 L954 1750" />
-      </g>
-      <!-- Orbit Halo Ring -->
-      <ellipse cx="540" cy="1180" rx="340" ry="90" stroke="rgba(34,211,238,0.28)" stroke-width="3" stroke-dasharray="18 12" />
-      <g id="svg-beat-5" opacity="0" filter="url(#glow)">
-        <circle cx="540" cy="860" r="290" stroke="#22d3ee" stroke-width="4" stroke-dasharray="28 16" />
-        <text x="540" y="1330" fill="#22d3ee" font-size="30" font-weight="700" text-anchor="middle">ULTRA-FAST NVMe + AI CHIP</text>
-      </g>
-      <g id="svg-beat-6" opacity="0" filter="url(#glow)">
-        <rect x="310" y="1280" width="460" height="58" rx="16" stroke="#10b981" stroke-width="4" fill="rgba(16,185,129,0.12)" />
-        <text x="540" y="1319" fill="#34d399" font-size="28" font-weight="700" text-anchor="middle">100% BATTERY | 18 HOURS</text>
-      </g>
-      <g id="svg-beat-7" opacity="0" filter="url(#glow)">
-        <path d="M240 1120 Q540 1240 840 1120" stroke="#22d3ee" stroke-width="6" stroke-dasharray="16 10" />
-        <text x="540" y="1320" fill="#67e8f9" font-size="28" font-weight="700" text-anchor="middle">SILENT THERMAL FLOW</text>
-      </g>
-      <g id="svg-beat-10" opacity="0" filter="url(#glow)">
-        <rect x="280" y="1270" width="520" height="72" rx="20" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="4" />
-        <text x="540" y="1318" fill="#fbbf24" font-size="34" font-weight="700" text-anchor="middle">DALBO HADDA</text>
-      </g>
-    </svg>
+  <div id="starfield"></div>
+  <div class="bg-vignette"></div>
 
-    <section class="clip" id="clip1" data-start="0" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Laptop Casri Ah</span></div><div class="spec-pill">01 / 10 | FURITAAN</div></section>
-    <section class="clip" id="clip2" data-start="6" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Bir Khafiif Ah</span></div><div class="spec-pill">02 / 10 | 1.1 KG</div></section>
-    <section class="clip" id="clip3" data-start="12" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Shaashad 4K OLED</span></div><div class="spec-pill">03 / 10 | MIDABBO NOOL</div></section>
-    <section class="clip" id="clip4" data-start="18" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Kiboodh Iftiin Leh</span></div><div class="spec-pill">04 / 10 | BACKLIT KEYS</div></section>
-    <section class="clip" id="clip5" data-start="24" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Xawaare Sare</span></div><div class="spec-pill">05 / 10 | PRO CHIP</div></section>
-    <section class="clip" id="clip6" data-start="30" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Bateri Maalin Dhan</span></div><div class="spec-pill">06 / 10 | 18 SAAC</div></section>
-    <section class="clip" id="clip7" data-start="36" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Qaboojin Aamusan</span></div><div class="spec-pill">07 / 10 | ZERO NOISE</div></section>
-    <section class="clip" id="clip8" data-start="42" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Shaqo &amp; Hal-abuur</span></div><div class="spec-pill">08 / 10 | PRO WORKFLOW</div></section>
-    <section class="clip" id="clip9" data-start="48" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Tayo &amp; Qiimo Wacan</span></div><div class="spec-pill">09 / 10 | PREMIUM BUILD</div></section>
-    <section class="clip" id="clip10" data-start="54" data-duration="6" data-layout-allow-overlap><div class="brand-bar"><span class="brand-tag">FORMA 3D</span><span class="beat-title">Dalbo Maanta</span></div><div class="spec-pill">10 / 10 | DAMAANAD BUUXDA</div></section>
-
-    <div class="caption-box">
-      <div id="captionText">Ma raadinaysaa laptop khafiif ah oo awood badan?</div>
-    </div>
-    <div class="progress-track"><div id="progressBar"></div></div>
+  <div class="progress-track">
+    <div id="progressBar"></div>
   </div>
 
-  <script>
-    const TOTAL_DURATION = 60;
-    const CAPTIONS = [
-      { start: 0, text: "Ma raadinaysaa laptop khafiif ah oo awood badan?" },
-      { start: 6, text: "Naqshad bir ah oo fudud meel kasta u qaado." },
-      { start: 12, text: "Shaashad dhalaalaysa oo midabbo nool kuu soo bandhigaysa." },
-      { start: 18, text: "Kiboodh iftiimaya oo habeenkii shaqada kuu fududeeya." },
-      { start: 24, text: "Xawaare sare oo barnaamij kasta ilbiriqsi ku fura." },
-      { start: 30, text: "Bateri kuu shaqaynaya maalin dhan adigoon koronto raadin." },
-      { start: 36, text: "Qaboojin aamusan oo marnaba kululayn intaad shaqaynayso." },
-      { start: 42, text: "Ku habboon naqshadeeyaha, ardayga, iyo ganacsadaha casriga ah." },
-      { start: 48, text: "Qiimo ku qanciya iyo tayo muddo dheer jirta." },
-      { start: 54, text: "Dalbo maanta oo hel damaanad buuxda iyo gaarsiin." }
-    ];
+  <!-- Persistent Header -->
+  <header class="top-header" id="topHeader">
+    <div class="brand-title">XIKMAD &amp; RAAD</div>
+    <div class="gold-divider">
+      <div class="gold-line"></div>
+      <svg width="16" height="16" viewBox="0 0 16 16"><polygon points="8,0 16,8 8,16 0,8" fill="#4A2E05" /></svg>
+      <div class="gold-line"></div>
+    </div>
+    <div class="brand-sub">FADLIGA SALAADDA JIMCAHA</div>
+  </header>
 
-    // Three.js WebGL Setup (preserveDrawingBuffer: true for deterministic HyperFrames capture)
-    const canvas = document.getElementById('webgl-canvas');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
-    renderer.setPixelRatio(1);
-    renderer.setSize(1080, 1920, false);
+  <!-- SCENE 1: Naska Qur'aanka (0s - 15s) -->
+  <section class="clip" id="clip1" data-start="0" data-duration="15" data-layout-allow-overlap>
+    <div class="arch-wrap">
+      <div class="pill-badge" id="s1Badge">NASKA QUR'AANKA</div>
+      <div class="arch-stage">
+        <svg class="arch-svg" viewBox="0 0 860 980" width="860" height="980">
+          <circle cx="430" cy="490" r="395" fill="none" stroke="rgba(255,248,220,0.45)" stroke-width="3" stroke-dasharray="4 16" />
+          <path id="archPath1" d="M60 940 L60 360 C60 150 430 40 430 40 C430 40 800 150 800 360 L800 940 Z"
+                fill="rgba(43, 26, 3, 0.24)" stroke="#FFF3C4" stroke-width="4.5" stroke-linecap="round" />
+        </svg>
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.1, 100);
-    camera.position.set(0, 1.8, 7.6);
-    camera.lookAt(0, 0.15, 0);
+        <div class="parchment-card" id="parchmentCard1">
+          <div class="tape-strip"></div>
+          <div class="arabic-text card-arabic" id="s1Arabic">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا نُودِيَ لِلصَّلَاةِ مِن يَوْمِ الْجُمُعَةِ فَاسْعَوْا إِلَىٰ ذِكْرِ اللَّهِ وَذَرُوا الْبَيْعَ ۚ ذَٰلِكُمْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ﴾</div>
+          <div class="gold-divider" style="width:280px;">
+            <div class="gold-line"></div>
+            <svg width="14" height="14" viewBox="0 0 16 16"><polygon points="8,0 16,8 8,16 0,8" fill="#8A5E14" /></svg>
+            <div class="gold-line"></div>
+          </div>
+          <div class="card-somali" id="s1Somali">“Marka la eedaamo salaadda Jimcaha u degdega xuska Alle, ganacsigana ka taga.”</div>
+          <div class="card-ref" id="s1Ref">Suuradda Al-Jumucah • Aayadda 9</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    // Lighting
-    scene.add(new THREE.AmbientLight(0xc4b5fd, 0.85));
-    const keyLight = new THREE.DirectionalLight(0x22d3ee, 2.0);
-    keyLight.position.set(4, 6, 5);
-    scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0x8b5cf6, 1.6);
-    rimLight.position.set(-5, 3, -4);
-    scene.add(rimLight);
-    const warmLight = new THREE.PointLight(0xf59e0b, 1.2, 14);
-    warmLight.position.set(0, 2.5, 4);
-    scene.add(warmLight);
+  <!-- SCENE 2: Fadliga Jimcaha (15s - 30s) -->
+  <section class="clip" id="clip2" data-start="15" data-duration="15" data-layout-allow-overlap>
+    <div class="arch-wrap">
+      <div class="pill-badge" id="s2Badge">FADLIGA &amp; AJARKA</div>
+      <div class="arch-stage">
+        <svg class="arch-svg" viewBox="0 0 860 980" width="860" height="980">
+          <circle cx="430" cy="490" r="395" fill="none" stroke="rgba(255,248,220,0.45)" stroke-width="3" stroke-dasharray="4 16" />
+          <path id="archPath2" d="M60 940 L60 360 C60 150 430 40 430 40 C430 40 800 150 800 360 L800 940 Z"
+                fill="rgba(43, 26, 3, 0.24)" stroke="#FFF3C4" stroke-width="4.5" stroke-linecap="round" />
+        </svg>
 
-    function withEdges(mesh, edgeColor = 0x22d3ee, opacity = 0.82) {
-      mesh.add(new THREE.LineSegments(
-        new THREE.EdgesGeometry(mesh.geometry),
-        new THREE.LineBasicMaterial({ color: edgeColor, transparent: true, opacity })
-      ));
-      return mesh;
+        <div class="parchment-card" id="parchmentCard2">
+          <div class="tape-strip"></div>
+          <div class="arabic-text card-arabic" id="s2Arabic">«خَيْرُ يَوْمٍ طَلَعَتْ عَلَيْهِ الشَّمْسُ يَوْمُ الْجُمُعَةِ»</div>
+          <div class="gold-divider" style="width:280px;">
+            <div class="gold-line"></div>
+            <svg width="14" height="14" viewBox="0 0 16 16"><polygon points="8,0 16,8 8,16 0,8" fill="#8A5E14" /></svg>
+            <div class="gold-line"></div>
+          </div>
+          <div class="card-somali" id="s2Somali">“Maalinta ugu khayrka badan ee qorraxdu u soo baxdo waa maalinta Jimcaha.”</div>
+          <div class="highlight-chip" id="s2Chip">Tallaabo kasta = Ajar Sanad Dhan Ah</div>
+          <div class="card-ref">Saxiixul Muslim</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 3: Saacadda Ducada & Al-Kahfi (30s - 45s) -->
+  <section class="clip" id="clip3" data-start="30" data-duration="15" data-layout-allow-overlap>
+    <div class="arch-wrap">
+      <div class="pill-badge" id="s3Badge">SAACADDA DUCADA</div>
+      <div class="arch-stage">
+        <svg class="arch-svg" viewBox="0 0 860 980" width="860" height="980">
+          <circle cx="430" cy="490" r="395" fill="none" stroke="rgba(255,248,220,0.45)" stroke-width="3" stroke-dasharray="4 16" />
+          <path id="archPath3" d="M60 940 L60 360 C60 150 430 40 430 40 C430 40 800 150 800 360 L800 940 Z"
+                fill="rgba(43, 26, 3, 0.24)" stroke="#FFF3C4" stroke-width="4.5" stroke-linecap="round" />
+        </svg>
+
+        <div class="parchment-card" id="parchmentCard3">
+          <div class="tape-strip"></div>
+          <div class="arabic-text card-arabic" id="s3Arabic">«فِيهِ سَاعَةٌ لَا يُوَافِقُهَا عَبْدٌ مُسْلِمٌ يَسْأَلُ اللَّهَ شَيْئًا إِلَّا أَعْطَاهُ إِيَّاهُ»</div>
+          <div class="gold-divider" style="width:280px;">
+            <div class="gold-line"></div>
+            <svg width="14" height="14" viewBox="0 0 16 16"><polygon points="8,0 16,8 8,16 0,8" fill="#8A5E14" /></svg>
+            <div class="gold-line"></div>
+          </div>
+          <div class="card-somali" id="s3Somali">“Waxaa ku jirta saacad ducada Muslimka la aqbalo.”</div>
+          <div class="highlight-chip" id="s3Chip">Saliga Nebiga &amp; Suuradda Al-Kahfi</div>
+          <div class="card-ref">Saxiixul Bukhaari</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 4: 33-Bead Tasbih Ring (45s - 60s) -->
+  <section class="clip" id="clip4" data-start="45" data-duration="15" data-layout-allow-overlap>
+    <div class="tasbih-wrap">
+      <div class="pill-badge" id="s4Badge">TASBIIX &amp; SALI</div>
+      <div class="tasbih-stage">
+        <svg class="tasbih-svg" id="tasbihSvg" viewBox="0 0 780 780" width="780" height="780">
+          <circle cx="390" cy="390" r="320" fill="none" stroke="rgba(43,26,3,0.45)" stroke-width="4" />
+          <g id="beadsGroup"></g>
+        </svg>
+        <div class="tasbih-center" id="tasbihCenter">
+          <div class="arabic-text tasbih-arabic" id="tasbihArabic">سُبْحَانَ اللَّهِ</div>
+          <div class="tasbih-somali" id="tasbihSomali">Alle ayaa ka hufan nusqaan oo dhan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Captions -->
+  <div id="captionBox">
+    <div id="captionText">Maalinta Jimcaha waa ciidda toddobaadlaha ah ee Muslimiinta.</div>
+  </div>
+</div>
+
+<script src="gsap.min.js"></script>
+<script>
+(function () {
+  const TOTAL_DURATION = 60;
+
+  window.__timelines = window.__timelines || {};
+  const master = gsap.timeline({ paused: true });
+  window.__timelines['main'] = master;
+
+  // Deterministic starfield (dots + 4-point sparkles)
+  const starfield = document.getElementById('starfield');
+  for (let i = 0; i < 42; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'star-dot';
+    dot.style.left = (((i * 211 + 37) % 1020) + 30) + 'px';
+    dot.style.top = (((i * 347 + 61) % 1820) + 50) + 'px';
+    const sz = 2.5 + (i % 3) * 1.5;
+    dot.style.width = sz + 'px';
+    dot.style.height = sz + 'px';
+    starfield.appendChild(dot);
+    gsap.set(dot, { opacity: 0.25 });
+    master.to(dot, { opacity: 0.95, duration: 2.0, repeat: 27, yoyo: true, ease: 'sine.inOut' }, (i % 6) * 0.4);
+  }
+
+  for (let j = 0; j < 10; j++) {
+    const sp = document.createElement('div');
+    sp.className = 'star-sparkle';
+    sp.style.left = (((j * 293 + 95) % 940) + 70) + 'px';
+    sp.style.top = (((j * 419 + 140) % 1600) + 120) + 'px';
+    sp.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z" fill="#FFFDF2"/></svg>';
+    starfield.appendChild(sp);
+    gsap.set(sp, { opacity: 0.3, scale: 0.7 });
+    master.to(sp, { opacity: 1, scale: 1.2, duration: 2.5, repeat: 22, yoyo: true, ease: 'sine.inOut' }, (j % 4) * 0.6);
+  }
+
+  // Build 33-bead Tasbih ring deterministically
+  const beadsGroup = document.getElementById('beadsGroup');
+  const beadEls = [];
+  const totalBeads = 33;
+  const cx = 390, cy = 390, r = 320;
+  for (let b = 0; b < totalBeads; b++) {
+    const angle = (-Math.PI / 2) + (b / totalBeads) * Math.PI * 2;
+    const bx = cx + Math.cos(angle) * r;
+    const by = cy + Math.sin(angle) * r;
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', bx.toFixed(1));
+    c.setAttribute('cy', by.toFixed(1));
+    c.setAttribute('r', b % 11 === 0 ? '15' : '11.5');
+    c.setAttribute('fill', '#3B2608');
+    c.setAttribute('stroke', '#FFF3C4');
+    c.setAttribute('stroke-width', '2.5');
+    beadsGroup.appendChild(c);
+    beadEls.push(c);
+  }
+
+  // Progress bar
+  gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
+  master.to('#progressBar', { scaleX: 1, duration: TOTAL_DURATION, ease: 'none' }, 0);
+
+  // Double-quoted CAPTIONS for GitHub Actions Edge-TTS
+  const CAPTIONS = [
+    { start: 0,  text: "Maalinta Jimcaha waa ciidda toddobaadlaha ah ee Muslimiinta." },
+    { start: 5,  text: "Alle wuxuu amray in loo degdego xuska Eebbe." },
+    { start: 10, text: "Marka la eedaamo joojiya ganacsiga oo u kaca masjidka." },
+    { start: 15, text: "Nebigu wuxuu yiri waa maalinta ugu khayrka badan." },
+    { start: 20, text: "Qofkii qubeysta oo masjidka u kallaha wuxuu helaa ajar." },
+    { start: 25, text: "Tallaabo kasta waxaa loogu qoraa ajar sanad dhan ah." },
+    { start: 30, text: "Jimcaha waxaa ku jirta saacad ducada la aqbalo." },
+    { start: 35, text: "Badiya saliga Nebiga Muxammad maalinta barakaysan ee Jimcaha." },
+    { start: 40, text: "Akhriya Suuradda Al-Kahfi si iftiin idiinku noqoto." },
+    { start: 45, text: "Aan ku xusno Alle tasbiixda iyo saliga Nebiga." },
+    { start: 50, text: "Allaahumma salli calaa Muxammad wa calaa aali Muxammad." },
+    { start: 55, text: "Alle ha naga aqbalo salaadda Jimcaha iyo ducadeenna." }
+  ];
+
+  CAPTIONS.forEach((cap, idx) => {
+    if (idx > 0) {
+      master.set('#captionText', { textContent: cap.text }, cap.start);
+      master.fromTo('#captionText',
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out', immediateRender: false },
+        cap.start
+      );
     }
+  });
 
-    // Subtle 3D Grid Floor
-    const grid = new THREE.GridHelper(16, 16, 0x8b5cf6, 0x1e1b4b);
-    grid.position.y = -1.6;
-    scene.add(grid);
+  // SCENE 1: Naska Qur'aanka (0s - 15s) synced to 0s, 5s, 10s speech
+  const archPath1 = document.getElementById('archPath1');
+  gsap.set(archPath1, { strokeDasharray: 2600, strokeDashoffset: 2600 });
+  gsap.set('#clip1', { opacity: 1 });
+  gsap.set(['#s1Badge', '#parchmentCard1'], { autoAlpha: 0, y: 32 });
+  gsap.set(['#s1Somali', '#s1Ref'], { autoAlpha: 0, y: 16 });
 
-    // Orbit Ring under Laptop
-    const orbitRing = new THREE.Mesh(
-      new THREE.TorusGeometry(2.4, 0.03, 12, 64),
-      new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.45 })
-    );
-    orbitRing.rotation.x = Math.PI / 2;
-    orbitRing.position.y = -1.1;
-    scene.add(orbitRing);
+  master.to('#s1Badge', { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.2)
+        .to(archPath1, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut' }, 0.3)
+        .to('#parchmentCard1', { autoAlpha: 1, y: 0, duration: 0.85, ease: 'back.out(1.2)' }, 4.8)
+        .to('#s1Somali', { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 10.0)
+        .to('#s1Ref', { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 10.4)
+        .to('#clip1', { opacity: 0, y: -28, duration: 0.5, ease: 'power2.in' }, 14.5);
 
-    // Procedural 3D Laptop Rig (centered at 0,0,0)
-    const laptopRig = new THREE.Group();
-    scene.add(laptopRig);
+  // SCENE 2: Fadliga & Ajarka (15s - 30s) synced to 15s, 20s, 25s speech
+  const archPath2 = document.getElementById('archPath2');
+  gsap.set(archPath2, { strokeDasharray: 2600, strokeDashoffset: 2600 });
+  gsap.set('#clip2', { opacity: 0, y: 24 });
+  gsap.set(['#s2Badge', '#parchmentCard2'], { autoAlpha: 0, y: 32 });
+  gsap.set('#s2Chip', { autoAlpha: 0, scale: 0.9 });
 
-    // 1. Base Chassis
-    const baseMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7, roughness: 0.25 });
-    const baseMesh = withEdges(new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.14, 2.2), baseMat), 0x22d3ee, 0.75);
-    laptopRig.add(baseMesh);
+  master.to('#clip2', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 15.0)
+        .to('#s2Badge', { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 15.2)
+        .to(archPath2, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, 15.3)
+        .to('#parchmentCard2', { autoAlpha: 1, y: 0, duration: 0.8, ease: 'back.out(1.2)' }, 20.0)
+        .to('#s2Chip', { autoAlpha: 1, scale: 1, duration: 0.6, ease: 'back.out(1.4)' }, 25.0)
+        .to('#clip2', { opacity: 0, y: -28, duration: 0.5, ease: 'power2.in' }, 29.5);
 
-    // Trackpad
-    const trackpad = withEdges(new THREE.Mesh(
-      new THREE.BoxGeometry(1.05, 0.02, 0.68),
-      new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.5, roughness: 0.3 })
-    ), 0x8b5cf6, 0.9);
-    trackpad.position.set(0, 0.075, 0.65);
-    laptopRig.add(trackpad);
+  // SCENE 3: Saacadda Ducada & Al-Kahfi (30s - 45s) synced to 30s, 35s, 40s speech
+  const archPath3 = document.getElementById('archPath3');
+  gsap.set(archPath3, { strokeDasharray: 2600, strokeDashoffset: 2600 });
+  gsap.set('#clip3', { opacity: 0, y: 24 });
+  gsap.set(['#s3Badge', '#parchmentCard3'], { autoAlpha: 0, y: 32 });
+  gsap.set('#s3Chip', { autoAlpha: 0, scale: 0.9 });
 
-    // Glowing Keyboard Deck (5 rows of keys)
-    const keyMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x4c1d95, emissiveIntensity: 0.55 });
-    for (let r = 0; r < 5; r++) {
-      for (let c = 0; c < 11; c++) {
-        const key = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.03, 0.17), keyMat);
-        key.position.set(-1.2 + c * 0.24, 0.08, -0.78 + r * 0.22);
-        laptopRig.add(key);
-      }
-    }
+  master.to('#clip3', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 30.0)
+        .to('#s3Badge', { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 30.2)
+        .to(archPath3, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, 30.3)
+        .to('#parchmentCard3', { autoAlpha: 1, y: 0, duration: 0.8, ease: 'back.out(1.2)' }, 35.0)
+        .to('#s3Chip', { autoAlpha: 1, scale: 1, duration: 0.6, ease: 'back.out(1.4)' }, 40.0)
+        .to('#clip3', { opacity: 0, y: -28, duration: 0.5, ease: 'power2.in' }, 44.5);
 
-    // 2. Hinge & Display Lid Pivot
-    const lidPivot = new THREE.Group();
-    lidPivot.position.set(0, 0.07, -1.08);
-    laptopRig.add(lidPivot);
+  // SCENE 4: 33-Bead Tasbih Ring (45s - 60s) synced to 45s, 50s, 55s speech
+  gsap.set('#clip4', { opacity: 0, y: 24 });
+  gsap.set(['#s4Badge', '#tasbihSvg', '#tasbihCenter'], { autoAlpha: 0, scale: 0.92, transformOrigin: '50% 50%' });
 
-    const lidMesh = withEdges(new THREE.Mesh(
-      new THREE.BoxGeometry(3.2, 2.05, 0.09),
-      new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.75, roughness: 0.22 })
-    ), 0x8b5cf6, 0.85);
-    lidMesh.position.set(0, 1.025, 0);
-    lidPivot.add(lidMesh);
+  master.to('#clip4', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 45.0)
+        .to(['#s4Badge', '#tasbihSvg', '#tasbihCenter'], { autoAlpha: 1, scale: 1, duration: 0.7, ease: 'power2.out' }, 45.2);
 
-    // Glowing Display Screen
-    const screenMat = new THREE.MeshStandardMaterial({
-      color: 0x0f172a,
-      emissive: 0x22d3ee,
-      emissiveIntensity: 0.65,
-      roughness: 0.15
-    });
-    const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.94, 1.8), screenMat);
-    screenMesh.position.set(0, 1.04, 0.05);
-    lidPivot.add(screenMesh);
+  beadEls.forEach((bead, idx) => {
+    const t = 45.6 + idx * 0.41;
+    master.to(bead, { fill: '#FFFFFF', stroke: '#4A2E05', duration: 0.25, ease: 'power2.out' }, t);
+  });
 
-    // Screen UI geometric accents
-    const screenRing = new THREE.Mesh(
-      new THREE.TorusGeometry(0.48, 0.03, 12, 36),
-      new THREE.MeshBasicMaterial({ color: 0xf8fafc })
-    );
-    screenRing.position.set(0, 1.04, 0.06);
-    lidPivot.add(screenRing);
-
-    // Start with lid slightly closed, then open smoothly
-    lidPivot.rotation.x = 1.35;
-
-    // Master Deterministic Timeline
-    const master = gsap.timeline({ paused: true });
-    window.__timelines = window.__timelines || {};
-    window.__timelines['main'] = master;
-
-    gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
-    master.to('#progressBar', { scaleX: 1, duration: TOTAL_DURATION, ease: 'none' }, 0);
-
-    // 1. Breath Animation (continuous 20-cycle smooth float + glow pulse across 60s)
-    master.to(laptopRig.position, { y: 0.24, duration: 1.5, repeat: 39, yoyo: true, ease: 'sine.inOut' }, 0);
-    master.to(screenMat, { emissiveIntensity: 1.05, duration: 1.5, repeat: 39, yoyo: true, ease: 'sine.inOut' }, 0);
-    master.to(orbitRing.scale, { x: 1.08, y: 1.08, duration: 1.5, repeat: 39, yoyo: true, ease: 'sine.inOut' }, 0);
-
-    // 2. Lid Opening + 360 Orbit Choreography (always keeping laptop dead-center)
-    master.to(lidPivot.rotation, { x: -0.22, duration: 3.5, ease: 'power2.out' }, 0.5);
-    // Smooth continuous orbit over 60s (2 full 360-degree showcase turns + dynamic tilt)
-    master.to(laptopRig.rotation, { y: Math.PI * 4, duration: TOTAL_DURATION, ease: 'none' }, 0);
-    master.to(laptopRig.rotation, { x: 0.25, duration: 10, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 0);
-    master.to(screenRing.rotation, { z: Math.PI * 8, duration: TOTAL_DURATION, ease: 'none' }, 0);
-
-    // Camera distance breath (zooms in slightly on keyboard/screen beats, never off-screen)
-    master.to(camera.position, { y: 2.3, z: 6.4, duration: 6, ease: 'sine.inOut' }, 18);
-    master.to(camera.position, { y: 1.6, z: 7.4, duration: 6, ease: 'sine.inOut' }, 24);
-    master.to(camera.position, { y: 1.9, z: 6.6, duration: 6, ease: 'sine.inOut' }, 48);
-
-    // Clips, SVG overlays, and Captions
-    CAPTIONS.forEach((cap, idx) => {
-      const t = cap.start;
-      const clipSel = `#clip${idx + 1}`;
-      master.to(clipSel, { opacity: 1, duration: 0.35 }, t);
-      master.to(clipSel, { opacity: 0, duration: 0.35 }, t + 5.65);
-
-      const svgBeat = document.getElementById(`svg-beat-${idx + 1}`);
-      if (svgBeat) {
-        master.to(`#svg-beat-${idx + 1}`, { opacity: 1, duration: 0.35 }, t);
-        master.to(`#svg-beat-${idx + 1}`, { opacity: 0, duration: 0.35 }, t + 5.65);
-      }
-
-      master.set('#captionText', { textContent: cap.text }, t);
-      master.fromTo('#captionText', { y: 16, opacity: 0.45 }, { y: 0, opacity: 1, duration: 0.35, immediateRender: false }, t);
-    });
-
-    master.eventCallback('onUpdate', () => {
-      camera.lookAt(0, 0.15, 0);
-      renderer.render(scene, camera);
-    });
-    renderer.render(scene, camera);
-  </script>
+  // Sync Tasbih center dhikr transitions with 50s and 55s speech
+  master.set('#tasbihArabic', { textContent: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ" }, 50.0)
+        .set('#tasbihSomali', { textContent: "Naxariis iyo nabadgelyo Nebiga korkiisa ha ahaato" }, 50.0)
+        .fromTo(['#tasbihArabic', '#tasbihSomali'],
+          { autoAlpha: 0, y: 12 },
+          { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out', immediateRender: false },
+          50.0
+        )
+        .set('#tasbihArabic', { textContent: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ" }, 55.0)
+        .set('#tasbihSomali', { textContent: "Mahad oo dhan Alle ayay u sugnaatay" }, 55.0)
+        .fromTo(['#tasbihArabic', '#tasbihSomali'],
+          { autoAlpha: 0, y: 12 },
+          { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out', immediateRender: false },
+          55.0
+        );
+})();
+</script>
 </body>
 </html>
