@@ -1,17 +1,17 @@
 {
   "voice": "so-SO-MuuseNeural",
   "lines": [
-    { "start": 0, "text": "Maalin baa nin muslim ah waddo marayey." },
-    { "start": 5, "text": "Wuxuu ku socday niyad wanaagsan iyo xasillooni." },
-    { "start": 10, "text": "Dhexda waddada wuxuu ku arkay laan qodax leh." },
-    { "start": 15, "text": "Wuxuu gartay inay dadka socotada ah dhibayso." },
-    { "start": 20, "text": "Isagoon ka labalabeyn ayuu u foorarsaday laantii." },
-    { "start": 25, "text": "Wuxuu go'aansaday inuu waddada ka nadiifiyo dhibka." },
-    { "start": 30, "text": "Laantii qodaxda ahayd ayuu geeska waddada u leexiyey." },
-    { "start": 35, "text": "Waddadii waxay noqotay mid nabad ah oo furan." },
-    { "start": 40, "text": "Camalkan yar awgiis Ilaahay baa uga mahadceliyey." },
-    { "start": 45, "text": "Ilaahay wuu u dembi dhaafay, jannadana wuu geliyey." },
-    { "start": 50, "text": "Ha yareysan fal wanaagsan oo yar waligaa." },
-    { "start": 55, "text": "Xadiiskan waxaa weriyey Bukhaari iyo Muslim, dorar.net." }
+    { "start": 0, "text": "Nabigeennu wuxuu yiri erayga wanaagsan waa sadaqo." },
+    { "start": 5, "text": "Sida ku sugan Saxiixul Bukhaari iyo Muslim." },
+    { "start": 10, "text": "Sadaqadu ma aha lacag la bixiyo oo keliya." },
+    { "start": 15, "text": "Hadalka naxariista leh wuxuu leeyahay ajar weyn." },
+    { "start": 20, "text": "Salaanta diiran iyo dhoola cadayntu waa sadaqo." },
+    { "start": 25, "text": "Waxay qalbiga walaalkaa gelisaa farxad iyo nabad." },
+    { "start": 30, "text": "Eray dabacsan wuxuu daaweeyaa qalbi murugaysan oo jabay." },
+    { "start": 35, "text": "Wuxuuna ka hortagaa khilaafka iyo xumaanta dadka dhexdeeda." },
+    { "start": 40, "text": "Xuska Alle iyo u ducaynta dadka waa khayr." },
+    { "start": 45, "text": "Hadalka wanaagsan wuxuu kaa ilaaliyaa cadaabka naarta." },
+    { "start": 50, "text": "Maanta ku bilow eray wanaagsan oo sadaqo ah." },
+    { "start": 55, "text": "Alle ha naga yeelo kuwa hadalka wanaagsan ku hadla." }
   ]
 }
