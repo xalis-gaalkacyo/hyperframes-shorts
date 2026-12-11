@@ -1,14 +1,62 @@
 [
-  { "id": "s01a", "text": "Nabigeennu wuxuu yiri erayga wanaagsan waa sadaqo." },
-  { "id": "s01b", "text": "Sida ku sugan Saxiixul Bukhaari iyo Muslim." },
-  { "id": "s02a", "text": "Sadaqadu ma aha lacag la bixiyo oo keliya." },
-  { "id": "s02b", "text": "Hadalka naxariista leh wuxuu leeyahay ajar weyn." },
-  { "id": "s03a", "text": "Salaanta diiran iyo dhoola cadayntu waa sadaqo." },
-  { "id": "s03b", "text": "Waxay qalbiga walaalkaa gelisaa farxad iyo nabad." },
-  { "id": "s04a", "text": "Eray dabacsan wuxuu daaweeyaa qalbi murugaysan oo jabay." },
-  { "id": "s04b", "text": "Wuxuuna ka hortagaa khilaafka iyo xumaanta dadka dhexdeeda." },
-  { "id": "s05a", "text": "Xuska Alle iyo u ducaynta dadka waa khayr." },
-  { "id": "s05b", "text": "Hadalka wanaagsan wuxuu kaa ilaaliyaa cadaabka naarta." },
-  { "id": "s06a", "text": "Maanta ku bilow eray wanaagsan oo sadaqo ah." },
-  { "id": "s06b", "text": "Alle ha naga yeelo kuwa hadalka wanaagsan ku hadla." }
+  {
+    "id": "s01",
+    "start": 0,
+    "text": "Nabigu wuxuu sheegay calaamadda Muslimka dhabta ah."
+  },
+  {
+    "id": "s02",
+    "start": 5,
+    "text": "Waa qofka afkiisa iyo gacantiisa laga nabadgalo."
+  },
+  {
+    "id": "s03",
+    "start": 10,
+    "text": "Ilaali carabkaaga oo ka fogow xanta iyo cayda."
+  },
+  {
+    "id": "s04",
+    "start": 15,
+    "text": "Hadalka xun wuxuu dhaawacaa quluubta dadka kale."
+  },
+  {
+    "id": "s05",
+    "start": 20,
+    "text": "Ku hadal run, naxariis, iyo hadal wanaagsan."
+  },
+  {
+    "id": "s06",
+    "start": 25,
+    "text": "Erayga wanaagsan wuxuu keenaa nabad iyo jacayl."
+  },
+  {
+    "id": "s07",
+    "start": 30,
+    "text": "Gacantaada ka ilaali dulmi, dhac, iyo dhib."
+  },
+  {
+    "id": "s08",
+    "start": 35,
+    "text": "U adeegso gacantaada caawinta iyo samafalka dadka."
+  },
+  {
+    "id": "s09",
+    "start": 40,
+    "text": "Muhaajirka dhabta ah wuxuu ka tagaa xumaanta."
+  },
+  {
+    "id": "s10",
+    "start": 45,
+    "text": "Wuxuu ka fogaadaa wax kasta oo Alle reebay."
+  },
+  {
+    "id": "s11",
+    "start": 50,
+    "text": "Marka afka iyo gacantu nabad noqdaan bulshadu way degtaa."
+  },
+  {
+    "id": "s12",
+    "start": 55,
+    "text": "Saxiix al Bukhaari toban, iyo Saxiix Muslim afartan."
+  }
 ]

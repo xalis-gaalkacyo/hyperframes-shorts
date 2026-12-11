@@ -1,17 +1,53 @@
 {
   "voice": "so-SO-MuuseNeural",
   "lines": [
-    { "start": 0, "text": "Nabigeennu wuxuu yiri erayga wanaagsan waa sadaqo." },
-    { "start": 5, "text": "Sida ku sugan Saxiixul Bukhaari iyo Muslim." },
-    { "start": 10, "text": "Sadaqadu ma aha lacag la bixiyo oo keliya." },
-    { "start": 15, "text": "Hadalka naxariista leh wuxuu leeyahay ajar weyn." },
-    { "start": 20, "text": "Salaanta diiran iyo dhoola cadayntu waa sadaqo." },
-    { "start": 25, "text": "Waxay qalbiga walaalkaa gelisaa farxad iyo nabad." },
-    { "start": 30, "text": "Eray dabacsan wuxuu daaweeyaa qalbi murugaysan oo jabay." },
-    { "start": 35, "text": "Wuxuuna ka hortagaa khilaafka iyo xumaanta dadka dhexdeeda." },
-    { "start": 40, "text": "Xuska Alle iyo u ducaynta dadka waa khayr." },
-    { "start": 45, "text": "Hadalka wanaagsan wuxuu kaa ilaaliyaa cadaabka naarta." },
-    { "start": 50, "text": "Maanta ku bilow eray wanaagsan oo sadaqo ah." },
-    { "start": 55, "text": "Alle ha naga yeelo kuwa hadalka wanaagsan ku hadla." }
+    {
+      "start": 0,
+      "text": "Nabigu wuxuu sheegay calaamadda Muslimka dhabta ah."
+    },
+    {
+      "start": 5,
+      "text": "Waa qofka afkiisa iyo gacantiisa laga nabadgalo."
+    },
+    {
+      "start": 10,
+      "text": "Ilaali carabkaaga oo ka fogow xanta iyo cayda."
+    },
+    {
+      "start": 15,
+      "text": "Hadalka xun wuxuu dhaawacaa quluubta dadka kale."
+    },
+    {
+      "start": 20,
+      "text": "Ku hadal run, naxariis, iyo hadal wanaagsan."
+    },
+    {
+      "start": 25,
+      "text": "Erayga wanaagsan wuxuu keenaa nabad iyo jacayl."
+    },
+    {
+      "start": 30,
+      "text": "Gacantaada ka ilaali dulmi, dhac, iyo dhib."
+    },
+    {
+      "start": 35,
+      "text": "U adeegso gacantaada caawinta iyo samafalka dadka."
+    },
+    {
+      "start": 40,
+      "text": "Muhaajirka dhabta ah wuxuu ka tagaa xumaanta."
+    },
+    {
+      "start": 45,
+      "text": "Wuxuu ka fogaadaa wax kasta oo Alle reebay."
+    },
+    {
+      "start": 50,
+      "text": "Marka afka iyo gacantu nabad noqdaan bulshadu way degtaa."
+    },
+    {
+      "start": 55,
+      "text": "Saxiix al Bukhaari toban, iyo Saxiix Muslim afartan."
+    }
   ]
 }
