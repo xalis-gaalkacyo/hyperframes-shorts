@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340">
+  <ellipse cx="210" cy="308" rx="150" ry="24" fill="rgba(0,0,0,0.22)"/>
+  <!-- Back legs -->
+  <rect x="115" y="205" width="34" height="96" rx="14" fill="#322119" stroke="#0D1017" stroke-width="6"/>
+  <rect x="255" y="205" width="34" height="96" rx="14" fill="#322119" stroke="#0D1017" stroke-width="6"/>
+  <!-- Tail -->
+  <path d="M85,135 Q48,105 68,85 Q92,95 102,125 Z" fill="#4A3328" stroke="#0D1017" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Torso (2-tone cel shaded) -->
+  <ellipse cx="205" cy="165" rx="132" ry="88" fill="#4A3328" stroke="#0D1017" stroke-width="6"/>
+  <path d="M95,185 Q205,245 315,185 Q295,242 205,250 Q115,242 95,185 Z" fill="#36241C"/>
+  <!-- Front legs -->
+  <rect x="145" y="212" width="36" height="96" rx="15" fill="#4A3328" stroke="#0D1017" stroke-width="6"/>
+  <rect x="280" y="212" width="36" height="96" rx="15" fill="#4A3328" stroke="#0D1017" stroke-width="6"/>
+  <!-- Hooves -->
+  <rect x="145" y="286" width="36" height="22" rx="8" fill="#1F242D" stroke="#0D1017" stroke-width="5"/>
+  <rect x="280" y="286" width="36" height="22" rx="8" fill="#1F242D" stroke="#0D1017" stroke-width="5"/>
+  <!-- Blue Collar -->
+  <rect x="275" y="105" width="76" height="28" rx="12" fill="#2563EB" stroke="#0D1017" stroke-width="5"/>
+  <circle cx="332" cy="136" r="11" fill="#FFB800" stroke="#0D1017" stroke-width="4"/>
+</svg>

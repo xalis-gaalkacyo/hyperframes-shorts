@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+  <!-- Red Shirt Sleeve -->
+  <path d="M0,40 L145,75 L130,135 L0,110 Z" fill="#D95E48" stroke="#0D1017" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Hand -->
+  <ellipse cx="165" cy="110" rx="34" ry="24" fill="#C6865C" stroke="#0D1017" stroke-width="5"/>
+  <!-- Scented Cloth -->
+  <path d="M160,115 Q220,105 245,155 Q195,185 155,155 Z" fill="#FEF08A" stroke="#0D1017" stroke-width="5" stroke-linejoin="round"/>
+</svg>

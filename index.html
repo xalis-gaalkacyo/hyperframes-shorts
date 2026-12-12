@@ -2,7 +2,7 @@
 <html lang="so">
 <head>
 <meta charset="UTF-8">
-<title>Waxar Yar iyo Orgi - HyperFrames SVG Layers</title>
+<title>Waxar Yar iyo Orgi - Real 2D Articulated SVG Layers</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -26,17 +26,21 @@
     height: 1920px;
     opacity: 0;
   }
-  svg.scene-svg {
+  svg.bg-svg {
+    position: absolute;
+    inset: 0;
     width: 1080px;
     height: 1920px;
+  }
+  img.sprite {
+    position: absolute;
     display: block;
   }
-  /* HUD & Captions Overlay */
   #hudOverlay {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    z-index: 20;
+    z-index: 30;
   }
   #progressTrack {
     position: absolute;
@@ -74,28 +78,21 @@
     font-size: 46px;
     font-weight: 800;
     line-height: 1.28;
-    letter-spacing: 0.3px;
   }
-  .cel-stroke {
-    stroke: #0D1017;
-    stroke-width: 6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .cel-thin {
-    stroke: #0D1017;
-    stroke-width: 4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .badge-text {
-    font-family: 'DejaVu Sans', Arial, sans-serif;
+  .badge-pill {
+    position: absolute;
+    top: 260px;
+    left: 200px;
+    width: 680px;
+    height: 110px;
+    border-radius: 55px;
+    background: #141820;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
     font-weight: 900;
-    font-size: 58px;
-    text-anchor: middle;
-    stroke: #0D1017;
-    stroke-width: 10;
-    paint-order: stroke fill;
+    letter-spacing: 1px;
   }
 </style>
 </head>
@@ -109,357 +106,158 @@
      data-fps="30"
      data-layout-allow-overlap>
 
-  <!-- SCENE 1: 0-5s Hook / Albaabka & Soo-galitaanka -->
+  <!-- CLIP 1 (0-5s): Albaabka & Soo-galitaanka -->
   <section id="clip1" class="clip" data-start="0" data-duration="5" data-layout-allow-overlap>
-    <svg class="scene-svg" viewBox="0 0 1080 1920">
-      <g id="s1-bg">
-        <rect x="0" y="0" width="1080" height="1220" fill="#A9C7AD"/>
-        <rect x="0" y="1020" width="1080" height="200" fill="#F2EAD3"/>
-        <rect x="0" y="1220" width="1080" height="700" fill="#C99E72"/>
-        <line x1="0" y1="1220" x2="1080" y2="1220" class="cel-stroke"/>
-        <!-- Wall Frame -->
-        <rect x="130" y="340" width="220" height="170" rx="14" fill="#FFFDF7" class="cel-stroke"/>
-        <text x="240" y="440" text-anchor="middle" font-size="28" font-weight="800" fill="#2B3440">Mostafa98s</text>
-      </g>
-      <g id="s1-mid">
-        <!-- Blue Door -->
-        <rect x="650" y="300" width="320" height="920" fill="#2D4A68" class="cel-stroke"/>
-        <polygon points="650,300 920,350 920,1170 650,1220" fill="#3B6288" class="cel-stroke"/>
-        <circle cx="885" cy="780" r="18" fill="#FFB800" class="cel-thin"/>
-        <!-- Coral Sofa -->
-        <rect x="60" y="920" width="420" height="310" rx="45" fill="#D95E48" class="cel-stroke"/>
-        <rect x="90" y="880" width="120" height="120" rx="22" fill="#F4C44E" class="cel-stroke"/>
-        <!-- Blue & White Rug -->
-        <ellipse cx="520" cy="1460" rx="340" ry="130" fill="#2E6F9E" class="cel-stroke"/>
-        <ellipse cx="520" cy="1460" rx="220" ry="82" fill="#FFFFFF" class="cel-thin"/>
-        <ellipse cx="520" cy="1460" rx="110" ry="40" fill="#2E6F9E" class="cel-thin"/>
-      </g>
-      <g id="s1-subject">
-        <!-- Orgi (Big Billy Goat) -->
-        <g id="s1-orgi">
-          <ellipse cx="320" cy="1440" rx="135" ry="32" fill="rgba(0,0,0,0.22)"/>
-          <rect x="230" y="1280" width="38" height="150" rx="16" fill="#3B2820" class="cel-stroke"/>
-          <rect x="360" y="1280" width="38" height="150" rx="16" fill="#3B2820" class="cel-stroke"/>
-          <ellipse cx="315" cy="1210" rx="135" ry="95" fill="#4A3328" class="cel-stroke"/>
-          <circle cx="430" cy="1120" r="68" fill="#4A3328" class="cel-stroke"/>
-          <!-- Horns -->
-          <path d="M410,1060 Q360,960 310,990" fill="none" stroke="#D4B483" stroke-width="22" stroke-linecap="round"/>
-          <path d="M445,1060 Q435,950 385,970" fill="none" stroke="#E8CCA0" stroke-width="20" stroke-linecap="round"/>
-          <!-- Blue Collar -->
-          <rect x="370" y="1145" width="90" height="28" rx="12" fill="#2563EB" class="cel-thin"/>
-          <!-- Eye -->
-          <circle cx="458" cy="1108" r="14" fill="#FFFFFF" class="cel-thin"/>
-          <circle cx="462" cy="1108" r="7" fill="#0D1017"/>
-        </g>
-        <!-- Waxar Yar (Baby Goat Kid) -->
-        <g id="s1-waxar">
-          <ellipse cx="770" cy="1450" rx="70" ry="20" fill="rgba(0,0,0,0.2)"/>
-          <rect x="735" y="1365" width="18" height="75" rx="8" fill="#F5E6D3" class="cel-thin"/>
-          <rect x="785" y="1365" width="18" height="75" rx="8" fill="#F5E6D3" class="cel-thin"/>
-          <ellipse cx="770" cy="1330" rx="62" ry="46" fill="#FFF7EB" class="cel-stroke"/>
-          <circle cx="715" cy="1280" r="38" fill="#FFF7EB" class="cel-stroke"/>
-          <ellipse cx="742" cy="1285" rx="14" ry="26" fill="#D9A773" class="cel-thin"/>
-          <circle cx="702" cy="1272" r="8" fill="#0D1017"/>
-        </g>
-      </g>
+    <svg class="bg-svg" viewBox="0 0 1080 1920">
+      <rect x="0" y="0" width="1080" height="1220" fill="#A9C7AD"/>
+      <rect x="0" y="1020" width="1080" height="200" fill="#F2EAD3"/>
+      <rect x="0" y="1220" width="1080" height="700" fill="#C99E72"/>
+      <line x1="0" y1="1220" x2="1080" y2="1220" stroke="#0D1017" stroke-width="6"/>
+      <rect x="120" y="320" width="240" height="160" rx="14" fill="#FFFDF7" stroke="#0D1017" stroke-width="6"/>
+      <text x="240" y="415" text-anchor="middle" font-size="30" font-weight="800" fill="#2B3440">Mostafa98s</text>
+      <rect x="650" y="300" width="320" height="920" fill="#2D4A68" stroke="#0D1017" stroke-width="6"/>
+      <polygon points="650,300 920,350 920,1170 650,1220" fill="#3B6288" stroke="#0D1017" stroke-width="6"/>
+      <ellipse cx="520" cy="1460" rx="340" ry="130" fill="#2E6F9E" stroke="#0D1017" stroke-width="6"/>
+      <ellipse cx="520" cy="1460" rx="220" ry="82" fill="#FFFFFF" stroke="#0D1017" stroke-width="4"/>
     </svg>
+    <img id="c1-orgi-body" class="sprite" src="svg/orgi_body.svg" style="left:110px; top:1120px; width:420px; height:340px;" alt="">
+    <img id="c1-orgi-head" class="sprite" src="svg/orgi_head_idle.svg" style="left:330px; top:1005px; width:240px; height:240px;" alt="">
+    <img id="c1-waxar-body" class="sprite" src="svg/waxar_body.svg" style="left:660px; top:1260px; width:240px; height:200px;" alt="">
+    <img id="c1-waxar-head" class="sprite" src="svg/waxar_head_idle.svg" style="left:620px; top:1185px; width:180px; height:180px;" alt="">
   </section>
 
-  <!-- SCENE 2: 5-15s Low-angle Fear + SVG Motion Lines -->
+  <!-- CLIP 2 (5-15s): Orodka & Cabsida (Low-angle + Fear Lines) -->
   <section id="clip2" class="clip" data-start="5" data-duration="10" data-layout-allow-overlap>
-    <svg class="scene-svg" viewBox="0 0 1080 1920">
-      <g id="s2-bg">
-        <rect x="0" y="0" width="1080" height="1180" fill="#9BB89F"/>
-        <!-- Window Sunlight Shadow -->
-        <polygon points="0,240 420,420 420,1040 0,860" fill="#F7F1D5" opacity="0.45"/>
-        <rect x="0" y="1180" width="1080" height="740" fill="#BD8E5E"/>
-        <line x1="0" y1="1180" x2="1080" y2="1180" class="cel-stroke"/>
-      </g>
-      <g id="s2-subject">
-        <!-- Charging Orgi (Left) -->
-        <g id="s2-orgi">
-          <ellipse cx="260" cy="1280" rx="160" ry="40" fill="rgba(0,0,0,0.22)"/>
-          <ellipse cx="240" cy="1080" rx="170" ry="120" fill="#4A3328" class="cel-stroke"/>
-          <circle cx="380" cy="980" r="80" fill="#4A3328" class="cel-stroke"/>
-          <path d="M350,910 Q280,800 220,840" fill="none" stroke="#E8CCA0" stroke-width="26" stroke-linecap="round"/>
-          <rect x="305" y="1020" width="100" height="32" rx="12" fill="#2563EB" class="cel-thin"/>
-          <circle cx="415" cy="968" r="16" fill="#FFFFFF" class="cel-thin"/>
-          <circle cx="420" cy="968" r="8" fill="#0D1017"/>
-        </g>
-        <!-- Scared Waxar (Close-up Right) -->
-        <g id="s2-waxar">
-          <ellipse cx="740" cy="1510" rx="140" ry="38" fill="rgba(0,0,0,0.25)"/>
-          <rect x="665" y="1340" width="32" height="150" rx="12" fill="#F5E6D3" class="cel-stroke"/>
-          <rect x="775" y="1340" width="32" height="150" rx="12" fill="#F5E6D3" class="cel-stroke"/>
-          <ellipse cx="735" cy="1270" rx="115" ry="88" fill="#FFF7EB" class="cel-stroke"/>
-          <circle cx="660" cy="1175" r="68" fill="#FFF7EB" class="cel-stroke"/>
-          <ellipse cx="705" cy="1195" rx="22" ry="42" fill="#D9A773" class="cel-thin"/>
-          <!-- Wide scared eyes -->
-          <circle cx="635" cy="1165" r="18" fill="#FFFFFF" class="cel-thin"/>
-          <circle cx="632" cy="1165" r="7" fill="#0D1017"/>
-          <ellipse cx="628" cy="1210" rx="14" ry="18" fill="#D94862" class="cel-thin"/>
-        </g>
-      </g>
-      <!-- SVG VFX Fear / Motion Lines -->
-      <g id="s2-vfx">
-        <line x1="540" y1="1080" x2="480" y2="1030" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
-        <line x1="530" y1="1140" x2="455" y2="1135" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
-        <line x1="550" y1="1210" x2="485" y2="1245" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
-        <line x1="760" y1="1050" x2="790" y2="985" stroke="#FFF3C4" stroke-width="10" stroke-linecap="round"/>
-        <line x1="820" y1="1090" x2="880" y2="1050" stroke="#FFF3C4" stroke-width="10" stroke-linecap="round"/>
-      </g>
+    <svg class="bg-svg" viewBox="0 0 1080 1920">
+      <rect x="0" y="0" width="1080" height="1180" fill="#9BB89F"/>
+      <polygon points="0,240 420,420 420,1040 0,860" fill="#F7F1D5" opacity="0.45"/>
+      <rect x="0" y="1180" width="1080" height="740" fill="#BD8E5E"/>
+      <line x1="0" y1="1180" x2="1080" y2="1180" stroke="#0D1017" stroke-width="6"/>
     </svg>
+    <img id="c2-orgi-body" class="sprite" src="svg/orgi_body.svg" style="left:60px; top:940px; width:460px; height:372px;" alt="">
+    <img id="c2-orgi-head" class="sprite" src="svg/orgi_head_charge.svg" style="left:315px; top:840px; width:260px; height:260px;" alt="">
+    <img id="c2-waxar-body" class="sprite" src="svg/waxar_body.svg" style="left:610px; top:1220px; width:340px; height:284px;" alt="">
+    <img id="c2-waxar-head" class="sprite" src="svg/waxar_head_scared.svg" style="left:555px; top:1110px; width:250px; height:250px;" alt="">
+    <img id="c2-fear-lines" class="sprite" src="svg/vfx_fear_lines.svg" style="left:520px; top:1010px; width:320px; height:320px;" alt="">
   </section>
 
-  <!-- SCENE 3: 15-20s Xiradeeda (Private Pen + Pink Header) -->
+  <!-- CLIP 3 (15-20s): Xiradeeda (Private Pen + Pink Header) -->
   <section id="clip3" class="clip" data-start="15" data-duration="5" data-layout-allow-overlap>
-    <svg class="scene-svg" viewBox="0 0 1080 1920">
-      <g id="s3-bg">
-        <rect x="0" y="0" width="1080" height="1220" fill="#E8D8C3"/>
-        <rect x="0" y="1220" width="1080" height="700" fill="#D7CBE3"/>
-        <line x1="0" y1="1220" x2="1080" y2="1220" class="cel-stroke"/>
-        <!-- Pink & White Rug -->
-        <ellipse cx="540" cy="1440" rx="330" ry="125" fill="#F48FB1" class="cel-stroke"/>
-        <ellipse cx="540" cy="1440" rx="200" ry="75" fill="#FFFFFF" class="cel-thin"/>
-      </g>
-      <g id="s3-mid">
-        <!-- Cardboard/Wooden Shelter Box -->
-        <rect x="330" y="960" width="420" height="390" rx="20" fill="#B88352" class="cel-stroke"/>
-        <path d="M430,1350 L430,1130 Q540,1030 650,1130 L650,1350 Z" fill="#3B291E" class="cel-stroke"/>
-      </g>
-      <g id="s3-subject">
-        <g id="s3-waxar">
-          <circle cx="540" cy="1245" r="56" fill="#FFF7EB" class="cel-stroke"/>
-          <ellipse cx="485" cy="1260" rx="16" ry="32" fill="#D9A773" class="cel-thin"/>
-          <ellipse cx="595" cy="1260" rx="16" ry="32" fill="#D9A773" class="cel-thin"/>
-          <circle cx="520" cy="1235" r="9" fill="#0D1017"/>
-          <circle cx="560" cy="1235" r="9" fill="#0D1017"/>
-        </g>
-      </g>
-      <g id="s3-hud">
-        <rect x="290" y="290" width="500" height="110" rx="55" fill="#141820" stroke="#F472B6" stroke-width="6"/>
-        <text x="540" y="366" class="badge-text" fill="#F472B6">XIRADEEDA</text>
-      </g>
+    <svg class="bg-svg" viewBox="0 0 1080 1920">
+      <rect x="0" y="0" width="1080" height="1220" fill="#E8D8C3"/>
+      <rect x="0" y="1220" width="1080" height="700" fill="#D7CBE3"/>
+      <line x1="0" y1="1220" x2="1080" y2="1220" stroke="#0D1017" stroke-width="6"/>
+      <ellipse cx="540" cy="1440" rx="330" ry="125" fill="#F48FB1" stroke="#0D1017" stroke-width="6"/>
+      <ellipse cx="540" cy="1440" rx="200" ry="75" fill="#FFFFFF" stroke="#0D1017" stroke-width="4"/>
     </svg>
+    <img id="c3-box" class="sprite" src="svg/prop_shelter_box.svg" style="left:320px; top:950px; width:440px; height:400px;" alt="">
+    <img id="c3-waxar-head" class="sprite" src="svg/waxar_head_idle.svg" style="left:450px; top:1150px; width:180px; height:180px;" alt="">
+    <div id="c3-badge" class="badge-pill" style="border:6px solid #F472B6; color:#F472B6;">XIRADEEDA</div>
   </section>
 
-  <!-- SCENE 4: 20-25s Qaladka Caanaha (Glossy Red X + Purple Spiral) -->
+  <!-- CLIP 4 (20-25s): Qaladka Caanaha (Red X + Purple Spiral) -->
   <section id="clip4" class="clip" data-start="20" data-duration="5" data-layout-allow-overlap>
-    <svg class="scene-svg" viewBox="0 0 1080 1920">
-      <g id="s4-bg">
-        <rect x="0" y="0" width="1080" height="1220" fill="#E8D8C3"/>
-        <rect x="0" y="1220" width="1080" height="700" fill="#D7CBE3"/>
-        <line x1="0" y1="1220" x2="1080" y2="1220" class="cel-stroke"/>
-        <!-- Scratching Post / Hay Stand -->
-        <rect x="760" y="760" width="70" height="460" rx="12" fill="#E5A9B8" class="cel-stroke"/>
-        <rect x="700" y="1190" width="190" height="45" rx="12" fill="#B88352" class="cel-stroke"/>
-      </g>
-      <g id="s4-mid">
-        <!-- Milk Bowl -->
-        <ellipse cx="440" cy="1440" rx="130" ry="45" fill="#FFFFFF" class="cel-stroke"/>
-        <ellipse cx="440" cy="1430" rx="100" ry="28" fill="#EFF6FF" class="cel-thin"/>
-        <text x="440" y="1475" text-anchor="middle" font-size="22" font-weight="800" fill="#475569">Mostafa98s</text>
-      </g>
-      <g id="s4-subject">
-        <g id="s4-waxar">
-          <ellipse cx="640" cy="1330" rx="110" ry="82" fill="#FFF7EB" class="cel-stroke"/>
-          <circle cx="535" cy="1325" r="58" fill="#FFF7EB" class="cel-stroke"/>
-          <ellipse cx="570" cy="1335" rx="18" ry="34" fill="#D9A773" class="cel-thin"/>
-          <path d="M510,1318 L528,1328 L510,1338" fill="none" stroke="#0D1017" stroke-width="6" stroke-linecap="round"/>
-        </g>
-      </g>
-      <g id="s4-vfx">
-        <!-- 3D-style Glossy Red X over bowl -->
-        <g id="s4-red-x">
-          <circle cx="440" cy="1200" r="95" fill="#E11D48" class="cel-stroke"/>
-          <line x1="395" y1="1155" x2="485" y2="1245" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round"/>
-          <line x1="485" y1="1155" x2="395" y2="1245" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round"/>
-        </g>
-        <!-- 2D Purple Spiral above head -->
-        <g id="s4-spiral">
-          <path d="M535,1120 C535,1090 575,1090 575,1120 C575,1160 505,1160 505,1115 C505,1060 605,1060 605,1120" fill="none" stroke="#9333EA" stroke-width="14" stroke-linecap="round"/>
-        </g>
-      </g>
+    <svg class="bg-svg" viewBox="0 0 1080 1920">
+      <rect x="0" y="0" width="1080" height="1220" fill="#E8D8C3"/>
+      <rect x="0" y="1220" width="1080" height="700" fill="#D7CBE3"/>
+      <line x1="0" y1="1220" x2="1080" y2="1220" stroke="#0D1017" stroke-width="6"/>
     </svg>
+    <img id="c4-bowl" class="sprite" src="svg/prop_milk_bowl.svg" style="left:290px; top:1375px; width:280px; height:130px;" alt="">
+    <img id="c4-waxar-body" class="sprite" src="svg/waxar_body.svg" style="left:530px; top:1235px; width:300px; height:250px;" alt="">
+    <img id="c4-waxar-head" class="sprite" src="svg/waxar_head_sick.svg" style="left:470px; top:1170px; width:210px; height:210px;" alt="">
+    <img id="c4-red-x" class="sprite" src="svg/vfx_red_x.svg" style="left:320px; top:1120px; width:220px; height:220px;" alt="">
+    <img id="c4-spiral" class="sprite" src="svg/vfx_purple_spiral.svg" style="left:485px; top:995px; width:180px; height:180px;" alt="">
   </section>
 
-  <!-- SCENE 5: 25-35s Is-barashada Urta (Closed Door + Scent Waves) -->
+  <!-- CLIP 5 (25-35s): Is-barashada Urta (Door Gap + Scent Cloth) -->
   <section id="clip5" class="clip" data-start="25" data-duration="10" data-layout-allow-overlap>
-    <svg class="scene-svg" viewBox="0 0 1080 1920">
-      <g id="s5-bg">
-        <rect x="0" y="0" width="1080" height="1220" fill="#A9C7AD"/>
-        <rect x="0" y="1220" width="1080" height="700" fill="#C99E72"/>
-        <line x1="0" y1="1220" x2="1080" y2="1220" class="cel-stroke"/>
-      </g>
-      <g id="s5-mid">
-        <!-- Closed Wooden Door -->
-        <rect x="520" y="260" width="380" height="960" fill="#3B6288" class="cel-stroke"/>
-        <circle cx="565" cy="760" r="18" fill="#FFB800" class="cel-thin"/>
-        <!-- Door Gap -->
-        <rect x="520" y="1200" width="380" height="22" fill="#0D1017"/>
-      </g>
-      <g id="s5-subject">
-        <!-- Orgi Sniffing at Door Gap -->
-        <g id="s5-orgi">
-          <ellipse cx="330" cy="1270" rx="140" ry="95" fill="#4A3328" class="cel-stroke"/>
-          <circle cx="465" cy="1220" r="68" fill="#4A3328" class="cel-stroke"/>
-          <path d="M435,1160 Q380,1070 330,1100" fill="none" stroke="#E8CCA0" stroke-width="22" stroke-linecap="round"/>
-          <rect x="405" y="1245" width="88" height="28" rx="12" fill="#2563EB" class="cel-thin"/>
-          <circle cx="490" cy="1205" r="12" fill="#FFFFFF" class="cel-thin"/>
-          <circle cx="494" cy="1205" r="6" fill="#0D1017"/>
-        </g>
-      </g>
-      <!-- SVG Scent Wave Lines -->
-      <g id="s5-vfx">
-        <path d="M540,1205 Q580,1150 540,1095" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" stroke-dasharray="16 12"/>
-        <path d="M610,1205 Q650,1140 610,1075" fill="none" stroke="#38BDF8" stroke-width="10" stroke-linecap="round" stroke-dasharray="16 12"/>
-        <path d="M680,1205 Q720,1150 680,1095" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" stroke-dasharray="16 12"/>
-      </g>
+    <svg class="bg-svg" viewBox="0 0 1080 1920">
+      <rect x="0" y="0" width="1080" height="1220" fill="#A9C7AD"/>
+      <rect x="0" y="1220" width="1080" height="700" fill="#C99E72"/>
+      <line x1="0" y1="1220" x2="1080" y2="1220" stroke="#0D1017" stroke-width="6"/>
+      <rect x="520" y="260" width="380" height="960" fill="#3B6288" stroke="#0D1017" stroke-width="6"/>
+      <rect x="520" y="1200" width="380" height="22" fill="#0D1017"/>
     </svg>
+    <img id="c5-orgi-body" class="sprite" src="svg/orgi_body.svg" style="left:120px; top:1130px; width:420px; height:340px;" alt="">
+    <img id="c5-orgi-head" class="sprite" src="svg/orgi_head_idle.svg" style="left:340px; top:1050px; width:240px; height:240px;" alt="">
+    <img id="c5-scent" class="sprite" src="svg/vfx_scent_waves.svg" style="left:535px; top:1020px; width:260px; height:220px;" alt="">
+    <img id="c5-owner" class="sprite" src="svg/owner_arm_cloth.svg" style="left:0px; top:680px; width:340px; height:250px;" alt="">
   </section>
 
-  <!-- SCENE 6: 35-45s Xeeladda Oodda (Split-Room Cross-Section + Clock) -->
+  <!-- CLIP 6 (35-45s): Xeeladda Oodda (Split-Room Cross-Section + Clock) -->
   <section id="clip6" class="clip" data-start="35" data-duration="10" data-layout-allow-overlap>
-    <svg class="scene-svg" viewBox="0 0 1080 1920">
-      <!-- Left Room 2/3 (Orgi) -->
-      <g id="s6-left">
-        <rect x="0" y="0" width="620" height="1220" fill="#A9C7AD"/>
-        <rect x="0" y="1220" width="620" height="700" fill="#C99E72"/>
-        <line x1="0" y1="1220" x2="620" y2="1220" class="cel-stroke"/>
-      </g>
-      <!-- Right Room 1/3 (Waxar) -->
-      <g id="s6-right">
-        <rect x="620" y="0" width="460" height="1220" fill="#E8D8C3"/>
-        <rect x="620" y="1220" width="460" height="700" fill="#D7CBE3"/>
-        <line x1="620" y1="1220" x2="1080" y2="1220" class="cel-stroke"/>
-      </g>
-      <!-- Center Cross-Section Divider Wall/Door -->
-      <rect x="602" y="220" width="36" height="1240" fill="#2D4A68" class="cel-stroke"/>
-      <!-- Bowls on Both Sides -->
-      <g id="s6-bowls">
-        <rect x="440" y="1380" width="120" height="44" rx="14" fill="#2563EB" class="cel-stroke"/>
-        <rect x="670" y="1380" width="110" height="44" rx="14" fill="#F472B6" class="cel-stroke"/>
-      </g>
-      <!-- Characters Eating Calmly -->
-      <g id="s6-orgi">
-        <ellipse cx="290" cy="1330" rx="135" ry="92" fill="#4A3328" class="cel-stroke"/>
-        <circle cx="430" cy="1280" r="65" fill="#4A3328" class="cel-stroke"/>
-        <path d="M395,1225 Q350,1145 305,1170" fill="none" stroke="#E8CCA0" stroke-width="20" stroke-linecap="round"/>
-      </g>
-      <g id="s6-waxar">
-        <ellipse cx="860" cy="1350" rx="85" ry="62" fill="#FFF7EB" class="cel-stroke"/>
-        <circle cx="765" cy="1310" r="46" fill="#FFF7EB" class="cel-stroke"/>
-        <ellipse cx="795" cy="1320" rx="14" ry="26" fill="#D9A773" class="cel-thin"/>
-      </g>
-      <!-- Top HUD: Clock + Green Section Badge -->
-      <g id="s6-hud">
-        <rect x="240" y="280" width="600" height="110" rx="55" fill="#141820" stroke="#4ADE80" stroke-width="6"/>
-        <text x="540" y="356" class="badge-text" fill="#4ADE80">XEELADDA OODDA</text>
-        <!-- 2D Circular Clock -->
-        <g id="s6-clock">
-          <circle cx="540" cy="520" r="68" fill="#FFFFFF" class="cel-stroke"/>
-          <line x1="540" y1="520" x2="540" y2="474" stroke="#0D1017" stroke-width="8" stroke-linecap="round"/>
-          <line x1="540" y1="520" x2="576" y2="520" stroke="#E11D48" stroke-width="8" stroke-linecap="round"/>
-          <circle cx="540" cy="520" r="8" fill="#0D1017"/>
-        </g>
-      </g>
+    <svg class="bg-svg" viewBox="0 0 1080 1920">
+      <rect x="0" y="0" width="620" height="1220" fill="#A9C7AD"/>
+      <rect x="0" y="1220" width="620" height="700" fill="#C99E72"/>
+      <rect x="620" y="0" width="460" height="1220" fill="#E8D8C3"/>
+      <rect x="620" y="1220" width="460" height="700" fill="#D7CBE3"/>
+      <line x1="0" y1="1220" x2="1080" y2="1220" stroke="#0D1017" stroke-width="6"/>
+      <rect x="602" y="220" width="36" height="1240" fill="#2D4A68" stroke="#0D1017" stroke-width="6"/>
+      <rect x="440" y="1380" width="120" height="44" rx="14" fill="#2563EB" stroke="#0D1017" stroke-width="5"/>
+      <rect x="670" y="1380" width="110" height="44" rx="14" fill="#F472B6" stroke="#0D1017" stroke-width="5"/>
     </svg>
+    <img id="c6-orgi-body" class="sprite" src="svg/orgi_body.svg" style="left:80px; top:1150px; width:390px; height:316px;" alt="">
+    <img id="c6-orgi-head" class="sprite" src="svg/orgi_head_idle.svg" style="left:285px; top:1075px; width:220px; height:220px;" alt="">
+    <img id="c6-waxar-body" class="sprite" src="svg/waxar_body.svg" style="left:750px; top:1265px; width:230px; height:192px;" alt="">
+    <img id="c6-waxar-head" class="sprite" src="svg/waxar_head_idle.svg" style="left:695px; top:1215px; width:170px; height:170px;" alt="">
+    <div id="c6-badge" class="badge-pill" style="border:6px solid #4ADE80; color:#4ADE80;">XEELADDA OODDA</div>
+    <img id="c6-clock" class="sprite" src="svg/vfx_clock.svg" style="left:450px; top:430px; width:180px; height:180px;" alt="">
   </section>
 
-  <!-- SCENE 7: 45-50s Xayndaabka & Xarigga (Pet Gate + Red Leash) -->
+  <!-- CLIP 7 (45-50s): Xayndaabka & Xarigga -->
   <section id="clip7" class="clip" data-start="45" data-duration="5" data-layout-allow-overlap>
-    <svg class="scene-svg" viewBox="0 0 1080 1920">
-      <g id="s7-bg">
-        <rect x="0" y="0" width="1080" height="1220" fill="#A9C7AD"/>
-        <rect x="0" y="1220" width="1080" height="700" fill="#C99E72"/>
-        <line x1="0" y1="1220" x2="1080" y2="1220" class="cel-stroke"/>
-      </g>
-      <g id="s7-mid">
-        <!-- White Pet Gate -->
-        <rect x="510" y="860" width="380" height="360" fill="none" stroke="#FFFFFF" stroke-width="18"/>
-        <line x1="585" y1="860" x2="585" y2="1220" stroke="#FFFFFF" stroke-width="14"/>
-        <line x1="660" y1="860" x2="660" y2="1220" stroke="#FFFFFF" stroke-width="14"/>
-        <line x1="735" y1="860" x2="735" y2="1220" stroke="#FFFFFF" stroke-width="14"/>
-        <line x1="810" y1="860" x2="810" y2="1220" stroke="#FFFFFF" stroke-width="14"/>
-      </g>
-      <g id="s7-subject">
-        <!-- Orgi on Red Leash (Calm) -->
-        <path d="M160,1150 Q280,1260 390,1180" fill="none" stroke="#E11D48" stroke-width="12" stroke-linecap="round"/>
-        <ellipse cx="310" cy="1260" rx="135" ry="92" fill="#4A3328" class="cel-stroke"/>
-        <circle cx="430" cy="1170" r="66" fill="#4A3328" class="cel-stroke"/>
-        <path d="M395,1110 Q350,1030 300,1060" fill="none" stroke="#E8CCA0" stroke-width="20" stroke-linecap="round"/>
-        <!-- Waxar behind gate -->
-        <circle cx="720" cy="1120" r="46" fill="#FFF7EB" class="cel-stroke"/>
-        <ellipse cx="750" cy="1130" rx="14" ry="26" fill="#D9A773" class="cel-thin"/>
-      </g>
+    <svg class="bg-svg" viewBox="0 0 1080 1920">
+      <rect x="0" y="0" width="1080" height="1220" fill="#A9C7AD"/>
+      <rect x="0" y="1220" width="1080" height="700" fill="#C99E72"/>
+      <line x1="0" y1="1220" x2="1080" y2="1220" stroke="#0D1017" stroke-width="6"/>
+      <rect x="520" y="860" width="380" height="360" fill="none" stroke="#FFFFFF" stroke-width="18"/>
+      <line x1="600" y1="860" x2="600" y2="1220" stroke="#FFFFFF" stroke-width="14"/>
+      <line x1="680" y1="860" x2="680" y2="1220" stroke="#FFFFFF" stroke-width="14"/>
+      <line x1="760" y1="860" x2="760" y2="1220" stroke="#FFFFFF" stroke-width="14"/>
+      <line x1="840" y1="860" x2="840" y2="1220" stroke="#FFFFFF" stroke-width="14"/>
+      <path d="M100,1150 Q230,1260 350,1190" fill="none" stroke="#E11D48" stroke-width="12" stroke-linecap="round"/>
     </svg>
+    <img id="c7-orgi-body" class="sprite" src="svg/orgi_body.svg" style="left:110px; top:1120px; width:410px; height:332px;" alt="">
+    <img id="c7-orgi-head" class="sprite" src="svg/orgi_head_idle.svg" style="left:325px; top:1010px; width:230px; height:230px;" alt="">
+    <img id="c7-waxar-body" class="sprite" src="svg/waxar_body.svg" style="left:660px; top:1095px; width:210px; height:175px;" alt="">
+    <img id="c7-waxar-head" class="sprite" src="svg/waxar_head_idle.svg" style="left:620px; top:1030px; width:160px; height:160px;" alt="">
   </section>
 
-  <!-- SCENE 8: 50-55s Dabeecadda Hardiga (High-Angle + Escape Gap) -->
+  <!-- CLIP 8 (50-55s): Dabeecadda Hardiga (High-Angle + Daloolka Baxsadka) -->
   <section id="clip8" class="clip" data-start="50" data-duration="5" data-layout-allow-overlap>
-    <svg class="scene-svg" viewBox="0 0 1080 1920">
-      <g id="s8-bg">
-        <rect x="0" y="0" width="1080" height="1920" fill="#C99E72"/>
-        <!-- Overhead Blue & White Circular Rug -->
-        <circle cx="540" cy="1080" r="390" fill="#2E6F9E" class="cel-stroke"/>
-        <circle cx="540" cy="1080" r="260" fill="#FFFFFF" class="cel-thin"/>
-        <circle cx="540" cy="1080" r="130" fill="#2E6F9E" class="cel-thin"/>
-      </g>
-      <g id="s8-mid">
-        <!-- Gate with Escape Gap -->
-        <rect x="140" y="640" width="520" height="34" rx="10" fill="#FFFFFF" class="cel-stroke"/>
-        <rect x="800" y="640" width="180" height="34" rx="10" fill="#FFFFFF" class="cel-stroke"/>
-        <!-- Dashed Leader Line to Escape Gap -->
-        <line x1="730" y1="657" x2="730" y2="510" stroke="#FFB800" stroke-width="8" stroke-dasharray="14 10"/>
-        <rect x="555" y="435" width="350" height="72" rx="36" fill="#141820" stroke="#FFB800" stroke-width="5"/>
-        <text x="730" y="484" text-anchor="middle" font-size="32" font-weight="800" fill="#FFB800">DALOOLKA BAXSADKA</text>
-      </g>
-      <g id="s8-subject">
-        <!-- Overhead Orgi -->
-        <ellipse cx="420" cy="1120" rx="120" ry="75" fill="#4A3328" class="cel-stroke"/>
-        <circle cx="520" cy="1070" r="52" fill="#4A3328" class="cel-stroke"/>
-        <!-- Overhead Waxar -->
-        <ellipse cx="700" cy="860" rx="68" ry="44" fill="#FFF7EB" class="cel-stroke"/>
-        <circle cx="725" cy="810" r="34" fill="#FFF7EB" class="cel-stroke"/>
-      </g>
-      <g id="s8-hud">
-        <rect x="170" y="240" width="740" height="110" rx="55" fill="#141820" stroke="#F87171" stroke-width="6"/>
-        <text x="540" y="316" class="badge-text" fill="#F87171">DABEECADDA HARDIGA</text>
-      </g>
+    <svg class="bg-svg" viewBox="0 0 1080 1920">
+      <rect x="0" y="0" width="1080" height="1920" fill="#C99E72"/>
+      <circle cx="540" cy="1080" r="390" fill="#2E6F9E" stroke="#0D1017" stroke-width="6"/>
+      <circle cx="540" cy="1080" r="260" fill="#FFFFFF" stroke="#0D1017" stroke-width="4"/>
+      <circle cx="540" cy="1080" r="130" fill="#2E6F9E" stroke="#0D1017" stroke-width="4"/>
+      <rect x="140" y="640" width="520" height="34" rx="10" fill="#FFFFFF" stroke="#0D1017" stroke-width="6"/>
+      <rect x="800" y="640" width="180" height="34" rx="10" fill="#FFFFFF" stroke="#0D1017" stroke-width="6"/>
+      <line x1="730" y1="657" x2="730" y2="510" stroke="#FFB800" stroke-width="8" stroke-dasharray="14 10"/>
+      <rect x="555" y="435" width="350" height="72" rx="36" fill="#141820" stroke="#FFB800" stroke-width="5"/>
+      <text x="730" y="484" text-anchor="middle" font-size="30" font-weight="800" fill="#FFB800">DALOOLKA BAXSADKA</text>
+      <ellipse cx="420" cy="1120" rx="120" ry="75" fill="#4A3328" stroke="#0D1017" stroke-width="6"/>
+      <circle cx="520" cy="1070" r="52" fill="#4A3328" stroke="#0D1017" stroke-width="6"/>
     </svg>
+    <img id="c8-waxar-body" class="sprite" src="svg/waxar_body.svg" style="left:600px; top:820px; width:210px; height:175px;" alt="">
+    <img id="c8-waxar-head" class="sprite" src="svg/waxar_head_idle.svg" style="left:635px; top:735px; width:155px; height:155px;" alt="">
+    <div id="c8-badge" class="badge-pill" style="border:6px solid #F87171; color:#F87171;">DABEECADDA HARDIGA</div>
   </section>
 
-  <!-- SCENE 9: 55-60s Samir & Nabadda (Payoff + Glossy Red Heart) -->
+  <!-- CLIP 9 (55-60s): Samir & Nabadda (Payoff + Heart) -->
   <section id="clip9" class="clip" data-start="55" data-duration="5" data-layout-allow-overlap>
-    <svg class="scene-svg" viewBox="0 0 1080 1920">
-      <g id="s9-bg">
-        <rect x="0" y="0" width="1080" height="1220" fill="#A9C7AD"/>
-        <rect x="0" y="1220" width="1080" height="700" fill="#C99E72"/>
-        <line x1="0" y1="1220" x2="1080" y2="1220" class="cel-stroke"/>
-        <text x="540" y="420" text-anchor="middle" font-size="44" font-weight="800" fill="#FFFFFF" opacity="0.85">TODDOBAADYO...</text>
-        <ellipse cx="540" cy="1440" rx="360" ry="135" fill="#2E6F9E" class="cel-stroke"/>
-        <ellipse cx="540" cy="1440" rx="230" ry="86" fill="#FFFFFF" class="cel-thin"/>
-      </g>
-      <g id="s9-subject">
-        <!-- Peaceful Orgi & Waxar Sleeping Side by Side -->
-        <g id="s9-pair">
-          <ellipse cx="440" cy="1370" rx="145" ry="95" fill="#4A3328" class="cel-stroke"/>
-          <circle cx="565" cy="1335" r="65" fill="#4A3328" class="cel-stroke"/>
-          <path d="M535,1275 Q485,1205 440,1230" fill="none" stroke="#E8CCA0" stroke-width="20" stroke-linecap="round"/>
-          <path d="M555,1330 Q575,1342 595,1330" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-
-          <ellipse cx="660" cy="1415" rx="85" ry="58" fill="#FFF7EB" class="cel-stroke"/>
-          <circle cx="600" cy="1385" r="46" fill="#FFF7EB" class="cel-stroke"/>
-          <ellipse cx="628" cy="1398" rx="14" ry="24" fill="#D9A773" class="cel-thin"/>
-          <path d="M582,1382 Q595,1392 608,1382" fill="none" stroke="#0D1017" stroke-width="5" stroke-linecap="round"/>
-        </g>
-      </g>
-      <!-- Glossy Red Heart SVG -->
-      <g id="s9-heart">
-        <path d="M540,1090 C540,1040 465,1010 435,1055 C405,1100 455,1165 540,1225 C625,1165 675,1100 645,1055 C615,1010 540,1040 540,1090 Z" fill="#E11D48" class="cel-stroke"/>
-        <ellipse cx="480" cy="1075" rx="16" ry="9" fill="#FFFFFF" opacity="0.7"/>
-      </g>
+    <svg class="bg-svg" viewBox="0 0 1080 1920">
+      <rect x="0" y="0" width="1080" height="1220" fill="#A9C7AD"/>
+      <rect x="0" y="1220" width="1080" height="700" fill="#C99E72"/>
+      <line x1="0" y1="1220" x2="1080" y2="1220" stroke="#0D1017" stroke-width="6"/>
+      <text x="540" y="420" text-anchor="middle" font-size="44" font-weight="800" fill="#FFFFFF" opacity="0.88">TODDOBAADYO...</text>
+      <ellipse cx="540" cy="1440" rx="360" ry="135" fill="#2E6F9E" stroke="#0D1017" stroke-width="6"/>
+      <ellipse cx="540" cy="1440" rx="230" ry="86" fill="#FFFFFF" stroke="#0D1017" stroke-width="4"/>
     </svg>
+    <img id="c9-orgi-body" class="sprite" src="svg/orgi_body.svg" style="left:210px; top:1190px; width:400px; height:324px;" alt="">
+    <img id="c9-orgi-head" class="sprite" src="svg/orgi_head_sleep.svg" style="left:410px; top:1130px; width:220px; height:220px;" alt="">
+    <img id="c9-waxar-body" class="sprite" src="svg/waxar_body.svg" style="left:555px; top:1285px; width:220px; height:184px;" alt="">
+    <img id="c9-waxar-head" class="sprite" src="svg/waxar_head_sleep.svg" style="left:505px; top:1235px; width:165px; height:165px;" alt="">
+    <img id="c9-heart" class="sprite" src="svg/vfx_heart.svg" style="left:430px; top:940px; width:220px; height:220px;" alt="">
   </section>
 
   <!-- Global HUD Overlay -->
@@ -492,11 +290,9 @@ const master = gsap.timeline({ paused: true });
 window.__timelines = window.__timelines || {};
 window.__timelines["main"] = master;
 
-// Progress Bar
 gsap.set("#progressBar", { scaleX: 0, transformOrigin: "left center" });
 master.to("#progressBar", { scaleX: 1, duration: TOTAL_DURATION, ease: "none" }, 0);
 
-// Captions Timeline
 CAPTIONS.forEach((item, idx) => {
   if (idx > 0) {
     master.set("#captionText", { textContent: item.text }, item.start);
@@ -509,7 +305,7 @@ CAPTIONS.forEach((item, idx) => {
   );
 });
 
-// Scene Visibility & Motion (opacity only on .clip)
+// Scene Visibility (opacity only on .clip)
 const clips = [
   { id: "#clip1", start: 0,  dur: 5  },
   { id: "#clip2", start: 5,  dur: 10 },
@@ -521,7 +317,6 @@ const clips = [
   { id: "#clip8", start: 50, dur: 5  },
   { id: "#clip9", start: 55, dur: 5  }
 ];
-
 clips.forEach((c) => {
   master.set(c.id, { opacity: 1 }, c.start);
   if (c.start + c.dur < TOTAL_DURATION) {
@@ -529,39 +324,46 @@ clips.forEach((c) => {
   }
 });
 
-// Scene 1 Motion
-master.fromTo("#s1-waxar", { x: 140 }, { x: 0, duration: 2.2, ease: "power2.out", immediateRender: false }, 0.3);
-master.fromTo("#s1-orgi", { scale: 0.96, transformOrigin: "center bottom" }, { scale: 1.03, duration: 4.5, ease: "sine.inOut", immediateRender: false }, 0.2);
+// CLIP 1 (0-5s): Articulated 2D Enter + Breathing
+master.fromTo("#c1-waxar-body, #c1-waxar-head", { x: 150 }, { x: 0, duration: 2.2, ease: "power2.out", immediateRender: false }, 0.2);
+master.fromTo("#c1-orgi-body", { scaleY: 0.97, transformOrigin: "center bottom" }, { scaleY: 1.03, duration: 1.4, repeat: 2, yoyo: true, ease: "sine.inOut", immediateRender: false }, 0.2);
+master.fromTo("#c1-orgi-head", { rotation: -4, transformOrigin: "30% 70%" }, { rotation: 5, duration: 1.6, repeat: 2, yoyo: true, ease: "sine.inOut", immediateRender: false }, 0.2);
 
-// Scene 2 Motion (Charging + Shaking + Fear Lines)
-master.fromTo("#s2-orgi", { x: -120 }, { x: 60, duration: 4.0, ease: "power2.out", immediateRender: false }, 5.2);
-master.fromTo("#s2-waxar", { x: 0 }, { x: 10, duration: 0.15, repeat: 18, yoyo: true, ease: "none", immediateRender: false }, 6.0);
-master.fromTo("#s2-vfx", { opacity: 0.2, scale: 0.92, transformOrigin: "center center" }, { opacity: 1, scale: 1.08, duration: 0.4, repeat: 12, yoyo: true, immediateRender: false }, 5.5);
+// CLIP 2 (5-15s): Charge Lunge + Scared Tremble + Fear Lines
+master.fromTo("#c2-orgi-body, #c2-orgi-head", { x: -130 }, { x: 55, duration: 3.6, ease: "power2.out", immediateRender: false }, 5.2);
+master.fromTo("#c2-orgi-head", { rotation: -6, transformOrigin: "20% 70%" }, { rotation: 6, duration: 0.45, repeat: 10, yoyo: true, ease: "sine.inOut", immediateRender: false }, 5.2);
+master.fromTo("#c2-waxar-body, #c2-waxar-head", { x: -8 }, { x: 8, duration: 0.12, repeat: 36, yoyo: true, ease: "none", immediateRender: false }, 5.5);
+master.fromTo("#c2-fear-lines", { scale: 0.88, opacity: 0.35, transformOrigin: "center center" }, { scale: 1.12, opacity: 1, duration: 0.35, repeat: 18, yoyo: true, immediateRender: false }, 5.4);
 
-// Scene 3 Motion (Xiradeeda)
-master.fromTo("#s3-hud", { scale: 0.75, opacity: 0, transformOrigin: "center center" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 15.1);
-master.fromTo("#s3-waxar", { y: 20 }, { y: 0, duration: 1.2, ease: "power2.out", immediateRender: false }, 15.4);
+// CLIP 3 (15-20s): Xiradeeda Badge + Waxar Peek
+master.fromTo("#c3-badge", { scale: 0.75, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 15.1);
+master.fromTo("#c3-waxar-head", { y: 24 }, { y: -6, duration: 1.5, repeat: 2, yoyo: true, ease: "sine.inOut", immediateRender: false }, 15.3);
 
-// Scene 4 Motion (Red X + Purple Spiral)
-master.fromTo("#s4-red-x", { scale: 0.4, opacity: 0, transformOrigin: "center center" }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, 20.4);
-master.fromTo("#s4-spiral", { rotation: 0, transformOrigin: "550px 1110px" }, { rotation: 360, duration: 4.0, ease: "none", immediateRender: false }, 20.5);
+// CLIP 4 (20-25s): Red X + Purple Spiral Spin + Sick Sway
+master.fromTo("#c4-red-x", { scale: 0.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, 20.3);
+master.fromTo("#c4-spiral", { rotation: 0, transformOrigin: "center center" }, { rotation: 360, duration: 3.8, ease: "none", immediateRender: false }, 20.4);
+master.fromTo("#c4-waxar-head", { rotation: -5, transformOrigin: "70% 70%" }, { rotation: 5, duration: 1.1, repeat: 3, yoyo: true, ease: "sine.inOut", immediateRender: false }, 20.4);
 
-// Scene 5 Motion (Scent Waves)
-master.fromTo("#s5-vfx", { y: 30, opacity: 0.3 }, { y: -40, opacity: 1, duration: 1.4, repeat: 6, yoyo: true, ease: "sine.inOut", immediateRender: false }, 25.2);
+// CLIP 5 (25-35s): Scent Sniff + Waves + Owner Cloth
+master.fromTo("#c5-orgi-head", { y: 0, rotation: 0 }, { y: 12, rotation: 6, duration: 0.8, repeat: 8, yoyo: true, ease: "sine.inOut", immediateRender: false }, 25.2);
+master.fromTo("#c5-scent", { y: 24, opacity: 0.3 }, { y: -36, opacity: 1, duration: 1.3, repeat: 6, yoyo: true, ease: "sine.inOut", immediateRender: false }, 25.2);
+master.fromTo("#c5-owner", { x: -240 }, { x: 40, duration: 2.0, ease: "power2.out", immediateRender: false }, 28.0);
 
-// Scene 6 Motion (Split-room + Bowls + Clock)
-master.fromTo("#s6-hud", { scale: 0.8, opacity: 0, transformOrigin: "center center" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 35.1);
-master.fromTo("#s6-bowls", { scaleX: 1.06, transformOrigin: "center center" }, { scaleX: 0.94, duration: 8.5, ease: "sine.inOut", immediateRender: false }, 35.5);
-master.fromTo("#s6-clock", { scale: 0.95, transformOrigin: "center center" }, { scale: 1.06, duration: 0.8, repeat: 10, yoyo: true, immediateRender: false }, 35.5);
+// CLIP 6 (35-45s): Split-Room Eating + Clock Tick
+master.fromTo("#c6-badge", { scale: 0.75, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 35.1);
+master.fromTo("#c6-orgi-head, #c6-waxar-head", { y: 0 }, { y: 14, duration: 0.75, repeat: 10, yoyo: true, ease: "sine.inOut", immediateRender: false }, 35.4);
+master.fromTo("#c6-clock", { scale: 0.94 }, { scale: 1.07, duration: 0.8, repeat: 10, yoyo: true, immediateRender: false }, 35.4);
 
-// Scene 7 Motion
-master.fromTo("#s7-subject", { scale: 0.98, transformOrigin: "center center" }, { scale: 1.03, duration: 4.5, ease: "sine.inOut", immediateRender: false }, 45.2);
+// CLIP 7 (45-50s): Pet Gate Calm Breathing
+master.fromTo("#c7-orgi-body, #c7-waxar-body", { scaleY: 0.97, transformOrigin: "center bottom" }, { scaleY: 1.03, duration: 1.2, repeat: 3, yoyo: true, ease: "sine.inOut", immediateRender: false }, 45.2);
 
-// Scene 8 Motion (High Angle + Header)
-master.fromTo("#s8-hud", { scale: 0.8, opacity: 0, transformOrigin: "center center" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 50.1);
+// CLIP 8 (50-55s): High-Angle Escape Gap
+master.fromTo("#c8-badge", { scale: 0.75, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 50.1);
+master.fromTo("#c8-waxar-body, #c8-waxar-head", { y: 0 }, { y: -110, duration: 2.5, ease: "power2.inOut", immediateRender: false }, 51.0);
 
-// Scene 9 Motion (Peaceful Heart)
-master.fromTo("#s9-heart", { y: 20, scale: 0.85, transformOrigin: "center center" }, { y: -25, scale: 1.08, duration: 1.6, repeat: 2, yoyo: true, ease: "sine.inOut", immediateRender: false }, 55.2);
+// CLIP 9 (55-60s): Peaceful Sleep + Floating Heart
+master.fromTo("#c9-orgi-body, #c9-waxar-body", { scaleY: 0.98, transformOrigin: "center bottom" }, { scaleY: 1.02, duration: 1.6, repeat: 2, yoyo: true, ease: "sine.inOut", immediateRender: false }, 55.2);
+master.fromTo("#c9-heart", { y: 20, scale: 0.85 }, { y: -26, scale: 1.08, duration: 1.5, repeat: 2, yoyo: true, ease: "sine.inOut", immediateRender: false }, 55.2);
 </script>
 </body>
 </html>

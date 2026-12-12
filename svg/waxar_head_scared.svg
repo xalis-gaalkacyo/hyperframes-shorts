@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <circle cx="90" cy="94" r="48" fill="#FFF7EB" stroke="#0D1017" stroke-width="6"/>
+  <ellipse cx="134" cy="90" rx="26" ry="14" fill="#D9A773" stroke="#0D1017" stroke-width="5"/>
+  <!-- Wide Shocked Eye -->
+  <circle cx="68" cy="84" r="16" fill="#FFFFFF" stroke="#0D1017" stroke-width="4"/>
+  <circle cx="65" cy="84" r="6" fill="#0D1017"/>
+  <!-- Open Scared Mouth -->
+  <ellipse cx="62" cy="118" rx="11" ry="14" fill="#D94862" stroke="#0D1017" stroke-width="4"/>
+</svg>

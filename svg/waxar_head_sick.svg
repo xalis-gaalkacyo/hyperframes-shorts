@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <circle cx="90" cy="94" r="46" fill="#FFF7EB" stroke="#0D1017" stroke-width="6"/>
+  <ellipse cx="124" cy="106" rx="15" ry="28" fill="#D9A773" stroke="#0D1017" stroke-width="5"/>
+  <!-- Squint Dizzy Eye -->
+  <path d="M58,80 L76,88 L58,96" fill="none" stroke="#0D1017" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M54,116 Q66,108 78,118" fill="none" stroke="#0D1017" stroke-width="5" stroke-linecap="round"/>
+</svg>

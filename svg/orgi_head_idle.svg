@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <!-- Horns -->
+  <path d="M95,78 Q55,15 22,42" fill="none" stroke="#0D1017" stroke-width="28" stroke-linecap="round"/>
+  <path d="M95,78 Q55,15 22,42" fill="none" stroke="#D4B483" stroke-width="18" stroke-linecap="round"/>
+  <path d="M135,72 Q125,12 85,26" fill="none" stroke="#0D1017" stroke-width="26" stroke-linecap="round"/>
+  <path d="M135,72 Q125,12 85,26" fill="none" stroke="#E8CCA0" stroke-width="16" stroke-linecap="round"/>
+  <!-- Ear -->
+  <ellipse cx="76" cy="116" rx="28" ry="14" fill="#36241C" stroke="#0D1017" stroke-width="6"/>
+  <!-- Head -->
+  <circle cx="132" cy="128" r="64" fill="#4A3328" stroke="#0D1017" stroke-width="6"/>
+  <!-- Beard -->
+  <path d="M138,186 L154,226 L172,182 Z" fill="#2B1D16" stroke="#0D1017" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Eye & Snout -->
+  <circle cx="158" cy="116" r="15" fill="#FFFFFF" stroke="#0D1017" stroke-width="4"/>
+  <circle cx="163" cy="116" r="7" fill="#0D1017"/>
+  <ellipse cx="188" cy="144" rx="14" ry="10" fill="#2B1D16"/>
+  <path d="M168,162 Q184,168 194,158" fill="none" stroke="#0D1017" stroke-width="5" stroke-linecap="round"/>
+</svg>

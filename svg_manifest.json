@@ -1,0 +1,144 @@
+[
+  {
+    "file": "svg/orgi_body.svg",
+    "scenes": [
+      "#clip1 (0-5s)",
+      "#clip2 (5-15s)",
+      "#clip5 (25-35s)",
+      "#clip6 (35-45s)",
+      "#clip7 (45-50s)",
+      "#clip9 (55-60s)"
+    ],
+    "anim": "Breathing scaleY, trot bounce y, slide x"
+  },
+  {
+    "file": "svg/orgi_head_idle.svg",
+    "scenes": [
+      "#clip1 (0-5s)",
+      "#clip5 (25-35s)",
+      "#clip6 (35-45s)",
+      "#clip7 (45-50s)"
+    ],
+    "anim": "Curious head tilt rotation, sniff bob"
+  },
+  {
+    "file": "svg/orgi_head_charge.svg",
+    "scenes": [
+      "#clip2 (5-15s)"
+    ],
+    "anim": "Forward lunge rotation -8->6deg"
+  },
+  {
+    "file": "svg/orgi_head_sleep.svg",
+    "scenes": [
+      "#clip9 (55-60s)"
+    ],
+    "anim": "Gentle sleep breathing y"
+  },
+  {
+    "file": "svg/waxar_body.svg",
+    "scenes": [
+      "#clip1 (0-5s)",
+      "#clip2 (5-15s)",
+      "#clip4 (20-25s)",
+      "#clip6 (35-45s)",
+      "#clip7 (45-50s)",
+      "#clip9 (55-60s)"
+    ],
+    "anim": "Enter slide x, trembling x, breathing"
+  },
+  {
+    "file": "svg/waxar_head_idle.svg",
+    "scenes": [
+      "#clip1 (0-5s)",
+      "#clip3 (15-20s)",
+      "#clip6 (35-45s)",
+      "#clip7 (45-50s)"
+    ],
+    "anim": "Head bob y, peek up"
+  },
+  {
+    "file": "svg/waxar_head_scared.svg",
+    "scenes": [
+      "#clip2 (5-15s)"
+    ],
+    "anim": "Rapid scared tremble x +/-10px"
+  },
+  {
+    "file": "svg/waxar_head_sick.svg",
+    "scenes": [
+      "#clip4 (20-25s)"
+    ],
+    "anim": "Dizzy sway rotation"
+  },
+  {
+    "file": "svg/waxar_head_sleep.svg",
+    "scenes": [
+      "#clip9 (55-60s)"
+    ],
+    "anim": "Peaceful rest bob"
+  },
+  {
+    "file": "svg/owner_arm_cloth.svg",
+    "scenes": [
+      "#clip5 (25-35s)"
+    ],
+    "anim": "Slide in x carrying scent cloth"
+  },
+  {
+    "file": "svg/prop_milk_bowl.svg",
+    "scenes": [
+      "#clip4 (20-25s)"
+    ],
+    "anim": "Static anchor under Red X"
+  },
+  {
+    "file": "svg/prop_shelter_box.svg",
+    "scenes": [
+      "#clip3 (15-20s)"
+    ],
+    "anim": "Pop-in scale 0.94->1.0"
+  },
+  {
+    "file": "svg/vfx_fear_lines.svg",
+    "scenes": [
+      "#clip2 (5-15s)"
+    ],
+    "anim": "Pulse scale 0.9->1.12, opacity flicker"
+  },
+  {
+    "file": "svg/vfx_red_x.svg",
+    "scenes": [
+      "#clip4 (20-25s)"
+    ],
+    "anim": "Pop-in back.out(1.8) + float"
+  },
+  {
+    "file": "svg/vfx_purple_spiral.svg",
+    "scenes": [
+      "#clip4 (20-25s)"
+    ],
+    "anim": "Continuous 360deg rotation"
+  },
+  {
+    "file": "svg/vfx_scent_waves.svg",
+    "scenes": [
+      "#clip5 (25-35s)"
+    ],
+    "anim": "Float up y & opacity pulse"
+  },
+  {
+    "file": "svg/vfx_clock.svg",
+    "scenes": [
+      "#clip6 (35-45s)"
+    ],
+    "anim": "Tick scale pulse"
+  },
+  {
+    "file": "svg/vfx_heart.svg",
+    "scenes": [
+      "#clip9 (55-60s)"
+    ],
+    "anim": "Float up/down + scale pulse"
+  }
+]

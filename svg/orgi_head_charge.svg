@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <!-- Horns aimed forward -->
+  <path d="M110,82 Q165,18 212,52" fill="none" stroke="#0D1017" stroke-width="28" stroke-linecap="round"/>
+  <path d="M110,82 Q165,18 212,52" fill="none" stroke="#E8CCA0" stroke-width="18" stroke-linecap="round"/>
+  <path d="M88,88 Q125,28 175,38" fill="none" stroke="#0D1017" stroke-width="24" stroke-linecap="round"/>
+  <path d="M88,88 Q125,28 175,38" fill="none" stroke="#D4B483" stroke-width="15" stroke-linecap="round"/>
+  <!-- Head -->
+  <circle cx="122" cy="134" r="64" fill="#4A3328" stroke="#0D1017" stroke-width="6"/>
+  <path d="M126,192 L144,230 L162,188 Z" fill="#2B1D16" stroke="#0D1017" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Determined Brow & Eye -->
+  <circle cx="152" cy="124" r="15" fill="#FFFFFF" stroke="#0D1017" stroke-width="4"/>
+  <circle cx="158" cy="124" r="7" fill="#0D1017"/>
+  <line x1="134" y1="104" x2="170" y2="114" stroke="#0D1017" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="182" cy="148" rx="14" ry="10" fill="#2B1D16"/>
+</svg>
