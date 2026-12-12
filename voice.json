@@ -1,53 +1,15 @@
 {
-  "voice": "so-SO-MuuseNeural",
+  "voice": "en-US-AndrewNeural",
   "lines": [
-    {
-      "start": 0,
-      "text": "Nabigu wuxuu sheegay calaamadda Muslimka dhabta ah."
-    },
-    {
-      "start": 5,
-      "text": "Waa qofka afkiisa iyo gacantiisa laga nabadgalo."
-    },
-    {
-      "start": 10,
-      "text": "Ilaali carabkaaga oo ka fogow xanta iyo cayda."
-    },
-    {
-      "start": 15,
-      "text": "Hadalka xun wuxuu dhaawacaa quluubta dadka kale."
-    },
-    {
-      "start": 20,
-      "text": "Ku hadal run, naxariis, iyo hadal wanaagsan."
-    },
-    {
-      "start": 25,
-      "text": "Erayga wanaagsan wuxuu keenaa nabad iyo jacayl."
-    },
-    {
-      "start": 30,
-      "text": "Gacantaada ka ilaali dulmi, dhac, iyo dhib."
-    },
-    {
-      "start": 35,
-      "text": "U adeegso gacantaada caawinta iyo samafalka dadka."
-    },
-    {
-      "start": 40,
-      "text": "Muhaajirka dhabta ah wuxuu ka tagaa xumaanta."
-    },
-    {
-      "start": 45,
-      "text": "Wuxuu ka fogaadaa wax kasta oo Alle reebay."
-    },
-    {
-      "start": 50,
-      "text": "Marka afka iyo gacantu nabad noqdaan bulshadu way degtaa."
-    },
-    {
-      "start": 55,
-      "text": "Saxiix al Bukhaari toban, iyo Saxiix Muslim afartan."
-    }
+    { "start": 0.0, "text": "Never ignore a hot lithium-ion battery." },
+    { "start": 5.4, "text": "Overcharging pushes extra current and heat inside." },
+    { "start": 10.8, "text": "At ninety degrees, the protective layer breaks down." },
+    { "start": 16.2, "text": "Trapped gas swells the cell under pressure." },
+    { "start": 21.6, "text": "Heat spikes fast and triggers thermal runaway." },
+    { "start": 27.0, "text": "Inside, the thin separator melts at 130 degrees." },
+    { "start": 32.4, "text": "Anode and cathode touch, causing an internal short." },
+    { "start": 37.8, "text": "Oxygen and flammable electrolyte ignite into jet fire." },
+    { "start": 43.2, "text": "Unplug power immediately to stop adding energy." },
+    { "start": 48.6, "text": "Cool the device and step back safely." }
   ]
 }

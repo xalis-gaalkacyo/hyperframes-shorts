@@ -1,416 +1,406 @@
 <!DOCTYPE html>
-<html lang="so">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Afkaaga iyo Adinkaaga — Saxiix al-Bukhaari 10</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    width: 1080px;
-    height: 1920px;
-    overflow: hidden;
-    background: #1B302C;
-    font-family: 'DejaVu Sans', sans-serif;
-  }
-  #stage {
-    position: relative;
-    width: 1080px;
-    height: 1920px;
-    overflow: hidden;
-    background: #1B302C;
-  }
-  .clip {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    opacity: 0;
-  }
-  .bg-layer {
-    position: absolute;
-    left: -54px;
-    top: -96px;
-    width: 1188px;
-    height: 2112px;
-    object-fit: cover;
-  }
-  .floor-vignette {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 460px;
-    background: linear-gradient(to top, rgba(20, 34, 31, 0.72) 0%, rgba(20, 34, 31, 0.0) 100%);
-    pointer-events: none;
-  }
-  .top-vignette {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 420px;
-    background: linear-gradient(to bottom, rgba(20, 34, 31, 0.55) 0%, rgba(20, 34, 31, 0.0) 100%);
-    pointer-events: none;
-  }
-  .char-stand {
-    position: absolute;
-    left: 365px;
-    bottom: 330px;
-    width: 350px;
-    height: auto;
-  }
-  .char-sit {
-    position: absolute;
-    left: 290px;
-    bottom: 340px;
-    width: 500px;
-    height: auto;
-  }
-  .char-walk {
-    position: absolute;
-    left: 330px;
-    bottom: 330px;
-    width: 410px;
-    height: auto;
-  }
-  .char-dua {
-    position: absolute;
-    left: 360px;
-    bottom: 330px;
-    width: 360px;
-    height: auto;
-  }
-  .prop-lantern {
-    position: absolute;
-    right: 70px;
-    top: -10px;
-    width: 240px;
-    height: auto;
-  }
-  .prop-lantern-left {
-    position: absolute;
-    left: 64px;
-    top: -10px;
-    width: 220px;
-    height: auto;
-  }
-  .prop-plant {
-    position: absolute;
-    left: -20px;
-    bottom: 290px;
-    width: 310px;
-    height: auto;
-  }
-  .prop-plant-right {
-    position: absolute;
-    right: -20px;
-    bottom: 290px;
-    width: 300px;
-    height: auto;
-  }
-
-  /* Title & Arabic Hadith Cards (safe-zone top, never covering face) */
-  .title-card {
-    position: absolute;
-    top: 120px;
-    left: 64px;
-    right: 64px;
-    padding: 32px 36px;
-    border-radius: 24px;
-    background: rgba(250, 244, 232, 0.92);
-    border: 2px solid rgba(196, 155, 76, 0.65);
-    text-align: center;
-  }
-  .title-kicker {
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    color: #2E5A4F;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-  .title-main {
-    font-size: 46px;
-    font-weight: 800;
-    line-height: 1.2;
-    color: #1A2E2B;
-    margin-bottom: 18px;
-  }
-  .arabic-naska {
-    font-family: 'Noto Kufi Arabic', 'DejaVu Sans', sans-serif;
-    font-size: 38px;
-    font-weight: 700;
-    line-height: 1.75;
-    color: #7A4B14;
-    direction: rtl;
-  }
-  .arabic-banner {
-    position: absolute;
-    top: 140px;
-    left: 64px;
-    right: 64px;
-    padding: 28px 34px;
-    border-radius: 22px;
-    background: rgba(250, 244, 232, 0.90);
-    border: 2px solid rgba(196, 155, 76, 0.6);
-    text-align: center;
-  }
-  .scene-label {
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: 2.5px;
-    color: #2E5A4F;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-  .end-card {
-    position: absolute;
-    top: 115px;
-    left: 64px;
-    right: 64px;
-    padding: 34px 36px;
-    border-radius: 26px;
-    background: rgba(250, 244, 232, 0.94);
-    border: 2px solid rgba(196, 155, 76, 0.75);
-    text-align: center;
-  }
-  .source-cite {
-    margin-top: 16px;
-    font-size: 25px;
-    font-weight: 700;
-    color: #2E5A4F;
-  }
-
-  /* Bottom Safe-Zone Somali Caption Pill */
-  #captionWrap {
-    position: absolute;
-    left: 64px;
-    right: 64px;
-    bottom: 130px;
-    padding: 26px 34px;
-    border-radius: 22px;
-    background: rgba(21, 38, 35, 0.86);
-    border: 2px solid rgba(229, 193, 122, 0.55);
-    text-align: center;
-    z-index: 50;
-  }
-  #captionText {
-    font-size: 38px;
-    font-weight: 700;
-    line-height: 1.38;
-    color: #FAF4E8;
-  }
-  #progressTrack {
-    position: absolute;
-    left: 64px;
-    right: 64px;
-    bottom: 84px;
-    height: 10px;
-    border-radius: 999px;
-    background: rgba(250, 244, 232, 0.24);
-    overflow: hidden;
-    z-index: 50;
-  }
-  #progressBar {
-    width: 100%;
-    height: 100%;
-    border-radius: 999px;
-    background: #E5C17A;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <title>How Lithium-Ion Batteries Overheat</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      background: #0B0D12;
+      overflow: hidden;
+      font-family: 'DejaVu Sans', Arial, sans-serif;
+    }
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: #0B0D12;
+      overflow: hidden;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      opacity: 0;
+    }
+    svg.scene-svg {
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    .pill-text {
+      font-family: 'DejaVu Sans', Arial, sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      fill: #FFFFFF;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .hud-label {
+      font-family: 'DejaVu Sans', Arial, sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      fill: #94A3B8;
+    }
+    .hud-value {
+      font-family: 'DejaVu Sans', Arial, sans-serif;
+      font-size: 54px;
+      font-weight: 700;
+      fill: #FFFFFF;
+    }
+    .diagram-label {
+      font-family: 'DejaVu Sans', Arial, sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      fill: #FFFFFF;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    #captionBar {
+      position: absolute;
+      left: 70px;
+      right: 70px;
+      top: 1470px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 50;
+    }
+    #captionPill {
+      background: rgba(12, 15, 20, 0.86);
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      border-radius: 999px;
+      padding: 22px 42px;
+      max-width: 920px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+    #captionText {
+      font-family: 'DejaVu Sans', Arial, sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+    #progressTrack {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 1080px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      z-index: 60;
+    }
+    #progressBar {
+      width: 1080px;
+      height: 10px;
+      background: #FF6B1A;
+    }
+  </style>
 </head>
 <body>
-<div id="stage" data-composition-id="main" data-start="0" data-duration="60" data-width="1080" data-height="1920" data-fps="30" data-layout-allow-overlap>
+  <div id="stage"
+       data-composition-id="main"
+       data-start="0"
+       data-duration="54"
+       data-width="1080"
+       data-height="1920"
+       data-fps="30"
+       data-layout-allow-overlap>
 
-  <!-- SCENE 1: Title & Hadith Intro (0s - 10.6s) -->
-  <section id="clip1" class="clip" data-start="0" data-duration="10.6" data-layout-allow-overlap>
-    <img id="bg1" class="bg-layer" src="layers/bg_courtyard.webp" alt="">
-    <div class="top-vignette"></div>
-    <div class="floor-vignette"></div>
-    <img id="char1" class="char-stand" src="layers/char_stand.webp" alt="">
-    <img id="prop1" class="prop-plant" src="layers/prop_plant_pot.webp" alt="">
-    <div id="titleCard" class="title-card">
-      <div class="title-kicker">Xadiis Saxiix ah • dorar.net</div>
-      <div class="title-main">Afkaaga iyo Adinkaaga Halaga Nabadgalo</div>
-      <div class="arabic-naska" lang="ar" dir="rtl">«المُسْلِمُ مَنْ سَلِمَ المُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ»</div>
+    <!-- CLIP 1: HOOK (0s - 5.4s) -->
+    <section id="clip1" class="clip" data-start="0" data-duration="5.4" data-layout-allow-overlap style="opacity: 1;">
+      <svg class="scene-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="c1Bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E293B" />
+            <stop offset="65%" stop-color="#111318" />
+            <stop offset="100%" stop-color="#0B0D12" />
+          </linearGradient>
+          <radialGradient id="c1Fire" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF3C4" stop-opacity="0.95" />
+            <stop offset="45%" stop-color="#FF6B1A" stop-opacity="0.78" />
+            <stop offset="100%" stop-color="#FF6B1A" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <g id="layer-bg-1">
+          <rect width="1080" height="1920" fill="url(#c1Bg)" />
+        </g>
+        <g id="layer-midground-1" stroke="#0D1017" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="260" y="610" width="560" height="720" rx="44" fill="#1E293B" />
+          <rect x="430" y="545" width="220" height="75" rx="14" fill="#94A3B8" />
+          <rect x="300" y="660" width="480" height="620" rx="24" fill="#2C3E50" />
+        </g>
+        <g id="layer-subject-1" stroke="#0D1017" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 540 760 L 495 940 L 560 940 L 515 1130 L 615 900 L 545 900 Z" fill="#FFB800" />
+        </g>
+        <g id="layer-vfx-1">
+          <circle id="c1Glow" cx="540" cy="960" r="340" fill="url(#c1Fire)" />
+          <path id="c1FlameL" d="M 290 880 C 240 740, 320 620, 390 540 C 370 660, 420 750, 380 880 Z" fill="#FF6B1A" opacity="0.88" />
+          <path id="c1FlameR" d="M 790 880 C 840 730, 760 610, 690 530 C 710 660, 660 750, 700 880 Z" fill="#FFB800" opacity="0.88" />
+          <circle cx="350" cy="500" r="8" fill="#FFF3C4" />
+          <circle cx="720" cy="460" r="10" fill="#FFB800" />
+          <circle cx="540" cy="420" r="7" fill="#FFF3C4" />
+        </g>
+        <g id="layer-hud-1">
+          <g id="hookPill">
+            <rect x="330" y="910" width="420" height="100" rx="50" fill="#0C0F14" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="2.5" />
+            <text x="540" y="960" class="pill-text">THERMAL SPIKE</text>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <!-- CLIP 2: ESTABLISH & BUILD-UP (5.4s - 18.0s) -->
+    <section id="clip2" class="clip" data-start="5.4" data-duration="12.6" data-layout-allow-overlap>
+      <svg class="scene-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="c2Bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E293B" />
+            <stop offset="60%" stop-color="#141820" />
+            <stop offset="100%" stop-color="#0B0D12" />
+          </linearGradient>
+          <radialGradient id="c2Spark" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+            <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#00E5FF" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <g id="layer-bg-2">
+          <rect width="1080" height="1920" fill="url(#c2Bg)" />
+          <rect x="0" y="1240" width="1080" height="680" fill="#0F172A" />
+        </g>
+        <g id="layer-midground-2" stroke="#0D1017" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Charging Desk & Cable -->
+          <path d="M 540 1240 C 540 1400, 680 1440, 740 1560" fill="none" stroke="#334155" stroke-width="18" />
+          <rect x="495" y="1190" width="90" height="60" rx="10" fill="#475569" />
+        </g>
+        <g id="layer-subject-2" stroke="#0D1017" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Phone / Battery Pack Swelling -->
+          <rect id="c2Device" x="310" y="540" width="460" height="660" rx="48" fill="#1E293B" />
+          <rect x="355" y="610" width="370" height="510" rx="24" fill="#0F172A" />
+          <rect id="c2Cell" x="395" y="670" width="290" height="390" rx="22" fill="#FF6B1A" fill-opacity="0.25" stroke="#FF6B1A" stroke-width="4" />
+        </g>
+        <g id="layer-vfx-2">
+          <circle id="c2Aura" cx="540" cy="870" r="240" fill="url(#c2Spark)" opacity="0.4" />
+          <path id="c2Arc1" d="M 380 840 L 450 800 L 500 865 L 580 795 L 650 845" fill="none" stroke="#00E5FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="c2Arc2" d="M 410 950 L 490 910 L 545 975 L 620 915 L 680 960" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="layer-hud-2">
+          <g id="tempHud">
+            <rect x="290" y="180" width="500" height="136" rx="30" fill="#141820" fill-opacity="0.92" stroke="#334155" stroke-width="2.5" />
+            <circle cx="360" cy="248" r="28" fill="#FF6B1A" />
+            <text x="415" y="226" class="hud-label">CELL TEMPERATURE</text>
+            <text id="tempValue" x="415" y="282" class="hud-value">95 <tspan fill="#FF6B1A" font-size="36">°C</tspan></text>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <!-- CLIP 3: CLIMAX & WARNING BADGE (18.0s - 27.0s) -->
+    <section id="clip3" class="clip" data-start="18.0" data-duration="9.0" data-layout-allow-overlap>
+      <svg class="scene-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="c3Bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0B0D12" />
+            <stop offset="50%" stop-color="#27120E" />
+            <stop offset="100%" stop-color="#0B0D12" />
+          </linearGradient>
+          <radialGradient id="c3Blast" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+            <stop offset="35%" stop-color="#FFF3C4" stop-opacity="0.95" />
+            <stop offset="68%" stop-color="#FF6B1A" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#E11D48" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <g id="layer-bg-3">
+          <rect width="1080" height="1920" fill="url(#c3Bg)" />
+        </g>
+        <g id="layer-midground-3" stroke="#0D1017" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Isometric Surface & Venting Cell -->
+          <polygon points="540,1040 900,1220 540,1400 180,1220" fill="#1E293B" />
+          <rect x="420" y="880" width="240" height="320" rx="28" fill="#334155" />
+        </g>
+        <g id="layer-subject-3" stroke="#0D1017" stroke-width="5">
+          <path d="M 460 880 L 420 790 L 660 790 L 620 880 Z" fill="#475569" />
+        </g>
+        <g id="layer-vfx-3">
+          <circle id="c3Fireball" cx="540" cy="760" r="360" fill="url(#c3Blast)" />
+          <path id="c3Jet" d="M 540 820 L 340 420 L 540 480 L 740 420 Z" fill="#FFB800" opacity="0.85" />
+          <rect x="0" y="0" width="1080" height="220" fill="#000000" fill-opacity="0.72" />
+          <rect x="0" y="1700" width="1080" height="220" fill="#000000" fill-opacity="0.72" />
+        </g>
+        <g id="layer-hud-3">
+          <g id="warnBadge">
+            <circle cx="540" cy="250" r="64" fill="#E11D48" stroke="#FFFFFF" stroke-width="6" />
+            <path d="M 516 226 L 564 274 M 564 226 L 516 274" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" />
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <!-- CLIP 4: TECHNICAL CUTAWAY (27.0s - 40.5s) -->
+    <section id="clip4" class="clip" data-start="27.0" data-duration="13.5" data-layout-allow-overlap>
+      <svg class="scene-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="c4Bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0B0D12" />
+            <stop offset="100%" stop-color="#111827" />
+          </linearGradient>
+        </defs>
+        <g id="layer-bg-4">
+          <rect width="1080" height="1920" fill="url(#c4Bg)" />
+        </g>
+        <g id="layer-midground-4" stroke="#0D1017" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Battery Cross-Section Housing -->
+          <rect x="130" y="640" width="820" height="620" rx="40" fill="#1E293B" stroke="#475569" stroke-width="6" />
+          <!-- Anode (Left) -->
+          <rect x="175" y="700" width="260" height="500" rx="18" fill="#334155" />
+          <!-- Cathode (Right) -->
+          <rect x="645" y="700" width="260" height="500" rx="18" fill="#475569" />
+          <!-- Separator (Center) -->
+          <rect id="c4Separator" x="515" y="700" width="50" height="500" rx="10" fill="#00E5FF" fill-opacity="0.35" stroke="#00E5FF" stroke-width="4" />
+        </g>
+        <g id="layer-subject-4">
+          <!-- Animated Short-Circuit Flow Lines -->
+          <path id="c4Flow" d="M 380 950 L 700 950" fill="none" stroke="#FF6B1A" stroke-width="10" stroke-dasharray="18 14" stroke-linecap="round" />
+          <path id="c4Flow2" d="M 380 1050 L 700 1050" fill="none" stroke="#FFB800" stroke-width="8" stroke-dasharray="18 14" stroke-linecap="round" />
+        </g>
+        <g id="layer-vfx-4">
+          <!-- O2 / Gas Molecule Nodes -->
+          <g id="o2Node1">
+            <circle cx="760" cy="800" r="38" fill="#0C0F14" stroke="#00E5FF" stroke-width="4" />
+            <text x="760" y="800" class="diagram-label" style="fill:#00E5FF;">O2</text>
+          </g>
+          <g id="o2Node2">
+            <circle cx="820" cy="1110" r="38" fill="#0C0F14" stroke="#00E5FF" stroke-width="4" />
+            <text x="820" y="1110" class="diagram-label" style="fill:#00E5FF;">O2</text>
+          </g>
+        </g>
+        <g id="layer-hud-4">
+          <!-- Dashed Leader Lines & Callout Pills -->
+          <path d="M 540 700 L 540 530" fill="none" stroke="#FF6B1A" stroke-width="4" stroke-dasharray="10 8" />
+          <rect x="290" y="430" width="500" height="92" rx="46" fill="#0C0F14" fill-opacity="0.9" stroke="#FF6B1A" stroke-width="3" />
+          <text x="540" y="476" class="diagram-label">SEPARATOR MELTS AT 130°C</text>
+
+          <path d="M 305 700 L 260 580" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="8 6" />
+          <rect x="90" y="520" width="320" height="76" rx="38" fill="#0C0F14" fill-opacity="0.9" stroke="#FFFFFF" stroke-width="2" />
+          <text x="250" y="558" class="diagram-label" style="font-size:22px;">SEI BREAKDOWN 90°C</text>
+
+          <rect x="290" y="1300" width="500" height="84" rx="42" fill="#0C0F14" fill-opacity="0.9" stroke="#E11D48" stroke-width="3" />
+          <text x="540" y="1342" class="diagram-label" style="font-size:26px;">INTERNAL SHORT CIRCUIT</text>
+        </g>
+      </svg>
+    </section>
+
+    <!-- CLIP 5: RESOLUTION & SAFE ACTION (40.5s - 54.0s) -->
+    <section id="clip5" class="clip" data-start="40.5" data-duration="13.5" data-layout-allow-overlap>
+      <svg class="scene-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="c5Bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0F172A" />
+            <stop offset="100%" stop-color="#0B0D12" />
+          </linearGradient>
+        </defs>
+        <g id="layer-bg-5">
+          <rect width="1080" height="1920" fill="url(#c5Bg)" />
+        </g>
+        <g id="layer-midground-5" stroke="#0D1017" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="300" y="540" width="480" height="680" rx="48" fill="#1E293B" />
+          <rect x="350" y="610" width="380" height="530" rx="24" fill="#0F172A" />
+        </g>
+        <g id="layer-subject-5" stroke="#0D1017" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Unplugged Cable Moving Away -->
+          <g id="c5Plug">
+            <rect x="495" y="1290" width="90" height="65" rx="12" fill="#64748B" />
+            <path d="M 540 1355 L 540 1540" fill="none" stroke="#475569" stroke-width="18" />
+          </g>
+          <!-- Safe Checkmark -->
+          <circle cx="540" cy="875" r="95" fill="#00E5FF" fill-opacity="0.18" stroke="#00E5FF" stroke-width="6" />
+          <path d="M 495 875 L 528 910 L 590 842" fill="none" stroke="#00E5FF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="layer-vfx-5"></g>
+        <g id="layer-hud-5">
+          <rect x="290" y="180" width="500" height="136" rx="30" fill="#141820" fill-opacity="0.92" stroke="#00E5FF" stroke-width="2.5" />
+          <circle cx="360" cy="248" r="28" fill="#00E5FF" />
+          <text x="415" y="226" class="hud-label">SAFE TEMPERATURE</text>
+          <text x="415" y="282" class="hud-value">28 <tspan fill="#00E5FF" font-size="36">°C</tspan></text>
+        </g>
+      </svg>
+    </section>
+
+    <!-- SHARED TIMELINE CAPTION PILL -->
+    <div id="captionBar">
+      <div id="captionPill">
+        <div id="captionText">Never ignore a hot lithium-ion battery.</div>
+      </div>
     </div>
-  </section>
 
-  <!-- SCENE 2: Guarding the Tongue (10s - 20.6s) -->
-  <section id="clip2" class="clip" data-start="10" data-duration="10.6" data-layout-allow-overlap>
-    <img id="bg2" class="bg-layer" src="layers/bg_teashop.webp" alt="">
-    <div class="top-vignette"></div>
-    <div class="floor-vignette"></div>
-    <img id="char2" class="char-sit" src="layers/char_sit.webp" alt="">
-    <img id="prop2" class="prop-lantern" src="layers/prop_lantern.webp" alt="">
-    <div id="banner2" class="arabic-banner">
-      <div class="scene-label">Ilaalinta Carabka</div>
-      <div class="arabic-naska" lang="ar" dir="rtl">«مَنْ سَلِمَ المُسْلِمُونَ مِنْ لِسَانِهِ»</div>
+    <!-- TIMELINE PROGRESS BAR -->
+    <div id="progressTrack">
+      <div id="progressBar"></div>
     </div>
-  </section>
-
-  <!-- SCENE 3: Kind Words on the Street (20s - 30.6s) -->
-  <section id="clip3" class="clip" data-start="20" data-duration="10.6" data-layout-allow-overlap>
-    <img id="bg3" class="bg-layer" src="layers/bg_street.webp" alt="">
-    <div class="top-vignette"></div>
-    <div class="floor-vignette"></div>
-    <img id="char3" class="char-walk" src="layers/char_walk.webp" alt="">
-    <img id="prop3" class="prop-plant-right" src="layers/prop_plant_pot.webp" alt="">
-    <div id="banner3" class="arabic-banner">
-      <div class="scene-label">Hadalka Wanaagsan</div>
-      <div class="arabic-naska" lang="ar" dir="rtl">«وَمَنْ سَلِمَ النَّاسُ مِنْ قَوْلِهِ»</div>
-    </div>
-  </section>
-
-  <!-- SCENE 4: Guarding the Hand (30s - 40.6s) -->
-  <section id="clip4" class="clip" data-start="30" data-duration="10.6" data-layout-allow-overlap>
-    <img id="bg4" class="bg-layer" src="layers/bg_street.webp" alt="">
-    <div class="top-vignette"></div>
-    <div class="floor-vignette"></div>
-    <img id="char4" class="char-stand" src="layers/char_stand.webp" alt="">
-    <img id="prop4" class="prop-plant" src="layers/prop_plant_pot.webp" alt="">
-    <div id="banner4" class="arabic-banner">
-      <div class="scene-label">Ilaalinta Gacanta</div>
-      <div class="arabic-naska" lang="ar" dir="rtl">«مَنْ سَلِمَ المُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ»</div>
-    </div>
-  </section>
-
-  <!-- SCENE 5: True Hijrah — Leaving What Allah Forbade (40s - 50.6s) -->
-  <section id="clip5" class="clip" data-start="40" data-duration="10.6" data-layout-allow-overlap>
-    <img id="bg5" class="bg-layer" src="layers/bg_garden.webp" alt="">
-    <div class="top-vignette"></div>
-    <div class="floor-vignette"></div>
-    <img id="char5" class="char-dua" src="layers/char_dua.webp" alt="">
-    <img id="prop5" class="prop-lantern-left" src="layers/prop_lantern.webp" alt="">
-    <div id="banner5" class="arabic-banner">
-      <div class="scene-label">Hijrada Dhabta Ah</div>
-      <div class="arabic-naska" lang="ar" dir="rtl">«وَالْمُهَاجِرُ مَنْ هَجَرَ مَا نَهَى اللَّهُ عَنْهُ»</div>
-    </div>
-  </section>
-
-  <!-- SCENE 6: End Card & Sahih Source Citation (50s - 60s) -->
-  <section id="clip6" class="clip" data-start="50" data-duration="10" data-layout-allow-overlap>
-    <img id="bg6" class="bg-layer" src="layers/bg_courtyard.webp" alt="">
-    <div class="top-vignette"></div>
-    <div class="floor-vignette"></div>
-    <img id="char6" class="char-stand" src="layers/char_stand.webp" alt="">
-    <img id="prop6" class="prop-lantern" src="layers/prop_lantern.webp" alt="">
-    <div id="endCard" class="end-card">
-      <div class="scene-label">Nuxurka Xadiiska</div>
-      <div class="arabic-naska" lang="ar" dir="rtl">«المُسْلِمُ مَنْ سَلِمَ المُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ، وَالْمُهَاجِرُ مَنْ هَجَرَ مَا نَهَى اللَّهُ عَنْهُ»</div>
-      <div class="source-cite">Saxiix al-Bukhaari (10, 6484) • Saxiix Muslim (40) • dorar.net</div>
-    </div>
-  </section>
-
-  <!-- Persistent Bottom Safe-Zone Somali Captions & Progress Bar -->
-  <div id="captionWrap">
-    <div id="captionText">Nabigu wuxuu sheegay calaamadda Muslimka dhabta ah.</div>
   </div>
-  <div id="progressTrack">
-    <div id="progressBar"></div>
-  </div>
-</div>
 
-<script src="gsap.min.js"></script>
-<script>
-/* TIMING-CONFIG-START */
-const TIMING = {
-  totalDuration: 60,
-  fade: 0.6,
-  scenes: [
-    { id: '#clip1', start: 0,  duration: 10.6 },
-    { id: '#clip2', start: 10, duration: 10.6 },
-    { id: '#clip3', start: 20, duration: 10.6 },
-    { id: '#clip4', start: 30, duration: 10.6 },
-    { id: '#clip5', start: 40, duration: 10.6 },
-    { id: '#clip6', start: 50, duration: 10.0 }
-  ]
-};
-/* TIMING-CONFIG-END */
+  <script src="gsap.min.js"></script>
+  <script>
+    const TOTAL_DURATION = 54.0;
+    const CAPTIONS = [
+      { start: 0.0, text: "Never ignore a hot lithium-ion battery." },
+      { start: 5.4, text: "Overcharging pushes extra current and heat inside." },
+      { start: 10.8, text: "At ninety degrees, the protective layer breaks down." },
+      { start: 16.2, text: "Trapped gas swells the cell under pressure." },
+      { start: 21.6, text: "Heat spikes fast and triggers thermal runaway." },
+      { start: 27.0, text: "Inside, the thin separator melts at 130 degrees." },
+      { start: 32.4, text: "Anode and cathode touch, causing an internal short." },
+      { start: 37.8, text: "Oxygen and flammable electrolyte ignite into jet fire." },
+      { start: 43.2, text: "Unplug power immediately to stop adding energy." },
+      { start: 48.6, text: "Cool the device and step back safely." }
+    ];
 
-const CAPTIONS = [
-  { start: 0,  text: "Nabigu wuxuu sheegay calaamadda Muslimka dhabta ah." },
-  { start: 5,  text: "Waa qofka afkiisa iyo gacantiisa laga nabadgalo." },
-  { start: 10, text: "Ilaali carabkaaga oo ka fogow xanta iyo cayda." },
-  { start: 15, text: "Hadalka xun wuxuu dhaawacaa quluubta dadka kale." },
-  { start: 20, text: "Ku hadal run, naxariis, iyo hadal wanaagsan." },
-  { start: 25, text: "Erayga wanaagsan wuxuu keenaa nabad iyo jacayl." },
-  { start: 30, text: "Gacantaada ka ilaali dulmi, dhac, iyo dhib." },
-  { start: 35, text: "U adeegso gacantaada caawinta iyo samafalka dadka." },
-  { start: 40, text: "Muhaajirka dhabta ah wuxuu ka tagaa xumaanta." },
-  { start: 45, text: "Wuxuu ka fogaadaa wax kasta oo Alle reebay." },
-  { start: 50, text: "Marka afka iyo gacantu nabad noqdaan bulshadu way degtaa." },
-  { start: 55, text: "Saxiix al Bukhaari toban, iyo Saxiix Muslim afartan." }
-];
+    window.__timelines = window.__timelines || {};
+    const master = gsap.timeline({ paused: true });
+    window.__timelines["main"] = master;
 
-const master = gsap.timeline({ paused: true });
-window.__timelines = window.__timelines || {};
-window.__timelines['main'] = master;
+    gsap.set("#progressBar", { scaleX: 0, transformOrigin: "left center" });
+    master.to("#progressBar", { scaleX: 1, duration: TOTAL_DURATION, ease: "none" }, 0);
 
-// Progress bar
-gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
-master.to('#progressBar', { scaleX: 1, duration: TIMING.totalDuration, ease: 'none' }, 0);
+    // Clip visibility (opacity only on .clip elements)
+    master.to("#clip1", { opacity: 0, duration: 0.2 }, 5.2)
+          .to("#clip2", { opacity: 1, duration: 0.2 }, 5.4)
+          .to("#clip2", { opacity: 0, duration: 0.2 }, 17.8)
+          .to("#clip3", { opacity: 1, duration: 0.2 }, 18.0)
+          .to("#clip3", { opacity: 0, duration: 0.25 }, 26.75)
+          .to("#clip4", { opacity: 1, duration: 0.25 }, 27.0)
+          .to("#clip4", { opacity: 0, duration: 0.25 }, 40.25)
+          .to("#clip5", { opacity: 1, duration: 0.25 }, 40.5);
 
-// Scene crossfades (opacity only on .clip, never autoAlpha)
-TIMING.scenes.forEach((sc, idx) => {
-  if (idx === 0) {
-    gsap.set(sc.id, { opacity: 1 });
-  } else {
-    gsap.set(sc.id, { opacity: 0 });
-    master.to(sc.id, { opacity: 1, duration: TIMING.fade, ease: 'sine.inOut' }, sc.start);
-  }
-  if (idx < TIMING.scenes.length - 1) {
-    const nextStart = TIMING.scenes[idx + 1].start;
-    master.to(sc.id, { opacity: 0, duration: TIMING.fade, ease: 'sine.inOut' }, nextStart);
-  }
-});
+    // Beat 1 micro-motion
+    master.to("#c1Glow", { scale: 1.15, transformOrigin: "center", repeat: 9, yoyo: true, duration: 0.5 }, 0);
 
-// Parallax Layer Drift (bg +/-14px + slight zoom, char +/-18px, props +/-30px, lantern +/-2 deg)
-// Scene 1
-master.fromTo('#bg1',   { x: -14, scale: 1.02 }, { x: 14, scale: 1.06, duration: 10.6, ease: 'none' }, 0);
-master.fromTo('#char1', { x: -18 }, { x: 18, duration: 10.6, ease: 'none' }, 0);
-master.fromTo('#prop1', { x: -30 }, { x: 30, duration: 10.6, ease: 'none' }, 0);
-master.fromTo('#titleCard', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 0.2);
+    // Beat 2 swelling + electric arcs
+    master.to("#c2Cell", { scaleX: 1.08, scaleY: 1.04, transformOrigin: "center", duration: 10.0 }, 6.0)
+          .to(["#c2Arc1", "#c2Arc2"], { opacity: 0.2, repeat: 18, yoyo: true, duration: 0.3 }, 6.0);
 
-// Scene 2
-master.fromTo('#bg2',   { x: 14, scale: 1.02 }, { x: -14, scale: 1.06, duration: 10.6, ease: 'none' }, 10);
-master.fromTo('#char2', { x: 18 }, { x: -18, duration: 10.6, ease: 'none' }, 10);
-gsap.set('#prop2', { transformOrigin: '50% 0%' });
-master.fromTo('#prop2', { x: 30, rotation: -2 }, { x: -30, rotation: 2, duration: 10.6, ease: 'sine.inOut' }, 10);
-master.fromTo('#banner2', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out', immediateRender: false }, 10.3);
+    // Beat 3 fireball pulse
+    master.to("#c3Fireball", { scale: 1.12, transformOrigin: "center", repeat: 12, yoyo: true, duration: 0.35 }, 18.0);
 
-// Scene 3 (Walk: static walking pose while background drifts past)
-master.fromTo('#bg3',   { x: 26, scale: 1.04 }, { x: -26, scale: 1.08, duration: 10.6, ease: 'none' }, 20);
-master.fromTo('#char3', { x: -8 }, { x: 8, duration: 10.6, ease: 'none' }, 20);
-master.fromTo('#prop3', { x: 30 }, { x: -30, duration: 10.6, ease: 'none' }, 20);
-master.fromTo('#banner3', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out', immediateRender: false }, 20.3);
+    // Beat 4 cutaway separator melt + short-circuit flow
+    master.to("#c4Separator", { scaleY: 0.35, opacity: 0.15, transformOrigin: "center", duration: 4.0 }, 28.0)
+          .to(["#c4Flow", "#c4Flow2"], { strokeDashoffset: -260, duration: 11.0, ease: "none" }, 28.0);
 
-// Scene 4
-master.fromTo('#bg4',   { x: -14, scale: 1.03 }, { x: 14, scale: 1.07, duration: 10.6, ease: 'none' }, 30);
-master.fromTo('#char4', { x: -18 }, { x: 18, duration: 10.6, ease: 'none' }, 30);
-master.fromTo('#prop4', { x: -30 }, { x: 30, duration: 10.6, ease: 'none' }, 30);
-master.fromTo('#banner4', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out', immediateRender: false }, 30.3);
+    // Beat 5 unplug motion
+    master.to("#c5Plug", { y: 90, duration: 1.4, ease: "power2.out" }, 41.0);
 
-// Scene 5
-master.fromTo('#bg5',   { x: 14, scale: 1.02 }, { x: -14, scale: 1.06, duration: 10.6, ease: 'none' }, 40);
-master.fromTo('#char5', { x: 18 }, { x: -18, duration: 10.6, ease: 'none' }, 40);
-gsap.set('#prop5', { transformOrigin: '50% 0%' });
-master.fromTo('#prop5', { x: 30, rotation: 2 }, { x: -30, rotation: -2, duration: 10.6, ease: 'sine.inOut' }, 40);
-master.fromTo('#banner5', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out', immediateRender: false }, 40.3);
-
-// Scene 6 (End Card)
-master.fromTo('#bg6',   { x: -14, scale: 1.02 }, { x: 14, scale: 1.06, duration: 10.0, ease: 'none' }, 50);
-master.fromTo('#char6', { x: -18 }, { x: 18, duration: 10.0, ease: 'none' }, 50);
-gsap.set('#prop6', { transformOrigin: '50% 0%' });
-master.fromTo('#prop6', { x: -30, rotation: -2 }, { x: 30, rotation: 2, duration: 10.0, ease: 'sine.inOut' }, 50);
-master.fromTo('#endCard', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power2.out', immediateRender: false }, 50.3);
-
-// Timeline-driven Captions
-CAPTIONS.forEach((cap, i) => {
-  if (i > 0) {
-    master.set('#captionText', { textContent: cap.text }, cap.start);
-    master.fromTo('#captionWrap', { opacity: 0.7, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out', immediateRender: false }, cap.start);
-  }
-});
-</script>
+    // Timeline-driven captions
+    CAPTIONS.forEach((cap, idx) => {
+      if (idx === 0) return;
+      master.set("#captionText", { textContent: cap.text }, cap.start);
+      master.fromTo("#captionPill", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.28, immediateRender: false }, cap.start);
+    });
+  </script>
 </body>
 </html>
