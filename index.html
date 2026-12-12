@@ -1,369 +1,1322 @@
 <!DOCTYPE html>
 <html lang="so">
 <head>
-<meta charset="UTF-8">
-<title>Waxar Yar iyo Orgi - Real 2D Articulated SVG Layers</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    width: 1080px;
-    height: 1920px;
-    overflow: hidden;
-    background: #0B0D12;
-    font-family: 'DejaVu Sans', Arial, sans-serif;
-  }
-  #stage {
-    position: relative;
-    width: 1080px;
-    height: 1920px;
-    overflow: hidden;
-    background: #141820;
-  }
-  .clip {
-    position: absolute;
-    inset: 0;
-    width: 1080px;
-    height: 1920px;
-    opacity: 0;
-  }
-  svg.bg-svg {
-    position: absolute;
-    inset: 0;
-    width: 1080px;
-    height: 1920px;
-  }
-  img.sprite {
-    position: absolute;
-    display: block;
-  }
-  #hudOverlay {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 30;
-  }
-  #progressTrack {
-    position: absolute;
-    top: 48px;
-    left: 60px;
-    width: 960px;
-    height: 12px;
-    background: rgba(255, 255, 255, 0.22);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  #progressBar {
-    width: 100%;
-    height: 100%;
-    background: #FFB800;
-    border-radius: 999px;
-  }
-  #captionWrap {
-    position: absolute;
-    bottom: 310px;
-    left: 70px;
-    width: 940px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-  }
-  #captionText {
-    display: inline-block;
-    padding: 22px 38px;
-    background: rgba(11, 13, 18, 0.86);
-    border: 4px solid #FFFFFF;
-    border-radius: 36px;
-    color: #FFFFFF;
-    font-size: 46px;
-    font-weight: 800;
-    line-height: 1.28;
-  }
-  .badge-pill {
-    position: absolute;
-    top: 260px;
-    left: 200px;
-    width: 680px;
-    height: 110px;
-    border-radius: 55px;
-    background: #141820;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 52px;
-    font-weight: 900;
-    letter-spacing: 1px;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sheeko Islaami ah - Naxariista iyo Eeyga</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      background: #0B0D12;
+      overflow: hidden;
+      font-family: "DejaVu Sans", Arial, sans-serif;
+    }
+    #stage {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: #0B0D12;
+      overflow: hidden;
+    }
+    section.clip {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      opacity: 0;
+    }
+    #clip1 {
+      opacity: 1;
+    }
+    svg.scene-svg {
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    #hud-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #progressWrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1080px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    #progressBar {
+      width: 1080px;
+      height: 10px;
+      background: #FF6B1A;
+    }
+    #captionPill {
+      position: absolute;
+      left: 90px;
+      top: 1470px;
+      width: 900px;
+      min-height: 104px;
+      padding: 22px 36px;
+      border-radius: 52px;
+      background: rgba(12, 15, 20, 0.86);
+      border: 2.5px solid rgba(255, 255, 255, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    #captionText {
+      font-family: "DejaVu Sans", Arial, sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: #FFFFFF;
+    }
+    .hud-label {
+      font-family: "DejaVu Sans", Arial, sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      fill: #CBD5E1;
+      letter-spacing: 1px;
+    }
+    .hud-value {
+      font-family: "DejaVu Sans", Arial, sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      fill: #FFFFFF;
+    }
+    .callout-text {
+      font-family: "DejaVu Sans", Arial, sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      fill: #FFFFFF;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .hook-text {
+      font-family: "DejaVu Sans", Arial, sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      fill: #FFFFFF;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+  </style>
 </head>
 <body>
-<div id="stage"
-     data-composition-id="main"
-     data-start="0"
-     data-duration="60"
-     data-width="1080"
-     data-height="1920"
-     data-fps="30"
-     data-layout-allow-overlap>
+  <div id="stage"
+       data-composition-id="main"
+       data-start="0"
+       data-duration="60"
+       data-width="1080"
+       data-height="1920"
+       data-fps="30"
+       data-layout-allow-overlap>
 
-  <!-- CLIP 1 (0-5s): Albaabka & Soo-galitaanka -->
-  <section id="clip1" class="clip" data-start="0" data-duration="5" data-layout-allow-overlap>
-    <svg class="bg-svg" viewBox="0 0 1080 1920">
-      <rect x="0" y="0" width="1080" height="1220" fill="#A9C7AD"/>
-      <rect x="0" y="1020" width="1080" height="200" fill="#F2EAD3"/>
-      <rect x="0" y="1220" width="1080" height="700" fill="#C99E72"/>
-      <line x1="0" y1="1220" x2="1080" y2="1220" stroke="#0D1017" stroke-width="6"/>
-      <rect x="120" y="320" width="240" height="160" rx="14" fill="#FFFDF7" stroke="#0D1017" stroke-width="6"/>
-      <text x="240" y="415" text-anchor="middle" font-size="30" font-weight="800" fill="#2B3440">Mostafa98s</text>
-      <rect x="650" y="300" width="320" height="920" fill="#2D4A68" stroke="#0D1017" stroke-width="6"/>
-      <polygon points="650,300 920,350 920,1170 650,1220" fill="#3B6288" stroke="#0D1017" stroke-width="6"/>
-      <ellipse cx="520" cy="1460" rx="340" ry="130" fill="#2E6F9E" stroke="#0D1017" stroke-width="6"/>
-      <ellipse cx="520" cy="1460" rx="220" ry="82" fill="#FFFFFF" stroke="#0D1017" stroke-width="4"/>
+    <!-- SHARED SVG DEFS -->
+    <svg width="0" height="0" style="position:absolute;">
+      <defs>
+        <linearGradient id="skyWarmGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1E1B4B" />
+          <stop offset="35%" stop-color="#7C2D12" />
+          <stop offset="72%" stop-color="#EA580C" />
+          <stop offset="100%" stop-color="#FDBA74" />
+        </linearGradient>
+        <linearGradient id="skyCoolGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0F172A" />
+          <stop offset="55%" stop-color="#1E293B" />
+          <stop offset="100%" stop-color="#0284C7" stop-opacity="0.45" />
+        </linearGradient>
+        <linearGradient id="studioCutawayGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0B0D12" />
+          <stop offset="50%" stop-color="#111827" />
+          <stop offset="100%" stop-color="#0B0D12" />
+        </linearGradient>
+        <linearGradient id="sandFarGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C2410C" />
+          <stop offset="100%" stop-color="#7C2D12" />
+        </linearGradient>
+        <linearGradient id="sandNearGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#EA580C" />
+          <stop offset="45%" stop-color="#9A3412" />
+          <stop offset="100%" stop-color="#431407" />
+        </linearGradient>
+        <linearGradient id="thobeGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F8FAFC" />
+          <stop offset="65%" stop-color="#E2E8F0" />
+          <stop offset="100%" stop-color="#94A3B8" />
+        </linearGradient>
+        <linearGradient id="vestGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#B45309" />
+          <stop offset="100%" stop-color="#78350F" />
+        </linearGradient>
+        <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#D99B66" />
+          <stop offset="100%" stop-color="#A16236" />
+        </linearGradient>
+        <radialGradient id="vfxGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFF3C4" stop-opacity="0.95" />
+          <stop offset="45%" stop-color="#FF6B1A" stop-opacity="0.65" />
+          <stop offset="100%" stop-color="#FF6B1A" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="electricGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+          <stop offset="45%" stop-color="#00E5FF" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#00E5FF" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="goldBlessGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.95" />
+          <stop offset="45%" stop-color="#FFB800" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#FFB800" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="vignetteTop" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#000000" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="vignetteBottom" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#000000" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+        </linearGradient>
+      </defs>
     </svg>
-    <img id="c1-orgi-body" class="sprite" src="svg/orgi_body.svg" style="left:110px; top:1120px; width:420px; height:340px;" alt="">
-    <img id="c1-orgi-head" class="sprite" src="svg/orgi_head_idle.svg" style="left:330px; top:1005px; width:240px; height:240px;" alt="">
-    <img id="c1-waxar-body" class="sprite" src="svg/waxar_body.svg" style="left:660px; top:1260px; width:240px; height:200px;" alt="">
-    <img id="c1-waxar-head" class="sprite" src="svg/waxar_head_idle.svg" style="left:620px; top:1185px; width:180px; height:180px;" alt="">
-  </section>
 
-  <!-- CLIP 2 (5-15s): Orodka & Cabsida (Low-angle + Fear Lines) -->
-  <section id="clip2" class="clip" data-start="5" data-duration="10" data-layout-allow-overlap>
-    <svg class="bg-svg" viewBox="0 0 1080 1920">
-      <rect x="0" y="0" width="1080" height="1180" fill="#9BB89F"/>
-      <polygon points="0,240 420,420 420,1040 0,860" fill="#F7F1D5" opacity="0.45"/>
-      <rect x="0" y="1180" width="1080" height="740" fill="#BD8E5E"/>
-      <line x1="0" y1="1180" x2="1080" y2="1180" stroke="#0D1017" stroke-width="6"/>
-    </svg>
-    <img id="c2-orgi-body" class="sprite" src="svg/orgi_body.svg" style="left:60px; top:940px; width:460px; height:372px;" alt="">
-    <img id="c2-orgi-head" class="sprite" src="svg/orgi_head_charge.svg" style="left:315px; top:840px; width:260px; height:260px;" alt="">
-    <img id="c2-waxar-body" class="sprite" src="svg/waxar_body.svg" style="left:610px; top:1220px; width:340px; height:284px;" alt="">
-    <img id="c2-waxar-head" class="sprite" src="svg/waxar_head_scared.svg" style="left:555px; top:1110px; width:250px; height:250px;" alt="">
-    <img id="c2-fear-lines" class="sprite" src="svg/vfx_fear_lines.svg" style="left:520px; top:1010px; width:320px; height:320px;" alt="">
-  </section>
+    <!-- =========================================================
+         CLIP 1: HOOK (0s - 5s)
+         ========================================================= -->
+    <section id="clip1" class="clip" data-start="0" data-duration="5" data-layout-allow-overlap>
+      <svg class="scene-svg" viewBox="0 0 1080 1920">
+        <g id="c1-bg">
+          <rect width="1080" height="1920" fill="url(#skyWarmGrad)" />
+          <circle cx="820" cy="400" r="220" fill="url(#vfxGlow)" opacity="0.8" />
+          <circle cx="820" cy="400" r="84" fill="#FFF3C4" stroke="#FFB800" stroke-width="6" />
+          <path d="M -100 1240 Q 280 1120 680 1230 T 1200 1190 L 1200 1920 L -100 1920 Z" fill="url(#sandFarGrad)" stroke="#0D1017" stroke-width="4" />
+          <rect x="0" y="1380" width="1080" height="540" fill="url(#sandNearGrad)" stroke="#0D1017" stroke-width="5" />
+        </g>
+        <g id="c1-subject">
+          
+        <g id="c1-rig" stroke="#0D1017" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="0" cy="0" r="320" fill="#000" opacity="0" stroke="none" />
+          <ellipse id="c1-shadow" cx="0" cy="216" rx="74" ry="15" fill="#2A0E05" opacity="0.55" stroke="none" />
 
-  <!-- CLIP 3 (15-20s): Xiradeeda (Private Pen + Pink Header) -->
-  <section id="clip3" class="clip" data-start="15" data-duration="5" data-layout-allow-overlap>
-    <svg class="bg-svg" viewBox="0 0 1080 1920">
-      <rect x="0" y="0" width="1080" height="1220" fill="#E8D8C3"/>
-      <rect x="0" y="1220" width="1080" height="700" fill="#D7CBE3"/>
-      <line x1="0" y1="1220" x2="1080" y2="1220" stroke="#0D1017" stroke-width="6"/>
-      <ellipse cx="540" cy="1440" rx="330" ry="125" fill="#F48FB1" stroke="#0D1017" stroke-width="6"/>
-      <ellipse cx="540" cy="1440" rx="200" ry="75" fill="#FFFFFF" stroke="#0D1017" stroke-width="4"/>
-    </svg>
-    <img id="c3-box" class="sprite" src="svg/prop_shelter_box.svg" style="left:320px; top:950px; width:440px; height:400px;" alt="">
-    <img id="c3-waxar-head" class="sprite" src="svg/waxar_head_idle.svg" style="left:450px; top:1150px; width:180px; height:180px;" alt="">
-    <div id="c3-badge" class="badge-pill" style="border:6px solid #F472B6; color:#F472B6;">XIRADEEDA</div>
-  </section>
+          <!-- PELVIS ROOT -->
+          <g id="c1-pelvis">
+            <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
 
-  <!-- CLIP 4 (20-25s): Qaladka Caanaha (Red X + Purple Spiral) -->
-  <section id="clip4" class="clip" data-start="20" data-duration="5" data-layout-allow-overlap>
-    <svg class="bg-svg" viewBox="0 0 1080 1920">
-      <rect x="0" y="0" width="1080" height="1220" fill="#E8D8C3"/>
-      <rect x="0" y="1220" width="1080" height="700" fill="#D7CBE3"/>
-      <line x1="0" y1="1220" x2="1080" y2="1220" stroke="#0D1017" stroke-width="6"/>
-    </svg>
-    <img id="c4-bowl" class="sprite" src="svg/prop_milk_bowl.svg" style="left:290px; top:1375px; width:280px; height:130px;" alt="">
-    <img id="c4-waxar-body" class="sprite" src="svg/waxar_body.svg" style="left:530px; top:1235px; width:300px; height:250px;" alt="">
-    <img id="c4-waxar-head" class="sprite" src="svg/waxar_head_sick.svg" style="left:470px; top:1170px; width:210px; height:210px;" alt="">
-    <img id="c4-red-x" class="sprite" src="svg/vfx_red_x.svg" style="left:320px; top:1120px; width:220px; height:220px;" alt="">
-    <img id="c4-spiral" class="sprite" src="svg/vfx_purple_spiral.svg" style="left:485px; top:995px; width:180px; height:180px;" alt="">
-  </section>
+            <!-- BACK LEG (LEFT) -->
+            <g transform="translate(-15, 8)">
+              <g id="c1-thigh-L">
+                <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                <rect x="-17" y="-17" width="34" height="124" rx="17" fill="#CBD5E1" />
+                <g transform="translate(0, 90)">
+                  <g id="c1-calf-L">
+                    <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                    <rect x="-15" y="-15" width="30" height="114" rx="15" fill="#94A3B8" />
+                    <g transform="translate(0, 84)">
+                      <g id="c1-foot-L">
+                        <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                        <path d="M -16 -6 L 34 -6 Q 44 -6 44 14 L -16 14 Q -22 14 -22 4 Q -22 -6 -16 -6 Z" fill="#78350F" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
 
-  <!-- CLIP 5 (25-35s): Is-barashada Urta (Door Gap + Scent Cloth) -->
-  <section id="clip5" class="clip" data-start="25" data-duration="10" data-layout-allow-overlap>
-    <svg class="bg-svg" viewBox="0 0 1080 1920">
-      <rect x="0" y="0" width="1080" height="1220" fill="#A9C7AD"/>
-      <rect x="0" y="1220" width="1080" height="700" fill="#C99E72"/>
-      <line x1="0" y1="1220" x2="1080" y2="1220" stroke="#0D1017" stroke-width="6"/>
-      <rect x="520" y="260" width="380" height="960" fill="#3B6288" stroke="#0D1017" stroke-width="6"/>
-      <rect x="520" y="1200" width="380" height="22" fill="#0D1017"/>
-    </svg>
-    <img id="c5-orgi-body" class="sprite" src="svg/orgi_body.svg" style="left:120px; top:1130px; width:420px; height:340px;" alt="">
-    <img id="c5-orgi-head" class="sprite" src="svg/orgi_head_idle.svg" style="left:340px; top:1050px; width:240px; height:240px;" alt="">
-    <img id="c5-scent" class="sprite" src="svg/vfx_scent_waves.svg" style="left:535px; top:1020px; width:260px; height:220px;" alt="">
-    <img id="c5-owner" class="sprite" src="svg/owner_arm_cloth.svg" style="left:0px; top:680px; width:340px; height:250px;" alt="">
-  </section>
+            <!-- FRONT LEG (RIGHT) -->
+            <g transform="translate(15, 8)">
+              <g id="c1-thigh-R">
+                <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                <rect x="-17" y="-17" width="34" height="124" rx="17" fill="#F1F5F9" />
+                <g transform="translate(0, 90)">
+                  <g id="c1-calf-R">
+                    <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                    <rect x="-15" y="-15" width="30" height="114" rx="15" fill="#CBD5E1" />
+                    <g transform="translate(0, 84)">
+                      <g id="c1-foot-R">
+                        <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                        <path d="M -16 -6 L 36 -6 Q 46 -6 46 14 L -16 14 Q -22 14 -22 4 Q -22 -6 -16 -6 Z" fill="#92400E" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
 
-  <!-- CLIP 6 (35-45s): Xeeladda Oodda (Split-Room Cross-Section + Clock) -->
-  <section id="clip6" class="clip" data-start="35" data-duration="10" data-layout-allow-overlap>
-    <svg class="bg-svg" viewBox="0 0 1080 1920">
-      <rect x="0" y="0" width="620" height="1220" fill="#A9C7AD"/>
-      <rect x="0" y="1220" width="620" height="700" fill="#C99E72"/>
-      <rect x="620" y="0" width="460" height="1220" fill="#E8D8C3"/>
-      <rect x="620" y="1220" width="460" height="700" fill="#D7CBE3"/>
-      <line x1="0" y1="1220" x2="1080" y2="1220" stroke="#0D1017" stroke-width="6"/>
-      <rect x="602" y="220" width="36" height="1240" fill="#2D4A68" stroke="#0D1017" stroke-width="6"/>
-      <rect x="440" y="1380" width="120" height="44" rx="14" fill="#2563EB" stroke="#0D1017" stroke-width="5"/>
-      <rect x="670" y="1380" width="110" height="44" rx="14" fill="#F472B6" stroke="#0D1017" stroke-width="5"/>
-    </svg>
-    <img id="c6-orgi-body" class="sprite" src="svg/orgi_body.svg" style="left:80px; top:1150px; width:390px; height:316px;" alt="">
-    <img id="c6-orgi-head" class="sprite" src="svg/orgi_head_idle.svg" style="left:285px; top:1075px; width:220px; height:220px;" alt="">
-    <img id="c6-waxar-body" class="sprite" src="svg/waxar_body.svg" style="left:750px; top:1265px; width:230px; height:192px;" alt="">
-    <img id="c6-waxar-head" class="sprite" src="svg/waxar_head_idle.svg" style="left:695px; top:1215px; width:170px; height:170px;" alt="">
-    <div id="c6-badge" class="badge-pill" style="border:6px solid #4ADE80; color:#4ADE80;">XEELADDA OODDA</div>
-    <img id="c6-clock" class="sprite" src="svg/vfx_clock.svg" style="left:450px; top:430px; width:180px; height:180px;" alt="">
-  </section>
+            <!-- TORSO GROUP -->
+            <g id="c1-torso">
+              <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
 
-  <!-- CLIP 7 (45-50s): Xayndaabka & Xarigga -->
-  <section id="clip7" class="clip" data-start="45" data-duration="5" data-layout-allow-overlap>
-    <svg class="bg-svg" viewBox="0 0 1080 1920">
-      <rect x="0" y="0" width="1080" height="1220" fill="#A9C7AD"/>
-      <rect x="0" y="1220" width="1080" height="700" fill="#C99E72"/>
-      <line x1="0" y1="1220" x2="1080" y2="1220" stroke="#0D1017" stroke-width="6"/>
-      <rect x="520" y="860" width="380" height="360" fill="none" stroke="#FFFFFF" stroke-width="18"/>
-      <line x1="600" y1="860" x2="600" y2="1220" stroke="#FFFFFF" stroke-width="14"/>
-      <line x1="680" y1="860" x2="680" y2="1220" stroke="#FFFFFF" stroke-width="14"/>
-      <line x1="760" y1="860" x2="760" y2="1220" stroke="#FFFFFF" stroke-width="14"/>
-      <line x1="840" y1="860" x2="840" y2="1220" stroke="#FFFFFF" stroke-width="14"/>
-      <path d="M100,1150 Q230,1260 350,1190" fill="none" stroke="#E11D48" stroke-width="12" stroke-linecap="round"/>
-    </svg>
-    <img id="c7-orgi-body" class="sprite" src="svg/orgi_body.svg" style="left:110px; top:1120px; width:410px; height:332px;" alt="">
-    <img id="c7-orgi-head" class="sprite" src="svg/orgi_head_idle.svg" style="left:325px; top:1010px; width:230px; height:230px;" alt="">
-    <img id="c7-waxar-body" class="sprite" src="svg/waxar_body.svg" style="left:660px; top:1095px; width:210px; height:175px;" alt="">
-    <img id="c7-waxar-head" class="sprite" src="svg/waxar_head_idle.svg" style="left:620px; top:1030px; width:160px; height:160px;" alt="">
-  </section>
+              <!-- BACK ARM (LEFT) -->
+              <g transform="translate(-34, -136)">
+                <g id="c1-upperarm-L">
+                  <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                  <rect x="-14" y="-14" width="28" height="94" rx="14" fill="#CBD5E1" />
+                  <g transform="translate(0, 66)">
+                    <g id="c1-forearm-L">
+                      <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                      <rect x="-12" y="-12" width="24" height="82" rx="12" fill="url(#skinGrad)" />
+                      <circle cx="0" cy="64" r="13" fill="url(#skinGrad)" />
+                    </g>
+                  </g>
+                </g>
+              </g>
 
-  <!-- CLIP 8 (50-55s): Dabeecadda Hardiga (High-Angle + Daloolka Baxsadka) -->
-  <section id="clip8" class="clip" data-start="50" data-duration="5" data-layout-allow-overlap>
-    <svg class="bg-svg" viewBox="0 0 1080 1920">
-      <rect x="0" y="0" width="1080" height="1920" fill="#C99E72"/>
-      <circle cx="540" cy="1080" r="390" fill="#2E6F9E" stroke="#0D1017" stroke-width="6"/>
-      <circle cx="540" cy="1080" r="260" fill="#FFFFFF" stroke="#0D1017" stroke-width="4"/>
-      <circle cx="540" cy="1080" r="130" fill="#2E6F9E" stroke="#0D1017" stroke-width="4"/>
-      <rect x="140" y="640" width="520" height="34" rx="10" fill="#FFFFFF" stroke="#0D1017" stroke-width="6"/>
-      <rect x="800" y="640" width="180" height="34" rx="10" fill="#FFFFFF" stroke="#0D1017" stroke-width="6"/>
-      <line x1="730" y1="657" x2="730" y2="510" stroke="#FFB800" stroke-width="8" stroke-dasharray="14 10"/>
-      <rect x="555" y="435" width="350" height="72" rx="36" fill="#141820" stroke="#FFB800" stroke-width="5"/>
-      <text x="730" y="484" text-anchor="middle" font-size="30" font-weight="800" fill="#FFB800">DALOOLKA BAXSADKA</text>
-      <ellipse cx="420" cy="1120" rx="120" ry="75" fill="#4A3328" stroke="#0D1017" stroke-width="6"/>
-      <circle cx="520" cy="1070" r="52" fill="#4A3328" stroke="#0D1017" stroke-width="6"/>
-    </svg>
-    <img id="c8-waxar-body" class="sprite" src="svg/waxar_body.svg" style="left:600px; top:820px; width:210px; height:175px;" alt="">
-    <img id="c8-waxar-head" class="sprite" src="svg/waxar_head_idle.svg" style="left:635px; top:735px; width:155px; height:155px;" alt="">
-    <div id="c8-badge" class="badge-pill" style="border:6px solid #F87171; color:#F87171;">DABEECADDA HARDIGA</div>
-  </section>
+              <!-- THOBE / KHAMIIS & VEST -->
+              <path d="M -42 -156 L 42 -156 L 52 36 Q 0 48 -52 36 Z" fill="url(#thobeGrad)" />
+              <path d="M -38 -156 L -10 -156 L -14 -40 L -44 -40 Z" fill="url(#vestGrad)" />
+              <path d="M 10 -156 L 38 -156 L 44 -40 L 14 -40 Z" fill="url(#vestGrad)" />
+              <rect x="-45" y="-22" width="90" height="18" rx="7" fill="#78350F" />
 
-  <!-- CLIP 9 (55-60s): Samir & Nabadda (Payoff + Heart) -->
-  <section id="clip9" class="clip" data-start="55" data-duration="5" data-layout-allow-overlap>
-    <svg class="bg-svg" viewBox="0 0 1080 1920">
-      <rect x="0" y="0" width="1080" height="1220" fill="#A9C7AD"/>
-      <rect x="0" y="1220" width="1080" height="700" fill="#C99E72"/>
-      <line x1="0" y1="1220" x2="1080" y2="1220" stroke="#0D1017" stroke-width="6"/>
-      <text x="540" y="420" text-anchor="middle" font-size="44" font-weight="800" fill="#FFFFFF" opacity="0.88">TODDOBAADYO...</text>
-      <ellipse cx="540" cy="1440" rx="360" ry="135" fill="#2E6F9E" stroke="#0D1017" stroke-width="6"/>
-      <ellipse cx="540" cy="1440" rx="230" ry="86" fill="#FFFFFF" stroke="#0D1017" stroke-width="4"/>
-    </svg>
-    <img id="c9-orgi-body" class="sprite" src="svg/orgi_body.svg" style="left:210px; top:1190px; width:400px; height:324px;" alt="">
-    <img id="c9-orgi-head" class="sprite" src="svg/orgi_head_sleep.svg" style="left:410px; top:1130px; width:220px; height:220px;" alt="">
-    <img id="c9-waxar-body" class="sprite" src="svg/waxar_body.svg" style="left:555px; top:1285px; width:220px; height:184px;" alt="">
-    <img id="c9-waxar-head" class="sprite" src="svg/waxar_head_sleep.svg" style="left:505px; top:1235px; width:165px; height:165px;" alt="">
-    <img id="c9-heart" class="sprite" src="svg/vfx_heart.svg" style="left:430px; top:940px; width:220px; height:220px;" alt="">
-  </section>
+              <!-- NECK & HEAD -->
+              <g transform="translate(0, -152)">
+                <g id="c1-neck">
+                  <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                  <rect x="-13" y="-34" width="26" height="44" rx="12" fill="url(#skinGrad)" />
+                  <g transform="translate(0, -56)">
+                    <g id="c1-head">
+                      <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                      <circle cx="-40" cy="4" r="10" fill="#A16236" />
+                      <circle cx="0" cy="0" r="42" fill="url(#skinGrad)" />
+                      <path d="M -36 8 Q -34 46 0 48 Q 34 46 36 8 Q 16 22 0 22 Q -16 22 -36 8 Z" fill="#1E293B" />
+                      <path d="M -40 -14 Q -40 -48 0 -48 Q 40 -48 40 -14 Z" fill="#F8FAFC" />
+                      <path d="M -40 -14 L 40 -14" stroke="#CBD5E1" stroke-width="5" />
 
-  <!-- Global HUD Overlay -->
-  <div id="hudOverlay">
-    <div id="progressTrack"><div id="progressBar"></div></div>
-    <div id="captionWrap"><span id="captionText">Waxar yar haddii aad keento guri orgi joogo,</span></div>
+                      <!-- Expressions -->
+                      <g id="c1-expr-calm">
+                        <circle cx="10" cy="-4" r="5" fill="#0D1017" stroke="none" />
+                        <circle cx="27" cy="-4" r="5" fill="#0D1017" stroke="none" />
+                        <path d="M 4 -14 L 16 -13 M 21 -13 L 33 -14" stroke="#0D1017" stroke-width="4" />
+                        <path d="M 10 17 Q 18 21 26 17" fill="none" stroke="#0D1017" stroke-width="3.5" />
+                      </g>
+                      <g id="c1-expr-tired" opacity="0">
+                        <path d="M 4 -4 L 16 -2 M 21 -2 L 33 -4" stroke="#0D1017" stroke-width="4.5" />
+                        <path d="M 4 -13 L 16 -9 M 21 -9 L 33 -13" stroke="#0D1017" stroke-width="3.5" />
+                        <ellipse cx="18" cy="19" rx="7.5" ry="5" fill="#450A0A" stroke="#0D1017" stroke-width="3" />
+                        <path id="c1-sweat" d="M -22 -18 Q -28 -4 -22 2 Q -16 -4 -22 -18 Z" fill="#38BDF8" stroke="#0D1017" stroke-width="2.5" />
+                      </g>
+                      <g id="c1-expr-shocked" opacity="0">
+                        <circle cx="10" cy="-4" r="6.5" fill="#FFFFFF" stroke="#0D1017" stroke-width="3" />
+                        <circle cx="11" cy="-4" r="2.8" fill="#0D1017" stroke="none" />
+                        <circle cx="27" cy="-4" r="6.5" fill="#FFFFFF" stroke="#0D1017" stroke-width="3" />
+                        <circle cx="28" cy="-4" r="2.8" fill="#0D1017" stroke="none" />
+                        <path d="M 4 -17 Q 10 -22 16 -17 M 21 -17 Q 27 -22 33 -17" fill="none" stroke="#0D1017" stroke-width="3.5" />
+                        <ellipse cx="19" cy="17" rx="5.5" ry="6.5" fill="#450A0A" stroke="#0D1017" stroke-width="3" />
+                      </g>
+                      <g id="c1-expr-smile" opacity="0">
+                        <path d="M 4 -4 Q 10 -12 16 -4 M 21 -4 Q 27 -12 33 -4" fill="none" stroke="#0D1017" stroke-width="4.5" />
+                        <path d="M 8 14 Q 19 25 29 14" fill="none" stroke="#FFFFFF" stroke-width="4.5" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+              <!-- FRONT ARM (RIGHT) -->
+              <g transform="translate(34, -136)">
+                <circle cx="0" cy="0" r="15" fill="#F8FAFC" />
+                <g id="c1-upperarm-R">
+                  <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                  <rect x="-14" y="-14" width="28" height="94" rx="14" fill="#F8FAFC" />
+                  <g transform="translate(0, 66)">
+                    <g id="c1-forearm-R">
+                      <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                      <rect x="-12" y="-12" width="24" height="82" rx="12" fill="url(#skinGrad)" />
+                      <circle cx="0" cy="64" r="13" fill="url(#skinGrad)" />
+                      <g transform="translate(6, 72)"></g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+            </g>
+          </g>
+        </g>
+        </g>
+        <g id="c1-vfx">
+          <circle id="c1-aura" cx="540" cy="960" r="300" fill="url(#vfxGlow)" opacity="0.65" />
+        </g>
+        <g id="c1-hud">
+          <g id="c1-hook-pill">
+            <circle cx="0" cy="0" r="280" fill="#000" opacity="0" />
+            <rect x="-260" y="-56" width="520" height="112" rx="56" fill="#0C0F14" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="2.5" />
+            <text x="0" y="0" class="hook-text">HAL TALLAABO</text>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <!-- =========================================================
+         CLIP 2: WALKING RIG, THIRST & WELL (5s - 25s)
+         ========================================================= -->
+    <section id="clip2" class="clip" data-start="5" data-duration="20" data-layout-allow-overlap>
+      <svg class="scene-svg" viewBox="0 0 1080 1920">
+        <g id="c2-bg">
+          <rect width="1080" height="1920" fill="url(#skyWarmGrad)" />
+          <circle cx="840" cy="420" r="200" fill="url(#vfxGlow)" opacity="0.7" />
+          <circle cx="840" cy="420" r="80" fill="#FFF3C4" stroke="#FFB800" stroke-width="6" />
+          <g id="c2-dunes-far">
+            <path d="M -200 1220 Q 180 1080 540 1200 T 1280 1160 T 2040 1210 L 2040 1920 L -200 1920 Z" fill="url(#sandFarGrad)" stroke="#0D1017" stroke-width="4" />
+          </g>
+          <g id="c2-dunes-mid">
+            <path d="M -200 1320 Q 220 1230 620 1310 T 1360 1280 T 2120 1330 L 2120 1920 L -200 1920 Z" fill="#9A3412" stroke="#0D1017" stroke-width="4" />
+          </g>
+          <rect x="0" y="1380" width="1080" height="540" fill="url(#sandNearGrad)" stroke="#0D1017" stroke-width="5" />
+          <g id="c2-tracks" stroke="#431407" stroke-width="4" opacity="0.65">
+            <ellipse cx="140" cy="1445" rx="22" ry="7" fill="#7C2D12" />
+            <ellipse cx="460" cy="1470" rx="30" ry="9" fill="#7C2D12" />
+            <ellipse cx="820" cy="1440" rx="18" ry="6" fill="#7C2D12" />
+            <ellipse cx="1180" cy="1475" rx="26" ry="8" fill="#7C2D12" />
+            <ellipse cx="1520" cy="1450" rx="22" ry="7" fill="#7C2D12" />
+          </g>
+        </g>
+
+        <g id="c2-midground" stroke="#0D1017" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <g id="c2-well" opacity="0">
+            <ellipse cx="0" cy="145" rx="150" ry="26" fill="#2A0E05" opacity="0.6" stroke="none" />
+            <rect x="-118" y="-175" width="22" height="220" rx="6" fill="#78350F" />
+            <rect x="96" y="-175" width="22" height="220" rx="6" fill="#78350F" />
+            <rect x="-138" y="-195" width="276" height="28" rx="10" fill="#92400E" />
+            <circle cx="0" cy="-152" r="22" fill="#475569" />
+            <line x1="0" y1="-130" x2="0" y2="30" stroke="#D97706" stroke-width="6" />
+            <rect x="-130" y="15" width="260" height="125" rx="16" fill="#475569" />
+            <rect x="-130" y="15" width="135" height="125" rx="16" fill="#64748B" />
+            <line x1="-125" y1="58" x2="125" y2="58" stroke="#1E293B" stroke-width="4" />
+            <line x1="-125" y1="100" x2="125" y2="100" stroke="#1E293B" stroke-width="4" />
+            <ellipse cx="0" cy="18" rx="135" ry="26" fill="#1E293B" />
+            <ellipse cx="0" cy="20" rx="105" ry="16" fill="#0284C7" />
+          </g>
+        </g>
+
+        <g id="c2-subject">
+          
+        <g id="c2-rig" stroke="#0D1017" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="0" cy="0" r="320" fill="#000" opacity="0" stroke="none" />
+          <ellipse id="c2-shadow" cx="0" cy="216" rx="74" ry="15" fill="#2A0E05" opacity="0.55" stroke="none" />
+
+          <!-- PELVIS ROOT -->
+          <g id="c2-pelvis">
+            <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+
+            <!-- BACK LEG (LEFT) -->
+            <g transform="translate(-15, 8)">
+              <g id="c2-thigh-L">
+                <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                <rect x="-17" y="-17" width="34" height="124" rx="17" fill="#CBD5E1" />
+                <g transform="translate(0, 90)">
+                  <g id="c2-calf-L">
+                    <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                    <rect x="-15" y="-15" width="30" height="114" rx="15" fill="#94A3B8" />
+                    <g transform="translate(0, 84)">
+                      <g id="c2-foot-L">
+                        <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                        <path d="M -16 -6 L 34 -6 Q 44 -6 44 14 L -16 14 Q -22 14 -22 4 Q -22 -6 -16 -6 Z" fill="#78350F" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- FRONT LEG (RIGHT) -->
+            <g transform="translate(15, 8)">
+              <g id="c2-thigh-R">
+                <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                <rect x="-17" y="-17" width="34" height="124" rx="17" fill="#F1F5F9" />
+                <g transform="translate(0, 90)">
+                  <g id="c2-calf-R">
+                    <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                    <rect x="-15" y="-15" width="30" height="114" rx="15" fill="#CBD5E1" />
+                    <g transform="translate(0, 84)">
+                      <g id="c2-foot-R">
+                        <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                        <path d="M -16 -6 L 36 -6 Q 46 -6 46 14 L -16 14 Q -22 14 -22 4 Q -22 -6 -16 -6 Z" fill="#92400E" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- TORSO GROUP -->
+            <g id="c2-torso">
+              <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+
+              <!-- BACK ARM (LEFT) -->
+              <g transform="translate(-34, -136)">
+                <g id="c2-upperarm-L">
+                  <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                  <rect x="-14" y="-14" width="28" height="94" rx="14" fill="#CBD5E1" />
+                  <g transform="translate(0, 66)">
+                    <g id="c2-forearm-L">
+                      <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                      <rect x="-12" y="-12" width="24" height="82" rx="12" fill="url(#skinGrad)" />
+                      <circle cx="0" cy="64" r="13" fill="url(#skinGrad)" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+              <!-- THOBE / KHAMIIS & VEST -->
+              <path d="M -42 -156 L 42 -156 L 52 36 Q 0 48 -52 36 Z" fill="url(#thobeGrad)" />
+              <path d="M -38 -156 L -10 -156 L -14 -40 L -44 -40 Z" fill="url(#vestGrad)" />
+              <path d="M 10 -156 L 38 -156 L 44 -40 L 14 -40 Z" fill="url(#vestGrad)" />
+              <rect x="-45" y="-22" width="90" height="18" rx="7" fill="#78350F" />
+
+              <!-- NECK & HEAD -->
+              <g transform="translate(0, -152)">
+                <g id="c2-neck">
+                  <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                  <rect x="-13" y="-34" width="26" height="44" rx="12" fill="url(#skinGrad)" />
+                  <g transform="translate(0, -56)">
+                    <g id="c2-head">
+                      <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                      <circle cx="-40" cy="4" r="10" fill="#A16236" />
+                      <circle cx="0" cy="0" r="42" fill="url(#skinGrad)" />
+                      <path d="M -36 8 Q -34 46 0 48 Q 34 46 36 8 Q 16 22 0 22 Q -16 22 -36 8 Z" fill="#1E293B" />
+                      <path d="M -40 -14 Q -40 -48 0 -48 Q 40 -48 40 -14 Z" fill="#F8FAFC" />
+                      <path d="M -40 -14 L 40 -14" stroke="#CBD5E1" stroke-width="5" />
+
+                      <!-- Expressions -->
+                      <g id="c2-expr-calm">
+                        <circle cx="10" cy="-4" r="5" fill="#0D1017" stroke="none" />
+                        <circle cx="27" cy="-4" r="5" fill="#0D1017" stroke="none" />
+                        <path d="M 4 -14 L 16 -13 M 21 -13 L 33 -14" stroke="#0D1017" stroke-width="4" />
+                        <path d="M 10 17 Q 18 21 26 17" fill="none" stroke="#0D1017" stroke-width="3.5" />
+                      </g>
+                      <g id="c2-expr-tired" opacity="0">
+                        <path d="M 4 -4 L 16 -2 M 21 -2 L 33 -4" stroke="#0D1017" stroke-width="4.5" />
+                        <path d="M 4 -13 L 16 -9 M 21 -9 L 33 -13" stroke="#0D1017" stroke-width="3.5" />
+                        <ellipse cx="18" cy="19" rx="7.5" ry="5" fill="#450A0A" stroke="#0D1017" stroke-width="3" />
+                        <path id="c2-sweat" d="M -22 -18 Q -28 -4 -22 2 Q -16 -4 -22 -18 Z" fill="#38BDF8" stroke="#0D1017" stroke-width="2.5" />
+                      </g>
+                      <g id="c2-expr-shocked" opacity="0">
+                        <circle cx="10" cy="-4" r="6.5" fill="#FFFFFF" stroke="#0D1017" stroke-width="3" />
+                        <circle cx="11" cy="-4" r="2.8" fill="#0D1017" stroke="none" />
+                        <circle cx="27" cy="-4" r="6.5" fill="#FFFFFF" stroke="#0D1017" stroke-width="3" />
+                        <circle cx="28" cy="-4" r="2.8" fill="#0D1017" stroke="none" />
+                        <path d="M 4 -17 Q 10 -22 16 -17 M 21 -17 Q 27 -22 33 -17" fill="none" stroke="#0D1017" stroke-width="3.5" />
+                        <ellipse cx="19" cy="17" rx="5.5" ry="6.5" fill="#450A0A" stroke="#0D1017" stroke-width="3" />
+                      </g>
+                      <g id="c2-expr-smile" opacity="0">
+                        <path d="M 4 -4 Q 10 -12 16 -4 M 21 -4 Q 27 -12 33 -4" fill="none" stroke="#0D1017" stroke-width="4.5" />
+                        <path d="M 8 14 Q 19 25 29 14" fill="none" stroke="#FFFFFF" stroke-width="4.5" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+              <!-- FRONT ARM (RIGHT) -->
+              <g transform="translate(34, -136)">
+                <circle cx="0" cy="0" r="15" fill="#F8FAFC" />
+                <g id="c2-upperarm-R">
+                  <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                  <rect x="-14" y="-14" width="28" height="94" rx="14" fill="#F8FAFC" />
+                  <g transform="translate(0, 66)">
+                    <g id="c2-forearm-R">
+                      <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                      <rect x="-12" y="-12" width="24" height="82" rx="12" fill="url(#skinGrad)" />
+                      <circle cx="0" cy="64" r="13" fill="url(#skinGrad)" />
+                      <g transform="translate(6, 72)"></g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+            </g>
+          </g>
+        </g>
+        </g>
+
+        <g id="c2-vfx">
+          <g id="c2-dust" fill="#FDBA74" opacity="0">
+            <circle cx="440" cy="1395" r="14" />
+            <circle cx="410" cy="1385" r="20" />
+            <circle cx="385" cy="1398" r="12" />
+          </g>
+          <g id="c2-sparks" opacity="0">
+            <circle cx="620" cy="1260" r="7" fill="#00E5FF" />
+            <circle cx="680" cy="1210" r="9" fill="#FFF3C4" />
+            <circle cx="720" cy="1270" r="6" fill="#38BDF8" />
+          </g>
+        </g>
+
+        <g id="c2-hud">
+          <g id="c2-hud-widget" transform="translate(270, 185)">
+            <rect width="540" height="128" rx="28" fill="#141820" fill-opacity="0.9" stroke="#334155" stroke-width="2.5" />
+            <circle id="c2-hud-dot" cx="64" cy="64" r="24" fill="#FF6B1A" />
+            <text id="c2-hud-label" x="112" y="48" class="hud-label">XAALADDA JIDKA</text>
+            <text id="c2-hud-value" x="112" y="96" class="hud-value">47C KULUL</text>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <!-- =========================================================
+         CLIP 3: CLIMAX — PANTING DOG & FILLING SHOE (25s - 35s)
+         ========================================================= -->
+    <section id="clip3" class="clip" data-start="25" data-duration="10" data-layout-allow-overlap>
+      <svg class="scene-svg" viewBox="0 0 1080 1920">
+        <g id="c3-bg">
+          <rect width="1080" height="1920" fill="url(#skyWarmGrad)" />
+          <path d="M -100 1240 Q 280 1120 680 1230 T 1200 1190 L 1200 1920 L -100 1920 Z" fill="url(#sandFarGrad)" stroke="#0D1017" stroke-width="4" />
+          <rect x="0" y="1380" width="1080" height="540" fill="url(#sandNearGrad)" stroke="#0D1017" stroke-width="5" />
+        </g>
+
+        <g id="c3-midground" stroke="#0D1017" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <g id="c3-well">
+            <rect x="-130" y="15" width="260" height="125" rx="16" fill="#475569" />
+            <ellipse cx="0" cy="18" rx="135" ry="26" fill="#1E293B" />
+            <ellipse cx="0" cy="20" rx="105" ry="16" fill="#0284C7" />
+          </g>
+          
+        <g id="c3-dog" stroke="#0D1017" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="0" cy="0" r="240" fill="#000" opacity="0" stroke="none" />
+          <ellipse cx="0" cy="54" rx="82" ry="15" fill="#2A0E05" opacity="0.55" stroke="none" />
+          <!-- Tail -->
+          <g transform="translate(56, -12)">
+            <g id="c3-dog-tail">
+              <circle cx="0" cy="0" r="120" fill="#000" opacity="0" stroke="none" />
+              <path d="M 0 0 Q 28 -16 40 -40" fill="none" stroke="#B45309" stroke-width="14" />
+              <path d="M 0 0 Q 28 -16 40 -40" fill="none" stroke="#0D1017" stroke-width="4" />
+            </g>
+          </g>
+          <!-- Back Legs (connected to body) -->
+          <g transform="translate(40, 12)">
+            <rect x="-8" y="-8" width="16" height="48" rx="8" fill="#78350F" />
+          </g>
+          <g transform="translate(-32, 12)">
+            <rect x="-8" y="-8" width="16" height="48" rx="8" fill="#78350F" />
+          </g>
+          <!-- Body -->
+          <ellipse cx="4" cy="-2" rx="62" ry="30" fill="#D97706" />
+          <path d="M -42 -2 Q 6 24 54 2" fill="#B45309" stroke="none" />
+          <ellipse cx="4" cy="-2" rx="62" ry="30" fill="none" stroke="#0D1017" stroke-width="4.5" />
+          <!-- Front Legs -->
+          <g transform="translate(-36, 14)">
+            <rect x="-8" y="-8" width="16" height="48" rx="8" fill="#D97706" />
+          </g>
+          <g transform="translate(26, 14)">
+            <rect x="-8" y="-8" width="16" height="48" rx="8" fill="#D97706" />
+          </g>
+          <!-- Head -->
+          <g transform="translate(-48, -22)">
+            <g id="c3-dog-head">
+              <circle cx="0" cy="0" r="140" fill="#000" opacity="0" stroke="none" />
+              <path d="M 4 -24 Q 24 -28 20 4 Q 6 10 0 -6 Z" fill="#78350F" />
+              <circle cx="-6" cy="-8" r="27" fill="#D97706" />
+              <rect x="-46" y="-10" width="36" height="20" rx="9" fill="#F59E0B" />
+              <circle cx="-44" cy="-6" r="5.5" fill="#0D1017" />
+              <circle cx="-14" cy="-14" r="5" fill="#0D1017" />
+              <circle cx="-16" cy="-16" r="1.8" fill="#FFFFFF" stroke="none" />
+              <path id="c3-dog-tongue" d="M -34 10 Q -32 28 -22 26 Q -16 22 -20 10 Z" fill="#FB7185" />
+            </g>
+          </g>
+        </g>
+        </g>
+
+        <g id="c3-subject">
+          
+        <g id="c3-rig" stroke="#0D1017" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="0" cy="0" r="320" fill="#000" opacity="0" stroke="none" />
+          <ellipse id="c3-shadow" cx="0" cy="216" rx="74" ry="15" fill="#2A0E05" opacity="0.55" stroke="none" />
+
+          <!-- PELVIS ROOT -->
+          <g id="c3-pelvis">
+            <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+
+            <!-- BACK LEG (LEFT) -->
+            <g transform="translate(-15, 8)">
+              <g id="c3-thigh-L">
+                <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                <rect x="-17" y="-17" width="34" height="124" rx="17" fill="#CBD5E1" />
+                <g transform="translate(0, 90)">
+                  <g id="c3-calf-L">
+                    <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                    <rect x="-15" y="-15" width="30" height="114" rx="15" fill="#94A3B8" />
+                    <g transform="translate(0, 84)">
+                      <g id="c3-foot-L">
+                        <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                        <path d="M -16 -6 L 34 -6 Q 44 -6 44 14 L -16 14 Q -22 14 -22 4 Q -22 -6 -16 -6 Z" fill="#78350F" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- FRONT LEG (RIGHT) -->
+            <g transform="translate(15, 8)">
+              <g id="c3-thigh-R">
+                <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                <rect x="-17" y="-17" width="34" height="124" rx="17" fill="#F1F5F9" />
+                <g transform="translate(0, 90)">
+                  <g id="c3-calf-R">
+                    <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                    <rect x="-15" y="-15" width="30" height="114" rx="15" fill="#CBD5E1" />
+                    <g transform="translate(0, 84)">
+                      <g id="c3-foot-R">
+                        <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                        <path d="M -16 -6 L 36 -6 Q 46 -6 46 14 L -16 14 Q -22 14 -22 4 Q -22 -6 -16 -6 Z" fill="#92400E" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- TORSO GROUP -->
+            <g id="c3-torso">
+              <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+
+              <!-- BACK ARM (LEFT) -->
+              <g transform="translate(-34, -136)">
+                <g id="c3-upperarm-L">
+                  <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                  <rect x="-14" y="-14" width="28" height="94" rx="14" fill="#CBD5E1" />
+                  <g transform="translate(0, 66)">
+                    <g id="c3-forearm-L">
+                      <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                      <rect x="-12" y="-12" width="24" height="82" rx="12" fill="url(#skinGrad)" />
+                      <circle cx="0" cy="64" r="13" fill="url(#skinGrad)" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+              <!-- THOBE / KHAMIIS & VEST -->
+              <path d="M -42 -156 L 42 -156 L 52 36 Q 0 48 -52 36 Z" fill="url(#thobeGrad)" />
+              <path d="M -38 -156 L -10 -156 L -14 -40 L -44 -40 Z" fill="url(#vestGrad)" />
+              <path d="M 10 -156 L 38 -156 L 44 -40 L 14 -40 Z" fill="url(#vestGrad)" />
+              <rect x="-45" y="-22" width="90" height="18" rx="7" fill="#78350F" />
+
+              <!-- NECK & HEAD -->
+              <g transform="translate(0, -152)">
+                <g id="c3-neck">
+                  <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                  <rect x="-13" y="-34" width="26" height="44" rx="12" fill="url(#skinGrad)" />
+                  <g transform="translate(0, -56)">
+                    <g id="c3-head">
+                      <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                      <circle cx="-40" cy="4" r="10" fill="#A16236" />
+                      <circle cx="0" cy="0" r="42" fill="url(#skinGrad)" />
+                      <path d="M -36 8 Q -34 46 0 48 Q 34 46 36 8 Q 16 22 0 22 Q -16 22 -36 8 Z" fill="#1E293B" />
+                      <path d="M -40 -14 Q -40 -48 0 -48 Q 40 -48 40 -14 Z" fill="#F8FAFC" />
+                      <path d="M -40 -14 L 40 -14" stroke="#CBD5E1" stroke-width="5" />
+
+                      <!-- Expressions -->
+                      <g id="c3-expr-calm">
+                        <circle cx="10" cy="-4" r="5" fill="#0D1017" stroke="none" />
+                        <circle cx="27" cy="-4" r="5" fill="#0D1017" stroke="none" />
+                        <path d="M 4 -14 L 16 -13 M 21 -13 L 33 -14" stroke="#0D1017" stroke-width="4" />
+                        <path d="M 10 17 Q 18 21 26 17" fill="none" stroke="#0D1017" stroke-width="3.5" />
+                      </g>
+                      <g id="c3-expr-tired" opacity="0">
+                        <path d="M 4 -4 L 16 -2 M 21 -2 L 33 -4" stroke="#0D1017" stroke-width="4.5" />
+                        <path d="M 4 -13 L 16 -9 M 21 -9 L 33 -13" stroke="#0D1017" stroke-width="3.5" />
+                        <ellipse cx="18" cy="19" rx="7.5" ry="5" fill="#450A0A" stroke="#0D1017" stroke-width="3" />
+                        <path id="c3-sweat" d="M -22 -18 Q -28 -4 -22 2 Q -16 -4 -22 -18 Z" fill="#38BDF8" stroke="#0D1017" stroke-width="2.5" />
+                      </g>
+                      <g id="c3-expr-shocked" opacity="0">
+                        <circle cx="10" cy="-4" r="6.5" fill="#FFFFFF" stroke="#0D1017" stroke-width="3" />
+                        <circle cx="11" cy="-4" r="2.8" fill="#0D1017" stroke="none" />
+                        <circle cx="27" cy="-4" r="6.5" fill="#FFFFFF" stroke="#0D1017" stroke-width="3" />
+                        <circle cx="28" cy="-4" r="2.8" fill="#0D1017" stroke="none" />
+                        <path d="M 4 -17 Q 10 -22 16 -17 M 21 -17 Q 27 -22 33 -17" fill="none" stroke="#0D1017" stroke-width="3.5" />
+                        <ellipse cx="19" cy="17" rx="5.5" ry="6.5" fill="#450A0A" stroke="#0D1017" stroke-width="3" />
+                      </g>
+                      <g id="c3-expr-smile" opacity="0">
+                        <path d="M 4 -4 Q 10 -12 16 -4 M 21 -4 Q 27 -12 33 -4" fill="none" stroke="#0D1017" stroke-width="4.5" />
+                        <path d="M 8 14 Q 19 25 29 14" fill="none" stroke="#FFFFFF" stroke-width="4.5" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+              <!-- FRONT ARM (RIGHT) -->
+              <g transform="translate(34, -136)">
+                <circle cx="0" cy="0" r="15" fill="#F8FAFC" />
+                <g id="c3-upperarm-R">
+                  <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                  <rect x="-14" y="-14" width="28" height="94" rx="14" fill="#F8FAFC" />
+                  <g transform="translate(0, 66)">
+                    <g id="c3-forearm-R">
+                      <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                      <rect x="-12" y="-12" width="24" height="82" rx="12" fill="url(#skinGrad)" />
+                      <circle cx="0" cy="64" r="13" fill="url(#skinGrad)" />
+                      <g transform="translate(6, 72)">
+                  <g id="c3-shoe" opacity="0">
+                    <circle cx="0" cy="0" r="80" fill="#000" opacity="0" />
+                    <path d="M -22 -8 L 22 -8 Q 34 -8 34 12 L -20 14 Q -28 14 -22 -8 Z" fill="#78350F" />
+                    <ellipse cx="4" cy="-8" rx="20" ry="5" fill="#00E5FF" stroke="#FFFFFF" stroke-width="2.5" />
+                  </g></g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+            </g>
+          </g>
+        </g>
+        </g>
+
+        <g id="c3-vfx">
+          <rect id="c3-vig-top" x="0" y="0" width="1080" height="360" fill="url(#vignetteTop)" opacity="0" />
+          <rect id="c3-vig-bot" x="0" y="1560" width="1080" height="360" fill="url(#vignetteBottom)" opacity="0" />
+        </g>
+
+        <g id="c3-hud">
+          <g id="c3-alert-badge" opacity="0">
+            <circle cx="0" cy="0" r="80" fill="#000" opacity="0" />
+            <circle r="54" fill="#E11D48" stroke="#FFFFFF" stroke-width="5" />
+            <path d="M 0 -24 L 0 4" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" />
+            <circle cx="0" cy="22" r="6" fill="#FFFFFF" />
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <!-- =========================================================
+         CLIP 4: 2D TECHNICAL / SPIRITUAL CUTAWAY (35s - 45s)
+         ========================================================= -->
+    <section id="clip4" class="clip" data-start="35" data-duration="10" data-layout-allow-overlap>
+      <svg class="scene-svg" viewBox="0 0 1080 1920">
+        <g id="c4-bg">
+          <rect width="1080" height="1920" fill="url(#studioCutawayGrad)" />
+        </g>
+        <g id="c4-midground" stroke="#0D1017" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="130" y="450" width="820" height="840" rx="44" fill="#141820" stroke="#334155" stroke-width="5" />
+          <g stroke="#1E293B" stroke-width="2" opacity="0.7">
+            <line x1="130" y1="650" x2="950" y2="650" />
+            <line x1="130" y1="870" x2="950" y2="870" />
+            <line x1="130" y1="1090" x2="950" y2="1090" />
+            <line x1="340" y1="450" x2="340" y2="1290" />
+            <line x1="540" y1="450" x2="540" y2="1290" />
+            <line x1="740" y1="450" x2="740" y2="1290" />
+          </g>
+          <path d="M 350 1230 L 350 760 Q 350 610 540 610 Q 730 610 730 760 L 730 1230" fill="#1E293B" stroke="#475569" stroke-width="6" />
+          <circle cx="540" cy="870" r="170" fill="url(#electricGlow)" opacity="0.45" stroke="none" />
+          <g id="c4-heart" transform="translate(540, 870)">
+            <g id="c4-heart-inner">
+              <circle cx="0" cy="0" r="160" fill="#000" opacity="0" stroke="none" />
+              <path d="M 0 85 C -95 25 -125 -55 -65 -95 C -25 -120 0 -80 0 -55 C 0 -80 25 -120 65 -95 C 125 -55 95 25 0 85 Z" fill="#FF6B1A" stroke="#FFF3C4" stroke-width="6" />
+              <circle cx="0" cy="-12" r="28" fill="#FFF3C4" stroke="none" opacity="0.85" />
+            </g>
+          </g>
+          <path id="c4-flow-1" d="M 540 520 L 540 770" fill="none" stroke="#00E5FF" stroke-width="7" stroke-dasharray="16 14" />
+          <path id="c4-flow-2" d="M 270 870 L 420 870" fill="none" stroke="#FFB800" stroke-width="7" stroke-dasharray="16 14" />
+          <path id="c4-flow-3" d="M 660 870 L 810 870" fill="none" stroke="#00E5FF" stroke-width="7" stroke-dasharray="16 14" />
+          <path id="c4-flow-4" d="M 540 970 L 540 1210" fill="none" stroke="#FFB800" stroke-width="7" stroke-dasharray="16 14" />
+          <circle cx="540" cy="520" r="24" fill="#00E5FF" stroke="#FFFFFF" stroke-width="4" />
+          <circle cx="270" cy="870" r="24" fill="#FFB800" stroke="#FFFFFF" stroke-width="4" />
+          <circle cx="810" cy="870" r="24" fill="#00E5FF" stroke="#FFFFFF" stroke-width="4" />
+          <circle cx="540" cy="1210" r="24" fill="#FFB800" stroke="#FFFFFF" stroke-width="4" />
+        </g>
+        <g id="c4-hud">
+          <path d="M 540 496 L 540 390" fill="none" stroke="#00E5FF" stroke-width="4" stroke-dasharray="10 8" />
+          <rect x="330" y="306" width="420" height="80" rx="40" fill="#0C0F14" fill-opacity="0.9" stroke="#00E5FF" stroke-width="2.5" />
+          <text x="540" y="346" class="callout-text">NIYAD SAAFI AH</text>
+
+          <path d="M 270 846 L 270 725" fill="none" stroke="#FFB800" stroke-width="4" stroke-dasharray="10 8" />
+          <rect x="85" y="640" width="370" height="80" rx="40" fill="#0C0F14" fill-opacity="0.9" stroke="#FFB800" stroke-width="2.5" />
+          <text x="270" y="680" class="callout-text">NAXARIIS DHAB AH</text>
+
+          <path d="M 810 846 L 810 725" fill="none" stroke="#00E5FF" stroke-width="4" stroke-dasharray="10 8" />
+          <rect x="625" y="640" width="370" height="80" rx="40" fill="#0C0F14" fill-opacity="0.9" stroke="#00E5FF" stroke-width="2.5" />
+          <text x="810" y="680" class="callout-text">DAMBI-DHAAF</text>
+        </g>
+      </svg>
+    </section>
+
+    <!-- =========================================================
+         CLIP 5: RESOLUTION — KNEELING, GIVING WATER & FORGIVENESS (45s - 60s)
+         ========================================================= -->
+    <section id="clip5" class="clip" data-start="45" data-duration="15" data-layout-allow-overlap>
+      <svg class="scene-svg" viewBox="0 0 1080 1920">
+        <g id="c5-bg">
+          <rect width="1080" height="1920" fill="url(#skyCoolGrad)" />
+          <path d="M -100 1240 Q 280 1120 680 1230 T 1200 1190 L 1200 1920 L -100 1920 Z" fill="url(#sandFarGrad)" stroke="#0D1017" stroke-width="4" />
+          <rect x="0" y="1380" width="1080" height="540" fill="url(#sandNearGrad)" stroke="#0D1017" stroke-width="5" />
+        </g>
+        <g id="c5-midground">
+          
+        <g id="c5-dog" stroke="#0D1017" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="0" cy="0" r="240" fill="#000" opacity="0" stroke="none" />
+          <ellipse cx="0" cy="54" rx="82" ry="15" fill="#2A0E05" opacity="0.55" stroke="none" />
+          <!-- Tail -->
+          <g transform="translate(56, -12)">
+            <g id="c5-dog-tail">
+              <circle cx="0" cy="0" r="120" fill="#000" opacity="0" stroke="none" />
+              <path d="M 0 0 Q 28 -16 40 -40" fill="none" stroke="#B45309" stroke-width="14" />
+              <path d="M 0 0 Q 28 -16 40 -40" fill="none" stroke="#0D1017" stroke-width="4" />
+            </g>
+          </g>
+          <!-- Back Legs (connected to body) -->
+          <g transform="translate(40, 12)">
+            <rect x="-8" y="-8" width="16" height="48" rx="8" fill="#78350F" />
+          </g>
+          <g transform="translate(-32, 12)">
+            <rect x="-8" y="-8" width="16" height="48" rx="8" fill="#78350F" />
+          </g>
+          <!-- Body -->
+          <ellipse cx="4" cy="-2" rx="62" ry="30" fill="#D97706" />
+          <path d="M -42 -2 Q 6 24 54 2" fill="#B45309" stroke="none" />
+          <ellipse cx="4" cy="-2" rx="62" ry="30" fill="none" stroke="#0D1017" stroke-width="4.5" />
+          <!-- Front Legs -->
+          <g transform="translate(-36, 14)">
+            <rect x="-8" y="-8" width="16" height="48" rx="8" fill="#D97706" />
+          </g>
+          <g transform="translate(26, 14)">
+            <rect x="-8" y="-8" width="16" height="48" rx="8" fill="#D97706" />
+          </g>
+          <!-- Head -->
+          <g transform="translate(-48, -22)">
+            <g id="c5-dog-head">
+              <circle cx="0" cy="0" r="140" fill="#000" opacity="0" stroke="none" />
+              <path d="M 4 -24 Q 24 -28 20 4 Q 6 10 0 -6 Z" fill="#78350F" />
+              <circle cx="-6" cy="-8" r="27" fill="#D97706" />
+              <rect x="-46" y="-10" width="36" height="20" rx="9" fill="#F59E0B" />
+              <circle cx="-44" cy="-6" r="5.5" fill="#0D1017" />
+              <circle cx="-14" cy="-14" r="5" fill="#0D1017" />
+              <circle cx="-16" cy="-16" r="1.8" fill="#FFFFFF" stroke="none" />
+              <path id="c5-dog-tongue" d="M -34 10 Q -32 28 -22 26 Q -16 22 -20 10 Z" fill="#FB7185" />
+            </g>
+          </g>
+        </g>
+        </g>
+        <g id="c5-subject">
+          
+        <g id="c5-rig" stroke="#0D1017" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="0" cy="0" r="320" fill="#000" opacity="0" stroke="none" />
+          <ellipse id="c5-shadow" cx="0" cy="216" rx="74" ry="15" fill="#2A0E05" opacity="0.55" stroke="none" />
+
+          <!-- PELVIS ROOT -->
+          <g id="c5-pelvis">
+            <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+
+            <!-- BACK LEG (LEFT) -->
+            <g transform="translate(-15, 8)">
+              <g id="c5-thigh-L">
+                <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                <rect x="-17" y="-17" width="34" height="124" rx="17" fill="#CBD5E1" />
+                <g transform="translate(0, 90)">
+                  <g id="c5-calf-L">
+                    <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                    <rect x="-15" y="-15" width="30" height="114" rx="15" fill="#94A3B8" />
+                    <g transform="translate(0, 84)">
+                      <g id="c5-foot-L">
+                        <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                        <path d="M -16 -6 L 34 -6 Q 44 -6 44 14 L -16 14 Q -22 14 -22 4 Q -22 -6 -16 -6 Z" fill="#78350F" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- FRONT LEG (RIGHT) -->
+            <g transform="translate(15, 8)">
+              <g id="c5-thigh-R">
+                <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                <rect x="-17" y="-17" width="34" height="124" rx="17" fill="#F1F5F9" />
+                <g transform="translate(0, 90)">
+                  <g id="c5-calf-R">
+                    <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                    <rect x="-15" y="-15" width="30" height="114" rx="15" fill="#CBD5E1" />
+                    <g transform="translate(0, 84)">
+                      <g id="c5-foot-R">
+                        <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                        <path d="M -16 -6 L 36 -6 Q 46 -6 46 14 L -16 14 Q -22 14 -22 4 Q -22 -6 -16 -6 Z" fill="#92400E" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- TORSO GROUP -->
+            <g id="c5-torso">
+              <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+
+              <!-- BACK ARM (LEFT) -->
+              <g transform="translate(-34, -136)">
+                <g id="c5-upperarm-L">
+                  <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                  <rect x="-14" y="-14" width="28" height="94" rx="14" fill="#CBD5E1" />
+                  <g transform="translate(0, 66)">
+                    <g id="c5-forearm-L">
+                      <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                      <rect x="-12" y="-12" width="24" height="82" rx="12" fill="url(#skinGrad)" />
+                      <circle cx="0" cy="64" r="13" fill="url(#skinGrad)" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+              <!-- THOBE / KHAMIIS & VEST -->
+              <path d="M -42 -156 L 42 -156 L 52 36 Q 0 48 -52 36 Z" fill="url(#thobeGrad)" />
+              <path d="M -38 -156 L -10 -156 L -14 -40 L -44 -40 Z" fill="url(#vestGrad)" />
+              <path d="M 10 -156 L 38 -156 L 44 -40 L 14 -40 Z" fill="url(#vestGrad)" />
+              <rect x="-45" y="-22" width="90" height="18" rx="7" fill="#78350F" />
+
+              <!-- NECK & HEAD -->
+              <g transform="translate(0, -152)">
+                <g id="c5-neck">
+                  <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                  <rect x="-13" y="-34" width="26" height="44" rx="12" fill="url(#skinGrad)" />
+                  <g transform="translate(0, -56)">
+                    <g id="c5-head">
+                      <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                      <circle cx="-40" cy="4" r="10" fill="#A16236" />
+                      <circle cx="0" cy="0" r="42" fill="url(#skinGrad)" />
+                      <path d="M -36 8 Q -34 46 0 48 Q 34 46 36 8 Q 16 22 0 22 Q -16 22 -36 8 Z" fill="#1E293B" />
+                      <path d="M -40 -14 Q -40 -48 0 -48 Q 40 -48 40 -14 Z" fill="#F8FAFC" />
+                      <path d="M -40 -14 L 40 -14" stroke="#CBD5E1" stroke-width="5" />
+
+                      <!-- Expressions -->
+                      <g id="c5-expr-calm">
+                        <circle cx="10" cy="-4" r="5" fill="#0D1017" stroke="none" />
+                        <circle cx="27" cy="-4" r="5" fill="#0D1017" stroke="none" />
+                        <path d="M 4 -14 L 16 -13 M 21 -13 L 33 -14" stroke="#0D1017" stroke-width="4" />
+                        <path d="M 10 17 Q 18 21 26 17" fill="none" stroke="#0D1017" stroke-width="3.5" />
+                      </g>
+                      <g id="c5-expr-tired" opacity="0">
+                        <path d="M 4 -4 L 16 -2 M 21 -2 L 33 -4" stroke="#0D1017" stroke-width="4.5" />
+                        <path d="M 4 -13 L 16 -9 M 21 -9 L 33 -13" stroke="#0D1017" stroke-width="3.5" />
+                        <ellipse cx="18" cy="19" rx="7.5" ry="5" fill="#450A0A" stroke="#0D1017" stroke-width="3" />
+                        <path id="c5-sweat" d="M -22 -18 Q -28 -4 -22 2 Q -16 -4 -22 -18 Z" fill="#38BDF8" stroke="#0D1017" stroke-width="2.5" />
+                      </g>
+                      <g id="c5-expr-shocked" opacity="0">
+                        <circle cx="10" cy="-4" r="6.5" fill="#FFFFFF" stroke="#0D1017" stroke-width="3" />
+                        <circle cx="11" cy="-4" r="2.8" fill="#0D1017" stroke="none" />
+                        <circle cx="27" cy="-4" r="6.5" fill="#FFFFFF" stroke="#0D1017" stroke-width="3" />
+                        <circle cx="28" cy="-4" r="2.8" fill="#0D1017" stroke="none" />
+                        <path d="M 4 -17 Q 10 -22 16 -17 M 21 -17 Q 27 -22 33 -17" fill="none" stroke="#0D1017" stroke-width="3.5" />
+                        <ellipse cx="19" cy="17" rx="5.5" ry="6.5" fill="#450A0A" stroke="#0D1017" stroke-width="3" />
+                      </g>
+                      <g id="c5-expr-smile" opacity="0">
+                        <path d="M 4 -4 Q 10 -12 16 -4 M 21 -4 Q 27 -12 33 -4" fill="none" stroke="#0D1017" stroke-width="4.5" />
+                        <path d="M 8 14 Q 19 25 29 14" fill="none" stroke="#FFFFFF" stroke-width="4.5" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+              <!-- FRONT ARM (RIGHT) -->
+              <g transform="translate(34, -136)">
+                <circle cx="0" cy="0" r="15" fill="#F8FAFC" />
+                <g id="c5-upperarm-R">
+                  <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                  <rect x="-14" y="-14" width="28" height="94" rx="14" fill="#F8FAFC" />
+                  <g transform="translate(0, 66)">
+                    <g id="c5-forearm-R">
+                      <circle cx="0" cy="0" r="280" fill="#000" opacity="0" stroke="none" />
+                      <rect x="-12" y="-12" width="24" height="82" rx="12" fill="url(#skinGrad)" />
+                      <circle cx="0" cy="64" r="13" fill="url(#skinGrad)" />
+                      <g transform="translate(6, 72)">
+                  <g id="c5-shoe" opacity="0">
+                    <circle cx="0" cy="0" r="80" fill="#000" opacity="0" />
+                    <path d="M -22 -8 L 22 -8 Q 34 -8 34 12 L -20 14 Q -28 14 -22 -8 Z" fill="#78350F" />
+                    <ellipse cx="4" cy="-8" rx="20" ry="5" fill="#00E5FF" stroke="#FFFFFF" stroke-width="2.5" />
+                  </g></g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+            </g>
+          </g>
+        </g>
+        </g>
+        <g id="c5-vfx">
+          <circle id="c5-bless-aura" cx="540" cy="1080" r="340" fill="url(#goldBlessGlow)" opacity="0" />
+          <g id="c5-sparks" opacity="0">
+            <circle cx="520" cy="1260" r="8" fill="#00E5FF" />
+            <circle cx="590" cy="1210" r="10" fill="#FFF3C4" />
+            <circle cx="660" cy="1260" r="7" fill="#FFB800" />
+          </g>
+        </g>
+        <g id="c5-hud">
+          <g transform="translate(270, 185)">
+            <rect width="540" height="128" rx="28" fill="#141820" fill-opacity="0.9" stroke="#334155" stroke-width="2.5" />
+            <circle cx="64" cy="64" r="24" fill="#FFB800" />
+            <text x="112" y="48" class="hud-label">ABAALMARINTA</text>
+            <text x="112" y="96" class="hud-value">DAMBI-DHAAF</text>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <!-- =========================================================
+         PERSISTENT HUD OVERLAY (PROGRESS BAR + CAPTION PILL)
+         ========================================================= -->
+    <div id="hud-overlay">
+      <div id="progressWrap">
+        <div id="progressBar"></div>
+      </div>
+      <div id="captionPill">
+        <span id="captionText">Nin socdaal ah ayaa jid dheer marayay.</span>
+      </div>
+    </div>
+
   </div>
-</div>
 
-<script src="gsap.min.js"></script>
-<script>
-const TOTAL_DURATION = 60;
+  <script src="gsap.min.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
 
-const CAPTIONS = [
-  { start: 0, text: "Waxar yar haddii aad keento guri orgi joogo," },
-  { start: 5, text: "isagu saaxiib buu u arkaa, iyaduna bahal." },
-  { start: 10, text: "Markuu soo ordo way argagaxdaa oo carartaa." },
-  { start: 15, text: "Maalmaha hore geli xiro u gaar ah." },
-  { start: 20, text: "Ha siin caano badan oo caloosha xanuuniya." },
-  { start: 25, text: "Orgigu oodda hoosteeda ayuu ka uriyaa." },
-  { start: 30, text: "Isku bar urta ka hor aragga tooska ah." },
-  { start: 35, text: "Labada dhinac ee oodda ha ku cuneen." },
-  { start: 40, text: "Maalin kasta weelasha u soo dhowee tartiib." },
-  { start: 45, text: "Ku fur xayndaab yar orgiguna ha xirnaado." },
-  { start: 50, text: "U daa dalool yar oo waxartu ka baxdo." },
-  { start: 55, text: "Samir toddobaadyo ah dabadeed way wada jiifsadaan." }
-];
+    const TOTAL_DURATION = 60;
+    const CAPTIONS = [
+      { start: 0.0, text: "Nin socdaal ah ayaa jid dheer marayay." },
+      { start: 5.0, text: "Qorrax kulul iyo harraad daran ayaa qabtay." },
+      { start: 10.0, text: "Wuxuu raadiyay biyo ilaa uu ka daalay." },
+      { start: 15.0, text: "Wuxuu helay ceel biyo qabow ku jiraan." },
+      { start: 20.0, text: "Hoos buu u degay wuuna ka cabbay." },
+      { start: 25.0, text: "Markuu soo baxay wuxuu arkay eey harraadsan." },
+      { start: 30.0, text: "Wuxuu yiri eeygan waa sida anigoo kale." },
+      { start: 35.0, text: "Naxariis dhab ah ayaa qalbigiisa ka buuxsantay." },
+      { start: 40.0, text: "Camal yar oo niyad leh baa weyn." },
+      { start: 45.0, text: "Kabtiisa ayuu biyo ugu soo qaaday eeygii." },
+      { start: 50.0, text: "Allaah wuu ka aqbalay wuuna u dambi dhaafay." },
+      { start: 55.0, text: "Naxariista noolaha waxay ku geysaa jannada Alle." }
+    ];
 
-const master = gsap.timeline({ paused: true });
-window.__timelines = window.__timelines || {};
-window.__timelines["main"] = master;
+    function setExpr(tl, prefix, active, time) {
+      ["calm", "tired", "shocked", "smile"].forEach((name) => {
+        tl.set(`#${prefix}-expr-${name}`, { opacity: name === active ? 1 : 0 }, time);
+      });
+    }
 
-gsap.set("#progressBar", { scaleX: 0, transformOrigin: "left center" });
-master.to("#progressBar", { scaleX: 1, duration: TOTAL_DURATION, ease: "none" }, 0);
+    function initJointOrigins(prefix) {
+      const parts = [
+        "rig", "pelvis", "torso", "neck", "head",
+        "thigh-L", "calf-L", "foot-L",
+        "thigh-R", "calf-R", "foot-R",
+        "upperarm-L", "forearm-L",
+        "upperarm-R", "forearm-R"
+      ];
+      parts.forEach((p) => {
+        const el = document.getElementById(`${prefix}-${p}`);
+        if (el) gsap.set(el, { transformOrigin: "50% 50%" });
+      });
+    }
 
-CAPTIONS.forEach((item, idx) => {
-  if (idx > 0) {
-    master.set("#captionText", { textContent: item.text }, item.start);
-  }
-  master.fromTo(
-    "#captionWrap",
-    { opacity: 0, y: 18 },
-    { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", immediateRender: false },
-    item.start
-  );
-});
+    function addWalkCycle(tl, prefix, startTime, cycles, stepDur) {
+      for (let i = 0; i < cycles; i++) {
+        const t1 = startTime + i * (stepDur * 2);
+        const t2 = t1 + stepDur;
+        const s = stepDur;
 
-// Scene Visibility (opacity only on .clip)
-const clips = [
-  { id: "#clip1", start: 0,  dur: 5  },
-  { id: "#clip2", start: 5,  dur: 10 },
-  { id: "#clip3", start: 15, dur: 5  },
-  { id: "#clip4", start: 20, dur: 5  },
-  { id: "#clip5", start: 25, dur: 10 },
-  { id: "#clip6", start: 35, dur: 10 },
-  { id: "#clip7", start: 45, dur: 5  },
-  { id: "#clip8", start: 50, dur: 5  },
-  { id: "#clip9", start: 55, dur: 5  }
-];
-clips.forEach((c) => {
-  master.set(c.id, { opacity: 1 }, c.start);
-  if (c.start + c.dur < TOTAL_DURATION) {
-    master.set(c.id, { opacity: 0 }, c.start + c.dur);
-  }
-});
+        // Half-stride A: Right forward, Left back
+        tl.to(`#${prefix}-pelvis`, { y: -12, duration: s * 0.5, ease: "sine.out" }, t1)
+          .to(`#${prefix}-pelvis`, { y: 2, duration: s * 0.5, ease: "sine.in" }, t1 + s * 0.5)
+          .to(`#${prefix}-torso`, { rotation: 6, duration: s, ease: "sine.inOut" }, t1)
+          .to(`#${prefix}-head`, { rotation: 3, duration: s, ease: "sine.inOut" }, t1)
+          .to(`#${prefix}-thigh-R`, { rotation: -32, duration: s, ease: "sine.inOut" }, t1)
+          .to(`#${prefix}-calf-R`, { rotation: 16, duration: s * 0.5, ease: "sine.out" }, t1)
+          .to(`#${prefix}-calf-R`, { rotation: 6, duration: s * 0.5, ease: "sine.in" }, t1 + s * 0.5)
+          .to(`#${prefix}-foot-R`, { rotation: -8, duration: s, ease: "sine.inOut" }, t1)
+          .to(`#${prefix}-thigh-L`, { rotation: 26, duration: s, ease: "sine.inOut" }, t1)
+          .to(`#${prefix}-calf-L`, { rotation: 24, duration: s, ease: "sine.inOut" }, t1)
+          .to(`#${prefix}-foot-L`, { rotation: 14, duration: s, ease: "sine.inOut" }, t1)
+          .to(`#${prefix}-upperarm-L`, { rotation: -28, duration: s, ease: "sine.inOut" }, t1)
+          .to(`#${prefix}-forearm-L`, { rotation: -24, duration: s, ease: "sine.inOut" }, t1)
+          .to(`#${prefix}-upperarm-R`, { rotation: 24, duration: s, ease: "sine.inOut" }, t1)
+          .to(`#${prefix}-forearm-R`, { rotation: -16, duration: s, ease: "sine.inOut" }, t1);
 
-// CLIP 1 (0-5s): Articulated 2D Enter + Breathing
-master.fromTo("#c1-waxar-body, #c1-waxar-head", { x: 150 }, { x: 0, duration: 2.2, ease: "power2.out", immediateRender: false }, 0.2);
-master.fromTo("#c1-orgi-body", { scaleY: 0.97, transformOrigin: "center bottom" }, { scaleY: 1.03, duration: 1.4, repeat: 2, yoyo: true, ease: "sine.inOut", immediateRender: false }, 0.2);
-master.fromTo("#c1-orgi-head", { rotation: -4, transformOrigin: "30% 70%" }, { rotation: 5, duration: 1.6, repeat: 2, yoyo: true, ease: "sine.inOut", immediateRender: false }, 0.2);
+        // Half-stride B: Left forward, Right back
+        tl.to(`#${prefix}-pelvis`, { y: -12, duration: s * 0.5, ease: "sine.out" }, t2)
+          .to(`#${prefix}-pelvis`, { y: 2, duration: s * 0.5, ease: "sine.in" }, t2 + s * 0.5)
+          .to(`#${prefix}-torso`, { rotation: 4, duration: s, ease: "sine.inOut" }, t2)
+          .to(`#${prefix}-head`, { rotation: -2, duration: s, ease: "sine.inOut" }, t2)
+          .to(`#${prefix}-thigh-L`, { rotation: -32, duration: s, ease: "sine.inOut" }, t2)
+          .to(`#${prefix}-calf-L`, { rotation: 16, duration: s * 0.5, ease: "sine.out" }, t2)
+          .to(`#${prefix}-calf-L`, { rotation: 6, duration: s * 0.5, ease: "sine.in" }, t2 + s * 0.5)
+          .to(`#${prefix}-foot-L`, { rotation: -8, duration: s, ease: "sine.inOut" }, t2)
+          .to(`#${prefix}-thigh-R`, { rotation: 26, duration: s, ease: "sine.inOut" }, t2)
+          .to(`#${prefix}-calf-R`, { rotation: 24, duration: s, ease: "sine.inOut" }, t2)
+          .to(`#${prefix}-foot-R`, { rotation: 14, duration: s, ease: "sine.inOut" }, t2)
+          .to(`#${prefix}-upperarm-R`, { rotation: -28, duration: s, ease: "sine.inOut" }, t2)
+          .to(`#${prefix}-forearm-R`, { rotation: -24, duration: s, ease: "sine.inOut" }, t2)
+          .to(`#${prefix}-upperarm-L`, { rotation: 24, duration: s, ease: "sine.inOut" }, t2)
+          .to(`#${prefix}-forearm-L`, { rotation: -16, duration: s, ease: "sine.inOut" }, t2);
+      }
+    }
 
-// CLIP 2 (5-15s): Charge Lunge + Scared Tremble + Fear Lines
-master.fromTo("#c2-orgi-body, #c2-orgi-head", { x: -130 }, { x: 55, duration: 3.6, ease: "power2.out", immediateRender: false }, 5.2);
-master.fromTo("#c2-orgi-head", { rotation: -6, transformOrigin: "20% 70%" }, { rotation: 6, duration: 0.45, repeat: 10, yoyo: true, ease: "sine.inOut", immediateRender: false }, 5.2);
-master.fromTo("#c2-waxar-body, #c2-waxar-head", { x: -8 }, { x: 8, duration: 0.12, repeat: 36, yoyo: true, ease: "none", immediateRender: false }, 5.5);
-master.fromTo("#c2-fear-lines", { scale: 0.88, opacity: 0.35, transformOrigin: "center center" }, { scale: 1.12, opacity: 1, duration: 0.35, repeat: 18, yoyo: true, immediateRender: false }, 5.4);
+    if (typeof gsap !== "undefined") {
+      const master = gsap.timeline({ paused: true });
+      window.__timelines["main"] = master;
 
-// CLIP 3 (15-20s): Xiradeeda Badge + Waxar Peek
-master.fromTo("#c3-badge", { scale: 0.75, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 15.1);
-master.fromTo("#c3-waxar-head", { y: 24 }, { y: -6, duration: 1.5, repeat: 2, yoyo: true, ease: "sine.inOut", immediateRender: false }, 15.3);
+      // Initialize all joint origins cleanly
+      ["c1", "c2", "c3", "c5"].forEach(initJointOrigins);
+      gsap.set("#c1-hook-pill", { x: 540, y: 960, transformOrigin: "50% 50%" });
+      gsap.set("#c3-alert-badge", { x: 540, y: 250, transformOrigin: "50% 50%" });
+      gsap.set("#c3-dog-head, #c3-dog-tail, #c5-dog-head, #c5-dog-tail", { transformOrigin: "50% 50%" });
+      gsap.set("#c4-heart-inner", { transformOrigin: "50% 50%" });
 
-// CLIP 4 (20-25s): Red X + Purple Spiral Spin + Sick Sway
-master.fromTo("#c4-red-x", { scale: 0.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, 20.3);
-master.fromTo("#c4-spiral", { rotation: 0, transformOrigin: "center center" }, { rotation: 360, duration: 3.8, ease: "none", immediateRender: false }, 20.4);
-master.fromTo("#c4-waxar-head", { rotation: -5, transformOrigin: "70% 70%" }, { rotation: 5, duration: 1.1, repeat: 3, yoyo: true, ease: "sine.inOut", immediateRender: false }, 20.4);
+      // Progress bar linear 0 -> 1 over 60s
+      gsap.set("#progressBar", { scaleX: 0, transformOrigin: "left center" });
+      master.to("#progressBar", { scaleX: 1, duration: TOTAL_DURATION, ease: "none" }, 0);
 
-// CLIP 5 (25-35s): Scent Sniff + Waves + Owner Cloth
-master.fromTo("#c5-orgi-head", { y: 0, rotation: 0 }, { y: 12, rotation: 6, duration: 0.8, repeat: 8, yoyo: true, ease: "sine.inOut", immediateRender: false }, 25.2);
-master.fromTo("#c5-scent", { y: 24, opacity: 0.3 }, { y: -36, opacity: 1, duration: 1.3, repeat: 6, yoyo: true, ease: "sine.inOut", immediateRender: false }, 25.2);
-master.fromTo("#c5-owner", { x: -240 }, { x: 40, duration: 2.0, ease: "power2.out", immediateRender: false }, 28.0);
+      // Timeline-driven captions
+      CAPTIONS.forEach((item, idx) => {
+        if (idx > 0) {
+          master.set("#captionText", { textContent: item.text }, item.start);
+        }
+        master.fromTo(
+          "#captionPill",
+          { y: 18, opacity: 0.75 },
+          { y: 0, opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false },
+          item.start
+        );
+      });
 
-// CLIP 6 (35-45s): Split-Room Eating + Clock Tick
-master.fromTo("#c6-badge", { scale: 0.75, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 35.1);
-master.fromTo("#c6-orgi-head, #c6-waxar-head", { y: 0 }, { y: 14, duration: 0.75, repeat: 10, yoyo: true, ease: "sine.inOut", immediateRender: false }, 35.4);
-master.fromTo("#c6-clock", { scale: 0.94 }, { scale: 1.07, duration: 0.8, repeat: 10, yoyo: true, immediateRender: false }, 35.4);
+      // =========================================================
+      // CLIP 1: HOOK (0s - 5s)
+      // =========================================================
+      master.set("#c1-rig", { x: 520, y: 1270, scale: 2.35 }, 0);
+      setExpr(master, "c1", "tired", 0);
+      master.from("#c1-hook-pill", { scale: 0.82, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0)
+            .to("#c1-aura", { scale: 1.18, transformOrigin: "50% 50%", repeat: 6, yoyo: true, duration: 0.5 }, 0)
+            .to("#c1-sweat", { y: 16, opacity: 0.25, repeat: 4, duration: 0.8 }, 0.2)
+            .to("#c1-hook-pill", { opacity: 0, duration: 0.3 }, 4.3);
 
-// CLIP 7 (45-50s): Pet Gate Calm Breathing
-master.fromTo("#c7-orgi-body, #c7-waxar-body", { scaleY: 0.97, transformOrigin: "center bottom" }, { scaleY: 1.03, duration: 1.2, repeat: 3, yoyo: true, ease: "sine.inOut", immediateRender: false }, 45.2);
+      // =========================================================
+      // CLIP 2: WALKING RIG, THIRST & WELL (5s - 25s)
+      // =========================================================
+      master.set("#c2-rig", { x: 430, y: 1170, scale: 1.18 }, 0)
+            .set("#c2-well", { x: 820, y: 1265 }, 0)
+            .to("#clip1", { opacity: 0, duration: 0.25 }, 5.0)
+            .to("#clip2", { opacity: 1, duration: 0.25 }, 5.0);
 
-// CLIP 8 (50-55s): High-Angle Escape Gap
-master.fromTo("#c8-badge", { scale: 0.75, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 50.1);
-master.fromTo("#c8-waxar-body, #c8-waxar-head", { y: 0 }, { y: -110, duration: 2.5, ease: "power2.inOut", immediateRender: false }, 51.0);
+      // Parallax desert + 8 walk cycles (5.0s -> 13.8s)
+      master.to("#c2-dunes-far", { x: -180, duration: 9.0, ease: "none" }, 5.0)
+            .to("#c2-dunes-mid", { x: -340, duration: 9.0, ease: "none" }, 5.0)
+            .to("#c2-tracks", { x: -580, duration: 9.0, ease: "none" }, 5.0);
+      addWalkCycle(master, "c2", 5.0, 8, 0.55);
 
-// CLIP 9 (55-60s): Peaceful Sleep + Floating Heart
-master.fromTo("#c9-orgi-body, #c9-waxar-body", { scaleY: 0.98, transformOrigin: "center bottom" }, { scaleY: 1.02, duration: 1.6, repeat: 2, yoyo: true, ease: "sine.inOut", immediateRender: false }, 55.2);
-master.fromTo("#c9-heart", { y: 20, scale: 0.85 }, { y: -26, scale: 1.08, duration: 1.5, repeat: 2, yoyo: true, ease: "sine.inOut", immediateRender: false }, 55.2);
-</script>
+      // Wiping brow from exhaustion (13.8s - 16.5s)
+      setExpr(master, "c2", "tired", 13.8);
+      master.set("#c2-hud-label", { textContent: "HEERKA HARRAADKA" }, 13.8)
+            .set("#c2-hud-value", { textContent: "94% HALIS" }, 13.8)
+            .set("#c2-hud-dot", { attr: { fill: "#E11D48" } }, 13.8)
+            .to(["#c2-thigh-L", "#c2-thigh-R", "#c2-calf-L", "#c2-calf-R", "#c2-foot-L", "#c2-foot-R"],
+                { rotation: 0, duration: 0.4 }, 13.8)
+            .to("#c2-pelvis", { y: 10, duration: 0.4 }, 13.8)
+            .to("#c2-torso", { rotation: 10, duration: 0.4 }, 13.8)
+            .to("#c2-upperarm-R", { rotation: -120, duration: 0.45 }, 14.0)
+            .to("#c2-forearm-R", { rotation: -90, duration: 0.45 }, 14.0)
+            .to("#c2-upperarm-L", { rotation: 16, duration: 0.45 }, 14.0)
+            .to("#c2-forearm-L", { rotation: -30, duration: 0.45 }, 14.0);
+
+      // Spots well & walks toward it (16.5s - 20.5s)
+      setExpr(master, "c2", "shocked", 16.5);
+      master.to("#c2-well", { opacity: 1, duration: 0.4 }, 16.5)
+            .to("#c2-upperarm-R", { rotation: -30, duration: 0.35 }, 16.5)
+            .to("#c2-forearm-R", { rotation: -15, duration: 0.35 }, 16.5)
+            .to("#c2-rig", { x: 635, duration: 2.2, ease: "power1.inOut" }, 17.0);
+      addWalkCycle(master, "c2", 17.0, 2, 0.52);
+
+      // Crouches & drinks water at well (20.5s - 25.0s)
+      setExpr(master, "c2", "calm", 20.5);
+      master.set("#c2-hud-label", { textContent: "BIYAHA CEELKA" }, 21.0)
+            .set("#c2-hud-value", { textContent: "100% CABBAY" }, 21.0)
+            .set("#c2-hud-dot", { attr: { fill: "#00E5FF" } }, 21.0)
+            .to("#c2-pelvis", { y: 46, duration: 0.45 }, 20.5)
+            .to("#c2-thigh-R", { rotation: -52, duration: 0.45 }, 20.5)
+            .to("#c2-calf-R", { rotation: 62, duration: 0.45 }, 20.5)
+            .to("#c2-thigh-L", { rotation: -32, duration: 0.45 }, 20.5)
+            .to("#c2-calf-L", { rotation: 46, duration: 0.45 }, 20.5)
+            .to("#c2-torso", { rotation: 22, duration: 0.45 }, 20.5)
+            .to("#c2-upperarm-R", { rotation: -70, duration: 0.45 }, 20.6)
+            .to("#c2-forearm-R", { rotation: -55, duration: 0.45 }, 20.6)
+            .to("#c2-sparks", { opacity: 0.9, y: -26, duration: 1.5 }, 21.2);
+
+      // =========================================================
+      // CLIP 3: CLIMAX — DOG & FILLING SHOE (25s - 35s)
+      // =========================================================
+      master.set("#c3-rig", { x: 350, y: 1170, scale: 1.18 }, 0)
+            .set("#c3-well", { x: 240, y: 1265 }, 0)
+            .set("#c3-dog", { x: 790, y: 1365 }, 0)
+            .to("#clip2", { opacity: 0, duration: 0.2 }, 25.0)
+            .to("#clip3", { opacity: 1, duration: 0.2 }, 25.0);
+
+      setExpr(master, "c3", "shocked", 25.0);
+      master.to("#c3-dog-tongue", { scaleY: 1.32, transformOrigin: "50% 0%", repeat: 8, yoyo: true, duration: 0.26 }, 25.2)
+            .to("#c3-dog-head", { y: 4, repeat: 8, yoyo: true, duration: 0.26 }, 25.2);
+
+      // Extreme close-up + vignette + alert badge (28.0s - 31.0s)
+      master.to("#c3-alert-badge", { opacity: 1, scale: 1.06, duration: 0.25 }, 28.0)
+            .to(["#c3-vig-top", "#c3-vig-bot"], { opacity: 0.92, duration: 0.3 }, 28.0)
+            .to("#c3-rig", { x: 470, y: 1270, scale: 1.9, duration: 0.5, ease: "power2.out" }, 28.0);
+
+      // Returns to well & fills shoe with water (31.0s - 35.0s)
+      setExpr(master, "c3", "calm", 31.0);
+      master.to(["#c3-vig-top", "#c3-vig-bot", "#c3-alert-badge"], { opacity: 0, duration: 0.2 }, 31.0)
+            .to("#c3-rig", { x: 380, y: 1170, scale: 1.18, duration: 0.4 }, 31.0)
+            .to("#c3-pelvis", { y: 34, duration: 0.4 }, 31.6)
+            .to("#c3-thigh-R", { rotation: -40, duration: 0.4 }, 31.6)
+            .to("#c3-calf-R", { rotation: 48, duration: 0.4 }, 31.6)
+            .to("#c3-torso", { rotation: 20, duration: 0.4 }, 31.6)
+            .to("#c3-upperarm-R", { rotation: -60, duration: 0.4 }, 31.6)
+            .to("#c3-shoe", { opacity: 1, duration: 0.3 }, 32.3)
+            .to(["#c3-pelvis", "#c3-thigh-R", "#c3-calf-R", "#c3-torso"], { y: 0, rotation: 0, duration: 0.5 }, 33.2)
+            .to("#c3-upperarm-R", { rotation: -45, duration: 0.5 }, 33.2)
+            .to("#c3-forearm-R", { rotation: -40, duration: 0.5 }, 33.2);
+
+      // =========================================================
+      // CLIP 4: 2D TECHNICAL / SPIRITUAL CUTAWAY (35s - 45s)
+      // =========================================================
+      master.to("#clip3", { opacity: 0, duration: 0.2 }, 35.0)
+            .to("#clip4", { opacity: 1, duration: 0.2 }, 35.0)
+            .to("#c4-heart-inner", { scale: 1.12, repeat: 12, yoyo: true, duration: 0.45, ease: "sine.inOut" }, 35.2)
+            .to(["#c4-flow-1", "#c4-flow-2", "#c4-flow-3", "#c4-flow-4"],
+                { strokeDashoffset: -240, duration: 9.5, ease: "none" }, 35.2);
+
+      // =========================================================
+      // CLIP 5: RESOLUTION — KNEELING & FORGIVENESS (45s - 60s)
+      // =========================================================
+      master.set("#c5-rig", { x: 390, y: 1170, scale: 1.2 }, 0)
+            .set("#c5-dog", { x: 730, y: 1365 }, 0)
+            .set("#c5-shoe", { opacity: 1 }, 0)
+            .to("#clip4", { opacity: 0, duration: 0.2 }, 45.0)
+            .to("#clip5", { opacity: 1, duration: 0.2 }, 45.0);
+
+      setExpr(master, "c5", "smile", 45.0);
+      // Real biomechanical kneeling pose
+      master.to("#c5-pelvis", { y: 78, duration: 0.55, ease: "power2.out" }, 45.2)
+            .to("#c5-thigh-R", { rotation: -68, duration: 0.55 }, 45.2)
+            .to("#c5-calf-R", { rotation: 84, duration: 0.55 }, 45.2)
+            .to("#c5-thigh-L", { rotation: 16, duration: 0.55 }, 45.2)
+            .to("#c5-calf-L", { rotation: 78, duration: 0.55 }, 45.2)
+            .to("#c5-torso", { rotation: 22, duration: 0.55 }, 45.2)
+            .to("#c5-upperarm-R", { rotation: -56, duration: 0.55 }, 45.2)
+            .to("#c5-forearm-R", { rotation: -12, duration: 0.55 }, 45.2)
+            .to("#c5-dog-head", { rotation: 12, y: 8, repeat: 6, yoyo: true, duration: 0.42 }, 45.8)
+            .to("#c5-dog-tail", { rotation: 26, repeat: 10, yoyo: true, duration: 0.24 }, 45.8)
+            .to("#c5-sparks", { opacity: 1, y: -40, duration: 2.5 }, 46.0);
+
+      // Stands tall forgiven + golden aura + peaceful walk (50.5s - 60.0s)
+      master.to("#c5-shoe", { opacity: 0, duration: 0.3 }, 50.5)
+            .to("#c5-dog", { opacity: 0, duration: 0.4 }, 50.5)
+            .to("#c5-sparks", { opacity: 0, duration: 0.4 }, 50.5)
+            .to(["#c5-pelvis", "#c5-thigh-R", "#c5-calf-R", "#c5-thigh-L", "#c5-calf-L", "#c5-torso", "#c5-upperarm-R", "#c5-forearm-R"],
+                { y: 0, rotation: 0, duration: 0.55, ease: "power2.out" }, 50.8)
+            .to("#c5-rig", { x: 540, y: 1170, scale: 1.22, duration: 0.55 }, 50.8)
+            .to("#c5-bless-aura", { opacity: 0.9, scale: 1.15, transformOrigin: "50% 50%", duration: 1.0 }, 51.0);
+
+      addWalkCycle(master, "c5", 51.5, 4, 0.58);
+
+      // Final clean settled pose (56.2s - 60.0s)
+      master.to(["#c5-pelvis", "#c5-thigh-L", "#c5-thigh-R", "#c5-calf-L", "#c5-calf-R", "#c5-foot-L", "#c5-foot-R",
+                 "#c5-torso", "#c5-upperarm-L", "#c5-forearm-L", "#c5-upperarm-R", "#c5-forearm-R", "#c5-head"],
+                { y: 0, rotation: 0, duration: 0.45, ease: "power2.out" }, 56.2);
+    }
+  </script>
 </body>
 </html>
