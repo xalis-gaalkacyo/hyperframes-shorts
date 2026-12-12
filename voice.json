@@ -1,15 +1,17 @@
 {
-  "voice": "en-US-AndrewNeural",
+  "voice": "so-SO-MuuseNeural",
   "lines": [
-    { "start": 0.0, "text": "Never ignore a hot lithium-ion battery." },
-    { "start": 5.4, "text": "Overcharging pushes extra current and heat inside." },
-    { "start": 10.8, "text": "At ninety degrees, the protective layer breaks down." },
-    { "start": 16.2, "text": "Trapped gas swells the cell under pressure." },
-    { "start": 21.6, "text": "Heat spikes fast and triggers thermal runaway." },
-    { "start": 27.0, "text": "Inside, the thin separator melts at 130 degrees." },
-    { "start": 32.4, "text": "Anode and cathode touch, causing an internal short." },
-    { "start": 37.8, "text": "Oxygen and flammable electrolyte ignite into jet fire." },
-    { "start": 43.2, "text": "Unplug power immediately to stop adding energy." },
-    { "start": 48.6, "text": "Cool the device and step back safely." }
+    { "start": 0.0, "text": "Ha argagaxin haddii gaaska cunto karintu gubto." },
+    { "start": 5.0, "text": "Dillaac tuubo ama fur dabacsan ayaa keena." },
+    { "start": 10.0, "text": "Gaasku waa culus yahay, dhulka ayuu fadhiistaa." },
+    { "start": 15.0, "text": "Hal dhinbiil koronto ah ayaa dabka shidda." },
+    { "start": 20.0, "text": "Qaladku waa inaad biyo ku shubto dabka." },
+    { "start": 25.0, "text": "Ha taaban furka korontada haddii aad uriso." },
+    { "start": 30.0, "text": "Gudaha haanta ma laha ogsijiin gubata." },
+    { "start": 35.0, "text": "Dabku dibadda oo keliya ayuu ka shidmaa." },
+    { "start": 40.0, "text": "Maro qoyan gacanta ku duub oo xir." },
+    { "start": 45.0, "text": "Furka haanta u leexi dhinaca xiritaanka." },
+    { "start": 50.0, "text": "Ama maro qoyan ku dabool si ogsijiintu go'do." },
+    { "start": 55.0, "text": "Haddii dabku fido, ka bax oo caawimaad wac." }
   ]
 }
