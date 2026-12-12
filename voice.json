@@ -1,17 +1,53 @@
 {
   "voice": "so-SO-MuuseNeural",
   "lines": [
-    { "start": 0.0, "text": "Ha argagaxin haddii gaaska cunto karintu gubto." },
-    { "start": 5.0, "text": "Dillaac tuubo ama fur dabacsan ayaa keena." },
-    { "start": 10.0, "text": "Gaasku waa culus yahay, dhulka ayuu fadhiistaa." },
-    { "start": 15.0, "text": "Hal dhinbiil koronto ah ayaa dabka shidda." },
-    { "start": 20.0, "text": "Qaladku waa inaad biyo ku shubto dabka." },
-    { "start": 25.0, "text": "Ha taaban furka korontada haddii aad uriso." },
-    { "start": 30.0, "text": "Gudaha haanta ma laha ogsijiin gubata." },
-    { "start": 35.0, "text": "Dabku dibadda oo keliya ayuu ka shidmaa." },
-    { "start": 40.0, "text": "Maro qoyan gacanta ku duub oo xir." },
-    { "start": 45.0, "text": "Furka haanta u leexi dhinaca xiritaanka." },
-    { "start": 50.0, "text": "Ama maro qoyan ku dabool si ogsijiintu go'do." },
-    { "start": 55.0, "text": "Haddii dabku fido, ka bax oo caawimaad wac." }
+    {
+      "start": 0,
+      "text": "Waxar yar haddii aad keento guri orgi joogo,"
+    },
+    {
+      "start": 5,
+      "text": "isagu saaxiib buu u arkaa, iyaduna bahal."
+    },
+    {
+      "start": 10,
+      "text": "Markuu soo ordo way argagaxdaa oo carartaa."
+    },
+    {
+      "start": 15,
+      "text": "Maalmaha hore geli xiro u gaar ah."
+    },
+    {
+      "start": 20,
+      "text": "Ha siin caano badan oo caloosha xanuuniya."
+    },
+    {
+      "start": 25,
+      "text": "Orgigu oodda hoosteeda ayuu ka uriyaa."
+    },
+    {
+      "start": 30,
+      "text": "Isku bar urta ka hor aragga tooska ah."
+    },
+    {
+      "start": 35,
+      "text": "Labada dhinac ee oodda ha ku cuneen."
+    },
+    {
+      "start": 40,
+      "text": "Maalin kasta weelasha u soo dhowee tartiib."
+    },
+    {
+      "start": 45,
+      "text": "Ku fur xayndaab yar orgiguna ha xirnaado."
+    },
+    {
+      "start": 50,
+      "text": "U daa dalool yar oo waxartu ka baxdo."
+    },
+    {
+      "start": 55,
+      "text": "Samir toddobaadyo ah dabadeed way wada jiifsadaan."
+    }
   ]
 }

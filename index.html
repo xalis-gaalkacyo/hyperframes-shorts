@@ -1,738 +1,567 @@
 <!DOCTYPE html>
 <html lang="so">
 <head>
-  <meta charset="UTF-8" />
-  <title>Badbaadada Dabka Gaaska Cunto Karinta</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 1080px;
-      height: 1920px;
-      background: #FAF6EE;
-      overflow: hidden;
-      font-family: 'DejaVu Sans', Arial, sans-serif;
-    }
-    #stage {
-      position: relative;
-      width: 1080px;
-      height: 1920px;
-      background-color: #FAF6EE;
-      background-image: radial-gradient(#D5CBB8 2.4px, transparent 2.4px);
-      background-size: 40px 40px;
-      overflow: hidden;
-    }
-    .clip {
-      position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      opacity: 0;
-    }
-    svg.scene-svg {
-      width: 1080px;
-      height: 1920px;
-      display: block;
-    }
-    .pill-text {
-      font-family: 'DejaVu Sans', Arial, sans-serif;
-      font-size: 36px;
-      font-weight: 700;
-      fill: #FFFFFF;
-      text-anchor: middle;
-      dominant-baseline: central;
-    }
-    .pill-text-dark {
-      font-family: 'DejaVu Sans', Arial, sans-serif;
-      font-size: 30px;
-      font-weight: 700;
-      fill: #141418;
-      text-anchor: middle;
-      dominant-baseline: central;
-    }
-    .hud-label {
-      font-family: 'DejaVu Sans', Arial, sans-serif;
-      font-size: 24px;
-      font-weight: 700;
-      fill: #52525B;
-      letter-spacing: 1px;
-    }
-    .hud-value {
-      font-family: 'DejaVu Sans', Arial, sans-serif;
-      font-size: 44px;
-      font-weight: 700;
-      fill: #141418;
-    }
-    .diagram-label {
-      font-family: 'DejaVu Sans', Arial, sans-serif;
-      font-size: 26px;
-      font-weight: 700;
-      fill: #141418;
-      text-anchor: middle;
-      dominant-baseline: central;
-    }
-    .diagram-label-light {
-      font-family: 'DejaVu Sans', Arial, sans-serif;
-      font-size: 26px;
-      font-weight: 700;
-      fill: #FFFFFF;
-      text-anchor: middle;
-      dominant-baseline: central;
-    }
-    #captionBar {
-      position: absolute;
-      left: 64px;
-      right: 64px;
-      top: 1470px;
-      display: flex;
-      justify-content: center;
-      pointer-events: none;
-      z-index: 50;
-    }
-    #captionPill {
-      background: #FFFFFF;
-      border: 2.5px solid rgba(20, 20, 24, 0.14);
-      border-radius: 36px;
-      padding: 26px 44px;
-      max-width: 940px;
-      text-align: center;
-      box-shadow: 0 24px 54px rgba(20, 20, 24, 0.12);
-    }
-    #captionText {
-      font-family: 'DejaVu Sans', Arial, sans-serif;
-      font-size: 36px;
-      font-weight: 700;
-      color: #141418;
-      line-height: 1.32;
-    }
-    #progressTrack {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 1080px;
-      height: 12px;
-      background: rgba(20, 20, 24, 0.1);
-      z-index: 60;
-    }
-    #progressBar {
-      width: 1080px;
-      height: 12px;
-      background: #F97316;
-    }
-  </style>
+<meta charset="UTF-8">
+<title>Waxar Yar iyo Orgi - HyperFrames SVG Layers</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #0B0D12;
+    font-family: 'DejaVu Sans', Arial, sans-serif;
+  }
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #141820;
+  }
+  .clip {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    opacity: 0;
+  }
+  svg.scene-svg {
+    width: 1080px;
+    height: 1920px;
+    display: block;
+  }
+  /* HUD & Captions Overlay */
+  #hudOverlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+  }
+  #progressTrack {
+    position: absolute;
+    top: 48px;
+    left: 60px;
+    width: 960px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  #progressBar {
+    width: 100%;
+    height: 100%;
+    background: #FFB800;
+    border-radius: 999px;
+  }
+  #captionWrap {
+    position: absolute;
+    bottom: 310px;
+    left: 70px;
+    width: 940px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  #captionText {
+    display: inline-block;
+    padding: 22px 38px;
+    background: rgba(11, 13, 18, 0.86);
+    border: 4px solid #FFFFFF;
+    border-radius: 36px;
+    color: #FFFFFF;
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.28;
+    letter-spacing: 0.3px;
+  }
+  .cel-stroke {
+    stroke: #0D1017;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .cel-thin {
+    stroke: #0D1017;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .badge-text {
+    font-family: 'DejaVu Sans', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 58px;
+    text-anchor: middle;
+    stroke: #0D1017;
+    stroke-width: 10;
+    paint-order: stroke fill;
+  }
+</style>
 </head>
 <body>
-  <div id="stage"
-       data-composition-id="main"
-       data-start="0"
-       data-duration="60"
-       data-width="1080"
-       data-height="1920"
-       data-fps="30"
-       data-layout-allow-overlap>
+<div id="stage"
+     data-composition-id="main"
+     data-start="0"
+     data-duration="60"
+     data-width="1080"
+     data-height="1920"
+     data-fps="30"
+     data-layout-allow-overlap>
 
-    <!-- CLIP 1: HOOK (0s - 5.0s) -->
-    <section id="clip1" class="clip" data-start="0" data-duration="5.0" data-layout-allow-overlap style="opacity: 1;">
-      <svg class="scene-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <!-- Creamy ambient orbs (no blur filter) -->
-          <radialGradient id="c1WarmOrb" cx="50%" cy="32%" r="48%">
-            <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.48" />
-            <stop offset="55%" stop-color="#FDBA74" stop-opacity="0.18" />
-            <stop offset="100%" stop-color="#FAF6EE" stop-opacity="0" />
-          </radialGradient>
-          <!-- Cylinder 3D shading -->
-          <linearGradient id="cylBody" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#1E293B" />
-            <stop offset="28%" stop-color="#475569" />
-            <stop offset="55%" stop-color="#334155" />
-            <stop offset="100%" stop-color="#0F172A" />
-          </linearGradient>
-          <linearGradient id="brassMetal" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#B45309" />
-            <stop offset="40%" stop-color="#FBBF24" />
-            <stop offset="100%" stop-color="#92400E" />
-          </linearGradient>
-          <linearGradient id="redCap" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#BE123C" />
-            <stop offset="45%" stop-color="#FB7185" />
-            <stop offset="100%" stop-color="#9F1239" />
-          </linearGradient>
-          <!-- Realistic Flame Gradients -->
-          <radialGradient id="c1HeatHalo" cx="50%" cy="62%" r="50%">
-            <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.88" />
-            <stop offset="35%" stop-color="#F97316" stop-opacity="0.45" />
-            <stop offset="70%" stop-color="#EA580C" stop-opacity="0.15" />
-            <stop offset="100%" stop-color="#FAF6EE" stop-opacity="0" />
-          </radialGradient>
-          <linearGradient id="flameOuterGrad" x1="0.5" y1="1" x2="0.5" y2="0">
-            <stop offset="0%" stop-color="#DC2626" />
-            <stop offset="45%" stop-color="#EA580C" />
-            <stop offset="85%" stop-color="#F97316" />
-            <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.85" />
-          </linearGradient>
-          <linearGradient id="flameMidGrad" x1="0.5" y1="1" x2="0.5" y2="0">
-            <stop offset="0%" stop-color="#F97316" />
-            <stop offset="50%" stop-color="#F59E0B" />
-            <stop offset="90%" stop-color="#FDE047" />
-            <stop offset="100%" stop-color="#FEF9C3" />
-          </linearGradient>
-          <linearGradient id="flameCoreGrad" x1="0.5" y1="1" x2="0.5" y2="0">
-            <stop offset="0%" stop-color="#E0F2FE" />
-            <stop offset="28%" stop-color="#FEF08A" />
-            <stop offset="75%" stop-color="#FFFFFF" />
-            <stop offset="100%" stop-color="#FEF08A" stop-opacity="0.9" />
-          </linearGradient>
-          <linearGradient id="gasBlueBase" x1="0.5" y1="1" x2="0.5" y2="0">
-            <stop offset="0%" stop-color="#0284C7" />
-            <stop offset="50%" stop-color="#38BDF8" />
-            <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0" />
-          </linearGradient>
-        </defs>
-
-        <!-- Ambient warm creamy glow -->
-        <g id="layer-bg-1">
-          <rect width="1080" height="1920" fill="url(#c1WarmOrb)" />
-          <!-- Elevated Creamy Stage Card -->
-          <rect x="76" y="290" width="928" height="1130" rx="44" fill="#FFFFFF" stroke="#E7E0D3" stroke-width="3" />
-          <rect x="76" y="290" width="928" height="1130" rx="44" fill="none" stroke="rgba(20,20,24,0.06)" stroke-width="8" />
+  <!-- SCENE 1: 0-5s Hook / Albaabka & Soo-galitaanka -->
+  <section id="clip1" class="clip" data-start="0" data-duration="5" data-layout-allow-overlap>
+    <svg class="scene-svg" viewBox="0 0 1080 1920">
+      <g id="s1-bg">
+        <rect x="0" y="0" width="1080" height="1220" fill="#A9C7AD"/>
+        <rect x="0" y="1020" width="1080" height="200" fill="#F2EAD3"/>
+        <rect x="0" y="1220" width="1080" height="700" fill="#C99E72"/>
+        <line x1="0" y1="1220" x2="1080" y2="1220" class="cel-stroke"/>
+        <!-- Wall Frame -->
+        <rect x="130" y="340" width="220" height="170" rx="14" fill="#FFFDF7" class="cel-stroke"/>
+        <text x="240" y="440" text-anchor="middle" font-size="28" font-weight="800" fill="#2B3440">Mostafa98s</text>
+      </g>
+      <g id="s1-mid">
+        <!-- Blue Door -->
+        <rect x="650" y="300" width="320" height="920" fill="#2D4A68" class="cel-stroke"/>
+        <polygon points="650,300 920,350 920,1170 650,1220" fill="#3B6288" class="cel-stroke"/>
+        <circle cx="885" cy="780" r="18" fill="#FFB800" class="cel-thin"/>
+        <!-- Coral Sofa -->
+        <rect x="60" y="920" width="420" height="310" rx="45" fill="#D95E48" class="cel-stroke"/>
+        <rect x="90" y="880" width="120" height="120" rx="22" fill="#F4C44E" class="cel-stroke"/>
+        <!-- Blue & White Rug -->
+        <ellipse cx="520" cy="1460" rx="340" ry="130" fill="#2E6F9E" class="cel-stroke"/>
+        <ellipse cx="520" cy="1460" rx="220" ry="82" fill="#FFFFFF" class="cel-thin"/>
+        <ellipse cx="520" cy="1460" rx="110" ry="40" fill="#2E6F9E" class="cel-thin"/>
+      </g>
+      <g id="s1-subject">
+        <!-- Orgi (Big Billy Goat) -->
+        <g id="s1-orgi">
+          <ellipse cx="320" cy="1440" rx="135" ry="32" fill="rgba(0,0,0,0.22)"/>
+          <rect x="230" y="1280" width="38" height="150" rx="16" fill="#3B2820" class="cel-stroke"/>
+          <rect x="360" y="1280" width="38" height="150" rx="16" fill="#3B2820" class="cel-stroke"/>
+          <ellipse cx="315" cy="1210" rx="135" ry="95" fill="#4A3328" class="cel-stroke"/>
+          <circle cx="430" cy="1120" r="68" fill="#4A3328" class="cel-stroke"/>
+          <!-- Horns -->
+          <path d="M410,1060 Q360,960 310,990" fill="none" stroke="#D4B483" stroke-width="22" stroke-linecap="round"/>
+          <path d="M445,1060 Q435,950 385,970" fill="none" stroke="#E8CCA0" stroke-width="20" stroke-linecap="round"/>
+          <!-- Blue Collar -->
+          <rect x="370" y="1145" width="90" height="28" rx="12" fill="#2563EB" class="cel-thin"/>
+          <!-- Eye -->
+          <circle cx="458" cy="1108" r="14" fill="#FFFFFF" class="cel-thin"/>
+          <circle cx="462" cy="1108" r="7" fill="#0D1017"/>
         </g>
-
-        <!-- Top HUD Card -->
-        <g id="c1HudTop">
-          <rect x="190" y="136" width="700" height="104" rx="52" fill="#FFFFFF" stroke="#E7E0D3" stroke-width="3" />
-          <circle cx="255" cy="188" r="16" fill="#E11D48" />
-          <text x="560" y="188" class="pill-text-dark">DIGNIIN • BADBAADADA GAASKA</text>
+        <!-- Waxar Yar (Baby Goat Kid) -->
+        <g id="s1-waxar">
+          <ellipse cx="770" cy="1450" rx="70" ry="20" fill="rgba(0,0,0,0.2)"/>
+          <rect x="735" y="1365" width="18" height="75" rx="8" fill="#F5E6D3" class="cel-thin"/>
+          <rect x="785" y="1365" width="18" height="75" rx="8" fill="#F5E6D3" class="cel-thin"/>
+          <ellipse cx="770" cy="1330" rx="62" ry="46" fill="#FFF7EB" class="cel-stroke"/>
+          <circle cx="715" cy="1280" r="38" fill="#FFF7EB" class="cel-stroke"/>
+          <ellipse cx="742" cy="1285" rx="14" ry="26" fill="#D9A773" class="cel-thin"/>
+          <circle cx="702" cy="1272" r="8" fill="#0D1017"/>
         </g>
+      </g>
+    </svg>
+  </section>
 
-        <!-- Gas Cylinder & Hose inside Elevated Card -->
-        <g id="layer-midground-1">
-          <!-- Floor Shadow -->
-          <ellipse cx="540" cy="1365" rx="260" ry="30" fill="#141418" fill-opacity="0.09" />
-          <!-- Cylinder Body -->
-          <rect x="300" y="920" width="480" height="440" rx="120" fill="url(#cylBody)" stroke="#141418" stroke-width="5" />
-          <!-- Cylinder Collar -->
-          <path d="M 390 920 L 425 800 L 655 800 L 690 920 Z" fill="#1E293B" stroke="#141418" stroke-width="5" stroke-linejoin="round" />
-          <!-- Brass Valve Neck -->
-          <rect x="492" y="705" width="96" height="95" rx="14" fill="url(#brassMetal)" stroke="#141418" stroke-width="4.5" />
-          <!-- Red Regulator Cap -->
-          <rect x="445" y="655" width="190" height="58" rx="20" fill="url(#redCap)" stroke="#141418" stroke-width="4.5" />
-          <!-- Braided Rubber Hose -->
-          <path d="M 590 745 C 735 745, 815 840, 815 1030" fill="none" stroke="#1E293B" stroke-width="28" stroke-linecap="round" />
-          <path d="M 590 745 C 735 745, 815 840, 815 1030" fill="none" stroke="#475569" stroke-width="10" stroke-dasharray="14 14" stroke-linecap="round" />
+  <!-- SCENE 2: 5-15s Low-angle Fear + SVG Motion Lines -->
+  <section id="clip2" class="clip" data-start="5" data-duration="10" data-layout-allow-overlap>
+    <svg class="scene-svg" viewBox="0 0 1080 1920">
+      <g id="s2-bg">
+        <rect x="0" y="0" width="1080" height="1180" fill="#9BB89F"/>
+        <!-- Window Sunlight Shadow -->
+        <polygon points="0,240 420,420 420,1040 0,860" fill="#F7F1D5" opacity="0.45"/>
+        <rect x="0" y="1180" width="1080" height="740" fill="#BD8E5E"/>
+        <line x1="0" y1="1180" x2="1080" y2="1180" class="cel-stroke"/>
+      </g>
+      <g id="s2-subject">
+        <!-- Charging Orgi (Left) -->
+        <g id="s2-orgi">
+          <ellipse cx="260" cy="1280" rx="160" ry="40" fill="rgba(0,0,0,0.22)"/>
+          <ellipse cx="240" cy="1080" rx="170" ry="120" fill="#4A3328" class="cel-stroke"/>
+          <circle cx="380" cy="980" r="80" fill="#4A3328" class="cel-stroke"/>
+          <path d="M350,910 Q280,800 220,840" fill="none" stroke="#E8CCA0" stroke-width="26" stroke-linecap="round"/>
+          <rect x="305" y="1020" width="100" height="32" rx="12" fill="#2563EB" class="cel-thin"/>
+          <circle cx="415" cy="968" r="16" fill="#FFFFFF" class="cel-thin"/>
+          <circle cx="420" cy="968" r="8" fill="#0D1017"/>
         </g>
-
-        <!-- Realistic Multi-Layered SVG Flame -->
-        <g id="layer-vfx-1">
-          <circle id="c1Halo" cx="540" cy="540" r="290" fill="url(#c1HeatHalo)" />
-
-          <!-- Outer Flame Body & Licking Tongues -->
-          <g id="c1FlameOuter">
-            <path d="M 465 660 C 425 575, 435 470, 485 385 C 495 435, 515 455, 525 415 C 538 355, 558 310, 545 265 C 598 330, 638 415, 628 510 C 648 475, 660 440, 650 400 C 680 475, 668 585, 615 660 Z" fill="url(#flameOuterGrad)" />
-            <path id="c1TongueL" d="M 472 630 C 410 545, 415 455, 455 390 C 448 455, 475 505, 498 565 Z" fill="#EA580C" opacity="0.88" />
-            <path id="c1TongueR" d="M 605 630 C 668 555, 672 460, 642 380 C 638 450, 615 510, 588 570 Z" fill="#F97316" opacity="0.88" />
-          </g>
-
-          <!-- Mid Golden-Amber Flame -->
-          <g id="c1FlameMid">
-            <path d="M 485 660 C 462 585, 478 495, 522 415 C 530 455, 545 460, 555 425 C 566 385, 568 355, 562 328 C 600 390, 618 475, 595 570 C 605 550, 615 530, 610 505 C 625 565, 612 620, 588 660 Z" fill="url(#flameMidGrad)" />
-          </g>
-
-          <!-- Inner Incandescent Core -->
-          <g id="c1FlameCore">
-            <path d="M 508 660 C 498 605, 512 530, 540 465 C 568 530, 582 605, 572 660 Z" fill="url(#flameCoreGrad)" />
-          </g>
-
-          <!-- Pressurized Blue Gas Jet Base -->
-          <path id="c1GasBase" d="M 502 662 C 502 620, 520 590, 540 580 C 560 590, 578 620, 578 662 Z" fill="url(#gasBlueBase)" />
-
-          <!-- Rising Glowing Embers -->
-          <circle id="c1Ember1" cx="465" cy="430" r="7" fill="#F97316" />
-          <circle id="c1Ember2" cx="545" cy="340" r="8" fill="#FBBF24" />
-          <circle id="c1Ember3" cx="615" cy="410" r="6" fill="#EA580C" />
-          <circle id="c1Ember4" cx="505" cy="370" r="5" fill="#FEF08A" />
-          <circle id="c1Ember5" cx="585" cy="320" r="7" fill="#F97316" />
-          <circle id="c1Ember6" cx="530" cy="290" r="5" fill="#FFFFFF" />
+        <!-- Scared Waxar (Close-up Right) -->
+        <g id="s2-waxar">
+          <ellipse cx="740" cy="1510" rx="140" ry="38" fill="rgba(0,0,0,0.25)"/>
+          <rect x="665" y="1340" width="32" height="150" rx="12" fill="#F5E6D3" class="cel-stroke"/>
+          <rect x="775" y="1340" width="32" height="150" rx="12" fill="#F5E6D3" class="cel-stroke"/>
+          <ellipse cx="735" cy="1270" rx="115" ry="88" fill="#FFF7EB" class="cel-stroke"/>
+          <circle cx="660" cy="1175" r="68" fill="#FFF7EB" class="cel-stroke"/>
+          <ellipse cx="705" cy="1195" rx="22" ry="42" fill="#D9A773" class="cel-thin"/>
+          <!-- Wide scared eyes -->
+          <circle cx="635" cy="1165" r="18" fill="#FFFFFF" class="cel-thin"/>
+          <circle cx="632" cy="1165" r="7" fill="#0D1017"/>
+          <ellipse cx="628" cy="1210" rx="14" ry="18" fill="#D94862" class="cel-thin"/>
         </g>
+      </g>
+      <!-- SVG VFX Fear / Motion Lines -->
+      <g id="s2-vfx">
+        <line x1="540" y1="1080" x2="480" y2="1030" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+        <line x1="530" y1="1140" x2="455" y2="1135" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+        <line x1="550" y1="1210" x2="485" y2="1245" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+        <line x1="760" y1="1050" x2="790" y2="985" stroke="#FFF3C4" stroke-width="10" stroke-linecap="round"/>
+        <line x1="820" y1="1090" x2="880" y2="1050" stroke="#FFF3C4" stroke-width="10" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </section>
 
-        <!-- Hook Pill -->
-        <g id="layer-hud-1">
-          <g id="hookPill">
-            <rect x="305" y="1020" width="470" height="104" rx="52" fill="#141418" stroke="#FFFFFF" stroke-width="4" />
-            <text x="540" y="1072" class="pill-text">HA ARGAGAXIN</text>
-          </g>
+  <!-- SCENE 3: 15-20s Xiradeeda (Private Pen + Pink Header) -->
+  <section id="clip3" class="clip" data-start="15" data-duration="5" data-layout-allow-overlap>
+    <svg class="scene-svg" viewBox="0 0 1080 1920">
+      <g id="s3-bg">
+        <rect x="0" y="0" width="1080" height="1220" fill="#E8D8C3"/>
+        <rect x="0" y="1220" width="1080" height="700" fill="#D7CBE3"/>
+        <line x1="0" y1="1220" x2="1080" y2="1220" class="cel-stroke"/>
+        <!-- Pink & White Rug -->
+        <ellipse cx="540" cy="1440" rx="330" ry="125" fill="#F48FB1" class="cel-stroke"/>
+        <ellipse cx="540" cy="1440" rx="200" ry="75" fill="#FFFFFF" class="cel-thin"/>
+      </g>
+      <g id="s3-mid">
+        <!-- Cardboard/Wooden Shelter Box -->
+        <rect x="330" y="960" width="420" height="390" rx="20" fill="#B88352" class="cel-stroke"/>
+        <path d="M430,1350 L430,1130 Q540,1030 650,1130 L650,1350 Z" fill="#3B291E" class="cel-stroke"/>
+      </g>
+      <g id="s3-subject">
+        <g id="s3-waxar">
+          <circle cx="540" cy="1245" r="56" fill="#FFF7EB" class="cel-stroke"/>
+          <ellipse cx="485" cy="1260" rx="16" ry="32" fill="#D9A773" class="cel-thin"/>
+          <ellipse cx="595" cy="1260" rx="16" ry="32" fill="#D9A773" class="cel-thin"/>
+          <circle cx="520" cy="1235" r="9" fill="#0D1017"/>
+          <circle cx="560" cy="1235" r="9" fill="#0D1017"/>
         </g>
-      </svg>
-    </section>
+      </g>
+      <g id="s3-hud">
+        <rect x="290" y="290" width="500" height="110" rx="55" fill="#141820" stroke="#F472B6" stroke-width="6"/>
+        <text x="540" y="366" class="badge-text" fill="#F472B6">XIRADEEDA</text>
+      </g>
+    </svg>
+  </section>
 
-    <!-- CLIP 2: ESTABLISH & HIDDEN LEAK (5.0s - 20.0s) -->
-    <section id="clip2" class="clip" data-start="5.0" data-duration="15.0" data-layout-allow-overlap>
-      <svg class="scene-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="c2GasGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.45" />
-            <stop offset="65%" stop-color="#38BDF8" stop-opacity="0.22" />
-            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
-          </radialGradient>
-          <radialGradient id="c2SparkHalo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95" />
-            <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.65" />
-            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-
-        <g id="layer-bg-2">
-          <!-- Elevated Creamy Card Container -->
-          <rect x="64" y="310" width="952" height="1100" rx="44" fill="#FFFFFF" stroke="#E7E0D3" stroke-width="3" />
-          <!-- Kitchen Floor Strip -->
-          <path d="M 67 1250 L 1013 1250 L 1013 1366 C 1013 1390 993 1407 969 1407 L 111 1407 C 87 1407 67 1390 67 1366 Z" fill="#F1EBE0" />
-          <line x1="67" y1="1250" x2="1013" y2="1250" stroke="#D5CBB8" stroke-width="3" />
+  <!-- SCENE 4: 20-25s Qaladka Caanaha (Glossy Red X + Purple Spiral) -->
+  <section id="clip4" class="clip" data-start="20" data-duration="5" data-layout-allow-overlap>
+    <svg class="scene-svg" viewBox="0 0 1080 1920">
+      <g id="s4-bg">
+        <rect x="0" y="0" width="1080" height="1220" fill="#E8D8C3"/>
+        <rect x="0" y="1220" width="1080" height="700" fill="#D7CBE3"/>
+        <line x1="0" y1="1220" x2="1080" y2="1220" class="cel-stroke"/>
+        <!-- Scratching Post / Hay Stand -->
+        <rect x="760" y="760" width="70" height="460" rx="12" fill="#E5A9B8" class="cel-stroke"/>
+        <rect x="700" y="1190" width="190" height="45" rx="12" fill="#B88352" class="cel-stroke"/>
+      </g>
+      <g id="s4-mid">
+        <!-- Milk Bowl -->
+        <ellipse cx="440" cy="1440" rx="130" ry="45" fill="#FFFFFF" class="cel-stroke"/>
+        <ellipse cx="440" cy="1430" rx="100" ry="28" fill="#EFF6FF" class="cel-thin"/>
+        <text x="440" y="1475" text-anchor="middle" font-size="22" font-weight="800" fill="#475569">Mostafa98s</text>
+      </g>
+      <g id="s4-subject">
+        <g id="s4-waxar">
+          <ellipse cx="640" cy="1330" rx="110" ry="82" fill="#FFF7EB" class="cel-stroke"/>
+          <circle cx="535" cy="1325" r="58" fill="#FFF7EB" class="cel-stroke"/>
+          <ellipse cx="570" cy="1335" rx="18" ry="34" fill="#D9A773" class="cel-thin"/>
+          <path d="M510,1318 L528,1328 L510,1338" fill="none" stroke="#0D1017" stroke-width="6" stroke-linecap="round"/>
         </g>
-
-        <!-- Kitchen Counter, Stove, Cylinder & Hose -->
-        <g id="layer-midground-2">
-          <!-- Counter Cabinet -->
-          <rect x="110" y="830" width="440" height="420" rx="22" fill="#E2E8F0" stroke="#141418" stroke-width="4.5" />
-          <line x1="330" y1="870" x2="330" y2="1220" stroke="#94A3B8" stroke-width="4" />
-          <rect x="135" y="785" width="390" height="45" rx="10" fill="#475569" stroke="#141418" stroke-width="4.5" />
-          <!-- Stove Burners -->
-          <rect x="180" y="765" width="90" height="20" rx="6" fill="#1E293B" />
-          <rect x="380" y="765" width="90" height="20" rx="6" fill="#1E293B" />
-
-          <!-- Gas Cylinder beside counter -->
-          <rect x="675" y="885" width="245" height="365" rx="64" fill="url(#cylBody)" stroke="#141418" stroke-width="4.5" />
-          <rect x="758" y="810" width="80" height="75" rx="12" fill="url(#redCap)" stroke="#141418" stroke-width="4.5" />
-
-          <!-- Connecting Hose with Leak -->
-          <path d="M 758 848 C 655 848, 610 950, 525 810" fill="none" stroke="#F97316" stroke-width="14" stroke-linecap="round" />
-          <!-- Leak Crack & Warning Ring -->
-          <circle id="c2LeakRing" cx="638" cy="884" r="34" fill="none" stroke="#E11D48" stroke-width="5" stroke-dasharray="10 8" />
-          <path d="M 628 872 L 648 896" stroke="#141418" stroke-width="5" stroke-linecap="round" />
+      </g>
+      <g id="s4-vfx">
+        <!-- 3D-style Glossy Red X over bowl -->
+        <g id="s4-red-x">
+          <circle cx="440" cy="1200" r="95" fill="#E11D48" class="cel-stroke"/>
+          <line x1="395" y1="1155" x2="485" y2="1245" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round"/>
+          <line x1="485" y1="1155" x2="395" y2="1245" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round"/>
         </g>
-
-        <!-- Wall Electric Switch -->
-        <g id="layer-subject-2">
-          <rect x="790" y="455" width="126" height="176" rx="20" fill="#F8FAFC" stroke="#141418" stroke-width="4.5" />
-          <rect id="c2SwitchRocker" x="832" y="510" width="42" height="66" rx="8" fill="#CBD5E1" stroke="#141418" stroke-width="3.5" />
-          <text x="853" y="665" class="diagram-label" style="font-size:22px; fill:#52525B;">KORONTO</text>
+        <!-- 2D Purple Spiral above head -->
+        <g id="s4-spiral">
+          <path d="M535,1120 C535,1090 575,1090 575,1120 C575,1160 505,1160 505,1115 C505,1060 605,1060 605,1120" fill="none" stroke="#9333EA" stroke-width="14" stroke-linecap="round"/>
         </g>
+      </g>
+    </svg>
+  </section>
 
-        <!-- Heavy Gas Cloud & Sparks -->
-        <g id="layer-vfx-2">
-          <!-- Falling Gas Puffs from Leak -->
-          <circle id="c2Puff1" cx="638" cy="925" r="24" fill="#38BDF8" fill-opacity="0.45" />
-          <circle id="c2Puff2" cx="622" cy="1005" r="32" fill="#0EA5E9" fill-opacity="0.38" />
-          <circle id="c2Puff3" cx="650" cy="1095" r="40" fill="#38BDF8" fill-opacity="0.32" />
-
-          <!-- Heavy Gas Pool on Floor -->
-          <ellipse id="c2GasLow" cx="560" cy="1235" rx="340" ry="72" fill="url(#c2GasGrad)" />
-          <ellipse id="c2GasLow2" cx="460" cy="1245" rx="240" ry="48" fill="#0EA5E9" fill-opacity="0.24" />
-          <text id="c2GasLabel" x="560" y="1238" class="diagram-label" style="fill:#0369A1; font-size:24px;">GAASKU DHULKA AYUU FADHIISTAA</text>
-
-          <!-- Electric Spark Burst -->
-          <circle id="c2SparkGlow" cx="790" cy="540" r="85" fill="url(#c2SparkHalo)" opacity="0" />
-          <path id="c2Spark" d="M 700 545 L 755 505 L 775 555 L 830 500 L 875 550" fill="none" stroke="#0284C7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
-          <path id="c2SparkInner" d="M 715 545 L 758 515 L 776 550 L 826 510 L 860 545" fill="none" stroke="#FEF08A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
-
-          <!-- Mini Ignition Flame at Switch -->
-          <g id="c2MiniFlame" opacity="0">
-            <path d="M 745 555 C 725 505, 745 450, 775 415 C 805 450, 825 505, 805 555 Z" fill="url(#flameOuterGrad)" />
-            <path d="M 760 555 C 750 520, 762 480, 775 455 C 788 480, 800 520, 790 555 Z" fill="url(#flameCoreGrad)" />
-          </g>
+  <!-- SCENE 5: 25-35s Is-barashada Urta (Closed Door + Scent Waves) -->
+  <section id="clip5" class="clip" data-start="25" data-duration="10" data-layout-allow-overlap>
+    <svg class="scene-svg" viewBox="0 0 1080 1920">
+      <g id="s5-bg">
+        <rect x="0" y="0" width="1080" height="1220" fill="#A9C7AD"/>
+        <rect x="0" y="1220" width="1080" height="700" fill="#C99E72"/>
+        <line x1="0" y1="1220" x2="1080" y2="1220" class="cel-stroke"/>
+      </g>
+      <g id="s5-mid">
+        <!-- Closed Wooden Door -->
+        <rect x="520" y="260" width="380" height="960" fill="#3B6288" class="cel-stroke"/>
+        <circle cx="565" cy="760" r="18" fill="#FFB800" class="cel-thin"/>
+        <!-- Door Gap -->
+        <rect x="520" y="1200" width="380" height="22" fill="#0D1017"/>
+      </g>
+      <g id="s5-subject">
+        <!-- Orgi Sniffing at Door Gap -->
+        <g id="s5-orgi">
+          <ellipse cx="330" cy="1270" rx="140" ry="95" fill="#4A3328" class="cel-stroke"/>
+          <circle cx="465" cy="1220" r="68" fill="#4A3328" class="cel-stroke"/>
+          <path d="M435,1160 Q380,1070 330,1100" fill="none" stroke="#E8CCA0" stroke-width="22" stroke-linecap="round"/>
+          <rect x="405" y="1245" width="88" height="28" rx="12" fill="#2563EB" class="cel-thin"/>
+          <circle cx="490" cy="1205" r="12" fill="#FFFFFF" class="cel-thin"/>
+          <circle cx="494" cy="1205" r="6" fill="#0D1017"/>
         </g>
+      </g>
+      <!-- SVG Scent Wave Lines -->
+      <g id="s5-vfx">
+        <path d="M540,1205 Q580,1150 540,1095" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" stroke-dasharray="16 12"/>
+        <path d="M610,1205 Q650,1140 610,1075" fill="none" stroke="#38BDF8" stroke-width="10" stroke-linecap="round" stroke-dasharray="16 12"/>
+        <path d="M680,1205 Q720,1150 680,1095" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linecap="round" stroke-dasharray="16 12"/>
+      </g>
+    </svg>
+  </section>
 
-        <!-- Elevated HUD Card -->
-        <g id="layer-hud-2">
-          <rect x="230" y="136" width="620" height="136" rx="32" fill="#FFFFFF" stroke="#E7E0D3" stroke-width="3" />
-          <circle id="c2HudDot" cx="305" cy="204" r="24" fill="#F97316" />
-          <text x="360" y="184" class="hud-label">XAALADDA GAASKA</text>
-          <text x="360" y="238" class="hud-value">DHIIBCO <tspan fill="#E11D48" font-size="34">LEAK</tspan></text>
+  <!-- SCENE 6: 35-45s Xeeladda Oodda (Split-Room Cross-Section + Clock) -->
+  <section id="clip6" class="clip" data-start="35" data-duration="10" data-layout-allow-overlap>
+    <svg class="scene-svg" viewBox="0 0 1080 1920">
+      <!-- Left Room 2/3 (Orgi) -->
+      <g id="s6-left">
+        <rect x="0" y="0" width="620" height="1220" fill="#A9C7AD"/>
+        <rect x="0" y="1220" width="620" height="700" fill="#C99E72"/>
+        <line x1="0" y1="1220" x2="620" y2="1220" class="cel-stroke"/>
+      </g>
+      <!-- Right Room 1/3 (Waxar) -->
+      <g id="s6-right">
+        <rect x="620" y="0" width="460" height="1220" fill="#E8D8C3"/>
+        <rect x="620" y="1220" width="460" height="700" fill="#D7CBE3"/>
+        <line x1="620" y1="1220" x2="1080" y2="1220" class="cel-stroke"/>
+      </g>
+      <!-- Center Cross-Section Divider Wall/Door -->
+      <rect x="602" y="220" width="36" height="1240" fill="#2D4A68" class="cel-stroke"/>
+      <!-- Bowls on Both Sides -->
+      <g id="s6-bowls">
+        <rect x="440" y="1380" width="120" height="44" rx="14" fill="#2563EB" class="cel-stroke"/>
+        <rect x="670" y="1380" width="110" height="44" rx="14" fill="#F472B6" class="cel-stroke"/>
+      </g>
+      <!-- Characters Eating Calmly -->
+      <g id="s6-orgi">
+        <ellipse cx="290" cy="1330" rx="135" ry="92" fill="#4A3328" class="cel-stroke"/>
+        <circle cx="430" cy="1280" r="65" fill="#4A3328" class="cel-stroke"/>
+        <path d="M395,1225 Q350,1145 305,1170" fill="none" stroke="#E8CCA0" stroke-width="20" stroke-linecap="round"/>
+      </g>
+      <g id="s6-waxar">
+        <ellipse cx="860" cy="1350" rx="85" ry="62" fill="#FFF7EB" class="cel-stroke"/>
+        <circle cx="765" cy="1310" r="46" fill="#FFF7EB" class="cel-stroke"/>
+        <ellipse cx="795" cy="1320" rx="14" ry="26" fill="#D9A773" class="cel-thin"/>
+      </g>
+      <!-- Top HUD: Clock + Green Section Badge -->
+      <g id="s6-hud">
+        <rect x="240" y="280" width="600" height="110" rx="55" fill="#141820" stroke="#4ADE80" stroke-width="6"/>
+        <text x="540" y="356" class="badge-text" fill="#4ADE80">XEELADDA OODDA</text>
+        <!-- 2D Circular Clock -->
+        <g id="s6-clock">
+          <circle cx="540" cy="520" r="68" fill="#FFFFFF" class="cel-stroke"/>
+          <line x1="540" y1="520" x2="540" y2="474" stroke="#0D1017" stroke-width="8" stroke-linecap="round"/>
+          <line x1="540" y1="520" x2="576" y2="520" stroke="#E11D48" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="540" cy="520" r="8" fill="#0D1017"/>
         </g>
-      </svg>
-    </section>
+      </g>
+    </svg>
+  </section>
 
-    <!-- CLIP 3: CLIMAX & WRONG ACTION (20.0s - 30.0s) -->
-    <section id="clip3" class="clip" data-start="20.0" data-duration="10.0" data-layout-allow-overlap>
-      <svg class="scene-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="c3BlastGrad" cx="50%" cy="55%" r="50%">
-            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
-            <stop offset="32%" stop-color="#FEF08A" stop-opacity="0.92" />
-            <stop offset="68%" stop-color="#F97316" stop-opacity="0.72" />
-            <stop offset="100%" stop-color="#DC2626" stop-opacity="0" />
-          </radialGradient>
-        </defs>
+  <!-- SCENE 7: 45-50s Xayndaabka & Xarigga (Pet Gate + Red Leash) -->
+  <section id="clip7" class="clip" data-start="45" data-duration="5" data-layout-allow-overlap>
+    <svg class="scene-svg" viewBox="0 0 1080 1920">
+      <g id="s7-bg">
+        <rect x="0" y="0" width="1080" height="1220" fill="#A9C7AD"/>
+        <rect x="0" y="1220" width="1080" height="700" fill="#C99E72"/>
+        <line x1="0" y1="1220" x2="1080" y2="1220" class="cel-stroke"/>
+      </g>
+      <g id="s7-mid">
+        <!-- White Pet Gate -->
+        <rect x="510" y="860" width="380" height="360" fill="none" stroke="#FFFFFF" stroke-width="18"/>
+        <line x1="585" y1="860" x2="585" y2="1220" stroke="#FFFFFF" stroke-width="14"/>
+        <line x1="660" y1="860" x2="660" y2="1220" stroke="#FFFFFF" stroke-width="14"/>
+        <line x1="735" y1="860" x2="735" y2="1220" stroke="#FFFFFF" stroke-width="14"/>
+        <line x1="810" y1="860" x2="810" y2="1220" stroke="#FFFFFF" stroke-width="14"/>
+      </g>
+      <g id="s7-subject">
+        <!-- Orgi on Red Leash (Calm) -->
+        <path d="M160,1150 Q280,1260 390,1180" fill="none" stroke="#E11D48" stroke-width="12" stroke-linecap="round"/>
+        <ellipse cx="310" cy="1260" rx="135" ry="92" fill="#4A3328" class="cel-stroke"/>
+        <circle cx="430" cy="1170" r="66" fill="#4A3328" class="cel-stroke"/>
+        <path d="M395,1110 Q350,1030 300,1060" fill="none" stroke="#E8CCA0" stroke-width="20" stroke-linecap="round"/>
+        <!-- Waxar behind gate -->
+        <circle cx="720" cy="1120" r="46" fill="#FFF7EB" class="cel-stroke"/>
+        <ellipse cx="750" cy="1130" rx="14" ry="26" fill="#D9A773" class="cel-thin"/>
+      </g>
+    </svg>
+  </section>
 
-        <g id="layer-bg-3">
-          <!-- Creamy Elevated Card with Red Alert Border -->
-          <rect x="64" y="310" width="952" height="1100" rx="44" fill="#FFFFFF" stroke="#FECDD3" stroke-width="5" />
+  <!-- SCENE 8: 50-55s Dabeecadda Hardiga (High-Angle + Escape Gap) -->
+  <section id="clip8" class="clip" data-start="50" data-duration="5" data-layout-allow-overlap>
+    <svg class="scene-svg" viewBox="0 0 1080 1920">
+      <g id="s8-bg">
+        <rect x="0" y="0" width="1080" height="1920" fill="#C99E72"/>
+        <!-- Overhead Blue & White Circular Rug -->
+        <circle cx="540" cy="1080" r="390" fill="#2E6F9E" class="cel-stroke"/>
+        <circle cx="540" cy="1080" r="260" fill="#FFFFFF" class="cel-thin"/>
+        <circle cx="540" cy="1080" r="130" fill="#2E6F9E" class="cel-thin"/>
+      </g>
+      <g id="s8-mid">
+        <!-- Gate with Escape Gap -->
+        <rect x="140" y="640" width="520" height="34" rx="10" fill="#FFFFFF" class="cel-stroke"/>
+        <rect x="800" y="640" width="180" height="34" rx="10" fill="#FFFFFF" class="cel-stroke"/>
+        <!-- Dashed Leader Line to Escape Gap -->
+        <line x1="730" y1="657" x2="730" y2="510" stroke="#FFB800" stroke-width="8" stroke-dasharray="14 10"/>
+        <rect x="555" y="435" width="350" height="72" rx="36" fill="#141820" stroke="#FFB800" stroke-width="5"/>
+        <text x="730" y="484" text-anchor="middle" font-size="32" font-weight="800" fill="#FFB800">DALOOLKA BAXSADKA</text>
+      </g>
+      <g id="s8-subject">
+        <!-- Overhead Orgi -->
+        <ellipse cx="420" cy="1120" rx="120" ry="75" fill="#4A3328" class="cel-stroke"/>
+        <circle cx="520" cy="1070" r="52" fill="#4A3328" class="cel-stroke"/>
+        <!-- Overhead Waxar -->
+        <ellipse cx="700" cy="860" rx="68" ry="44" fill="#FFF7EB" class="cel-stroke"/>
+        <circle cx="725" cy="810" r="34" fill="#FFF7EB" class="cel-stroke"/>
+      </g>
+      <g id="s8-hud">
+        <rect x="170" y="240" width="740" height="110" rx="55" fill="#141820" stroke="#F87171" stroke-width="6"/>
+        <text x="540" y="316" class="badge-text" fill="#F87171">DABEECADDA HARDIGA</text>
+      </g>
+    </svg>
+  </section>
+
+  <!-- SCENE 9: 55-60s Samir & Nabadda (Payoff + Glossy Red Heart) -->
+  <section id="clip9" class="clip" data-start="55" data-duration="5" data-layout-allow-overlap>
+    <svg class="scene-svg" viewBox="0 0 1080 1920">
+      <g id="s9-bg">
+        <rect x="0" y="0" width="1080" height="1220" fill="#A9C7AD"/>
+        <rect x="0" y="1220" width="1080" height="700" fill="#C99E72"/>
+        <line x1="0" y1="1220" x2="1080" y2="1220" class="cel-stroke"/>
+        <text x="540" y="420" text-anchor="middle" font-size="44" font-weight="800" fill="#FFFFFF" opacity="0.85">TODDOBAADYO...</text>
+        <ellipse cx="540" cy="1440" rx="360" ry="135" fill="#2E6F9E" class="cel-stroke"/>
+        <ellipse cx="540" cy="1440" rx="230" ry="86" fill="#FFFFFF" class="cel-thin"/>
+      </g>
+      <g id="s9-subject">
+        <!-- Peaceful Orgi & Waxar Sleeping Side by Side -->
+        <g id="s9-pair">
+          <ellipse cx="440" cy="1370" rx="145" ry="95" fill="#4A3328" class="cel-stroke"/>
+          <circle cx="565" cy="1335" r="65" fill="#4A3328" class="cel-stroke"/>
+          <path d="M535,1275 Q485,1205 440,1230" fill="none" stroke="#E8CCA0" stroke-width="20" stroke-linecap="round"/>
+          <path d="M555,1330 Q575,1342 595,1330" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+
+          <ellipse cx="660" cy="1415" rx="85" ry="58" fill="#FFF7EB" class="cel-stroke"/>
+          <circle cx="600" cy="1385" r="46" fill="#FFF7EB" class="cel-stroke"/>
+          <ellipse cx="628" cy="1398" rx="14" ry="24" fill="#D9A773" class="cel-thin"/>
+          <path d="M582,1382 Q595,1392 608,1382" fill="none" stroke="#0D1017" stroke-width="5" stroke-linecap="round"/>
         </g>
+      </g>
+      <!-- Glossy Red Heart SVG -->
+      <g id="s9-heart">
+        <path d="M540,1090 C540,1040 465,1010 435,1055 C405,1100 455,1165 540,1225 C625,1165 675,1100 645,1055 C615,1010 540,1040 540,1090 Z" fill="#E11D48" class="cel-stroke"/>
+        <ellipse cx="480" cy="1075" rx="16" ry="9" fill="#FFFFFF" opacity="0.7"/>
+      </g>
+    </svg>
+  </section>
 
-        <g id="layer-midground-3">
-          <!-- Isometric Tile Base -->
-          <polygon points="540,1040 890,1205 540,1370 190,1205" fill="#F1EBE0" stroke="#D5CBB8" stroke-width="4" />
-          <!-- Gas Cylinder -->
-          <rect x="430" y="885" width="220" height="315" rx="54" fill="url(#cylBody)" stroke="#141418" stroke-width="4.5" />
-          <rect x="495" y="825" width="90" height="60" rx="12" fill="url(#redCap)" stroke="#141418" stroke-width="4.5" />
-        </g>
-
-        <!-- Water Splash Drops -->
-        <g id="layer-subject-3">
-          <g id="c3WaterDrops">
-            <path d="M 330 430 C 295 500, 288 545, 330 568 C 372 545, 365 500, 330 430 Z" fill="#0EA5E9" stroke="#141418" stroke-width="4" />
-            <path d="M 415 370 C 392 418, 388 448, 415 464 C 442 448, 438 418, 415 370 Z" fill="#38BDF8" stroke="#141418" stroke-width="3.5" />
-            <path d="M 265 495 C 245 535, 242 560, 265 574 C 288 560, 285 535, 265 495 Z" fill="#38BDF8" stroke="#141418" stroke-width="3.5" />
-          </g>
-        </g>
-
-        <!-- Realistic Erupting Fireball -->
-        <g id="layer-vfx-3">
-          <circle id="c3BlastHalo" cx="540" cy="700" r="340" fill="url(#c3BlastGrad)" />
-          <g id="c3FireOuter">
-            <path d="M 370 835 C 310 700, 345 530, 445 430 C 460 490, 490 510, 515 450 C 540 375, 575 330, 560 280 C 645 360, 720 480, 695 620 C 735 570, 750 510, 735 460 C 780 570, 765 720, 695 835 Z" fill="url(#flameOuterGrad)" />
-          </g>
-          <g id="c3FireMid">
-            <path d="M 425 835 C 390 725, 420 595, 495 505 C 512 545, 535 550, 550 505 C 570 445, 585 415, 575 385 C 635 460, 665 575, 635 695 C 655 660, 668 630, 660 600 C 685 685, 665 775, 625 835 Z" fill="url(#flameMidGrad)" />
-          </g>
-          <g id="c3FireCore">
-            <path d="M 475 835 C 455 750, 485 645, 540 560 C 595 645, 625 750, 605 835 Z" fill="url(#flameCoreGrad)" />
-          </g>
-          <!-- Shooting Embers -->
-          <circle id="c3Ember1" cx="380" cy="480" r="10" fill="#F97316" />
-          <circle id="c3Ember2" cx="690" cy="440" r="12" fill="#FBBF24" />
-          <circle id="c3Ember3" cx="535" cy="340" r="9" fill="#DC2626" />
-          <circle id="c3Ember4" cx="445" cy="390" r="8" fill="#FEF08A" />
-        </g>
-
-        <!-- Top Error Badge + Secondary Switch Warning -->
-        <g id="layer-hud-3">
-          <rect x="220" y="136" width="640" height="128" rx="32" fill="#FFFFFF" stroke="#FECDD3" stroke-width="3.5" />
-          <circle cx="296" cy="200" r="36" fill="#E11D48" />
-          <path d="M 280 184 L 312 216 M 312 184 L 280 216" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
-          <text x="360" y="182" class="hud-label" style="fill:#E11D48;">QALAD WEEN</text>
-          <text x="360" y="232" class="hud-value" style="font-size:36px;">BIYO HA KU SHUBIN!</text>
-
-          <!-- Switch Warning Pill (enters at 25s) -->
-          <g id="c3SwitchWarn" opacity="0">
-            <rect x="210" y="1235" width="660" height="106" rx="53" fill="#141418" stroke="#E11D48" stroke-width="4" />
-            <circle cx="275" cy="1288" r="24" fill="#E11D48" />
-            <path d="M 265 1278 L 285 1298 M 285 1278 L 265 1298" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
-            <text x="575" y="1288" class="pill-text" style="font-size:30px;">HA TAABAN FURKA KORONTADA</text>
-          </g>
-        </g>
-      </svg>
-    </section>
-
-    <!-- CLIP 4: TECHNICAL CUTAWAY (30.0s - 40.0s) -->
-    <section id="clip4" class="clip" data-start="30.0" data-duration="10.0" data-layout-allow-overlap>
-      <svg class="scene-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
-        <g id="layer-bg-4">
-          <rect x="64" y="310" width="952" height="1100" rx="44" fill="#FFFFFF" stroke="#E7E0D3" stroke-width="3" />
-        </g>
-
-        <!-- Cutaway Cylinder -->
-        <g id="layer-midground-4">
-          <rect x="285" y="745" width="510" height="585" rx="115" fill="#334155" stroke="#141418" stroke-width="5" />
-          <!-- Inner Cutaway Chamber -->
-          <rect x="330" y="810" width="420" height="475" rx="80" fill="#F8FAFC" stroke="#94A3B8" stroke-width="4" />
-          <!-- Liquid Gas Level inside -->
-          <path d="M 334 1080 L 746 1080 L 746 1205 C 746 1248 712 1281 670 1281 L 410 1281 C 368 1281 334 1248 334 1205 Z" fill="#E0F2FE" />
-          <!-- Valve Neck -->
-          <rect x="490" y="635" width="100" height="110" rx="16" fill="url(#brassMetal)" stroke="#141418" stroke-width="4.5" />
-        </g>
-
-        <!-- Outward Gas Stream & Realistic External Flame -->
-        <g id="layer-subject-4">
-          <path id="c4Flow" d="M 540 980 L 540 530" fill="none" stroke="#0EA5E9" stroke-width="12" stroke-dasharray="22 16" stroke-linecap="round" />
-
-          <!-- Realistic Flame ONLY outside nozzle -->
-          <g id="c4FlameGroup">
-            <circle id="c4Halo" cx="540" cy="490" r="170" fill="url(#c1HeatHalo)" />
-            <path id="c4FlameOuter" d="M 480 625 C 450 555, 465 465, 510 395 C 522 435, 535 435, 545 360 C 578 425, 610 515, 595 625 Z" fill="url(#flameOuterGrad)" />
-            <path id="c4FlameMid" d="M 498 625 C 482 565, 495 495, 535 430 C 568 490, 588 560, 578 625 Z" fill="url(#flameMidGrad)" />
-            <path id="c4FlameCore" d="M 515 625 C 508 585, 520 535, 540 495 C 560 535, 572 585, 565 625 Z" fill="url(#flameCoreGrad)" />
-            <path d="M 512 628 C 512 595, 526 572, 540 565 C 554 572, 568 595, 568 628 Z" fill="url(#gasBlueBase)" />
-          </g>
-        </g>
-
-        <!-- O2 Nodes -->
-        <g id="layer-vfx-4">
-          <!-- Outside O2 Nodes drifting in -->
-          <g id="c4O2Right">
-            <circle cx="755" cy="490" r="42" fill="#E0F2FE" stroke="#0284C7" stroke-width="4.5" />
-            <text x="755" y="490" class="diagram-label" style="fill:#0369A1;">O2</text>
-          </g>
-          <g id="c4O2Left">
-            <circle cx="325" cy="520" r="38" fill="#E0F2FE" stroke="#0284C7" stroke-width="4.5" />
-            <text x="325" y="520" class="diagram-label" style="fill:#0369A1;">O2</text>
-          </g>
-
-          <!-- Inside Crossed-Out O2 -->
-          <g id="c4O2Inside">
-            <circle cx="540" cy="1095" r="46" fill="#FFFFFF" stroke="#94A3B8" stroke-width="4" />
-            <text x="540" y="1095" class="diagram-label" style="fill:#64748B;">O2</text>
-            <path d="M 504 1131 L 576 1059" stroke="#E11D48" stroke-width="8" stroke-linecap="round" />
-          </g>
-        </g>
-
-        <!-- Technical Callouts -->
-        <g id="layer-hud-4">
-          <rect x="230" y="136" width="620" height="128" rx="32" fill="#FFFFFF" stroke="#E7E0D3" stroke-width="3" />
-          <circle cx="302" cy="200" r="24" fill="#0EA5E9" />
-          <text x="355" y="182" class="hud-label">SAYNISKA DABKA</text>
-          <text x="355" y="232" class="hud-value" style="font-size:36px;">DIBADDA OO KELIYA</text>
-
-          <g id="c4CalloutOut">
-            <path d="M 500 455 L 385 395" fill="none" stroke="#F97316" stroke-width="4" stroke-dasharray="10 8" />
-            <rect x="110" y="345" width="440" height="82" rx="41" fill="#141418" stroke="#F97316" stroke-width="3.5" />
-            <text x="330" y="386" class="diagram-label-light">DIBADDA: OGSIJIIN + DAB</text>
-          </g>
-
-          <g id="c4CalloutIn">
-            <rect x="300" y="1175" width="480" height="80" rx="40" fill="#141418" stroke="#FFFFFF" stroke-width="3" />
-            <text x="540" y="1215" class="diagram-label-light">GUDAHA: O2 MA JIRO</text>
-          </g>
-        </g>
-      </svg>
-    </section>
-
-    <!-- CLIP 5: RESOLUTION & WET CLOTH / VALVE OFF (40.0s - 60.0s) -->
-    <section id="clip5" class="clip" data-start="40.0" data-duration="20.0" data-layout-allow-overlap>
-      <svg class="scene-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
-        <g id="layer-bg-5">
-          <rect x="64" y="310" width="952" height="1100" rx="44" fill="#FFFFFF" stroke="#E7E0D3" stroke-width="3" />
-        </g>
-
-        <g id="layer-midground-5">
-          <ellipse cx="540" cy="1335" rx="250" ry="26" fill="#141418" fill-opacity="0.08" />
-          <rect x="290" y="850" width="500" height="480" rx="125" fill="url(#cylBody)" stroke="#141418" stroke-width="5" />
-          <rect x="490" y="705" width="100" height="145" rx="16" fill="url(#brassMetal)" stroke="#141418" stroke-width="4.5" />
-          <!-- Rotating Valve Handle -->
-          <g id="c5ValveKnob">
-            <rect x="445" y="665" width="190" height="44" rx="18" fill="url(#redCap)" stroke="#141418" stroke-width="4.5" />
-            <circle cx="540" cy="687" r="14" fill="#FFFFFF" stroke="#141418" stroke-width="3" />
-          </g>
-        </g>
-
-        <!-- Flame that gets extinguished -->
-        <g id="c5FlameExtinguish">
-          <path d="M 485 660 C 460 580, 480 485, 540 410 C 600 485, 620 580, 595 660 Z" fill="url(#flameOuterGrad)" />
-          <path d="M 505 660 C 495 605, 510 535, 540 480 C 570 535, 585 605, 575 660 Z" fill="url(#flameCoreGrad)" />
-        </g>
-
-        <!-- Wet Cloth & Checkmark -->
-        <g id="layer-subject-5">
-          <!-- Wet Cloth Wrapping Regulator -->
-          <g id="c5ClothGroup" opacity="0">
-            <path d="M 375 620 C 445 555, 635 555, 705 620 L 730 785 C 625 830, 455 830, 350 785 Z" fill="#38BDF8" fill-opacity="0.92" stroke="#0369A1" stroke-width="5" stroke-linejoin="round" />
-            <!-- Water Droplets on Cloth -->
-            <circle cx="430" cy="675" r="9" fill="#E0F2FE" />
-            <circle cx="635" cy="690" r="11" fill="#E0F2FE" />
-            <circle cx="545" cy="745" r="8" fill="#E0F2FE" />
-          </g>
-
-          <!-- Safe Checkmark Badge -->
-          <g id="c5SafeCheck" opacity="0">
-            <circle cx="540" cy="1090" r="95" fill="#ECFDF5" stroke="#10B981" stroke-width="8" />
-            <path id="c5CheckPath" d="M 494 1090 L 528 1126 L 592 1054" fill="none" stroke="#10B981" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
-          </g>
-        </g>
-
-        <!-- Final Exit / Call Help Card (55s - 60s) -->
-        <g id="layer-vfx-5">
-          <g id="c5ExitCard" opacity="0">
-            <rect x="170" y="420" width="740" height="140" rx="34" fill="#141418" stroke="#10B981" stroke-width="4" />
-            <circle cx="248" cy="490" r="34" fill="#10B981" />
-            <path d="M 236 490 L 260 490 M 252 478 L 264 490 L 252 502" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-            <text x="580" y="472" class="pill-text" style="font-size:30px;">HADDII DABKU FIDO:</text>
-            <text x="580" y="514" class="pill-text" style="font-size:32px; fill:#34D399;">KA BAX • CAAWIMAAD WAC</text>
-          </g>
-        </g>
-
-        <!-- Top HUD Card -->
-        <g id="layer-hud-5">
-          <rect x="240" y="136" width="600" height="136" rx="32" fill="#FFFFFF" stroke="#E7E0D3" stroke-width="3" />
-          <circle id="c5HudDot" cx="315" cy="204" r="24" fill="#10B981" />
-          <text x="370" y="184" class="hud-label">XAALADDA HAANTA</text>
-          <text x="370" y="238" class="hud-value">XIRAN <tspan fill="#10B981" font-size="34">OFF</tspan></text>
-        </g>
-      </svg>
-    </section>
-
-    <!-- SHARED TIMELINE CAPTION PILL -->
-    <div id="captionBar">
-      <div id="captionPill">
-        <div id="captionText">Ha argagaxin haddii gaaska cunto karintu gubto.</div>
-      </div>
-    </div>
-
-    <!-- TIMELINE PROGRESS BAR -->
-    <div id="progressTrack">
-      <div id="progressBar"></div>
-    </div>
+  <!-- Global HUD Overlay -->
+  <div id="hudOverlay">
+    <div id="progressTrack"><div id="progressBar"></div></div>
+    <div id="captionWrap"><span id="captionText">Waxar yar haddii aad keento guri orgi joogo,</span></div>
   </div>
+</div>
 
-  <script src="gsap.min.js"></script>
-  <script>
-    const TOTAL_DURATION = 60.0;
-    const CAPTIONS = [
-      { start: 0.0, text: "Ha argagaxin haddii gaaska cunto karintu gubto." },
-      { start: 5.0, text: "Dillaac tuubo ama fur dabacsan ayaa keena." },
-      { start: 10.0, text: "Gaasku waa culus yahay, dhulka ayuu fadhiistaa." },
-      { start: 15.0, text: "Hal dhinbiil koronto ah ayaa dabka shidda." },
-      { start: 20.0, text: "Qaladku waa inaad biyo ku shubto dabka." },
-      { start: 25.0, text: "Ha taaban furka korontada haddii aad uriso." },
-      { start: 30.0, text: "Gudaha haanta ma laha ogsijiin gubata." },
-      { start: 35.0, text: "Dabku dibadda oo keliya ayuu ka shidmaa." },
-      { start: 40.0, text: "Maro qoyan gacanta ku duub oo xir." },
-      { start: 45.0, text: "Furka haanta u leexi dhinaca xiritaanka." },
-      { start: 50.0, text: "Ama maro qoyan ku dabool si ogsijiintu go'do." },
-      { start: 55.0, text: "Haddii dabku fido, ka bax oo caawimaad wac." }
-    ];
+<script src="gsap.min.js"></script>
+<script>
+const TOTAL_DURATION = 60;
 
-    window.__timelines = window.__timelines || {};
-    const master = gsap.timeline({ paused: true });
-    window.__timelines["main"] = master;
+const CAPTIONS = [
+  { start: 0, text: "Waxar yar haddii aad keento guri orgi joogo," },
+  { start: 5, text: "isagu saaxiib buu u arkaa, iyaduna bahal." },
+  { start: 10, text: "Markuu soo ordo way argagaxdaa oo carartaa." },
+  { start: 15, text: "Maalmaha hore geli xiro u gaar ah." },
+  { start: 20, text: "Ha siin caano badan oo caloosha xanuuniya." },
+  { start: 25, text: "Orgigu oodda hoosteeda ayuu ka uriyaa." },
+  { start: 30, text: "Isku bar urta ka hor aragga tooska ah." },
+  { start: 35, text: "Labada dhinac ee oodda ha ku cuneen." },
+  { start: 40, text: "Maalin kasta weelasha u soo dhowee tartiib." },
+  { start: 45, text: "Ku fur xayndaab yar orgiguna ha xirnaado." },
+  { start: 50, text: "U daa dalool yar oo waxartu ka baxdo." },
+  { start: 55, text: "Samir toddobaadyo ah dabadeed way wada jiifsadaan." }
+];
 
-    gsap.set("#progressBar", { scaleX: 0, transformOrigin: "left center" });
-    master.to("#progressBar", { scaleX: 1, duration: TOTAL_DURATION, ease: "none" }, 0);
+const master = gsap.timeline({ paused: true });
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = master;
 
-    // Clip transitions (opacity only on .clip elements)
-    master.to("#clip1", { opacity: 0, duration: 0.25 }, 4.75)
-          .to("#clip2", { opacity: 1, duration: 0.25 }, 5.0)
-          .to("#clip2", { opacity: 0, duration: 0.25 }, 19.75)
-          .to("#clip3", { opacity: 1, duration: 0.25 }, 20.0)
-          .to("#clip3", { opacity: 0, duration: 0.25 }, 29.75)
-          .to("#clip4", { opacity: 1, duration: 0.25 }, 30.0)
-          .to("#clip4", { opacity: 0, duration: 0.25 }, 39.75)
-          .to("#clip5", { opacity: 1, duration: 0.25 }, 40.0);
+// Progress Bar
+gsap.set("#progressBar", { scaleX: 0, transformOrigin: "left center" });
+master.to("#progressBar", { scaleX: 1, duration: TOTAL_DURATION, ease: "none" }, 0);
 
-    // ==========================================
-    // CLIP 1 (0s - 5s): Realistic Flame & Embers
-    // ==========================================
-    master.to("#c1Halo", { scale: 1.14, opacity: 0.78, transformOrigin: "50% 60%", repeat: 12, yoyo: true, duration: 0.38, ease: "sine.inOut" }, 0);
-    master.to("#c1FlameOuter", { scaleY: 1.12, scaleX: 0.94, skewX: 3, transformOrigin: "50% 100%", repeat: 24, yoyo: true, duration: 0.19, ease: "sine.inOut" }, 0);
-    master.to("#c1TongueL", { rotation: -7, scaleY: 1.15, transformOrigin: "80% 100%", repeat: 18, yoyo: true, duration: 0.25, ease: "sine.inOut" }, 0);
-    master.to("#c1TongueR", { rotation: 8, scaleY: 1.18, transformOrigin: "20% 100%", repeat: 20, yoyo: true, duration: 0.22, ease: "sine.inOut" }, 0);
-    master.to("#c1FlameMid", { scaleY: 1.14, scaleX: 1.05, skewX: -4, transformOrigin: "50% 100%", repeat: 26, yoyo: true, duration: 0.17, ease: "sine.inOut" }, 0);
-    master.to("#c1FlameCore", { scaleY: 1.18, scaleX: 0.9, transformOrigin: "50% 100%", repeat: 32, yoyo: true, duration: 0.14, ease: "sine.inOut" }, 0);
-    master.to("#c1GasBase", { scaleY: 1.1, opacity: 0.85, transformOrigin: "50% 100%", repeat: 30, yoyo: true, duration: 0.15 }, 0);
+// Captions Timeline
+CAPTIONS.forEach((item, idx) => {
+  if (idx > 0) {
+    master.set("#captionText", { textContent: item.text }, item.start);
+  }
+  master.fromTo(
+    "#captionWrap",
+    { opacity: 0, y: 18 },
+    { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", immediateRender: false },
+    item.start
+  );
+});
 
-    // Rising embers
-    ["#c1Ember1", "#c1Ember2", "#c1Ember3", "#c1Ember4", "#c1Ember5", "#c1Ember6"].forEach((id, i) => {
-      master.fromTo(id,
-        { y: 60, opacity: 0, scale: 0.6 },
-        { y: -150, opacity: 1, scale: 1.1, duration: 1.1, repeat: 3, ease: "power1.out" },
-        i * 0.25
-      );
-      master.to(id, { opacity: 0, duration: 0.35 }, i * 0.25 + 0.75);
-    });
+// Scene Visibility & Motion (opacity only on .clip)
+const clips = [
+  { id: "#clip1", start: 0,  dur: 5  },
+  { id: "#clip2", start: 5,  dur: 10 },
+  { id: "#clip3", start: 15, dur: 5  },
+  { id: "#clip4", start: 20, dur: 5  },
+  { id: "#clip5", start: 25, dur: 10 },
+  { id: "#clip6", start: 35, dur: 10 },
+  { id: "#clip7", start: 45, dur: 5  },
+  { id: "#clip8", start: 50, dur: 5  },
+  { id: "#clip9", start: 55, dur: 5  }
+];
 
-    master.from("#hookPill", { scale: 0.82, opacity: 0, transformOrigin: "center", duration: 0.5, ease: "back.out(1.6)" }, 0.2)
-          .to("#hookPill", { scale: 1.04, transformOrigin: "center", repeat: 5, yoyo: true, duration: 0.65, ease: "sine.inOut" }, 0.8);
+clips.forEach((c) => {
+  master.set(c.id, { opacity: 1 }, c.start);
+  if (c.start + c.dur < TOTAL_DURATION) {
+    master.set(c.id, { opacity: 0 }, c.start + c.dur);
+  }
+});
 
-    // ==========================================
-    // CLIP 2 (5s - 20s): Leak, Sinking Gas, Spark
-    // ==========================================
-    master.to("#c2LeakRing", { scale: 1.35, opacity: 0.2, transformOrigin: "center", repeat: 24, yoyo: true, duration: 0.4 }, 5.2);
-    master.to("#c2HudDot", { scale: 1.25, opacity: 0.5, transformOrigin: "center", repeat: 24, yoyo: true, duration: 0.45 }, 5.0);
+// Scene 1 Motion
+master.fromTo("#s1-waxar", { x: 140 }, { x: 0, duration: 2.2, ease: "power2.out", immediateRender: false }, 0.3);
+master.fromTo("#s1-orgi", { scale: 0.96, transformOrigin: "center bottom" }, { scale: 1.03, duration: 4.5, ease: "sine.inOut", immediateRender: false }, 0.2);
 
-    // Falling heavy gas puffs
-    master.fromTo("#c2Puff1", { y: -20, opacity: 0 }, { y: 180, opacity: 0.55, duration: 2.2, repeat: 5, ease: "sine.in" }, 5.4);
-    master.fromTo("#c2Puff2", { y: -40, opacity: 0 }, { y: 160, opacity: 0.5, duration: 2.6, repeat: 4, ease: "sine.in" }, 6.1);
-    master.fromTo("#c2Puff3", { y: -50, opacity: 0 }, { y: 120, opacity: 0.45, duration: 2.4, repeat: 4, ease: "sine.in" }, 6.8);
+// Scene 2 Motion (Charging + Shaking + Fear Lines)
+master.fromTo("#s2-orgi", { x: -120 }, { x: 60, duration: 4.0, ease: "power2.out", immediateRender: false }, 5.2);
+master.fromTo("#s2-waxar", { x: 0 }, { x: 10, duration: 0.15, repeat: 18, yoyo: true, ease: "none", immediateRender: false }, 6.0);
+master.fromTo("#s2-vfx", { opacity: 0.2, scale: 0.92, transformOrigin: "center center" }, { opacity: 1, scale: 1.08, duration: 0.4, repeat: 12, yoyo: true, immediateRender: false }, 5.5);
 
-    // Heavy gas pooling along floor (10s - 15s)
-    master.from("#c2GasLow", { scaleX: 0.35, opacity: 0, transformOrigin: "center", duration: 2.2, ease: "power2.out" }, 9.8)
-          .to("#c2GasLow", { scaleX: 1.1, transformOrigin: "center", repeat: 6, yoyo: true, duration: 1.1, ease: "sine.inOut" }, 12.0);
-    master.from("#c2GasLow2", { scaleX: 0.4, opacity: 0, transformOrigin: "center", duration: 2.0, ease: "power2.out" }, 10.2);
-    master.from("#c2GasLabel", { opacity: 0, y: 12, duration: 0.6 }, 10.6);
+// Scene 3 Motion (Xiradeeda)
+master.fromTo("#s3-hud", { scale: 0.75, opacity: 0, transformOrigin: "center center" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 15.1);
+master.fromTo("#s3-waxar", { y: 20 }, { y: 0, duration: 1.2, ease: "power2.out", immediateRender: false }, 15.4);
 
-    // Electric switch toggle & spark ignition (15s - 20s)
-    master.to("#c2SwitchRocker", { y: 16, duration: 0.2, ease: "power2.in" }, 15.0);
-    master.to("#c2SparkGlow", { opacity: 0.95, scale: 1.2, transformOrigin: "center", repeat: 12, yoyo: true, duration: 0.16 }, 15.2);
-    master.to("#c2Spark", { opacity: 1, repeat: 14, yoyo: true, duration: 0.14 }, 15.2);
-    master.to("#c2SparkInner", { opacity: 1, repeat: 14, yoyo: true, duration: 0.14 }, 15.22);
-    master.to("#c2MiniFlame", { opacity: 1, scale: 1.25, transformOrigin: "50% 100%", duration: 0.35, ease: "back.out(1.7)" }, 16.2)
-          .to("#c2MiniFlame", { scaleY: 1.18, skewX: 5, transformOrigin: "50% 100%", repeat: 12, yoyo: true, duration: 0.22 }, 16.6);
+// Scene 4 Motion (Red X + Purple Spiral)
+master.fromTo("#s4-red-x", { scale: 0.4, opacity: 0, transformOrigin: "center center" }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, 20.4);
+master.fromTo("#s4-spiral", { rotation: 0, transformOrigin: "550px 1110px" }, { rotation: 360, duration: 4.0, ease: "none", immediateRender: false }, 20.5);
 
-    // ==========================================
-    // CLIP 3 (20s - 30s): Water Splash -> Fireball
-    // ==========================================
-    master.fromTo("#c3WaterDrops", { y: -180, opacity: 0 }, { y: 240, opacity: 1, duration: 1.1, ease: "power2.in" }, 20.1)
-          .to("#c3WaterDrops", { opacity: 0, duration: 0.2 }, 21.15);
+// Scene 5 Motion (Scent Waves)
+master.fromTo("#s5-vfx", { y: 30, opacity: 0.3 }, { y: -40, opacity: 1, duration: 1.4, repeat: 6, yoyo: true, ease: "sine.inOut", immediateRender: false }, 25.2);
 
-    // Fireball eruption on water impact
-    master.fromTo("#c3BlastHalo", { scale: 0.4, opacity: 0.5 }, { scale: 1.25, opacity: 1, transformOrigin: "center", duration: 0.45, ease: "power3.out" }, 21.1)
-          .to("#c3BlastHalo", { scale: 1.08, opacity: 0.85, transformOrigin: "center", repeat: 18, yoyo: true, duration: 0.4 }, 21.6);
+// Scene 6 Motion (Split-room + Bowls + Clock)
+master.fromTo("#s6-hud", { scale: 0.8, opacity: 0, transformOrigin: "center center" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 35.1);
+master.fromTo("#s6-bowls", { scaleX: 1.06, transformOrigin: "center center" }, { scaleX: 0.94, duration: 8.5, ease: "sine.inOut", immediateRender: false }, 35.5);
+master.fromTo("#s6-clock", { scale: 0.95, transformOrigin: "center center" }, { scale: 1.06, duration: 0.8, repeat: 10, yoyo: true, immediateRender: false }, 35.5);
 
-    master.fromTo("#c3FireOuter", { scale: 0.45, transformOrigin: "50% 100%" }, { scale: 1.12, transformOrigin: "50% 100%", duration: 0.4, ease: "back.out(1.4)" }, 21.1)
-          .to("#c3FireOuter", { scaleY: 1.14, scaleX: 0.94, skewX: -4, transformOrigin: "50% 100%", repeat: 28, yoyo: true, duration: 0.24 }, 21.6);
+// Scene 7 Motion
+master.fromTo("#s7-subject", { scale: 0.98, transformOrigin: "center center" }, { scale: 1.03, duration: 4.5, ease: "sine.inOut", immediateRender: false }, 45.2);
 
-    master.to("#c3FireMid", { scaleY: 1.16, scaleX: 1.05, skewX: 4, transformOrigin: "50% 100%", repeat: 32, yoyo: true, duration: 0.2, ease: "sine.inOut" }, 21.2);
-    master.to("#c3FireCore", { scaleY: 1.2, scaleX: 0.92, transformOrigin: "50% 100%", repeat: 38, yoyo: true, duration: 0.16, ease: "sine.inOut" }, 21.2);
+// Scene 8 Motion (High Angle + Header)
+master.fromTo("#s8-hud", { scale: 0.8, opacity: 0, transformOrigin: "center center" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 50.1);
 
-    ["#c3Ember1", "#c3Ember2", "#c3Ember3", "#c3Ember4"].forEach((id, i) => {
-      master.fromTo(id, { y: 80, opacity: 0 }, { y: -140, opacity: 1, duration: 1.2, repeat: 5, ease: "power1.out" }, 21.2 + i * 0.22);
-    });
-
-    // Switch warning at 25s
-    master.to("#c3SwitchWarn", { opacity: 1, duration: 0.4, ease: "power2.out" }, 25.0)
-          .from("#c3SwitchWarn", { y: 30, duration: 0.4, ease: "back.out(1.4)" }, 25.0);
-
-    // ==========================================
-    // CLIP 4 (30s - 40s): Cutaway O2 Science
-    // ==========================================
-    master.from("#c4O2Inside", { scale: 0.7, opacity: 0, transformOrigin: "center", duration: 0.55, ease: "back.out(1.6)" }, 30.3);
-    master.from("#c4CalloutIn", { y: 24, opacity: 0, duration: 0.5, ease: "power2.out" }, 30.6);
-
-    // Outward gas stream
-    master.to("#c4Flow", { strokeDashoffset: -320, duration: 9.2, ease: "none" }, 30.4);
-
-    // Realistic nozzle flame
-    master.to("#c4FlameOuter", { scaleY: 1.14, skewX: 3, transformOrigin: "50% 100%", repeat: 36, yoyo: true, duration: 0.22 }, 30.2);
-    master.to("#c4FlameMid", { scaleY: 1.16, skewX: -4, transformOrigin: "50% 100%", repeat: 40, yoyo: true, duration: 0.19 }, 30.2);
-    master.to("#c4FlameCore", { scaleY: 1.2, transformOrigin: "50% 100%", repeat: 44, yoyo: true, duration: 0.16 }, 30.2);
-
-    // External O2 nodes drifting toward flame at 35s
-    master.from("#c4O2Right", { x: 80, opacity: 0, duration: 0.8, ease: "power2.out" }, 34.8)
-          .to("#c4O2Right", { x: -30, repeat: 6, yoyo: true, duration: 0.7, ease: "sine.inOut" }, 35.6);
-    master.from("#c4O2Left", { x: -80, opacity: 0, duration: 0.8, ease: "power2.out" }, 35.0)
-          .to("#c4O2Left", { x: 30, repeat: 6, yoyo: true, duration: 0.7, ease: "sine.inOut" }, 35.8);
-    master.from("#c4CalloutOut", { scale: 0.85, opacity: 0, transformOrigin: "center", duration: 0.5, ease: "back.out(1.5)" }, 35.2);
-
-    // ==========================================
-    // CLIP 5 (40s - 60s): Wet Cloth & Valve Off
-    // ==========================================
-    master.to("#c5FlameExtinguish", { scaleY: 1.14, skewX: 4, transformOrigin: "50% 100%", repeat: 14, yoyo: true, duration: 0.22 }, 40.0);
-
-    // Wet cloth swoops in (40.5s)
-    master.to("#c5ClothGroup", { opacity: 1, duration: 0.4 }, 40.5)
-          .from("#c5ClothGroup", { y: -190, scale: 0.9, transformOrigin: "center", duration: 1.1, ease: "power2.out" }, 40.5);
-
-    // Valve knob turns OFF (45s) & flame extinguishes
-    master.to("#c5ValveKnob", { rotation: -90, transformOrigin: "50% 50%", duration: 1.2, ease: "power2.inOut" }, 45.0);
-    master.to("#c5FlameExtinguish", { scale: 0, opacity: 0, transformOrigin: "50% 100%", duration: 0.7, ease: "power2.in" }, 45.2);
-
-    // Safe checkmark draws in (46s)
-    master.set("#c5CheckPath", { strokeDasharray: 180, strokeDashoffset: 180 }, 46.0);
-    master.to("#c5SafeCheck", { opacity: 1, duration: 0.3 }, 46.0)
-          .from("#c5SafeCheck", { scale: 0.7, transformOrigin: "center", duration: 0.5, ease: "back.out(1.6)" }, 46.0)
-          .to("#c5CheckPath", { strokeDashoffset: 0, duration: 0.7, ease: "power2.out" }, 46.2);
-
-    // Cloth settles firmly over top (50s)
-    master.to("#c5ClothGroup", { y: 18, scale: 1.04, transformOrigin: "center", duration: 0.9, ease: "power2.inOut" }, 50.0);
-
-    // Exit & Call Help card (55s - 60s)
-    master.to("#c5ExitCard", { opacity: 1, duration: 0.45 }, 55.0)
-          .from("#c5ExitCard", { y: -30, scale: 0.94, transformOrigin: "center", duration: 0.55, ease: "back.out(1.5)" }, 55.0)
-          .to("#c5ExitCard", { scale: 1.03, transformOrigin: "center", repeat: 4, yoyo: true, duration: 0.85, ease: "sine.inOut" }, 55.8);
-
-    // Timeline-driven captions
-    CAPTIONS.forEach((cap, idx) => {
-      if (idx === 0) return;
-      master.set("#captionText", { textContent: cap.text }, cap.start);
-      master.fromTo("#captionPill", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.28, immediateRender: false }, cap.start);
-    });
-  </script>
+// Scene 9 Motion (Peaceful Heart)
+master.fromTo("#s9-heart", { y: 20, scale: 0.85, transformOrigin: "center center" }, { y: -25, scale: 1.08, duration: 1.6, repeat: 2, yoyo: true, ease: "sine.inOut", immediateRender: false }, 55.2);
+</script>
 </body>
 </html>
