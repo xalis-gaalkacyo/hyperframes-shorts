@@ -1,62 +1,17 @@
-[
-  {
-    "id": "s01",
-    "start": 0,
-    "text": "Nabigu wuxuu sheegay calaamadda Muslimka dhabta ah."
-  },
-  {
-    "id": "s02",
-    "start": 5,
-    "text": "Waa qofka afkiisa iyo gacantiisa laga nabadgalo."
-  },
-  {
-    "id": "s03",
-    "start": 10,
-    "text": "Ilaali carabkaaga oo ka fogow xanta iyo cayda."
-  },
-  {
-    "id": "s04",
-    "start": 15,
-    "text": "Hadalka xun wuxuu dhaawacaa quluubta dadka kale."
-  },
-  {
-    "id": "s05",
-    "start": 20,
-    "text": "Ku hadal run, naxariis, iyo hadal wanaagsan."
-  },
-  {
-    "id": "s06",
-    "start": 25,
-    "text": "Erayga wanaagsan wuxuu keenaa nabad iyo jacayl."
-  },
-  {
-    "id": "s07",
-    "start": 30,
-    "text": "Gacantaada ka ilaali dulmi, dhac, iyo dhib."
-  },
-  {
-    "id": "s08",
-    "start": 35,
-    "text": "U adeegso gacantaada caawinta iyo samafalka dadka."
-  },
-  {
-    "id": "s09",
-    "start": 40,
-    "text": "Muhaajirka dhabta ah wuxuu ka tagaa xumaanta."
-  },
-  {
-    "id": "s10",
-    "start": 45,
-    "text": "Wuxuu ka fogaadaa wax kasta oo Alle reebay."
-  },
-  {
-    "id": "s11",
-    "start": 50,
-    "text": "Marka afka iyo gacantu nabad noqdaan bulshadu way degtaa."
-  },
-  {
-    "id": "s12",
-    "start": 55,
-    "text": "Saxiix al Bukhaari toban, iyo Saxiix Muslim afartan."
-  }
-]
+{
+  "voice": "so-SO-MuuseNeural",
+  "lines": [
+    { "start": 0,  "text": "Xamaasaddu way ku bilowdaa, laakiin joogtayntu way dhammaysaa." },
+    { "start": 5,  "text": "Dad badan waxay sugaan dareen xooggan ka hor shaqada." },
+    { "start": 10, "text": "Maalinta koowaad waad xamaasadaysan tahay oo diyaar u tahay." },
+    { "start": 15, "text": "Laakiin maalinta shanaad xamaasaddii way damtaa, waadna istaagtaa." },
+    { "start": 20, "text": "Joogtayntu ma u baahna xamaasad ama jawi gaar ah." },
+    { "start": 25, "text": "Waxay rabtaa shaqo yar oo maalin kasta la qabto." },
+    { "start": 30, "text": "Boqolkiiba hal maalin kasta wuxuu dhalaa isbeddel weyn." },
+    { "start": 35, "text": "Xamaasaddu way booddaa, laakiin joogtayntu si degan bay kortaa." },
+    { "start": 40, "text": "Haddii aad daasho, ha joojin ee yaree xawaaraha." },
+    { "start": 45, "text": "Laba daqiiqo oo joogto ah ayaa ka fiican saacad." },
+    { "start": 50, "text": "Ha sugin berri ama inaad dareento diyaar buuxa." },
+    { "start": 55, "text": "Tallaabo yar maanta qaad, joogtayntu way ku guulaysanaysaa." }
+  ]
+}

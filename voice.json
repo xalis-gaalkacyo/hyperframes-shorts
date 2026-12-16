@@ -1,53 +1,17 @@
 {
   "voice": "so-SO-MuuseNeural",
   "lines": [
-    {
-      "start": 0.0,
-      "text": "Nin socdaal ah ayaa jid dheer marayay."
-    },
-    {
-      "start": 5.0,
-      "text": "Qorrax kulul iyo harraad daran ayaa qabtay."
-    },
-    {
-      "start": 10.0,
-      "text": "Wuxuu raadiyay biyo ilaa uu ka daalay."
-    },
-    {
-      "start": 15.0,
-      "text": "Wuxuu helay ceel biyo qabow ku jiraan."
-    },
-    {
-      "start": 20.0,
-      "text": "Hoos buu u degay wuuna ka cabbay."
-    },
-    {
-      "start": 25.0,
-      "text": "Markuu soo baxay wuxuu arkay eey harraadsan."
-    },
-    {
-      "start": 30.0,
-      "text": "Wuxuu yiri eeygan waa sida anigoo kale."
-    },
-    {
-      "start": 35.0,
-      "text": "Naxariis dhab ah ayaa qalbigiisa ka buuxsantay."
-    },
-    {
-      "start": 40.0,
-      "text": "Camal yar oo niyad leh baa weyn."
-    },
-    {
-      "start": 45.0,
-      "text": "Kabtiisa ayuu biyo ugu soo qaaday eeygii."
-    },
-    {
-      "start": 50.0,
-      "text": "Allaah wuu ka aqbalay wuuna u dambi dhaafay."
-    },
-    {
-      "start": 55.0,
-      "text": "Naxariista noolaha waxay ku geysaa jannada Alle."
-    }
+    { "start": 0,  "text": "Xamaasaddu way ku bilowdaa, laakiin joogtayntu way dhammaysaa." },
+    { "start": 5,  "text": "Dad badan waxay sugaan dareen xooggan ka hor shaqada." },
+    { "start": 10, "text": "Maalinta koowaad waad xamaasadaysan tahay oo diyaar u tahay." },
+    { "start": 15, "text": "Laakiin maalinta shanaad xamaasaddii way damtaa, waadna istaagtaa." },
+    { "start": 20, "text": "Joogtayntu ma u baahna xamaasad ama jawi gaar ah." },
+    { "start": 25, "text": "Waxay rabtaa shaqo yar oo maalin kasta la qabto." },
+    { "start": 30, "text": "Boqolkiiba hal maalin kasta wuxuu dhalaa isbeddel weyn." },
+    { "start": 35, "text": "Xamaasaddu way booddaa, laakiin joogtayntu si degan bay kortaa." },
+    { "start": 40, "text": "Haddii aad daasho, ha joojin ee yaree xawaaraha." },
+    { "start": 45, "text": "Laba daqiiqo oo joogto ah ayaa ka fiican saacad." },
+    { "start": 50, "text": "Ha sugin berri ama inaad dareento diyaar buuxa." },
+    { "start": 55, "text": "Tallaabo yar maanta qaad, joogtayntu way ku guulaysanaysaa." }
   ]
 }
