@@ -1,17 +1,15 @@
 {
   "voice": "so-SO-MuuseNeural",
   "lines": [
-    { "start": 0,  "text": "Xamaasaddu way ku bilowdaa, laakiin joogtayntu way dhammaysaa." },
-    { "start": 5,  "text": "Dad badan waxay sugaan dareen xooggan ka hor shaqada." },
-    { "start": 10, "text": "Maalinta koowaad waad xamaasadaysan tahay oo diyaar u tahay." },
-    { "start": 15, "text": "Laakiin maalinta shanaad xamaasaddii way damtaa, waadna istaagtaa." },
-    { "start": 20, "text": "Joogtayntu ma u baahna xamaasad ama jawi gaar ah." },
-    { "start": 25, "text": "Waxay rabtaa shaqo yar oo maalin kasta la qabto." },
-    { "start": 30, "text": "Boqolkiiba hal maalin kasta wuxuu dhalaa isbeddel weyn." },
-    { "start": 35, "text": "Xamaasaddu way booddaa, laakiin joogtayntu si degan bay kortaa." },
-    { "start": 40, "text": "Haddii aad daasho, ha joojin ee yaree xawaaraha." },
-    { "start": 45, "text": "Laba daqiiqo oo joogto ah ayaa ka fiican saacad." },
-    { "start": 50, "text": "Ha sugin berri ama inaad dareento diyaar buuxa." },
-    { "start": 55, "text": "Tallaabo yar maanta qaad, joogtayntu way ku guulaysanaysaa." }
+    { "start": 0, "text": "Xalay fiidkii waay-faayga guriga ayaa dhulka ku dhacay." },
+    { "start": 5, "text": "Aabbe wuxuu sameystay shaah, fadhiga ayuuna ku nastay." },
+    { "start": 10.5, "text": "Wiilkiisii ayaa qolkii ka soo baxay isagoo yaaban." },
+    { "start": 16.5, "text": "Aabbe ma fasax baa? Labo sano horaan howlgab noqday!" },
+    { "start": 22.5, "text": "Hooyo iyo carruurtii oo dhan fadhigay isugu yimaadeen." },
+    { "start": 29, "text": "Qosol iyo sheeko macaan ayaa gurigii oo dhan buuxisay." },
+    { "start": 35, "text": "Nasiib darro, calaamaddii waay-faayga ayaa mar qura soo noqotay." },
+    { "start": 40.5, "text": "Qof walba qolkiisuu ku orday, taleefankiisuna wuu shiday." },
+    { "start": 47.5, "text": "Sawir wadajir ah diideen, selfi ii soo diray dheheen." },
+    { "start": 54, "text": "Qooyskaaga la hadal intaan waay-faaygu idin kala geyn." }
   ]
 }
