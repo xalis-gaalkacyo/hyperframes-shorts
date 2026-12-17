@@ -1,15 +1,29 @@
 {
   "voice": "so-SO-MuuseNeural",
   "lines": [
-    { "start": 0, "text": "Xalay fiidkii waay-faayga guriga ayaa dhulka ku dhacay." },
-    { "start": 5, "text": "Aabbe wuxuu sameystay shaah, fadhiga ayuuna ku nastay." },
-    { "start": 10.5, "text": "Wiilkiisii ayaa qolkii ka soo baxay isagoo yaaban." },
-    { "start": 16.5, "text": "Aabbe ma fasax baa? Labo sano horaan howlgab noqday!" },
-    { "start": 22.5, "text": "Hooyo iyo carruurtii oo dhan fadhigay isugu yimaadeen." },
-    { "start": 29, "text": "Qosol iyo sheeko macaan ayaa gurigii oo dhan buuxisay." },
-    { "start": 35, "text": "Nasiib darro, calaamaddii waay-faayga ayaa mar qura soo noqotay." },
-    { "start": 40.5, "text": "Qof walba qolkiisuu ku orday, taleefankiisuna wuu shiday." },
-    { "start": 47.5, "text": "Sawir wadajir ah diideen, selfi ii soo diray dheheen." },
-    { "start": 54, "text": "Qooyskaaga la hadal intaan waay-faaygu idin kala geyn." }
+    {
+      "start": 0,
+      "text": "Lacag iyo shaqo adag ayaa hal jid bilaabay."
+    },
+    {
+      "start": 6,
+      "text": "Lacagtu wiish bay fuushay, shaqo adagna way orodday."
+    },
+    {
+      "start": 12,
+      "text": "Dhagax weyn bay shaqo adag burburisay."
+    },
+    {
+      "start": 18,
+      "text": "Albaabka VIP waa la xiray, derbiga ayay fuushay."
+    },
+    {
+      "start": 24,
+      "text": "Duufaan baa dhacday, lacagtiina way duushay."
+    },
+    {
+      "start": 30,
+      "text": "Shaqo adag baa figta sare keligeed gaartay."
+    }
   ]
 }

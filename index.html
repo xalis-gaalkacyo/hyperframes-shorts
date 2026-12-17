@@ -2,165 +2,170 @@
 <html lang="so">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Qooyska Soomaaliyeed iyo Waay-Faayga — SVG Layers</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Shaqo Adag Waxay Ka Guulaysataa Lacagta — HyperFrames Clone</title>
+  <style id="appStyles">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     html, body {
       width: 1080px;
       height: 1920px;
-      background: #0B0D12;
       overflow: hidden;
-      font-family: 'DejaVu Sans', 'Cairo', 'IBM Plex Sans', Arial, sans-serif;
+      background: #0B0E14;
+      font-family: 'DejaVu Sans', system-ui, -apple-system, sans-serif;
+      color: #F8FAFC;
     }
+
     #stage {
-      width: 1080px;
-      height: 1920px;
       position: relative;
-      background: #0B0D12;
-      overflow: hidden;
-    }
-    .clip {
-      position: absolute;
-      inset: 0;
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      opacity: 0;
+      background: radial-gradient(circle at 50% 38%, #182032 0%, #0D111A 62%, #07090E 100%);
     }
-    #clip1 {
-      opacity: 1;
-    }
-    .scene-photo {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 1080px;
-      height: 1920px;
-      object-fit: cover;
-      display: block;
-    }
-    .layer-svg {
+
+    /* Subtle architectural grid overlay */
+    .bg-grid {
       position: absolute;
       inset: 0;
-      width: 1080px;
-      height: 1920px;
-      display: block;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 90px 90px;
       pointer-events: none;
     }
-    /* HUD & Safe Zone Overlays */
-    #hudLayer {
+
+    /* Top Safe Zone HUD & Caption Banner */
+    .hud-header {
       position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      pointer-events: none;
-      z-index: 30;
-    }
-    .hud-card {
-      position: absolute;
-      top: 185px;
-      left: 260px;
-      width: 560px;
-      height: 132px;
-      border-radius: 28px;
-      background: rgba(20, 24, 32, 0.92);
-      border: 2.5px solid #334155;
-      display: flex;
-      align-items: center;
-      padding: 0 28px;
-      gap: 22px;
-    }
-    .hud-dot {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #FF6B1A;
-      flex-shrink: 0;
-    }
-    .hud-meta {
+      top: 120px;
+      left: 64px;
+      right: 64px;
+      z-index: 40;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 18px;
     }
-    .hud-label {
-      font-size: 24px;
-      font-weight: 700;
-      color: #CBD5E1;
-      letter-spacing: 1px;
-    }
-    .hud-value {
-      font-size: 42px;
-      font-weight: 800;
-      color: #FFFFFF;
-    }
-    .hud-accent {
-      color: #FF6B1A;
-    }
-    /* Hook Center Pill (0-3s) */
-    #hookPill {
-      position: absolute;
-      top: 904px;
-      left: 240px;
-      width: 600px;
-      height: 112px;
-      border-radius: 999px;
-      background: rgba(12, 15, 20, 0.88);
-      border: 3px solid #FF6B1A;
+
+    .track-legend {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      font-size: 52px;
-      font-weight: 800;
-      color: #FFFFFF;
-      letter-spacing: 1px;
+      padding: 0 8px;
     }
-    /* Lower-Center Body Caption Pill (Safe Zone y: 1470-1580) */
-    #captionPill {
-      position: absolute;
-      top: 1455px;
-      left: 70px;
-      width: 940px;
-      min-height: 120px;
-      padding: 22px 38px;
-      border-radius: 44px;
-      background: rgba(12, 15, 20, 0.86);
-      border: 2px solid rgba(255, 255, 255, 0.85);
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(15, 23, 42, 0.85);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .legend-pill.money {
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #FDE68A;
+    }
+
+    .legend-pill.work {
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #BAE6FD;
+    }
+
+    .dot-gold {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FBBF24;
+    }
+
+    .dot-cyan {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #38BDF8;
+    }
+
+    .caption-box {
+      position: relative;
+      background: rgba(15, 23, 42, 0.92);
+      border: 2px solid rgba(148, 163, 184, 0.22);
+      border-radius: 30px;
+      padding: 28px 34px 34px 34px;
+      min-height: 132px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      z-index: 40;
+      overflow: hidden;
     }
+
     #captionText {
-      font-size: 38px;
-      line-height: 1.32;
+      font-size: 36px;
       font-weight: 800;
-      color: #FFFFFF;
+      line-height: 1.28;
+      color: #F8FAFC;
+      letter-spacing: -0.01em;
     }
-    /* Top Progress Bar */
-    #progressTrack {
+
+    .progress-track {
       position: absolute;
-      top: 0;
       left: 0;
-      width: 1080px;
-      height: 10px;
-      background: rgba(255, 255, 255, 0.14);
-      z-index: 50;
+      right: 0;
+      bottom: 0;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
     }
+
     #progressBar {
-      width: 1080px;
-      height: 10px;
-      background: #FF6B1A;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #FBBF24 0%, #34D399 50%, #38BDF8 100%);
     }
-    /* Flash Wipe Overlay */
-    #flashWipe {
+
+    /* Scene Containers (.clip) - NO autoAlpha/visibility on .clip per HyperFrames spec */
+    .clip {
       position: absolute;
       inset: 0;
-      background: #FFF3C4;
       opacity: 0;
-      z-index: 45;
-      pointer-events: none;
+    }
+
+    #clip1 {
+      opacity: 1;
+    }
+
+    /* World Viewport inside each clip */
+    .world-frame {
+      position: absolute;
+      top: 330px;
+      left: 0;
+      width: 1080px;
+      height: 1290px;
+      overflow: hidden;
+    }
+
+    /* Footer watermark inside safe zone */
+    .watermark {
+      position: absolute;
+      bottom: 245px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(148, 163, 184, 0.55);
+      z-index: 30;
     }
   </style>
 </head>
@@ -168,319 +173,571 @@
   <div id="stage"
        data-composition-id="main"
        data-start="0"
-       data-duration="60"
+       data-duration="36"
        data-width="1080"
        data-height="1920"
        data-fps="30"
        data-layout-allow-overlap>
 
-    <!-- CLIP 1: HOOK (0s - 5s) -->
-    <section class="clip" id="clip1" data-start="0" data-duration="5" data-layout-allow-overlap>
-      <img id="img1" class="scene-photo" src="images/scene_01.webp" alt="Router falling with sparks" />
-      <svg class="layer-svg" viewBox="0 0 1080 1920">
-        <defs>
-          <radialGradient id="hookGlow" cx="50%" cy="46%" r="45%">
-            <stop offset="0%" stop-color="#FFF3C4" stop-opacity="0.7" />
-            <stop offset="45%" stop-color="#FF6B1A" stop-opacity="0.35" />
-            <stop offset="100%" stop-color="#FF6B1A" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-        <circle id="hookAura" cx="540" cy="860" r="320" fill="url(#hookGlow)" opacity="0.65" />
-        <path id="hookArc1" d="M 320 740 L 410 680 L 450 755 L 540 690 L 610 745"
-              fill="none" stroke="#00E5FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
-        <path id="hookArc2" d="M 520 1020 L 610 970 L 650 1040 L 740 990"
-              fill="none" stroke="#FFB800" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
-      </svg>
-    </section>
+    <div class="bg-grid"></div>
 
-    <!-- CLIP 2: ESTABLISH - AABBE & SHAAH (5s - 10.5s) -->
-    <section class="clip" id="clip2" data-start="5" data-duration="5.5" data-layout-allow-overlap>
-      <img id="img2" class="scene-photo" src="images/scene_02.webp" alt="Somali father drinking tea calmly" />
-      <svg class="layer-svg" viewBox="0 0 1080 1920">
-        <defs>
-          <linearGradient id="warmVig" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#0B0D12" stop-opacity="0.55" />
-            <stop offset="25%" stop-color="#0B0D12" stop-opacity="0" />
-            <stop offset="75%" stop-color="#0B0D12" stop-opacity="0" />
-            <stop offset="100%" stop-color="#0B0D12" stop-opacity="0.72" />
-          </linearGradient>
-        </defs>
-        <rect width="1080" height="1920" fill="url(#warmVig)" />
-      </svg>
-    </section>
-
-    <!-- CLIP 3: BUILDUP - WIILKA YAABAN (10.5s - 22.5s) -->
-    <section class="clip" id="clip3" data-start="10.5" data-duration="12" data-layout-allow-overlap>
-      <img id="img3" class="scene-photo" src="images/scene_03.webp" alt="Shocked Somali son leaving bedroom" />
-      <svg class="layer-svg" viewBox="0 0 1080 1920">
-        <g id="shockCallout" opacity="0">
-          <path d="M 270 670 L 380 560" fill="none" stroke="#FF6B1A" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round" />
-          <rect x="290" y="470" width="500" height="84" rx="42" fill="#0C0F14" fill-opacity="0.9" stroke="#FF6B1A" stroke-width="3" />
-          <text x="540" y="514" font-size="32" font-weight="800" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">2 SANO HOWLGAB!</text>
-        </g>
-      </svg>
-    </section>
-
-    <!-- CLIP 4: REUNION - QOOYSKA WADAJIR (22.5s - 35s) -->
-    <section class="clip" id="clip4" data-start="22.5" data-duration="12.5" data-layout-allow-overlap>
-      <img id="img4" class="scene-photo" src="images/scene_04.webp" alt="Somali family laughing together with tea" />
-      <svg class="layer-svg" viewBox="0 0 1080 1920">
-        <defs>
-          <radialGradient id="joyGlow" cx="50%" cy="55%" r="55%">
-            <stop offset="0%" stop-color="#FFB800" stop-opacity="0.28" />
-            <stop offset="100%" stop-color="#FFB800" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-        <rect width="1080" height="1920" fill="url(#joyGlow)" />
-      </svg>
-    </section>
-
-    <!-- CLIP 5: CLIMAX - WI-FI SOO NOQDAY (35s - 40.5s) -->
-    <section class="clip" id="clip5" data-start="35" data-duration="5.5" data-layout-allow-overlap>
-      <img id="img5" class="scene-photo" src="images/scene_05.webp" alt="Smartphone screen glowing with Wi-Fi signal" />
-      <svg class="layer-svg" viewBox="0 0 1080 1920">
-        <defs>
-          <linearGradient id="climaxVigTop" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#000000" stop-opacity="0.92" />
-            <stop offset="100%" stop-color="#000000" stop-opacity="0" />
-          </linearGradient>
-          <linearGradient id="climaxVigBot" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0%" stop-color="#000000" stop-opacity="0.92" />
-            <stop offset="100%" stop-color="#000000" stop-opacity="0" />
-          </linearGradient>
-        </defs>
-        <rect x="0" y="0" width="1080" height="360" fill="url(#climaxVigTop)" />
-        <rect x="0" y="1520" width="1080" height="400" fill="url(#climaxVigBot)" />
-        <path id="climaxArc" d="M 260 880 L 360 830 L 410 905 L 540 820 L 660 895 L 780 835"
-              fill="none" stroke="#00E5FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
-        <!-- Top-Center Red Warning X Badge -->
-        <g id="warningBadge" opacity="0">
-          <circle cx="540" cy="260" r="62" fill="#E11D48" stroke="#FFFFFF" stroke-width="6" />
-          <path d="M 516 236 L 564 284 M 564 236 L 516 284" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" />
-        </g>
-      </svg>
-    </section>
-
-    <!-- CLIP 6: TECHNICAL CUTAWAY - 2D CROSS SECTION (40.5s - 47.5s) -->
-    <section class="clip" id="clip6" data-start="40.5" data-duration="7" data-layout-allow-overlap>
-      <svg class="layer-svg" viewBox="0 0 1080 1920">
-        <defs>
-          <linearGradient id="cutBg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1E293B" />
-            <stop offset="55%" stop-color="#0F172A" />
-            <stop offset="100%" stop-color="#0B0D12" />
-          </linearGradient>
-          <radialGradient id="cloudGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.55" />
-            <stop offset="100%" stop-color="#00E5FF" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-
-        <!-- Layer 1: Dark Studio Plate -->
-        <rect width="1080" height="1920" fill="url(#cutBg)" />
-
-        <!-- Top Social Media Cloud Hub -->
-        <circle cx="540" cy="470" r="190" fill="url(#cloudGlow)" />
-        <g id="cutCloud" stroke="#0D1017" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="330" y="395" width="420" height="120" rx="60" fill="#141820" stroke="#00E5FF" stroke-width="4" />
-          <text x="540" y="457" font-size="36" font-weight="800" fill="#00E5FF" text-anchor="middle" dominant-baseline="central">BARAHA BULSHADA</text>
-        </g>
-
-        <!-- Layer 2: House Cross-Section -->
-        <g id="houseDiagram" stroke="#0D1017" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Roof & Outer Frame -->
-          <polygon points="120,760 540,610 960,760" fill="#1E293B" stroke="#475569" stroke-width="5" />
-          <rect x="140" y="760" width="800" height="580" rx="22" fill="#141820" stroke="#475569" stroke-width="5" />
-          <!-- Center Wall & Floor Divider -->
-          <line x1="540" y1="760" x2="540" y2="1340" stroke="#334155" stroke-width="6" />
-          <line x1="140" y1="1050" x2="940" y2="1050" stroke="#334155" stroke-width="6" />
-
-          <!-- 4 Room Nodes -->
-          <rect x="200" y="820" width="280" height="170" rx="24" fill="#1E293B" stroke="#00E5FF" stroke-width="3" />
-          <text x="340" y="885" font-size="32" font-weight="800" fill="#FFFFFF" text-anchor="middle">AABBE</text>
-          <text x="340" y="938" font-size="24" font-weight="700" fill="#94A3B8" text-anchor="middle">QOLKA 1</text>
-
-          <rect x="600" y="820" width="280" height="170" rx="24" fill="#1E293B" stroke="#00E5FF" stroke-width="3" />
-          <text x="740" y="885" font-size="32" font-weight="800" fill="#FFFFFF" text-anchor="middle">HOOYO</text>
-          <text x="740" y="938" font-size="24" font-weight="700" fill="#94A3B8" text-anchor="middle">QOLKA 2</text>
-
-          <rect x="200" y="1110" width="280" height="170" rx="24" fill="#1E293B" stroke="#00E5FF" stroke-width="3" />
-          <text x="340" y="1175" font-size="32" font-weight="800" fill="#FFFFFF" text-anchor="middle">WIILKA 1</text>
-          <text x="340" y="1228" font-size="24" font-weight="700" fill="#94A3B8" text-anchor="middle">QOLKA 3</text>
-
-          <rect x="600" y="1110" width="280" height="170" rx="24" fill="#1E293B" stroke="#00E5FF" stroke-width="3" />
-          <text x="740" y="1175" font-size="32" font-weight="800" fill="#FFFFFF" text-anchor="middle">WIILKA 2</text>
-          <text x="740" y="1228" font-size="24" font-weight="700" fill="#94A3B8" text-anchor="middle">QOLKA 4</text>
-        </g>
-
-        <!-- Layer 4: Animated Flow Dashes OUT to Internet -->
-        <g fill="none" stroke="#00E5FF" stroke-width="5" stroke-dasharray="16 12" stroke-linecap="round">
-          <path class="cut-flow" d="M 340 820 L 460 515" />
-          <path class="cut-flow" d="M 740 820 L 620 515" />
-          <path class="cut-flow" d="M 200 1195 C 90 1100, 90 560, 330 465" />
-          <path class="cut-flow" d="M 880 1195 C 990 1100, 990 560, 750 465" />
-        </g>
-
-        <!-- Broken Internal Connection Markers -->
-        <g id="brokenLinks">
-          <circle cx="540" cy="905" r="30" fill="#E11D48" stroke="#FFFFFF" stroke-width="4" />
-          <path d="M 528 893 L 552 917 M 552 893 L 528 917" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
-          <circle cx="540" cy="1195" r="30" fill="#E11D48" stroke="#FFFFFF" stroke-width="4" />
-          <path d="M 528 1183 L 552 1207 M 552 1183 L 528 1207" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
-        </g>
-
-        <!-- Layer 5: Callout Pills -->
-        <g id="cutCallout1" opacity="0">
-          <rect x="85" y="230" width="380" height="78" rx="39" fill="#0C0F14" fill-opacity="0.92" stroke="#00E5FF" stroke-width="3" />
-          <text x="275" y="270" font-size="30" font-weight="800" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">ONLINE: 100%</text>
-        </g>
-        <g id="cutCallout2" opacity="0">
-          <rect x="615" y="230" width="380" height="78" rx="39" fill="#0C0F14" fill-opacity="0.92" stroke="#E11D48" stroke-width="3" />
-          <text x="805" y="270" font-size="30" font-weight="800" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">GURIGA: 0%</text>
-        </g>
-      </svg>
-    </section>
-
-    <!-- CLIP 7: RESOLUTION - AABBE KELIGIIS & FARRIINTA (47.5s - 60s) -->
-    <section class="clip" id="clip7" data-start="47.5" data-duration="12.5" data-layout-allow-overlap>
-      <img id="img6" class="scene-photo" src="images/scene_06.webp" alt="Somali father sitting alone looking at selfies" />
-      <svg class="layer-svg" viewBox="0 0 1080 1920">
-        <defs>
-          <linearGradient id="resVig" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#0B0D12" stop-opacity="0.65" />
-            <stop offset="30%" stop-color="#0B0D12" stop-opacity="0" />
-            <stop offset="72%" stop-color="#0B0D12" stop-opacity="0" />
-            <stop offset="100%" stop-color="#0B0D12" stop-opacity="0.85" />
-          </linearGradient>
-        </defs>
-        <rect width="1080" height="1920" fill="url(#resVig)" />
-      </svg>
-    </section>
-
-    <!-- SHARED HUD & CAPTION OVERLAYS -->
-    <div id="hudLayer">
-      <div class="hud-card" id="hudWidget">
-        <div class="hud-dot" id="hudDot"></div>
-        <div class="hud-meta">
-          <div class="hud-label" id="hudLabel">XAALADDA GURIGA</div>
-          <div class="hud-value" id="hudValue">WI-FI: <span class="hud-accent" id="hudAccent">0%</span></div>
+    <!-- Top Safe-Zone Header & Synced Somali Captions -->
+    <div class="hud-header">
+      <div class="track-legend">
+        <div class="legend-pill money"><span class="dot-gold"></span>LACAG (MONEY)</div>
+        <div class="legend-pill work"><span class="dot-cyan"></span>SHAQO ADAG</div>
+      </div>
+      <div class="caption-box">
+        <div id="captionText">Lacag iyo shaqo adag ayaa hal jid bilaabay.</div>
+        <div class="progress-track">
+          <div id="progressBar"></div>
         </div>
       </div>
-
-      <div id="hookPill">WI-FI GO'AY!</div>
     </div>
 
-    <div id="captionPill">
-      <div id="captionText">Xalay fiidkii waay-faayga guriga ayaa dhulka ku dhacay.</div>
-    </div>
+    <!-- =========================================================
+         SCENE 1 (0s - 6s): THE START — MONEY vs HARD WORK
+         ========================================================= -->
+    <section id="clip1" class="clip" data-start="0" data-duration="6" data-layout-allow-overlap>
+      <div class="world-frame">
+        <svg id="svg1" viewBox="0 0 1080 1290" width="1080" height="1290">
+          <defs>
+            <linearGradient id="platGrad1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#273244"/>
+              <stop offset="100%" stop-color="#141A24"/>
+            </linearGradient>
+            <linearGradient id="stickBody" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#CBD5E1"/>
+            </linearGradient>
+          </defs>
 
-    <div id="flashWipe"></div>
+          <!-- Background skyline pillars -->
+          <g opacity="0.28">
+            <rect x="70" y="140" width="110" height="980" rx="12" fill="#1E293B"/>
+            <rect x="260" y="80" width="140" height="1040" rx="12" fill="#172033"/>
+            <rect x="520" y="160" width="120" height="960" rx="12" fill="#1E293B"/>
+            <rect x="760" y="60" width="160" height="1060" rx="12" fill="#172033"/>
+          </g>
 
-    <div id="progressTrack">
-      <div id="progressBar"></div>
-    </div>
+          <!-- Upper Tier Platform (MONEY) -->
+          <g id="s1_upperTier">
+            <rect x="40" y="500" width="1000" height="58" rx="10" fill="url(#platGrad1)" stroke="#475569" stroke-width="3"/>
+            <line x1="60" y1="516" x2="1020" y2="516" stroke="#FBBF24" stroke-width="4" stroke-dasharray="28 18" opacity="0.7"/>
+            <text x="90" y="482" fill="#FBBF24" font-size="22" font-weight="800" letter-spacing="3">JIDKA SARE • LACAG</text>
+          </g>
+
+          <!-- Lower Tier Platform (SHAQO ADAG) -->
+          <g id="s1_lowerTier">
+            <rect x="40" y="1020" width="1000" height="64" rx="10" fill="url(#platGrad1)" stroke="#475569" stroke-width="3"/>
+            <line x1="60" y1="1038" x2="1020" y2="1038" stroke="#38BDF8" stroke-width="4" stroke-dasharray="28 18" opacity="0.7"/>
+            <text x="90" y="1002" fill="#38BDF8" font-size="22" font-weight="800" letter-spacing="3">JIDKA HOOSE • SHAQO ADAG</text>
+          </g>
+
+          <!-- Upper Character: LACAG (MONEY) with Briefcase & Dollar Bills -->
+          <g id="s1_moneyChar">
+            <text x="0" y="-175" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="900" letter-spacing="2">LACAG</text>
+            <!-- Head -->
+            <circle cx="0" cy="-130" r="24" fill="url(#stickBody)"/>
+            <!-- Torso -->
+            <line x1="0" y1="-104" x2="0" y2="-45" stroke="url(#stickBody)" stroke-width="14" stroke-linecap="round"/>
+            <!-- Arms -->
+            <line x1="0" y1="-92" x2="34" y2="-56" stroke="#E2E8F0" stroke-width="11" stroke-linecap="round"/>
+            <line x1="0" y1="-92" x2="-24" y2="-54" stroke="#CBD5E1" stroke-width="11" stroke-linecap="round"/>
+            <!-- Legs -->
+            <line x1="0" y1="-45" x2="-20" y2="0" stroke="#CBD5E1" stroke-width="12" stroke-linecap="round"/>
+            <line x1="0" y1="-45" x2="22" y2="0" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+            <!-- Gold/Brown Briefcase with $ and floating green bills -->
+            <g id="s1_briefcase">
+              <rect x="20" y="-66" width="54" height="40" rx="7" fill="#92400E" stroke="#FBBF24" stroke-width="3"/>
+              <path d="M36,-66 L36,-76 L58,-76 L58,-66" fill="none" stroke="#FBBF24" stroke-width="4"/>
+              <text x="47" y="-39" text-anchor="middle" fill="#FBBF24" font-size="24" font-weight="900">$</text>
+              <!-- Overflowing green bills -->
+              <rect x="24" y="-82" width="22" height="12" rx="2" fill="#10B981"/>
+              <rect x="52" y="-86" width="22" height="12" rx="2" fill="#34D399"/>
+              <rect x="68" y="-74" width="20" height="11" rx="2" fill="#10B981"/>
+            </g>
+          </g>
+
+          <!-- Lower Character: SHAQO ADAG (HARD WORK) with Backpack & Speed Sparks -->
+          <g id="s1_workChar">
+            <text x="0" y="-175" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="900" letter-spacing="2">SHAQO ADAG</text>
+            <!-- Backpack -->
+            <rect x="-32" y="-102" width="24" height="44" rx="8" fill="#64748B" stroke="#94A3B8" stroke-width="3"/>
+            <!-- Head -->
+            <circle cx="4" cy="-130" r="24" fill="url(#stickBody)"/>
+            <!-- Torso leaning forward -->
+            <line x1="-2" y1="-45" x2="6" y2="-104" stroke="url(#stickBody)" stroke-width="14" stroke-linecap="round"/>
+            <!-- Running Arms -->
+            <line x1="5" y1="-92" x2="36" y2="-70" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+            <line x1="5" y1="-92" x2="-28" y2="-68" stroke="#CBD5E1" stroke-width="11" stroke-linecap="round"/>
+            <!-- Striding Legs -->
+            <line x1="-2" y1="-45" x2="-28" y2="-4" stroke="#CBD5E1" stroke-width="12" stroke-linecap="round"/>
+            <line x1="-2" y1="-45" x2="28" y2="0" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+            <!-- Dust sparks -->
+            <circle cx="-46" cy="-8" r="6" fill="#E2E8F0" opacity="0.8"/>
+            <circle cx="-64" cy="-18" r="4" fill="#38BDF8" opacity="0.75"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 2 (6s - 12s): THE ESCALATORS (GOLD RIDE vs RED STAIRS)
+         ========================================================= -->
+    <section id="clip2" class="clip" data-start="6" data-duration="6" data-layout-allow-overlap>
+      <div class="world-frame">
+        <svg id="svg2" viewBox="0 0 1080 1290" width="1080" height="1290">
+          <!-- Upper Escalator: Gold Powered -->
+          <g id="s2_upperEsc">
+            <rect x="60" y="520" width="260" height="44" rx="8" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+            <polygon points="300,520 720,250 755,285 335,555" fill="#1E293B" stroke="#FBBF24" stroke-width="4"/>
+            <rect x="720" y="250" width="300" height="44" rx="8" fill="#1E293B" stroke="#FBBF24" stroke-width="3"/>
+            <!-- Gold Escalator Lights -->
+            <circle cx="380" cy="485" r="9" fill="#FBBF24"/>
+            <circle cx="460" cy="434" r="9" fill="#FBBF24"/>
+            <circle cx="540" cy="383" r="9" fill="#FBBF24"/>
+            <circle cx="620" cy="332" r="9" fill="#FBBF24"/>
+            <circle cx="700" cy="281" r="9" fill="#FBBF24"/>
+            <rect x="750" y="175" width="230" height="46" rx="12" fill="rgba(251, 191, 36, 0.16)" stroke="#FBBF24" stroke-width="2"/>
+            <text x="865" y="205" text-anchor="middle" fill="#FBBF24" font-size="21" font-weight="800">WIISH FUDUD</text>
+          </g>
+
+          <!-- Lower Escalator: Red Locked / Manual Sprint -->
+          <g id="s2_lowerEsc">
+            <rect x="60" y="1060" width="260" height="48" rx="8" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+            <polygon points="300,1060 720,790 755,825 335,1095" fill="#1E293B" stroke="#EF4444" stroke-width="4"/>
+            <rect x="720" y="790" width="300" height="48" rx="8" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+            <!-- Red Warning Lights -->
+            <circle cx="380" cy="1025" r="9" fill="#EF4444"/>
+            <circle cx="460" cy="974" r="9" fill="#EF4444"/>
+            <circle cx="540" cy="923" r="9" fill="#EF4444"/>
+            <circle cx="620" cy="872" r="9" fill="#EF4444"/>
+            <circle cx="700" cy="821" r="9" fill="#EF4444"/>
+            <rect x="750" y="715" width="230" height="46" rx="12" fill="rgba(239, 68, 68, 0.16)" stroke="#EF4444" stroke-width="2"/>
+            <text x="865" y="745" text-anchor="middle" fill="#FCA5A5" font-size="21" font-weight="800">DADAAL &amp; OROD</text>
+          </g>
+
+          <!-- MONEY riding effortlessly -->
+          <g id="s2_moneyChar">
+            <text x="0" y="-175" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="900">LACAG</text>
+            <circle cx="0" cy="-130" r="24" fill="#FFFFFF"/>
+            <line x1="0" y1="-104" x2="0" y2="-45" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+            <line x1="0" y1="-92" x2="32" y2="-56" stroke="#E2E8F0" stroke-width="11" stroke-linecap="round"/>
+            <line x1="0" y1="-45" x2="-14" y2="0" stroke="#CBD5E1" stroke-width="12" stroke-linecap="round"/>
+            <line x1="0" y1="-45" x2="14" y2="0" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+            <rect x="18" y="-66" width="52" height="38" rx="7" fill="#92400E" stroke="#FBBF24" stroke-width="3"/>
+            <text x="44" y="-40" text-anchor="middle" fill="#FBBF24" font-size="23" font-weight="900">$</text>
+            <rect x="24" y="-82" width="22" height="11" rx="2" fill="#10B981"/>
+          </g>
+
+          <!-- SHAQO ADAG sprinting up stairs -->
+          <g id="s2_workChar">
+            <text x="0" y="-175" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="900">SHAQO ADAG</text>
+            <rect x="-32" y="-102" width="24" height="44" rx="8" fill="#64748B" stroke="#94A3B8" stroke-width="3"/>
+            <circle cx="6" cy="-130" r="24" fill="#FFFFFF"/>
+            <line x1="-2" y1="-45" x2="8" y2="-104" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+            <line x1="6" y1="-92" x2="38" y2="-74" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+            <line x1="6" y1="-92" x2="-28" y2="-68" stroke="#CBD5E1" stroke-width="11" stroke-linecap="round"/>
+            <line x1="-2" y1="-45" x2="-30" y2="-6" stroke="#CBD5E1" stroke-width="12" stroke-linecap="round"/>
+            <line x1="-2" y1="-45" x2="30" y2="-2" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+            <!-- Speed sparks -->
+            <circle cx="-44" cy="-10" r="7" fill="#38BDF8"/>
+            <circle cx="-62" cy="-22" r="5" fill="#FFFFFF"/>
+            <circle cx="-54" cy="4" r="5" fill="#38BDF8"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 3 (12s - 18s): GOLD BRIDGE vs SLEDGEHAMMER & BOULDER
+         ========================================================= -->
+    <section id="clip3" class="clip" data-start="12" data-duration="6" data-layout-allow-overlap>
+      <div class="world-frame">
+        <svg id="svg3" viewBox="0 0 1080 1290" width="1080" height="1290">
+          <!-- Upper Path: Gold Coin Bridge across Gap -->
+          <rect x="40" y="480" width="280" height="52" rx="8" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+          <rect x="640" y="480" width="400" height="52" rx="8" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+          <!-- Golden Bridge -->
+          <g id="s3_goldBridge">
+            <rect x="315" y="484" width="330" height="28" rx="8" fill="#FBBF24" stroke="#FEF08A" stroke-width="3"/>
+            <circle cx="350" cy="498" r="7" fill="#B45309"/>
+            <circle cx="415" cy="498" r="7" fill="#B45309"/>
+            <circle cx="480" cy="498" r="7" fill="#B45309"/>
+            <circle cx="545" cy="498" r="7" fill="#B45309"/>
+            <circle cx="610" cy="498" r="7" fill="#B45309"/>
+            <text x="480" y="454" text-anchor="middle" fill="#FBBF24" font-size="22" font-weight="800">BUUNDO DAHAB AH</text>
+          </g>
+
+          <!-- Lower Path: Giant Cracked Boulder & Sledgehammer -->
+          <rect x="40" y="1030" width="1000" height="60" rx="8" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+          <!-- Boulder -->
+          <g id="s3_boulder">
+            <polygon points="560,1030 585,890 675,855 765,895 790,1030" fill="#475569" stroke="#94A3B8" stroke-width="4"/>
+            <polyline points="650,865 668,925 642,970 672,1025" fill="none" stroke="#0F172A" stroke-width="5"/>
+            <polyline points="715,885 695,940 725,990" fill="none" stroke="#0F172A" stroke-width="4"/>
+          </g>
+          <!-- Shattered Debris (pops on smash) -->
+          <g id="s3_debris" opacity="0">
+            <polygon points="560,1030 595,975 635,1030" fill="#64748B"/>
+            <polygon points="680,1030 720,965 765,1030" fill="#475569"/>
+            <circle cx="655" cy="910" r="12" fill="#38BDF8"/>
+            <circle cx="715" cy="885" r="10" fill="#FBBF24"/>
+            <circle cx="620" cy="875" r="8" fill="#FFFFFF"/>
+          </g>
+
+          <!-- MONEY walking across Gold Bridge -->
+          <g id="s3_moneyChar">
+            <text x="0" y="-175" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="900">LACAG</text>
+            <circle cx="0" cy="-130" r="24" fill="#FFFFFF"/>
+            <line x1="0" y1="-104" x2="0" y2="-45" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+            <line x1="0" y1="-92" x2="32" y2="-56" stroke="#E2E8F0" stroke-width="11" stroke-linecap="round"/>
+            <line x1="0" y1="-45" x2="-18" y2="0" stroke="#CBD5E1" stroke-width="12" stroke-linecap="round"/>
+            <line x1="0" y1="-45" x2="18" y2="0" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+            <rect x="18" y="-66" width="52" height="38" rx="7" fill="#92400E" stroke="#FBBF24" stroke-width="3"/>
+            <text x="44" y="-40" text-anchor="middle" fill="#FBBF24" font-size="23" font-weight="900">$</text>
+          </g>
+
+          <!-- SHAQO ADAG swinging Sledgehammer -->
+          <g id="s3_workChar">
+            <text x="0" y="-175" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="900">SHAQO ADAG</text>
+            <rect x="-32" y="-102" width="24" height="44" rx="8" fill="#64748B" stroke="#94A3B8" stroke-width="3"/>
+            <circle cx="4" cy="-130" r="24" fill="#FFFFFF"/>
+            <line x1="0" y1="-45" x2="4" y2="-104" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+            <line x1="4" y1="-92" x2="38" y2="-84" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+            <line x1="0" y1="-45" x2="-22" y2="0" stroke="#CBD5E1" stroke-width="12" stroke-linecap="round"/>
+            <line x1="0" y1="-45" x2="24" y2="0" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+            <!-- Sledgehammer -->
+            <g id="s3_hammer">
+              <line x1="34" y1="-84" x2="112" y2="-122" stroke="#D97706" stroke-width="9" stroke-linecap="round"/>
+              <rect x="98" y="-144" width="38" height="24" rx="5" fill="#94A3B8" stroke="#F8FAFC" stroke-width="3"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 4 (18s - 24s): VIP GOLD DOOR vs RED LOCKED WALL CLIMB
+         ========================================================= -->
+    <section id="clip4" class="clip" data-start="18" data-duration="6" data-layout-allow-overlap>
+      <div class="world-frame">
+        <svg id="svg4" viewBox="0 0 1080 1290" width="1080" height="1290">
+          <!-- Upper VIP Gold Gate -->
+          <rect x="40" y="490" width="1000" height="52" rx="8" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+          <g id="s4_vipGold">
+            <rect x="560" y="250" width="170" height="240" rx="14" fill="rgba(251, 191, 36, 0.14)" stroke="#FBBF24" stroke-width="5"/>
+            <rect x="585" y="185" width="120" height="46" rx="10" fill="#FBBF24"/>
+            <text x="645" y="216" text-anchor="middle" fill="#0B0E14" font-size="26" font-weight="900">VIP</text>
+            <!-- Security sensor green/gold -->
+            <circle cx="515" cy="390" r="14" fill="#10B981" stroke="#A7F3D0" stroke-width="3"/>
+            <line x1="515" y1="404" x2="515" y2="490" stroke="#64748B" stroke-width="8"/>
+          </g>
+
+          <!-- Lower VIP Red Locked Door + Tall Brick Wall to Climb -->
+          <rect x="40" y="1050" width="1000" height="58" rx="8" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+          <g id="s4_vipRed">
+            <rect x="440" y="810" width="160" height="240" rx="14" fill="rgba(239, 68, 68, 0.15)" stroke="#EF4444" stroke-width="5"/>
+            <rect x="460" y="745" width="120" height="46" rx="10" fill="#EF4444"/>
+            <text x="520" y="776" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="900">VIP</text>
+            <!-- Tall Brick Wall beside locked door -->
+            <rect x="650" y="590" width="190" height="460" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="4"/>
+            <!-- Handholds -->
+            <rect x="636" y="960" width="24" height="12" rx="4" fill="#38BDF8"/>
+            <rect x="636" y="875" width="24" height="12" rx="4" fill="#38BDF8"/>
+            <rect x="636" y="790" width="24" height="12" rx="4" fill="#38BDF8"/>
+            <rect x="636" y="705" width="24" height="12" rx="4" fill="#38BDF8"/>
+            <rect x="636" y="625" width="24" height="12" rx="4" fill="#38BDF8"/>
+          </g>
+
+          <!-- MONEY walking through VIP -->
+          <g id="s4_moneyChar">
+            <text x="0" y="-175" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="900">LACAG</text>
+            <circle cx="0" cy="-130" r="24" fill="#FFFFFF"/>
+            <line x1="0" y1="-104" x2="0" y2="-45" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+            <line x1="0" y1="-92" x2="32" y2="-56" stroke="#E2E8F0" stroke-width="11" stroke-linecap="round"/>
+            <line x1="0" y1="-45" x2="-16" y2="0" stroke="#CBD5E1" stroke-width="12" stroke-linecap="round"/>
+            <line x1="0" y1="-45" x2="16" y2="0" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+            <rect x="18" y="-66" width="52" height="38" rx="7" fill="#92400E" stroke="#FBBF24" stroke-width="3"/>
+            <text x="44" y="-40" text-anchor="middle" fill="#FBBF24" font-size="23" font-weight="900">$</text>
+          </g>
+
+          <!-- SHAQO ADAG climbing vertical wall -->
+          <g id="s4_workChar">
+            <text x="0" y="-175" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="900">SHAQO ADAG</text>
+            <rect x="-32" y="-102" width="24" height="44" rx="8" fill="#64748B" stroke="#94A3B8" stroke-width="3"/>
+            <circle cx="4" cy="-130" r="24" fill="#FFFFFF"/>
+            <line x1="0" y1="-45" x2="4" y2="-104" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+            <!-- Reaching upward arms -->
+            <line x1="4" y1="-92" x2="34" y2="-135" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+            <line x1="4" y1="-92" x2="28" y2="-70" stroke="#CBD5E1" stroke-width="11" stroke-linecap="round"/>
+            <!-- Climbing legs -->
+            <line x1="0" y1="-45" x2="26" y2="-22" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+            <line x1="0" y1="-45" x2="-14" y2="0" stroke="#CBD5E1" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="36" cy="-135" r="8" fill="#38BDF8"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 5 (24s - 30s): THE STORM HITS — MONEY LOSES EVERYTHING
+         ========================================================= -->
+    <section id="clip5" class="clip" data-start="24" data-duration="6" data-layout-allow-overlap>
+      <div class="world-frame">
+        <svg id="svg5" viewBox="0 0 1080 1290" width="1080" height="1290">
+          <!-- Storm Rain Streaks -->
+          <g id="s5_rain" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" opacity="0.55">
+            <line x1="220" y1="80" x2="140" y2="220"/>
+            <line x1="420" y1="120" x2="340" y2="260"/>
+            <line x1="650" y1="60" x2="570" y2="200"/>
+            <line x1="880" y1="140" x2="800" y2="280"/>
+            <line x1="310" y1="360" x2="230" y2="500"/>
+            <line x1="560" y1="380" x2="480" y2="520"/>
+            <line x1="810" y1="410" x2="730" y2="550"/>
+            <line x1="190" y1="660" x2="110" y2="800"/>
+            <line x1="460" y1="690" x2="380" y2="830"/>
+            <line x1="920" y1="720" x2="840" y2="860"/>
+          </g>
+
+          <!-- Wind Gust Curves -->
+          <g id="s5_wind" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" opacity="0.7">
+            <path d="M980,340 Q760,310 540,360 T140,350"/>
+            <path d="M960,410 Q720,385 480,430 T110,420"/>
+          </g>
+
+          <!-- Upper Platform where MONEY gets blown down -->
+          <rect x="80" y="520" width="540" height="52" rx="8" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+
+          <!-- Tall Tower Wall on Right that SHAQO ADAG keeps climbing -->
+          <rect x="680" y="160" width="240" height="960" rx="12" fill="#1E293B" stroke="#38BDF8" stroke-width="4"/>
+          <rect x="664" y="880" width="26" height="14" rx="4" fill="#38BDF8"/>
+          <rect x="664" y="740" width="26" height="14" rx="4" fill="#38BDF8"/>
+          <rect x="664" y="600" width="26" height="14" rx="4" fill="#38BDF8"/>
+          <rect x="664" y="460" width="26" height="14" rx="4" fill="#38BDF8"/>
+          <rect x="664" y="320" width="26" height="14" rx="4" fill="#38BDF8"/>
+
+          <!-- MONEY Knocked Down + Briefcase Tumbling + Bills Flying Away -->
+          <g id="s5_moneyFallen">
+            <text x="0" y="-125" text-anchor="middle" fill="#FCA5A5" font-size="28" font-weight="900">LACAG</text>
+            <!-- Fallen posture on hands/knees -->
+            <circle cx="-48" cy="-42" r="22" fill="#CBD5E1"/>
+            <line x1="-28" y1="-34" x2="34" y2="-24" stroke="#CBD5E1" stroke-width="14" stroke-linecap="round"/>
+            <line x1="-22" y1="-32" x2="-30" y2="0" stroke="#94A3B8" stroke-width="11" stroke-linecap="round"/>
+            <line x1="34" y1="-24" x2="54" y2="0" stroke="#94A3B8" stroke-width="12" stroke-linecap="round"/>
+          </g>
+
+          <g id="s5_briefcaseFly">
+            <rect x="0" y="0" width="52" height="38" rx="7" fill="#92400E" stroke="#FBBF24" stroke-width="3"/>
+            <text x="26" y="27" text-anchor="middle" fill="#FBBF24" font-size="22" font-weight="900">$</text>
+          </g>
+
+          <!-- Flying Dollar Bills -->
+          <g id="s5_bills">
+            <rect x="420" y="380" width="28" height="14" rx="2" fill="#10B981"/>
+            <rect x="330" y="310" width="28" height="14" rx="2" fill="#34D399"/>
+            <rect x="240" y="250" width="28" height="14" rx="2" fill="#10B981"/>
+            <rect x="160" y="190" width="28" height="14" rx="2" fill="#34D399"/>
+          </g>
+
+          <!-- SHAQO ADAG Climbing Steadily Through the Storm -->
+          <g id="s5_workChar">
+            <text x="0" y="-175" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="900">SHAQO ADAG</text>
+            <rect x="-32" y="-102" width="24" height="44" rx="8" fill="#64748B" stroke="#94A3B8" stroke-width="3"/>
+            <circle cx="4" cy="-130" r="24" fill="#FFFFFF"/>
+            <line x1="0" y1="-45" x2="4" y2="-104" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+            <line x1="4" y1="-92" x2="34" y2="-135" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+            <line x1="4" y1="-92" x2="28" y2="-70" stroke="#CBD5E1" stroke-width="11" stroke-linecap="round"/>
+            <line x1="0" y1="-45" x2="26" y2="-22" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+            <line x1="0" y1="-45" x2="-14" y2="0" stroke="#CBD5E1" stroke-width="12" stroke-linecap="round"/>
+            <!-- Grip spark -->
+            <circle cx="36" cy="-135" r="10" fill="#38BDF8"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 6 (30s - 36s): CLIMAX — HARD WORK REACHES THE SUMMIT
+         ========================================================= -->
+    <section id="clip6" class="clip" data-start="30" data-duration="6" data-layout-allow-overlap>
+      <div class="world-frame">
+        <svg id="svg6" viewBox="0 0 1080 1290" width="1080" height="1290">
+          <!-- Golden Summit Glow -->
+          <circle cx="640" cy="340" r="240" fill="rgba(251, 191, 36, 0.12)"/>
+
+          <!-- Lower Defeated Platform (MONEY far below) -->
+          <rect x="80" y="960" width="380" height="48" rx="8" fill="#1E293B" stroke="#475569" stroke-width="3"/>
+          <g id="s6_moneyDefeated">
+            <text x="270" y="845" text-anchor="middle" fill="#94A3B8" font-size="24" font-weight="800">LACAG (Gacmo Maran)</text>
+            <circle cx="230" cy="918" r="20" fill="#94A3B8"/>
+            <line x1="248" y1="926" x2="306" y2="936" stroke="#94A3B8" stroke-width="13" stroke-linecap="round"/>
+            <line x1="254" y1="928" x2="246" y2="958" stroke="#64748B" stroke-width="10" stroke-linecap="round"/>
+            <line x1="306" y1="936" x2="324" y2="958" stroke="#64748B" stroke-width="11" stroke-linecap="round"/>
+          </g>
+
+          <!-- Summit Tower Ledge -->
+          <rect x="460" y="430" width="460" height="690" rx="14" fill="#1E293B" stroke="#FBBF24" stroke-width="5"/>
+          <rect x="460" y="430" width="460" height="24" rx="6" fill="#FBBF24"/>
+
+          <!-- SHAQO ADAG Standing Triumphant at the Top -->
+          <g id="s6_workWinner">
+            <text x="0" y="-185" text-anchor="middle" fill="#FBBF24" font-size="30" font-weight="900" letter-spacing="2">SHAQO ADAG</text>
+            <rect x="-32" y="-102" width="24" height="44" rx="8" fill="#64748B" stroke="#94A3B8" stroke-width="3"/>
+            <circle cx="0" cy="-130" r="25" fill="#FFFFFF"/>
+            <line x1="0" y1="-104" x2="0" y2="-45" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+            <!-- Raised victory arms -->
+            <line x1="0" y1="-92" x2="-34" y2="-142" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+            <line x1="0" y1="-92" x2="34" y2="-142" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+            <!-- Firm stance -->
+            <line x1="0" y1="-45" x2="-20" y2="0" stroke="#CBD5E1" stroke-width="12" stroke-linecap="round"/>
+            <line x1="0" y1="-45" x2="20" y2="0" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+          </g>
+
+          <!-- Victory Badge Card -->
+          <g id="s6_badge">
+            <rect x="140" y="100" width="800" height="130" rx="28" fill="rgba(15, 23, 42, 0.94)" stroke="#FBBF24" stroke-width="4"/>
+            <text x="540" y="158" text-anchor="middle" fill="#FBBF24" font-size="34" font-weight="900">SHAQO ADAG WAY GUULAYSATA</text>
+            <text x="540" y="202" text-anchor="middle" fill="#E2E8F0" font-size="24" font-weight="700">Dadaal Joogto Ah &gt; Jid Gaaban</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <div class="watermark">@SimplyAnimatedVisuals • Somali HyperFrames Clone</div>
   </div>
 
+  <!-- Local GSAP script required by HyperFrames CLI -->
   <script src="gsap.min.js"></script>
   <script>
-    const TOTAL_DURATION = 60;
+    window.__timelines = window.__timelines || {};
+
+    const TOTAL_DURATION = 36;
 
     const CAPTIONS = [
-      { start: 0, text: "Xalay fiidkii waay-faayga guriga ayaa dhulka ku dhacay." },
-      { start: 5, text: "Aabbe wuxuu sameystay shaah, fadhiga ayuuna ku nastay." },
-      { start: 10.5, text: "Wiilkiisii ayaa qolkii ka soo baxay isagoo yaaban." },
-      { start: 16.5, text: "Aabbe ma fasax baa? Labo sano horaan howlgab noqday!" },
-      { start: 22.5, text: "Hooyo iyo carruurtii oo dhan fadhigay isugu yimaadeen." },
-      { start: 29, text: "Qosol iyo sheeko macaan ayaa gurigii oo dhan buuxisay." },
-      { start: 35, text: "Nasiib darro, calaamaddii waay-faayga ayaa mar qura soo noqotay." },
-      { start: 40.5, text: "Qof walba qolkiisuu ku orday, taleefankiisuna wuu shiday." },
-      { start: 47.5, text: "Sawir wadajir ah diideen, selfi ii soo diray dheheen." },
-      { start: 54, text: "Qooyskaaga la hadal intaan waay-faaygu idin kala geyn." }
+      { start: 0,  text: "Lacag iyo shaqo adag ayaa hal jid bilaabay." },
+      { start: 6,  text: "Lacagtu wiish bay fuushay, shaqo adagna way orodday." },
+      { start: 12, text: "Dhagax weyn bay shaqo adag burburisay." },
+      { start: 18, text: "Albaabka VIP waa la xiray, derbiga ayay fuushay." },
+      { start: 24, text: "Duufaan baa dhacday, lacagtiina way duushay." },
+      { start: 30, text: "Shaqo adag baa figta sare keligeed gaartay." }
     ];
 
+    gsap.defaults({ force3D: true });
+
     const master = gsap.timeline({ paused: true });
-    window.__timelines = window.__timelines || {};
-    window.__timelines["main"] = master;
-    window.__TL__ = master;
+    window.__timelines['main'] = master;
 
-    // Progress Bar (linear 0 -> 60s)
-    gsap.set("#progressBar", { scaleX: 0, transformOrigin: "left center" });
-    master.to("#progressBar", { scaleX: 1, duration: TOTAL_DURATION, ease: "none" }, 0);
+    // Progress bar across full 36s duration
+    gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
+    master.to('#progressBar', {
+      scaleX: 1,
+      duration: TOTAL_DURATION,
+      ease: 'none'
+    }, 0);
 
-    // Beat 1: Hook (0s - 5s)
-    master.fromTo("#hookPill", { scale: 0.78, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.7)" }, 0)
-      .to("#hookAura", { scale: 1.15, transformOrigin: "center", repeat: 5, yoyo: true, duration: 0.45 }, 0)
-      .to("#hookArc1", { opacity: 1, duration: 0.12, repeat: 6, yoyo: true }, 0.3)
-      .to("#hookArc2", { opacity: 1, duration: 0.14, repeat: 5, yoyo: true }, 0.6)
-      .to("#img1", { scale: 1.06, transformOrigin: "center", duration: 5, ease: "none" }, 0)
-      .to("#hookPill", { opacity: 0, scale: 0.9, duration: 0.25 }, 2.9);
-
-    // Beat 2: Establish - Aabbe (5s - 10.5s)
-    master.to("#clip1", { opacity: 0, duration: 0.2 }, 5.0)
-      .to("#clip2", { opacity: 1, duration: 0.2 }, 5.0)
-      .set("#hudLabel", { textContent: "XASILLOONI" }, 5.0)
-      .set("#hudValue", { innerHTML: "SHAAH: <span class='hud-accent'>100%</span>" }, 5.0)
-      .set("#hudDot", { backgroundColor: "#FFB800" }, 5.0)
-      .to("#img2", { scale: 1.06, transformOrigin: "center", duration: 5.5, ease: "none" }, 5.0);
-
-    // Beat 2B: Buildup - Wiilka Yaaban (10.5s - 22.5s)
-    master.to("#clip2", { opacity: 0, duration: 0.2 }, 10.5)
-      .to("#clip3", { opacity: 1, duration: 0.2 }, 10.5)
-      .set("#hudLabel", { textContent: "SHEEKO CUSUB" }, 10.5)
-      .set("#hudValue", { innerHTML: "QOOYSKA: <span class='hud-accent'>SOO BAXAY</span>" }, 10.5)
-      .to("#img3", { scale: 1.07, transformOrigin: "50% 35%", duration: 12, ease: "none" }, 10.5)
-      .to("#shockCallout", { opacity: 1, duration: 0.35 }, 16.5)
-      .to("#shockCallout", { opacity: 0, duration: 0.25 }, 21.8);
-
-    // Beat 3A: Reunion (22.5s - 35s)
-    master.to("#clip3", { opacity: 0, duration: 0.25 }, 22.5)
-      .to("#clip4", { opacity: 1, duration: 0.25 }, 22.5)
-      .set("#hudLabel", { textContent: "NOLOL DHAB AH" }, 22.5)
-      .set("#hudValue", { innerHTML: "WADAJIR: <span class='hud-accent'>100%</span>" }, 22.5)
-      .set("#hudDot", { backgroundColor: "#22C55E" }, 22.5)
-      .to("#img4", { scale: 1.06, transformOrigin: "center", duration: 12.5, ease: "none" }, 22.5);
-
-    // Beat 3B: Climax - Wi-Fi Returns (35s - 40.5s)
-    master.to("#clip4", { opacity: 0, duration: 0.15 }, 35.0)
-      .to("#clip5", { opacity: 1, duration: 0.15 }, 35.0)
-      .to("#hudWidget", { opacity: 0, duration: 0.18 }, 35.0)
-      .to("#warningBadge", { opacity: 1, scale: 1.08, transformOrigin: "540px 260px", duration: 0.25 }, 35.2)
-      .to("#climaxArc", { opacity: 1, duration: 0.12, repeat: 8, yoyo: true }, 35.3)
-      .to("#img5", { scale: 1.08, transformOrigin: "center", duration: 5.5, ease: "none" }, 35.0);
-
-    // Flash Wipe into Technical Cutaway (40.3s - 40.7s)
-    master.to("#flashWipe", { opacity: 0.85, duration: 0.15 }, 40.3)
-      .to("#flashWipe", { opacity: 0, duration: 0.25 }, 40.45);
-
-    // Beat 4: Technical Cutaway (40.5s - 47.5s)
-    master.to("#clip5", { opacity: 0, duration: 0.1 }, 40.5)
-      .to("#clip6", { opacity: 1, duration: 0.1 }, 40.5)
-      .to("#cutCallout1", { opacity: 1, duration: 0.35 }, 40.9)
-      .to("#cutCallout2", { opacity: 1, duration: 0.35 }, 41.2)
-      .to(".cut-flow", { strokeDashoffset: -220, duration: 6.5, ease: "none" }, 40.6)
-      .to("#brokenLinks", { scale: 1.08, transformOrigin: "center", repeat: 4, yoyo: true, duration: 0.6 }, 41.0);
-
-    // Beat 5: Resolution - Alone with Selfies (47.5s - 60s)
-    master.to("#clip6", { opacity: 0, duration: 0.3 }, 47.5)
-      .to("#clip7", { opacity: 1, duration: 0.3 }, 47.5)
-      .set("#hudLabel", { textContent: "XASUUSIN" }, 47.5)
-      .set("#hudValue", { innerHTML: "QOOYSKA: <span class='hud-accent'>MUHIIM</span>" }, 47.5)
-      .set("#hudDot", { backgroundColor: "#38BDF8" }, 47.5)
-      .to("#hudWidget", { opacity: 1, duration: 0.35 }, 47.8)
-      .to("#img6", { scale: 1.05, transformOrigin: "center", duration: 12.5, ease: "none" }, 47.5);
-
-    // Timeline-driven Captions
-    CAPTIONS.forEach((item, idx) => {
-      if (idx > 0) {
-        master.set("#captionText", { textContent: item.text }, item.start);
-        master.fromTo(
-          "#captionPill",
-          { y: 14, opacity: 0.65 },
-          { y: 0, opacity: 1, duration: 0.28, ease: "power2.out", immediateRender: false },
-          item.start
-        );
-      }
+    // Caption updates synced to scene timestamps
+    CAPTIONS.forEach((cap, idx) => {
+      if (idx === 0) return;
+      master.set('#captionText', { textContent: cap.text }, cap.start);
+      master.fromTo('#captionText',
+        { autoAlpha: 0, y: 18 },
+        { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power3.out', immediateRender: false },
+        cap.start
+      );
     });
+
+    // Initial positions (zero CSS transform conflicts)
+    gsap.set('#s1_moneyChar', { x: 170, y: 500 });
+    gsap.set('#s1_workChar',  { x: 170, y: 1020 });
+
+    gsap.set('#s2_moneyChar', { x: 180, y: 520 });
+    gsap.set('#s2_workChar',  { x: 180, y: 1060 });
+
+    gsap.set('#s3_moneyChar', { x: 160, y: 480 });
+    gsap.set('#s3_workChar',  { x: 160, y: 1030 });
+    gsap.set('#s3_hammer',    { rotation: -25, transformOrigin: '34px -84px' });
+
+    gsap.set('#s4_moneyChar', { x: 200, y: 490 });
+    gsap.set('#s4_workChar',  { x: 220, y: 1050 });
+
+    gsap.set('#s5_moneyFallen',  { x: 340, y: 520 });
+    gsap.set('#s5_briefcaseFly', { x: 420, y: 470, rotation: 0 });
+    gsap.set('#s5_workChar',     { x: 635, y: 920 });
+
+    gsap.set('#s6_workWinner', { x: 520, y: 740 });
+    gsap.set('#s6_badge',      { autoAlpha: 0, y: -30 });
+
+    // =========================================================
+    // SCENE 1 (0s - 6s)
+    // =========================================================
+    master.to('#s1_moneyChar', { x: 860, duration: 5.6, ease: 'power1.inOut' }, 0.2);
+    master.to('#s1_workChar',  { x: 840, duration: 5.6, ease: 'power1.inOut' }, 0.2);
+
+    // =========================================================
+    // SCENE 2 (6s - 12s)
+    // =========================================================
+    master.to('#clip1', { opacity: 0, x: -160, duration: 0.4, ease: 'power3.in' }, 5.6);
+    master.fromTo('#clip2', { opacity: 0, x: 160 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out' }, 6.0);
+
+    master.to('#s2_moneyChar', { x: 310, y: 520, duration: 1.0, ease: 'none' }, 6.2);
+    master.to('#s2_moneyChar', { x: 730, y: 250, duration: 2.6, ease: 'none' }, 7.2);
+    master.to('#s2_moneyChar', { x: 920, y: 250, duration: 1.6, ease: 'power1.out' }, 9.8);
+
+    master.to('#s2_workChar',  { x: 310, y: 1060, duration: 1.1, ease: 'none' }, 6.2);
+    master.to('#s2_workChar',  { x: 730, y: 790,  duration: 3.1, ease: 'power1.inOut' }, 7.3);
+    master.to('#s2_workChar',  { x: 910, y: 790,  duration: 1.1, ease: 'power1.out' }, 10.4);
+
+    // =========================================================
+    // SCENE 3 (12s - 18s)
+    // =========================================================
+    master.to('#clip2', { opacity: 0, x: -160, duration: 0.4, ease: 'power3.in' }, 11.6);
+    master.fromTo('#clip3', { opacity: 0, x: 160 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out' }, 12.0);
+
+    master.to('#s3_moneyChar', { x: 900, y: 480, duration: 5.2, ease: 'power1.inOut' }, 12.3);
+
+    master.to('#s3_workChar',  { x: 470, y: 1030, duration: 2.0, ease: 'power2.out' }, 12.3);
+    master.to('#s3_hammer',    { rotation: 48, duration: 0.35, ease: 'power4.in' }, 14.4);
+    master.set('#s3_boulder',  { autoAlpha: 0 }, 14.75);
+    master.set('#s3_debris',   { autoAlpha: 1 }, 14.75);
+    master.to('#s3_hammer',    { rotation: -15, duration: 0.4, ease: 'power2.out' }, 14.8);
+    master.to('#s3_workChar',  { x: 910, y: 1030, duration: 2.3, ease: 'power1.inOut' }, 15.2);
+
+    // =========================================================
+    // SCENE 4 (18s - 24s)
+    // =========================================================
+    master.to('#clip3', { opacity: 0, x: -160, duration: 0.4, ease: 'power3.in' }, 17.6);
+    master.fromTo('#clip4', { opacity: 0, x: 160 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out' }, 18.0);
+
+    master.to('#s4_moneyChar', { x: 645, y: 490, duration: 2.6, ease: 'power1.inOut' }, 18.3);
+    master.to('#s4_moneyChar', { x: 860, y: 490, duration: 2.2, ease: 'power1.out' }, 21.1);
+
+    master.to('#s4_workChar',  { x: 615, y: 1050, duration: 1.8, ease: 'power2.out' }, 18.3);
+    master.to('#s4_workChar',  { x: 615, y: 630,  duration: 3.4, ease: 'power1.inOut' }, 20.2);
+
+    // =========================================================
+    // SCENE 5 (24s - 30s)
+    // =========================================================
+    master.to('#clip4', { opacity: 0, y: 140, duration: 0.4, ease: 'power3.in' }, 23.6);
+    master.fromTo('#clip5', { opacity: 0, y: -140 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 24.0);
+
+    master.to('#s5_rain', { x: -90, y: 140, duration: 5.5, ease: 'none' }, 24.1);
+    master.to('#s5_moneyFallen', { x: 210, duration: 2.8, ease: 'power2.out' }, 24.4);
+    master.to('#s5_briefcaseFly', { x: 130, y: 390, rotation: -145, duration: 3.4, ease: 'power2.out' }, 24.4);
+    master.to('#s5_bills', { x: -180, y: -140, autoAlpha: 0, duration: 3.8, ease: 'power1.out' }, 24.5);
+
+    master.to('#s5_workChar', { x: 635, y: 340, duration: 5.2, ease: 'power1.inOut' }, 24.3);
+
+    // =========================================================
+    // SCENE 6 (30s - 36s)
+    // =========================================================
+    master.to('#clip5', { opacity: 0, y: 140, duration: 0.4, ease: 'power3.in' }, 29.6);
+    master.fromTo('#clip6', { opacity: 0, y: -140 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 30.0);
+
+    master.to('#s6_workWinner', { x: 520, y: 430, duration: 1.6, ease: 'power2.out' }, 30.3);
+    master.to('#s6_workWinner', { x: 680, y: 430, duration: 1.5, ease: 'power2.out' }, 31.9);
+    master.to('#s6_badge', { autoAlpha: 1, y: 0, duration: 0.65, ease: 'back.out(1.4)' }, 33.4);
   </script>
 </body>
 </html>
