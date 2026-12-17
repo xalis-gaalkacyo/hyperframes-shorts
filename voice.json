@@ -2,28 +2,48 @@
   "voice": "so-SO-MuuseNeural",
   "lines": [
     {
-      "start": 0,
-      "text": "Lacag iyo shaqo adag ayaa hal jid bilaabay."
+      "start": 0.0,
+      "text": "Hadda Windows-kaaga amar cod ah ku maamul."
     },
     {
-      "start": 6,
-      "text": "Lacagtu wiish bay fuushay, shaqo adagna way orodday."
+      "start": 5.0,
+      "text": "Opensky waa badalka bilaashka ah ee OpenAI Skydive."
     },
     {
-      "start": 12,
-      "text": "Dhagax weyn bay shaqo adag burburisay."
+      "start": 10.2,
+      "text": "Dheh furo Notepad oo qor qoraalkan degdegga ah."
     },
     {
-      "start": 18,
-      "text": "Albaabka VIP waa la xiray, derbiga ayay fuushay."
+      "start": 15.6,
+      "text": "Isagaa furaya daaqadaha oo riixaya batan kasta."
     },
     {
-      "start": 24,
-      "text": "Duufaan baa dhacday, lacagtiina way duushay."
+      "start": 21.0,
+      "text": "Xawaarihiisu waa saddex boqol iyo sagaal millisekan."
     },
     {
-      "start": 30,
-      "text": "Shaqo adag baa figta sare keligeed gaartay."
+      "start": 26.4,
+      "text": "Wuxuu ku shaqeeyaa gudaha kombiyuutarka oo offline ah."
+    },
+    {
+      "start": 31.8,
+      "text": "Taageera afar iyo toddobaatan luqadood oo kala duwan."
+    },
+    {
+      "start": 37.2,
+      "text": "Windows, Maak, iyo Linux si siman ayuu u galaa."
+    },
+    {
+      "start": 42.6,
+      "text": "Laakiin daaqadaha maamulka ee Admin-ka ma taaban karo."
+    },
+    {
+      "start": 48.0,
+      "text": "Ficil muhiim ah ka hor ogolaansho ayuu ku weydiiyaa."
+    },
+    {
+      "start": 53.5,
+      "text": "Opensky ma tijaabin lahayd? Comment ku qor, Koobe foloow."
     }
   ]
 }

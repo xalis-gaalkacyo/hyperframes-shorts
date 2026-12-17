@@ -1,17 +1,49 @@
 {
   "voice": "so-SO-MuuseNeural",
   "lines": [
-    { "start": 0,  "text": "Xamaasaddu way ku bilowdaa, laakiin joogtayntu way dhammaysaa." },
-    { "start": 5,  "text": "Dad badan waxay sugaan dareen xooggan ka hor shaqada." },
-    { "start": 10, "text": "Maalinta koowaad waad xamaasadaysan tahay oo diyaar u tahay." },
-    { "start": 15, "text": "Laakiin maalinta shanaad xamaasaddii way damtaa, waadna istaagtaa." },
-    { "start": 20, "text": "Joogtayntu ma u baahna xamaasad ama jawi gaar ah." },
-    { "start": 25, "text": "Waxay rabtaa shaqo yar oo maalin kasta la qabto." },
-    { "start": 30, "text": "Boqolkiiba hal maalin kasta wuxuu dhalaa isbeddel weyn." },
-    { "start": 35, "text": "Xamaasaddu way booddaa, laakiin joogtayntu si degan bay kortaa." },
-    { "start": 40, "text": "Haddii aad daasho, ha joojin ee yaree xawaaraha." },
-    { "start": 45, "text": "Laba daqiiqo oo joogto ah ayaa ka fiican saacad." },
-    { "start": 50, "text": "Ha sugin berri ama inaad dareento diyaar buuxa." },
-    { "start": 55, "text": "Tallaabo yar maanta qaad, joogtayntu way ku guulaysanaysaa." }
+    {
+      "start": 0.0,
+      "text": "Hadda Windows-kaaga amar cod ah ku maamul."
+    },
+    {
+      "start": 5.0,
+      "text": "Opensky waa badalka bilaashka ah ee OpenAI Skydive."
+    },
+    {
+      "start": 10.2,
+      "text": "Dheh furo Notepad oo qor qoraalkan degdegga ah."
+    },
+    {
+      "start": 15.6,
+      "text": "Isagaa furaya daaqadaha oo riixaya batan kasta."
+    },
+    {
+      "start": 21.0,
+      "text": "Xawaarihiisu waa saddex boqol iyo sagaal millisekan."
+    },
+    {
+      "start": 26.4,
+      "text": "Wuxuu ku shaqeeyaa gudaha kombiyuutarka oo offline ah."
+    },
+    {
+      "start": 31.8,
+      "text": "Taageera afar iyo toddobaatan luqadood oo kala duwan."
+    },
+    {
+      "start": 37.2,
+      "text": "Windows, Maak, iyo Linux si siman ayuu u galaa."
+    },
+    {
+      "start": 42.6,
+      "text": "Laakiin daaqadaha maamulka ee Admin-ka ma taaban karo."
+    },
+    {
+      "start": 48.0,
+      "text": "Ficil muhiim ah ka hor ogolaansho ayuu ku weydiiyaa."
+    },
+    {
+      "start": 53.5,
+      "text": "Opensky ma tijaabin lahayd? Comment ku qor, Koobe foloow."
+    }
   ]
 }
