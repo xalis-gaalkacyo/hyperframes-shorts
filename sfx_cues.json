@@ -1,47 +1,83 @@
 {
   "fps": 30,
-  "total_duration": 54.0,
-  "ffmpeg_mix_command": "ffmpeg -i silent_render.mp4 -i voice.mp3 -i sfx/sfx_01_heavy_thud.wav -i sfx/sfx_02_jet_spool.wav -i sfx/sfx_03_aero_whoosh.wav -i sfx/sfx_04_lift_chime.wav -filter_complex \"[2:a]adelay=1600|1600,volume=-6dB[s1];[3:a]adelay=14600|14600,volume=-7dB[s2];[4:a]adelay=28200|28200,volume=-6dB[s3];[5:a]adelay=41800|41800,volume=-8dB[s4];[1:a][s1][s2][s3][s4]amix=inputs=5:duration=first:normalize=0[aout]\" -map 0:v -map \"[aout]\" -c:v copy -c:a aac -b:a 192k final_render.mp4",
+  "duration": 60.0,
   "cues": [
     {
-      "scene": "clip1",
-      "time": 1.6,
-      "frame": 48,
-      "type": "heavy-gravity-thud",
-      "file": "sfx/sfx_01_heavy_thud.wav",
-      "openverse_query": "heavy low impact thud",
-      "earshot_cmd": "earshot make \"heavy low gravity thud\" -o sfx/sfx_01_heavy_thud.wav",
-      "gain_db": -6
+      "time": 0.0,
+      "frame": 0,
+      "type": "soft-pop",
+      "openverse_query": "soft pop ui",
+      "gain_db": -10
     },
     {
-      "scene": "clip2",
-      "time": 14.6,
-      "frame": 438,
-      "type": "turbofan-jet-spool",
-      "file": "sfx/sfx_02_jet_spool.wav",
-      "openverse_query": "jet engine turbine spool up",
-      "earshot_cmd": "earshot make \"jet engine turbine spool\" -o sfx/sfx_02_jet_spool.wav",
+      "time": 5.35,
+      "frame": 161,
+      "type": "whoosh",
+      "openverse_query": "fast whoosh transition",
       "gain_db": -7
     },
     {
-      "scene": "clip3",
-      "time": 28.2,
-      "frame": 846,
-      "type": "aerodynamic-airflow-whoosh",
-      "file": "sfx/sfx_03_aero_whoosh.wav",
-      "openverse_query": "smooth air wind whoosh",
-      "earshot_cmd": "earshot make \"clean aerodynamic wind whoosh\" -o sfx/sfx_03_aero_whoosh.wav",
+      "time": 10.85,
+      "frame": 326,
+      "type": "whoosh",
+      "openverse_query": "subtle swish",
+      "gain_db": -8
+    },
+    {
+      "time": 16.35,
+      "frame": 491,
+      "type": "warm-chime",
+      "openverse_query": "soft warm bell chime",
+      "gain_db": -9
+    },
+    {
+      "time": 21.85,
+      "frame": 656,
+      "type": "heart-pulse",
+      "openverse_query": "gentle heartbeat",
+      "gain_db": -8
+    },
+    {
+      "time": 27.35,
+      "frame": 821,
+      "type": "whoosh",
+      "openverse_query": "fast whoosh transition",
+      "gain_db": -7
+    },
+    {
+      "time": 32.85,
+      "frame": 986,
+      "type": "rain-thunder",
+      "openverse_query": "rain storm ambience",
       "gain_db": -6
     },
     {
-      "scene": "clip4",
-      "time": 41.8,
-      "frame": 1254,
-      "type": "equilibrium-lift-chime",
-      "file": "sfx/sfx_04_lift_chime.wav",
-      "openverse_query": "warm harmonic reveal chime",
-      "earshot_cmd": "earshot make \"warm harmonic lift chime\" -o sfx/sfx_04_lift_chime.wav",
+      "time": 38.35,
+      "frame": 1151,
+      "type": "water-splash",
+      "openverse_query": "water splash flood",
+      "gain_db": -7
+    },
+    {
+      "time": 43.85,
+      "frame": 1316,
+      "type": "door-knock",
+      "openverse_query": "gentle door knock",
+      "gain_db": -7
+    },
+    {
+      "time": 49.35,
+      "frame": 1481,
+      "type": "warm-riser",
+      "openverse_query": "uplifting soft swell",
       "gain_db": -8
+    },
+    {
+      "time": 54.85,
+      "frame": 1646,
+      "type": "final-chime",
+      "openverse_query": "cinematic warm chord",
+      "gain_db": -6
     }
   ]
 }

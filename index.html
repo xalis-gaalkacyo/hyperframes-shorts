@@ -1,484 +1,429 @@
 <!DOCTYPE html>
 <html lang="so">
 <head>
-  <meta charset="UTF-8" />
-  <title>Sida Diyaaradda Culus Hawada Ugu Duusho - NovIQ 3D Cutaway</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 1080px;
-      height: 1920px;
-      overflow: hidden;
-      background: #0F172A;
-      font-family: 'DejaVu Sans', sans-serif;
-    }
-    #stage {
-      position: relative;
-      width: 1080px;
-      height: 1920px;
-      overflow: hidden;
-      background: #1D4ED8;
-    }
-    #skyBackdrop {
-      position: absolute;
-      left: -40px;
-      top: -40px;
-      width: 1160px;
-      height: 2000px;
-      object-fit: cover;
-      pointer-events: none;
-    }
-    .clip {
-      position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      overflow: hidden;
-    }
-    .svg-layer {
-      position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      pointer-events: none;
-    }
-    .prop-layer {
-      position: absolute;
-      pointer-events: none;
-    }
-    /* Top Status Pill Badge (below 5% safe zone) */
-    #statusPill {
-      position: absolute;
-      top: 115px;
-      left: 110px;
-      width: 860px;
-      height: 76px;
-      border-radius: 38px;
-      background: #DC2626;
-      border: 4px solid #0F172A;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 30;
-    }
-    #statusText {
-      color: #FFFFFF;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      text-align: center;
-    }
-    /* Telemetry HUD Card */
-    .hud-box {
-      position: absolute;
-      background: rgba(15, 23, 42, 0.88);
-      border: 3px solid #38BDF8;
-      border-radius: 20px;
-      padding: 18px 24px;
-      color: #F8FAFC;
-    }
-    .hud-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: #38BDF8;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .hud-val {
-      font-size: 34px;
-      font-weight: 800;
-      color: #FACC15;
-    }
-    /* Kinetic Bottom Captions (above 16% safe zone -> bottom: 320px) */
-    #captionBox {
-      position: absolute;
-      left: 70px;
-      bottom: 325px;
-      width: 940px;
-      min-height: 170px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      z-index: 40;
-      padding: 16px 24px;
-      background: rgba(15, 23, 42, 0.68);
-      border-radius: 26px;
-      border: 3px solid rgba(250, 204, 21, 0.65);
-    }
-    #captionText {
-      font-size: 52px;
-      font-weight: 900;
-      line-height: 1.18;
-      color: #FFFFFF;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      -webkit-text-stroke: 2px #0F172A;
-    }
-    /* Deterministic Bottom Progress Bar */
-    #progressTrack {
-      position: absolute;
-      left: 80px;
-      bottom: 275px;
-      width: 920px;
-      height: 14px;
-      background: rgba(15, 23, 42, 0.55);
-      border-radius: 7px;
-      overflow: hidden;
-      z-index: 45;
-      border: 2px solid #0F172A;
-    }
-    #progressBar {
-      width: 100%;
-      height: 100%;
-      background: #FACC15;
-    }
-  </style>
+<meta charset="UTF-8">
+<title>Maskiinka Caawi - Stickcajiin 9:16</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #070B14;
+    font-family: 'DejaVu Sans', sans-serif;
+  }
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 38%, #16223B 0%, #090E1A 68%, #050811 100%);
+  }
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(248, 250, 252, 0.08) 2px, transparent 2px);
+    background-size: 44px 44px;
+    opacity: 0.7;
+  }
+  .progress-wrap {
+    position: absolute;
+    top: 56px;
+    left: 64px;
+    right: 64px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 99px;
+    overflow: hidden;
+    z-index: 40;
+  }
+  #progressBar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #38BDF8 0%, #FBBF24 55%, #34D399 100%);
+    border-radius: 99px;
+  }
+  .top-tag {
+    position: absolute;
+    top: 94px;
+    left: 64px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 2px solid rgba(251, 191, 36, 0.45);
+    color: #FBBF24;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    z-index: 40;
+  }
+  .clip {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  .scene-svg {
+    position: absolute;
+    top: 160px;
+    left: 0;
+    width: 1080px;
+    height: 1320px;
+  }
+  .char-label {
+    font-family: 'DejaVu Sans', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    text-anchor: middle;
+  }
+  .caption-box {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    bottom: 240px;
+    min-height: 190px;
+    padding: 34px 42px;
+    border-radius: 34px;
+    background: rgba(10, 15, 28, 0.88);
+    border: 2px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 40;
+  }
+  #captionText {
+    color: #F8FAFC;
+    font-size: 46px;
+    line-height: 1.38;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+</style>
 </head>
 <body>
-  <div id="stage" data-composition-id="main" data-start="0" data-duration="54" data-width="1080" data-height="1920" data-fps="30" data-layout-allow-overlap>
-    <!-- Continuous 2.5D Daylight Sky Plate -->
-    <img id="skyBackdrop" src="sky_bg.webp" alt="Sky Backdrop" />
+<div id="stage" data-composition-id="main" data-start="0" data-duration="60" data-width="1080" data-height="1920" data-fps="30" data-layout-allow-overlap>
+  <div class="bg-grid"></div>
+  <div class="progress-wrap"><div id="progressBar"></div></div>
+  <div class="top-tag" id="sceneBadge">QAYBTA 1 • LABADA SAAXIIB</div>
 
-    <!-- Top Status Pill Badge -->
-    <div id="statusPill">
-      <span id="statusText">KHATARTA CULAYSKA: 400 TAN OO BIR AH</span>
-    </div>
+  <!-- SCENE 1: 0s - 11s (Two friends walking & spotting the poor man) -->
+  <section class="clip" id="clip1" data-start="0" data-duration="11" data-layout-allow-overlap>
+    <svg class="scene-svg" viewBox="0 0 1080 1320">
+      <defs>
+        <radialGradient id="warmMoon1" cx="50%" cy="30%" r="50%">
+          <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="groundGrad1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1E293B"/>
+          <stop offset="100%" stop-color="#090D16"/>
+        </linearGradient>
+      </defs>
+      <circle cx="540" cy="360" r="380" fill="url(#warmMoon1)"/>
+      <!-- Town silhouettes -->
+      <rect x="70" y="680" width="150" height="320" rx="16" fill="#11192C" stroke="#1E293B" stroke-width="4"/>
+      <rect x="250" y="610" width="170" height="390" rx="16" fill="#0F172A" stroke="#1E293B" stroke-width="4"/>
+      <rect x="680" y="640" width="180" height="360" rx="16" fill="#11192C" stroke="#1E293B" stroke-width="4"/>
+      <rect x="880" y="700" width="130" height="300" rx="16" fill="#0F172A" stroke="#1E293B" stroke-width="4"/>
+      <!-- Ground -->
+      <rect x="0" y="990" width="1080" height="330" fill="url(#groundGrad1)"/>
+      <line x1="0" y1="990" x2="1080" y2="990" stroke="#38BDF8" stroke-width="4" stroke-opacity="0.5"/>
 
-    <!-- SCENE 1: 0s - 13.5s (Naive Failure Hook - Heavy Weight vs Gravity) -->
-    <section id="clip1" class="clip" data-start="0" data-duration="13.5" data-layout-allow-overlap>
-      <div id="s1Group" style="position:absolute; inset:0;">
-        <img id="s1Plane" class="prop-layer" src="airliner_hero.webp" alt="Heavy Airliner" style="left:60px; top:510px; width:960px; height:560px;" />
+      <!-- Bakhayl (Left Stickman - Rose accent, clutching bag) -->
+      <g id="s1_bakhayl">
+        <text x="270" y="640" class="char-label" fill="#FB7185">Bakhayl</text>
+        <circle cx="270" cy="705" r="34" fill="#FFFFFF" stroke="#04060C" stroke-width="6"/>
+        <line x1="270" y1="739" x2="270" y2="875" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+        <!-- Arms holding bag tight -->
+        <polyline points="270,765 305,810 278,835" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="270,765 240,810 265,835" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Bag -->
+        <rect x="246" y="820" width="54" height="58" rx="14" fill="#FB7185" stroke="#04060C" stroke-width="5"/>
+        <!-- Legs -->
+        <line id="s1_bakhayl_legL" x1="270" y1="875" x2="245" y2="990" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+        <line id="s1_bakhayl_legR" x1="270" y1="875" x2="298" y2="990" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+      </g>
 
-        <div id="s1HudMass" class="hud-box" style="left:80px; top:250px; width:420px;">
-          <div class="hud-title">CULAYSKA DIYAARADDA</div>
-          <div class="hud-val">400,000 KG</div>
-        </div>
-        <div id="s1HudWing" class="hud-box" style="right:80px; top:250px; width:420px; border-color:#EF4444;">
-          <div class="hud-title" style="color:#FCA5A5;">BAAL FADHIYA</div>
-          <div class="hud-val" style="color:#EF4444;">0 KN KOR U QAADIS</div>
-        </div>
+      <!-- Deeqsi (Center-Left Stickman - Emerald/Gold accent, open posture) -->
+      <g id="s1_deeqsi">
+        <text x="480" y="640" class="char-label" fill="#34D399">Deeqsi</text>
+        <circle cx="480" cy="705" r="34" fill="#FFFFFF" stroke="#04060C" stroke-width="6"/>
+        <line x1="480" y1="739" x2="480" y2="875" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+        <polyline points="480,765 445,825 460,865" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="480,765 520,815 545,845" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Food parcel -->
+        <rect x="528" y="825" width="48" height="42" rx="10" fill="#FBBF24" stroke="#04060C" stroke-width="5"/>
+        <!-- Legs -->
+        <line id="s1_deeqsi_legL" x1="480" y1="875" x2="455" y2="990" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+        <line id="s1_deeqsi_legR" x1="480" y1="875" x2="508" y2="990" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+      </g>
 
-        <!-- SVG Crushing Gravity Vectors -->
-        <svg class="svg-layer" viewBox="0 0 1080 1920">
-          <!-- Downward Red Gravity Arrows -->
-          <g id="s1GravityArrows">
-            <line id="gArrow1" x1="340" y1="430" x2="340" y2="690" stroke="#EF4444" stroke-width="18" stroke-linecap="round" stroke-dasharray="280" stroke-dashoffset="280" />
-            <polygon points="340,725 308,670 372,670" fill="#EF4444" stroke="#0F172A" stroke-width="4" />
+      <!-- Maskiin (Sitting on right side beside wall) -->
+      <g id="s1_maskiin">
+        <text x="810" y="750" class="char-label" fill="#FBBF24">Maskiin</text>
+        <circle cx="810" cy="815" r="32" fill="#E2E8F0" stroke="#04060C" stroke-width="6"/>
+        <path d="M 810 847 Q 795 905 805 950" fill="none" stroke="#E2E8F0" stroke-width="14" stroke-linecap="round"/>
+        <polyline points="805,875 760,910 735,905" fill="none" stroke="#E2E8F0" stroke-width="11" stroke-linecap="round"/>
+        <polyline points="805,950 755,955 745,990" fill="none" stroke="#E2E8F0" stroke-width="12" stroke-linecap="round"/>
+        <!-- Empty bowl -->
+        <path d="M 695 975 Q 720 1002 745 975 Z" fill="#FBBF24" stroke="#04060C" stroke-width="4"/>
+      </g>
+    </svg>
+  </section>
 
-            <line id="gArrow2" x1="540" y1="410" x2="540" y2="710" stroke="#EF4444" stroke-width="22" stroke-linecap="round" stroke-dasharray="320" stroke-dashoffset="320" />
-            <polygon points="540,750 504,690 576,690" fill="#EF4444" stroke="#0F172A" stroke-width="4" />
+  <!-- SCENE 2: 11s - 27.5s (Bakhayl refuses, Deeqsi shares food with kindness) -->
+  <section class="clip" id="clip2" data-start="11" data-duration="16.5" data-layout-allow-overlap>
+    <svg class="scene-svg" viewBox="0 0 1080 1320">
+      <defs>
+        <radialGradient id="kindGlow2" cx="55%" cy="48%" r="48%">
+          <stop offset="0%" stop-color="#34D399" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle id="s2_aura" cx="580" cy="640" r="420" fill="url(#kindGlow2)"/>
+      <rect x="0" y="990" width="1080" height="330" fill="#0F172A"/>
+      <line x1="0" y1="990" x2="1080" y2="990" stroke="#34D399" stroke-width="4" stroke-opacity="0.5"/>
 
-            <line id="gArrow3" x1="740" y1="430" x2="740" y2="690" stroke="#EF4444" stroke-width="18" stroke-linecap="round" stroke-dasharray="280" stroke-dashoffset="280" />
-            <polygon points="740,725 708,670 772,670" fill="#EF4444" stroke="#0F172A" stroke-width="4" />
-          </g>
-          <!-- Force Balance Scale Metaphor -->
-          <g id="s1Balance" opacity="0">
-            <rect x="240" y="1140" width="600" height="16" rx="8" fill="#1E293B" stroke="#0F172A" stroke-width="3" />
-            <polygon points="540,1156 505,1230 575,1230" fill="#FACC15" stroke="#0F172A" stroke-width="4" />
-            <text x="540" y="1285" fill="#FFFFFF" font-size="28" font-weight="800" text-anchor="middle" stroke="#0F172A" stroke-width="1">CULAYSKU WUU KA BADAN YAHAY HAWADA</text>
-          </g>
-        </svg>
-      </div>
-    </section>
+      <!-- Bakhayl turning away -->
+      <g id="s2_bakhayl">
+        <text x="200" y="640" class="char-label" fill="#FB7185">Bakhayl</text>
+        <circle cx="200" cy="705" r="34" fill="#FFFFFF" stroke="#04060C" stroke-width="6"/>
+        <line x1="200" y1="739" x2="200" y2="875" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+        <polyline points="200,770 250,750 285,735" fill="none" stroke="#FB7185" stroke-width="12" stroke-linecap="round"/>
+        <polyline points="200,770 165,820 185,850" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+        <line x1="200" y1="875" x2="175" y2="990" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+        <line x1="200" y1="875" x2="225" y2="990" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+        <!-- Red X mark -->
+        <g id="s2_redX">
+          <line x1="295" y1="690" x2="345" y2="740" stroke="#FB7185" stroke-width="10" stroke-linecap="round"/>
+          <line x1="345" y1="690" x2="295" y2="740" stroke="#FB7185" stroke-width="10" stroke-linecap="round"/>
+        </g>
+      </g>
 
-    <!-- SCENE 2: 13.5s - 27.0s (Primary Engineering Fix - Jet Thrust & Speed) -->
-    <section id="clip2" class="clip" data-start="13.5" data-duration="13.5" data-layout-allow-overlap>
-      <div id="s2Group" style="position:absolute; inset:0;">
-        <img id="s2Engine" class="prop-layer" src="jet_engine.webp" alt="3D Turbofan Engine Cutaway" style="left:190px; top:520px; width:700px; height:495px;" />
+      <!-- Deeqsi kneeling & giving food -->
+      <g id="s2_deeqsi">
+        <text x="510" y="675" class="char-label" fill="#34D399">Deeqsi</text>
+        <circle cx="510" cy="740" r="34" fill="#FFFFFF" stroke="#04060C" stroke-width="6"/>
+        <line x1="510" y1="774" x2="495" y2="900" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+        <!-- Extended giving arms -->
+        <polyline points="505,805 585,830 645,845" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+        <!-- Kneeling legs -->
+        <polyline points="495,900 535,935 530,990" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+        <polyline points="495,900 450,945 435,990" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+      </g>
 
-        <div id="s2HudThrust" class="hud-box" style="left:80px; top:250px; width:430px; border-color:#F59E0B;">
-          <div class="hud-title" style="color:#FDE68A;">XOOGGA MATOORKA</div>
-          <div class="hud-val" style="color:#F59E0B;">440 KN RIixIS</div>
-        </div>
-        <div id="s2HudSpeed" class="hud-box" style="right:80px; top:250px; width:430px; border-color:#38BDF8;">
-          <div class="hud-title">XAWAAHA DUULIMAADKA</div>
-          <div class="hud-val">900 KM / SAAC</div>
-        </div>
+      <!-- Glowing Food Gift moving from Deeqsi to Maskiin -->
+      <g id="s2_gift">
+        <rect x="625" y="812" width="66" height="52" rx="12" fill="#FBBF24" stroke="#04060C" stroke-width="5"/>
+        <path d="M 658 785 C 658 765, 678 765, 658 798 C 638 765, 658 765, 658 785 Z" fill="#34D399"/>
+      </g>
 
-        <!-- SVG Intake Air & High-Speed Exhaust Thrust Streamlines -->
-        <svg class="svg-layer" viewBox="0 0 1080 1920">
-          <!-- Cold Air Intake Vectors (Cyan) -->
-          <path id="intakeFlow1" d="M 40,680 Q 160,690 275,720" fill="none" stroke="#38BDF8" stroke-width="12" stroke-linecap="round" stroke-dasharray="260" stroke-dashoffset="260" />
-          <path id="intakeFlow2" d="M 40,765 L 270,765" fill="none" stroke="#38BDF8" stroke-width="14" stroke-linecap="round" stroke-dasharray="240" stroke-dashoffset="240" />
-          <path id="intakeFlow3" d="M 40,850 Q 160,840 275,810" fill="none" stroke="#38BDF8" stroke-width="12" stroke-linecap="round" stroke-dasharray="260" stroke-dashoffset="260" />
+      <!-- Maskiin receiving gratefully -->
+      <g id="s2_maskiin">
+        <text x="820" y="745" class="char-label" fill="#FBBF24">Maskiin</text>
+        <circle cx="820" cy="810" r="32" fill="#FFFFFF" stroke="#04060C" stroke-width="6"/>
+        <path d="M 820 842 Q 805 900 815 950" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+        <polyline points="815,870 745,860 700,848" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+        <polyline points="815,950 765,955 755,990" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </section>
 
-          <!-- High-Velocity Amber/Gold Exhaust Jet Plume -->
-          <path id="exhaustFlow1" d="M 710,720 Q 860,700 1030,670" fill="none" stroke="#F59E0B" stroke-width="16" stroke-linecap="round" stroke-dasharray="340" stroke-dashoffset="340" />
-          <path id="exhaustFlow2" d="M 715,765 L 1045,765" fill="none" stroke="#FACC15" stroke-width="22" stroke-linecap="round" stroke-dasharray="340" stroke-dashoffset="340" />
-          <path id="exhaustFlow3" d="M 710,810 Q 860,830 1030,860" fill="none" stroke="#F59E0B" stroke-width="16" stroke-linecap="round" stroke-dasharray="340" stroke-dashoffset="340" />
+  <!-- SCENE 3: 27.5s - 44s (Bakhayl laughs, then night storm floods Bakhayl's house) -->
+  <section class="clip" id="clip3" data-start="27.5" data-duration="16.5" data-layout-allow-overlap>
+    <svg class="scene-svg" viewBox="0 0 1080 1320">
+      <defs>
+        <linearGradient id="floodWater3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.72"/>
+          <stop offset="100%" stop-color="#0284C7" stop-opacity="0.92"/>
+        </linearGradient>
+      </defs>
+      <!-- Storm Clouds -->
+      <g id="s3_clouds">
+        <path d="M 210 310 Q 250 230 340 255 Q 410 200 500 250 Q 590 215 660 270 Q 740 265 760 330 Q 765 390 690 390 L 230 390 Q 170 385 210 310 Z" fill="#1E293B" stroke="#38BDF8" stroke-width="4"/>
+        <!-- Lightning bolt -->
+        <polygon id="s3_bolt" points="490,390 450,490 505,490 465,600 555,465 500,465" fill="#FBBF24"/>
+      </g>
 
-          <!-- Forward Thrust Vector Arrow -->
-          <g id="s2ForwardThrust" opacity="0">
-            <line x1="780" y1="1120" x2="260" y2="1120" stroke="#FACC15" stroke-width="20" stroke-linecap="round" />
-            <polygon points="215,1120 285,1084 285,1156" fill="#FACC15" stroke="#0F172A" stroke-width="4" />
-            <text x="540" y="1195" fill="#FFFFFF" font-size="30" font-weight="800" text-anchor="middle" stroke="#0F172A" stroke-width="1">MATOORKU WUXUU HAWADA U RIIXAA HORE</text>
-          </g>
-        </svg>
-      </div>
-    </section>
+      <!-- Rain streaks (GIF-style loop) -->
+      <g id="s3_rain" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" opacity="0.75">
+        <line x1="240" y1="420" x2="215" y2="500"/>
+        <line x1="360" y1="450" x2="335" y2="530"/>
+        <line x1="480" y1="410" x2="455" y2="490"/>
+        <line x1="600" y1="440" x2="575" y2="520"/>
+        <line x1="720" y1="420" x2="695" y2="500"/>
+        <line x1="300" y1="560" x2="275" y2="640"/>
+        <line x1="540" y1="580" x2="515" y2="660"/>
+        <line x1="670" y1="550" x2="645" y2="630"/>
+      </g>
 
-    <!-- SCENE 3: 27.0s - 40.5s (Aerodynamic Airfoil Cutaway & Bernoulli Lift) -->
-    <section id="clip3" class="clip" data-start="27.0" data-duration="13.5" data-layout-allow-overlap>
-      <div id="s3Group" style="position:absolute; inset:0;">
-        <img id="s3Wing" class="prop-layer" src="wing_cutaway.webp" alt="3D Airfoil Wing Cutaway" style="left:80px; top:480px; width:920px; height:620px;" />
+      <!-- House structure -->
+      <polygon points="240,680 540,510 840,680" fill="#1E293B" stroke="#94A3B8" stroke-width="6"/>
+      <rect x="290" y="680" width="500" height="310" fill="#0F172A" stroke="#94A3B8" stroke-width="6"/>
 
-        <div id="s3HudTopP" class="hud-box" style="left:80px; top:250px; width:430px; border-color:#38BDF8;">
-          <div class="hud-title">DUSHA BAALKA</div>
-          <div class="hud-val" style="color:#38BDF8;">Cadaadis Yar (Low P)</div>
-        </div>
-        <div id="s3HudBotP" class="hud-box" style="right:80px; top:250px; width:430px; border-color:#10B981;">
-          <div class="hud-title" style="color:#6EE7B7;">HOOSEYNTA BAALKA</div>
-          <div class="hud-val" style="color:#10B981;">Cadaadis Sare (High P)</div>
-        </div>
+      <!-- Bakhayl worried inside rising water -->
+      <g id="s3_bakhayl">
+        <text x="540" y="645" class="char-label" fill="#FB7185">Bakhayl</text>
+        <circle cx="540" cy="740" r="32" fill="#FFFFFF" stroke="#04060C" stroke-width="6"/>
+        <line x1="540" y1="772" x2="540" y2="895" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+        <!-- Hands raised in panic -->
+        <polyline points="540,800 495,755 485,720" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+        <polyline points="540,800 585,755 595,720" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+        <line x1="540" y1="895" x2="515" y2="990" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+        <line x1="540" y1="895" x2="565" y2="990" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+      </g>
 
-        <!-- SVG Curved Airfoil Streamlines & Emerald Lift Force Arrows -->
-        <svg class="svg-layer" viewBox="0 0 1080 1920">
-          <!-- Fast Upper Airflow Streamline (Cyan) -->
-          <path id="upperStream" d="M 70,790 C 170,630 430,575 980,745" fill="none" stroke="#38BDF8" stroke-width="14" stroke-linecap="round" stroke-dasharray="960" stroke-dashoffset="960" />
-          <!-- Slower Deflected Lower Airflow Streamline (Amber) -->
-          <path id="lowerStream" d="M 70,835 C 260,895 540,915 980,875" fill="none" stroke="#F59E0B" stroke-width="14" stroke-linecap="round" stroke-dasharray="940" stroke-dashoffset="940" />
+      <!-- Rising Flood Water -->
+      <rect id="s3_water" x="293" y="830" width="494" height="158" fill="url(#floodWater3)"/>
+      <rect x="0" y="990" width="1080" height="330" fill="#090D16"/>
+    </svg>
+  </section>
 
-          <!-- Upward Emerald Lift Vectors -->
-          <g id="s3LiftArrows">
-            <line id="liftArr1" x1="340" y1="1140" x2="340" y2="910" stroke="#10B981" stroke-width="20" stroke-linecap="round" stroke-dasharray="250" stroke-dashoffset="250" />
-            <polygon points="340,870 304,930 376,930" fill="#10B981" stroke="#0F172A" stroke-width="4" />
+  <!-- SCENE 4: 44s - 60s (The poor man returns as the generous elder and rescues Bakhayl; moral reveal) -->
+  <section class="clip" id="clip4" data-start="44" data-duration="16" data-layout-allow-overlap>
+    <svg class="scene-svg" viewBox="0 0 1080 1320">
+      <defs>
+        <radialGradient id="sunriseGold4" cx="50%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.45"/>
+          <stop offset="65%" stop-color="#34D399" stop-opacity="0.14"/>
+          <stop offset="100%" stop-color="#090E1A" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle id="s4_sunGlow" cx="540" cy="460" r="460" fill="url(#sunriseGold4)"/>
+      <rect x="0" y="990" width="1080" height="330" fill="#0F172A"/>
+      <line x1="0" y1="990" x2="1080" y2="990" stroke="#FBBF24" stroke-width="5"/>
 
-            <line id="liftArr2" x1="520" y1="1160" x2="520" y2="900" stroke="#10B981" stroke-width="24" stroke-linecap="round" stroke-dasharray="280" stroke-dashoffset="280" />
-            <polygon points="520,855 480,920 560,920" fill="#10B981" stroke="#0F172A" stroke-width="4" />
+      <!-- Bakhayl humbled & grateful on Left -->
+      <g id="s4_bakhayl">
+        <text x="270" y="655" class="char-label" fill="#FB7185">Bakhayl</text>
+        <circle cx="270" cy="720" r="34" fill="#FFFFFF" stroke="#04060C" stroke-width="6"/>
+        <line x1="270" y1="754" x2="270" y2="880" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+        <polyline points="270,785 335,815 390,820" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+        <line x1="270" y1="880" x2="245" y2="990" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+        <line x1="270" y1="880" x2="295" y2="990" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+      </g>
 
-            <line id="liftArr3" x1="700" y1="1140" x2="700" y2="910" stroke="#10B981" stroke-width="20" stroke-linecap="round" stroke-dasharray="250" stroke-dashoffset="250" />
-            <polygon points="700,870 664,930 736,930" fill="#10B981" stroke="#0F172A" stroke-width="4" />
-          </g>
+      <!-- Maskiin / Odayga Deeqsisan in Center with golden crown/halo & helping hand -->
+      <g id="s4_elder">
+        <text x="540" y="615" class="char-label" fill="#FBBF24">Odaygii Deeqsisanaa</text>
+        <circle cx="540" cy="650" r="48" fill="none" stroke="#FBBF24" stroke-width="4" stroke-dasharray="10 8"/>
+        <circle cx="540" cy="705" r="36" fill="#FFFFFF" stroke="#FBBF24" stroke-width="6"/>
+        <line x1="540" y1="741" x2="540" y2="880" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round"/>
+        <!-- Left arm reaching Bakhayl, Right arm reaching Deeqsi -->
+        <polyline points="540,775 460,810 390,820" fill="none" stroke="#FBBF24" stroke-width="12" stroke-linecap="round"/>
+        <polyline points="540,775 620,810 690,820" fill="none" stroke="#34D399" stroke-width="12" stroke-linecap="round"/>
+        <line x1="540" y1="880" x2="515" y2="990" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+        <line x1="540" y1="880" x2="565" y2="990" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+      </g>
 
-          <g id="s3BernoulliTag" opacity="0">
-            <rect x="190" y="1210" width="700" height="68" rx="34" fill="#10B981" stroke="#0F172A" stroke-width="4" />
-            <text x="540" y="1254" fill="#0F172A" font-size="28" font-weight="900" text-anchor="middle">QAABKA BAALKA = XOOGGA KOR U QAADISTA</text>
-          </g>
-        </svg>
-      </div>
-    </section>
+      <!-- Deeqsi smiling on Right -->
+      <g id="s4_deeqsi">
+        <text x="810" y="655" class="char-label" fill="#34D399">Deeqsi</text>
+        <circle cx="810" cy="720" r="34" fill="#FFFFFF" stroke="#04060C" stroke-width="6"/>
+        <line x1="810" y1="754" x2="810" y2="880" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+        <polyline points="810,785 745,815 690,820" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+        <line x1="810" y1="880" x2="785" y2="990" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+        <line x1="810" y1="880" x2="835" y2="990" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+      </g>
 
-    <!-- SCENE 4: 40.5s - 54.0s (Verified Equilibrium & Feather-Light Hero Flight) -->
-    <section id="clip4" class="clip" data-start="40.5" data-duration="13.5" data-layout-allow-overlap>
-      <div id="s4Group" style="position:absolute; inset:0;">
-        <img id="s4Plane" class="prop-layer" src="airliner_hero.webp" alt="Balanced Flight Airliner" style="left:60px; top:520px; width:960px; height:560px;" />
+      <!-- Final Moral Banner inside SVG sky -->
+      <g id="s4_moralCard">
+        <rect x="130" y="250" width="820" height="170" rx="28" fill="rgba(15,23,42,0.92)" stroke="#FBBF24" stroke-width="4"/>
+        <text x="540" y="322" text-anchor="middle" fill="#FBBF24" font-size="38" font-weight="700">XIKMADDA SHEEKADA</text>
+        <text x="540" y="380" text-anchor="middle" fill="#FFFFFF" font-size="34" font-weight="700">Naxariista aad beerto maanta, berrito ayay ku badbaadisaa</text>
+      </g>
+    </svg>
+  </section>
 
-        <div id="s4HudLift" class="hud-box" style="left:80px; top:250px; width:430px; border-color:#10B981;">
-          <div class="hud-title" style="color:#6EE7B7;">KOR U QAADIS (LIFT)</div>
-          <div class="hud-val" style="color:#10B981;">= 400 TAN</div>
-        </div>
-        <div id="s4HudFeather" class="hud-box" style="right:80px; top:250px; width:430px; border-color:#FACC15;">
-          <div class="hud-title" style="color:#FEF08A;">DHEELLITIRKA HAWADA</div>
-          <div class="hud-val" style="color:#FACC15;">BAAL SHINBIR OO KALE</div>
-        </div>
-
-        <!-- SVG 4-Force Aerodynamic Equilibrium Overlay -->
-        <svg class="svg-layer" viewBox="0 0 1080 1920">
-          <!-- Lift Up (Green) -->
-          <line id="eqLift" x1="540" y1="690" x2="540" y2="430" stroke="#10B981" stroke-width="22" stroke-linecap="round" stroke-dasharray="280" stroke-dashoffset="280" />
-          <polygon points="540,390 504,450 576,450" fill="#10B981" stroke="#0F172A" stroke-width="4" />
-          <text x="540" y="370" fill="#10B981" font-size="28" font-weight="900" text-anchor="middle" stroke="#0F172A" stroke-width="1">KOR U QAADIS</text>
-
-          <!-- Weight Down (Red) -->
-          <line id="eqWeight" x1="540" y1="880" x2="540" y2="1130" stroke="#EF4444" stroke-width="22" stroke-linecap="round" stroke-dasharray="270" stroke-dashoffset="270" />
-          <polygon points="540,1170 504,1110 576,1110" fill="#EF4444" stroke="#0F172A" stroke-width="4" />
-          <text x="540" y="1215" fill="#FCA5A5" font-size="28" font-weight="900" text-anchor="middle" stroke="#0F172A" stroke-width="1">CULAYSKA</text>
-
-          <!-- Thrust Forward (Gold) -->
-          <line id="eqThrust" x1="250" y1="785" x2="70" y2="785" stroke="#FACC15" stroke-width="18" stroke-linecap="round" stroke-dasharray="200" stroke-dashoffset="200" />
-          <polygon points="35,785 90,752 90,818" fill="#FACC15" stroke="#0F172A" stroke-width="4" />
-
-          <!-- Drag Backward (Cyan) -->
-          <line id="eqDrag" x1="840" y1="785" x2="1010" y2="785" stroke="#38BDF8" stroke-width="18" stroke-linecap="round" stroke-dasharray="190" stroke-dashoffset="190" />
-          <polygon points="1045,785 990,752 990,818" fill="#38BDF8" stroke="#0F172A" stroke-width="4" />
-
-          <!-- Bird Feather Metaphor Badge -->
-          <g id="featherBadge" opacity="0">
-            <rect x="170" y="1265" width="740" height="76" rx="38" fill="#16A34A" stroke="#0F172A" stroke-width="4" />
-            <text x="540" y="1313" fill="#FFFFFF" font-size="30" font-weight="900" text-anchor="middle">CULAYS BIR AH OO SIDII BAAL SHINBIR U FUDUD</text>
-          </g>
-        </svg>
-      </div>
-    </section>
-
-    <!-- Synced Kinetic Caption Box -->
-    <div id="captionBox">
-      <div id="captionText">DIYAARAD AFAR BOQOL OO TAN AH</div>
-    </div>
-
-    <!-- Bottom Deterministic Progress Bar -->
-    <div id="progressTrack">
-      <div id="progressBar"></div>
-    </div>
+  <div class="caption-box">
+    <div id="captionText">Bakhayl iyo Deeqsi laba saaxiib bay ahaayeen.</div>
   </div>
+</div>
 
-  <script src="gsap.min.js"></script>
-  <script>
-    (function registerHyperFramesMain() {
-      window.__timelines = window.__timelines || {};
+<script src="gsap.min.js"></script>
+<script>
+  const TOTAL_DURATION = 60;
+  const CAPTIONS = [
+    { start: 0.0,  text: "Bakhayl iyo Deeqsi laba saaxiib bay ahaayeen." },
+    { start: 5.5,  text: "Maalin bay arkeen maskiin baahan oo fadhiya." },
+    { start: 11.0, text: "Bakhayl wuxuu yiri waxba ma hayo maanta." },
+    { start: 16.5, text: "Deeqsi wuxuu la soo baxay cuntadii yarayd." },
+    { start: 22.0, text: "Naxariis buu ugu dhiibay maskiinkii daallanaa." },
+    { start: 27.5, text: "Bakhayl waa ku qoslay wuxuuna u arkay khasaare." },
+    { start: 33.0, text: "Habeenkii roob xooggan baa magaalada ku da'ay." },
+    { start: 38.5, text: "Guriga Bakhayl biyihii baa si xun u galay." },
+    { start: 44.0, text: "Maskiinkii shalay baa u yimid oo caawiyay." },
+    { start: 49.5, text: "Wuxuu ahaa odaygii xaafadda ugu deeqsisanaa." },
+    { start: 55.0, text: "Waxaad bixiso maanta berrito ayay ku badbaadiyaan." }
+  ];
 
-      function buildMainTimeline(g) {
-        if (window.__timelines['main']) return window.__timelines['main'];
-        const gsap = g;
-        const TOTAL_DURATION = 54;
+  const BADGES = [
+    { start: 0.0,  label: "QAYBTA 1 • LABADA SAAXIIB" },
+    { start: 11.0, label: "QAYBTA 2 • NAXARIISTA DEEQSI" },
+    { start: 27.5, label: "QAYBTA 3 • DUUFAANTII HABEENKII" },
+    { start: 44.0, label: "QAYBTA 4 • ABAALKA WANAAGGA" }
+  ];
 
-    // 10 Somali Captions (>= 4.5s window each, <= 9 words per line, double-quoted)
-    const CAPTIONS = [
-      { start: 0.0, text: "DIYAARAD AFAR BOQOL OO TAN AH" },
-      { start: 5.5, text: "MAXAY HAWADA UGU DUL SABEYSAA" },
-      { start: 11.0, text: "MATOORKA JETKA AYAA HORE U RIIXA" },
-      { start: 16.5, text: "XAWAAHA SARE WUXUU SOO JIIDAA HAWADA" },
-      { start: 22.0, text: "QAABKA QALOOCAN EE BAALKA FIIRI" },
-      { start: 27.5, text: "HAWADA DUSHA WAA DEGDEG IYO CADAADIS YAR" },
-      { start: 33.0, text: "CADAADISKA HOOSE AYAA KOR U QAADA" },
-      { start: 38.5, text: "KOR U QAADISTA IYO CULAYSKA WAY ISLEEGYIHIIN" },
-      { start: 44.0, text: "SIDII BAAL SHINBIR OO KALE AYAY U FUDUDAATAA" },
-      { start: 49.0, text: "CAQLIGA INJINEERIYADDA AYAA HAWADA FURA" }
-    ];
+  window.__timelines = window.__timelines || {};
+  const master = gsap.timeline({ paused: true });
+  window.__timelines['main'] = master;
 
-    const master = gsap.timeline({ paused: true });
-    window.__timelines = window.__timelines || {};
-    window.__timelines['main'] = master;
+  // Progress bar linear 60s
+  gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
+  master.to('#progressBar', { scaleX: 1, duration: TOTAL_DURATION, ease: 'none' }, 0);
 
-    // Initial visibility setup: only clip1 visible at t=0
-    gsap.set('#clip1', { opacity: 1, x: 0 });
-    gsap.set('#clip2', { opacity: 0, x: 1080 });
-    gsap.set('#clip3', { opacity: 0, x: 1080 });
-    gsap.set('#clip4', { opacity: 0, x: 1080 });
-    gsap.set('#progressBar', { scaleX: 0, transformOrigin: 'left center' });
+  // Scene visibility via opacity only (HyperFrames compliant)
+  gsap.set(['#clip1', '#clip2', '#clip3', '#clip4'], { opacity: 0 });
+  master.to('#clip1', { opacity: 1, duration: 0.4 }, 0);
+  master.to('#clip1', { opacity: 0, duration: 0.4 }, 10.8);
 
-    // Linear timeline progress bar over full 54s
-    master.to('#progressBar', { scaleX: 1, duration: TOTAL_DURATION, ease: 'none' }, 0);
+  master.to('#clip2', { opacity: 1, duration: 0.4 }, 11.0);
+  master.to('#clip2', { opacity: 0, duration: 0.4 }, 27.3);
 
-    // Subtle continuous 2.5D parallax sky drift (LEFT current)
-    master.fromTo('#skyBackdrop', { x: 0 }, { x: -40, duration: TOTAL_DURATION, ease: 'none' }, 0);
+  master.to('#clip3', { opacity: 1, duration: 0.4 }, 27.5);
+  master.to('#clip3', { opacity: 0, duration: 0.4 }, 43.8);
 
-    // Synced Captions
-    CAPTIONS.forEach((cap, idx) => {
-      if (idx === 0) {
-        master.set('#captionText', { textContent: cap.text }, 0);
-        master.fromTo('#captionText', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power4.out' }, 0);
-      } else {
-        master.set('#captionText', { textContent: cap.text }, cap.start);
-        master.fromTo('#captionText', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power4.out', immediateRender: false }, cap.start);
-      }
-    });
+  master.to('#clip4', { opacity: 1, duration: 0.4 }, 44.0);
 
-    // =========================================================
-    // SCENE 1 (0s - 13.5s): Heavy Weight vs Gravity Hook
-    // =========================================================
-    master.fromTo('#s1Plane', { x: 140, y: -30, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.8, ease: 'power4.out' }, 0.1);
-    master.fromTo('#s1HudMass', { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power4.out' }, 0.4);
-    master.fromTo('#s1HudWing', { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power4.out' }, 0.65);
+  // Scene 1 GIF-like walk & camera push
+  master.fromTo('#s1_bakhayl', { x: -140 }, { x: 0, duration: 4.5, ease: 'power2.out' }, 0);
+  master.fromTo('#s1_deeqsi',  { x: -140 }, { x: 20, duration: 4.8, ease: 'power2.out' }, 0);
+  master.to(['#s1_bakhayl', '#s1_deeqsi'], { y: -14, duration: 0.45, repeat: 18, yoyo: true, ease: 'sine.inOut' }, 0.2);
+  master.fromTo('#s1_maskiin', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'back.out(1.5)' }, 5.2);
 
-    // Red crushing gravity vectors draw down
-    master.to('#gArrow1', { strokeDashoffset: 0, duration: 0.8, ease: 'power3.out' }, 1.6);
-    master.to('#gArrow2', { strokeDashoffset: 0, duration: 0.8, ease: 'power3.out' }, 1.85);
-    master.to('#gArrow3', { strokeDashoffset: 0, duration: 0.8, ease: 'power3.out' }, 2.1);
+  // Scene 2: Red X vs Golden Gift transfer
+  master.fromTo('#s2_redX', { scale: 0, transformOrigin: '320px 715px' }, { scale: 1.15, duration: 0.5, ease: 'back.out(2)' }, 11.5);
+  master.to('#s2_bakhayl', { x: -90, opacity: 0.55, duration: 2.0, ease: 'power2.inOut' }, 13.5);
+  master.fromTo('#s2_gift', { x: -70, scale: 0.7 }, { x: 45, scale: 1.15, duration: 2.5, ease: 'power2.out' }, 16.8);
+  master.to('#s2_aura', { scale: 1.18, opacity: 0.9, duration: 1.6, repeat: 5, yoyo: true, ease: 'sine.inOut' }, 17.0);
 
-    // Heavy plane dips under gravity weight
-    master.to('#s1Plane', { y: 65, duration: 1.4, ease: 'power3.inOut' }, 2.6);
-    master.fromTo('#s1Balance', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power4.out' }, 4.5);
+  // Scene 3: Storm rain loop, lightning flash, rising flood
+  master.to('#s3_rain', { y: 140, duration: 0.65, repeat: 23, ease: 'none' }, 27.6);
+  master.fromTo('#s3_bolt', { opacity: 0 }, { opacity: 1, duration: 0.15, repeat: 7, yoyo: true, repeatDelay: 1.8 }, 33.2);
+  master.fromTo('#s3_water', { scaleY: 0.25, transformOrigin: 'bottom center' }, { scaleY: 1.25, duration: 5.0, ease: 'power1.inOut' }, 38.5);
+  master.to('#s3_bakhayl', { y: -12, duration: 0.3, repeat: 16, yoyo: true }, 38.6);
 
-    // Sustained camera push before seam
-    master.to('#s1Plane', { x: -45, duration: 7.5, ease: 'none' }, 4.8);
+  // Scene 4: Rescue, golden aura, moral card reveal
+  master.fromTo('#s4_elder', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'power3.out' }, 44.2);
+  master.to('#s4_sunGlow', { scale: 1.2, duration: 2.5, repeat: 5, yoyo: true, ease: 'sine.inOut' }, 44.5);
+  master.fromTo('#s4_moralCard', { y: -40, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 1.0, ease: 'back.out(1.6)' }, 54.8);
 
-    // SEAM 1 -> 2 at 13.5s (Vector Law: LEFT exit power4.in -> LEFT entry power4.out)
-    master.to('#clip1', { x: -1080, duration: 0.45, ease: 'power4.in' }, 13.05);
-    master.set('#clip1', { opacity: 0 }, 13.5);
-    master.set('#clip2', { opacity: 1 }, 13.5);
-    master.fromTo('#clip2', { x: 1080 }, { x: 0, duration: 0.55, ease: 'power4.out', immediateRender: false }, 13.5);
+  // Badges & Captions
+  BADGES.forEach(b => {
+    master.set('#sceneBadge', { textContent: b.label }, b.start);
+  });
 
-    // =========================================================
-    // SCENE 2 (13.5s - 27.0s): Turbofan Jet Thrust & Speed
-    // =========================================================
-    master.fromTo('#s2HudThrust', { y: -25, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: 'power4.out', immediateRender: false }, 13.8);
-    master.fromTo('#s2HudSpeed', { y: -25, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: 'power4.out', immediateRender: false }, 14.05);
-
-    // Intake air streams draw into fan
-    master.to('#intakeFlow1', { strokeDashoffset: 0, duration: 0.9, ease: 'power3.out' }, 14.6);
-    master.to('#intakeFlow2', { strokeDashoffset: 0, duration: 0.9, ease: 'power3.out' }, 14.8);
-    master.to('#intakeFlow3', { strokeDashoffset: 0, duration: 0.9, ease: 'power3.out' }, 15.0);
-
-    // High-velocity exhaust thrust blasts backward
-    master.to('#exhaustFlow1', { strokeDashoffset: 0, duration: 0.85, ease: 'power4.out' }, 16.0);
-    master.to('#exhaustFlow2', { strokeDashoffset: 0, duration: 0.85, ease: 'power4.out' }, 16.2);
-    master.to('#exhaustFlow3', { strokeDashoffset: 0, duration: 0.85, ease: 'power4.out' }, 16.4);
-
-    // Engine surges forward (left)
-    master.to('#s2Engine', { x: -45, scale: 1.04, duration: 1.2, ease: 'power3.inOut' }, 17.0);
-    master.fromTo('#s2ForwardThrust', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.7, ease: 'power4.out', immediateRender: false }, 18.2);
-
-    // SEAM 2 -> 3 at 27.0s (Vector Law: LEFT exit -> LEFT entry)
-    master.to('#clip2', { x: -1080, duration: 0.45, ease: 'power4.in' }, 26.55);
-    master.set('#clip2', { opacity: 0 }, 27.0);
-    master.set('#clip3', { opacity: 1 }, 27.0);
-    master.fromTo('#clip3', { x: 1080 }, { x: 0, duration: 0.55, ease: 'power4.out', immediateRender: false }, 27.0);
-
-    // =========================================================
-    // SCENE 3 (27.0s - 40.5s): 3D Airfoil Cutaway & Bernoulli Lift
-    // =========================================================
-    master.fromTo('#s3HudTopP', { y: -25, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: 'power4.out', immediateRender: false }, 27.3);
-    master.fromTo('#s3HudBotP', { y: -25, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: 'power4.out', immediateRender: false }, 27.55);
-
-    // Airflow splits over curved top & under bottom of airfoil
-    master.to('#upperStream', { strokeDashoffset: 0, duration: 1.4, ease: 'power3.inOut' }, 28.2);
-    master.to('#lowerStream', { strokeDashoffset: 0, duration: 1.6, ease: 'power3.inOut' }, 28.5);
-
-    // Emerald upward lift arrows ignite under wing
-    master.to('#liftArr1', { strokeDashoffset: 0, duration: 0.75, ease: 'power4.out' }, 30.8);
-    master.to('#liftArr2', { strokeDashoffset: 0, duration: 0.75, ease: 'power4.out' }, 31.05);
-    master.to('#liftArr3', { strokeDashoffset: 0, duration: 0.75, ease: 'power4.out' }, 31.3);
-
-    // Airfoil cutaway rises smoothly on upward lift
-    master.to('#s3Wing', { y: -42, duration: 1.4, ease: 'power3.inOut' }, 32.0);
-    master.fromTo('#s3BernoulliTag', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.65, ease: 'back.out(1.4)', immediateRender: false }, 33.4);
-
-    // SEAM 3 -> 4 at 40.5s (Vector Law: LEFT exit -> LEFT entry)
-    master.to('#clip3', { x: -1080, duration: 0.45, ease: 'power4.in' }, 40.05);
-    master.set('#clip3', { opacity: 0 }, 40.5);
-    master.set('#clip4', { opacity: 1 }, 40.5);
-    master.fromTo('#clip4', { x: 1080 }, { x: 0, duration: 0.55, ease: 'power4.out', immediateRender: false }, 40.5);
-
-    // =========================================================
-    // SCENE 4 (40.5s - 54.0s): Verified Equilibrium & Feather-Light Glide
-    // =========================================================
-    master.fromTo('#s4HudLift', { y: -25, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: 'power4.out', immediateRender: false }, 40.8);
-    master.fromTo('#s4HudFeather', { y: -25, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: 'power4.out', immediateRender: false }, 41.05);
-
-    // 4-Force Aerodynamic Equilibrium Vectors draw simultaneously
-    master.to('#eqLift', { strokeDashoffset: 0, duration: 0.85, ease: 'power4.out' }, 41.8);
-    master.to('#eqWeight', { strokeDashoffset: 0, duration: 0.85, ease: 'power4.out' }, 42.0);
-    master.to('#eqThrust', { strokeDashoffset: 0, duration: 0.85, ease: 'power4.out' }, 42.2);
-    master.to('#eqDrag', { strokeDashoffset: 0, duration: 0.85, ease: 'power4.out' }, 42.4);
-
-    // Hero airliner glides smoothly upward like a bird feather
-    master.to('#s4Plane', { y: -55, x: -35, scale: 1.03, duration: 3.5, ease: 'power3.inOut' }, 43.2);
-    master.fromTo('#featherBadge', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: 'back.out(1.4)', immediateRender: false }, 45.0);
-    
-        return master;
-      }
-
-      const existingGsap = window.gsap || globalThis.gsap;
-      if (existingGsap && typeof existingGsap.timeline === 'function') {
-        buildMainTimeline(existingGsap);
-      } else {
-        let attempts = 0;
-        const timer = setInterval(function () {
-          attempts++;
-          const g = window.gsap || globalThis.gsap;
-          if (g && typeof g.timeline === 'function') {
-            clearInterval(timer);
-            buildMainTimeline(g);
-          } else if (attempts > 500) {
-            clearInterval(timer);
-          }
-        }, 10);
-      }
-    })();
-  </script>
+  CAPTIONS.forEach((cap, idx) => {
+    if (idx > 0) {
+      master.set('#captionText', { textContent: cap.text }, cap.start);
+      master.fromTo('#captionText',
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', immediateRender: false },
+        cap.start
+      );
+    }
+  });
+</script>
 </body>
 </html>

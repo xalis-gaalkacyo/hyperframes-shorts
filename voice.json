@@ -1,15 +1,50 @@
 {
   "voice": "so-SO-MuuseNeural",
+  "gemini_live_tts_preset": "Somali Warm Storyteller (60s)",
   "lines": [
-    { "start": 0.0, "text": "Diyaarad afar boqol oo tan ah" },
-    { "start": 5.5, "text": "Maxay hawada ugu dul sabeysaa" },
-    { "start": 11.0, "text": "Matoorka jetka ayaa hore u riixa" },
-    { "start": 16.5, "text": "Xawaaha sare wuxuu soo jiidaa hawada" },
-    { "start": 22.0, "text": "Qaabka qaloocan ee baalka fiiri" },
-    { "start": 27.5, "text": "Hawada dusha waa degdeg iyo cadaadis yar" },
-    { "start": 33.0, "text": "Cadaadiska hoose ayaa kor u qaada" },
-    { "start": 38.5, "text": "Kor u qaadista iyo culayska way isleegyihiin" },
-    { "start": 44.0, "text": "Sidii baal shinbir oo kale ayay u fududaataa" },
-    { "start": 49.0, "text": "Caqliga injineeriyadda ayaa hawada fura" }
+    {
+      "start": 0.0,
+      "text": "Bakhayl iyo Deeqsi laba saaxiib bay ahaayeen."
+    },
+    {
+      "start": 5.5,
+      "text": "Maalin bay arkeen maskiin baahan oo fadhiya."
+    },
+    {
+      "start": 11.0,
+      "text": "Bakhayl wuxuu yiri waxba ma hayo maanta."
+    },
+    {
+      "start": 16.5,
+      "text": "Deeqsi wuxuu la soo baxay cuntadii yarayd."
+    },
+    {
+      "start": 22.0,
+      "text": "Naxariis buu ugu dhiibay maskiinkii daallanaa."
+    },
+    {
+      "start": 27.5,
+      "text": "Bakhayl waa ku qoslay wuxuuna u arkay khasaare."
+    },
+    {
+      "start": 33.0,
+      "text": "Habeenkii roob xooggan baa magaalada ku da'ay."
+    },
+    {
+      "start": 38.5,
+      "text": "Guriga Bakhayl biyihii baa si xun u galay."
+    },
+    {
+      "start": 44.0,
+      "text": "Maskiinkii shalay baa u yimid oo caawiyay."
+    },
+    {
+      "start": 49.5,
+      "text": "Wuxuu ahaa odaygii xaafadda ugu deeqsisanaa."
+    },
+    {
+      "start": 55.0,
+      "text": "Waxaad bixiso maanta berrito ayay ku badbaadiyaan."
+    }
   ]
 }
