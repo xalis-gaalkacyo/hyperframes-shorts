@@ -1,49 +1,15 @@
 {
   "voice": "so-SO-MuuseNeural",
   "lines": [
-    {
-      "start": 0.0,
-      "text": "Hadda Windows-kaaga amar cod ah ku maamul."
-    },
-    {
-      "start": 5.0,
-      "text": "Opensky waa badalka bilaashka ah ee OpenAI Skydive."
-    },
-    {
-      "start": 10.2,
-      "text": "Dheh furo Notepad oo qor qoraalkan degdegga ah."
-    },
-    {
-      "start": 15.6,
-      "text": "Isagaa furaya daaqadaha oo riixaya batan kasta."
-    },
-    {
-      "start": 21.0,
-      "text": "Xawaarihiisu waa saddex boqol iyo sagaal millisekan."
-    },
-    {
-      "start": 26.4,
-      "text": "Wuxuu ku shaqeeyaa gudaha kombiyuutarka oo offline ah."
-    },
-    {
-      "start": 31.8,
-      "text": "Taageera afar iyo toddobaatan luqadood oo kala duwan."
-    },
-    {
-      "start": 37.2,
-      "text": "Windows, Maak, iyo Linux si siman ayuu u galaa."
-    },
-    {
-      "start": 42.6,
-      "text": "Laakiin daaqadaha maamulka ee Admin-ka ma taaban karo."
-    },
-    {
-      "start": 48.0,
-      "text": "Ficil muhiim ah ka hor ogolaansho ayuu ku weydiiyaa."
-    },
-    {
-      "start": 53.5,
-      "text": "Opensky ma tijaabin lahayd? Comment ku qor, Koobe foloow."
-    }
+    { "start": 0.0, "text": "Diyaarad afar boqol oo tan ah" },
+    { "start": 5.5, "text": "Maxay hawada ugu dul sabeysaa" },
+    { "start": 11.0, "text": "Matoorka jetka ayaa hore u riixa" },
+    { "start": 16.5, "text": "Xawaaha sare wuxuu soo jiidaa hawada" },
+    { "start": 22.0, "text": "Qaabka qaloocan ee baalka fiiri" },
+    { "start": 27.5, "text": "Hawada dusha waa degdeg iyo cadaadis yar" },
+    { "start": 33.0, "text": "Cadaadiska hoose ayaa kor u qaada" },
+    { "start": 38.5, "text": "Kor u qaadista iyo culayska way isleegyihiin" },
+    { "start": 44.0, "text": "Sidii baal shinbir oo kale ayay u fududaataa" },
+    { "start": 49.0, "text": "Caqliga injineeriyadda ayaa hawada fura" }
   ]
 }
