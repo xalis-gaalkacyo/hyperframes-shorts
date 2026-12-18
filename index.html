@@ -366,7 +366,8 @@
   ];
 
   window.__timelines = window.__timelines || {};
-  const master = gsap.timeline({ paused: true });
+  const _gsap = window.gsap || globalThis.gsap;
+  const master = _gsap.timeline({ paused: true });
   window.__timelines['main'] = master;
 
   // Progress bar linear 60s
