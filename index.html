@@ -317,7 +317,13 @@
 
   <script src="gsap.min.js"></script>
   <script>
-    const TOTAL_DURATION = 54;
+    (function registerHyperFramesMain() {
+      window.__timelines = window.__timelines || {};
+
+      function buildMainTimeline(g) {
+        if (window.__timelines['main']) return window.__timelines['main'];
+        const gsap = g;
+        const TOTAL_DURATION = 54;
 
     // 10 Somali Captions (>= 4.5s window each, <= 9 words per line, double-quoted)
     const CAPTIONS = [
@@ -452,6 +458,27 @@
     // Hero airliner glides smoothly upward like a bird feather
     master.to('#s4Plane', { y: -55, x: -35, scale: 1.03, duration: 3.5, ease: 'power3.inOut' }, 43.2);
     master.fromTo('#featherBadge', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: 'back.out(1.4)', immediateRender: false }, 45.0);
+    
+        return master;
+      }
+
+      const existingGsap = window.gsap || globalThis.gsap;
+      if (existingGsap && typeof existingGsap.timeline === 'function') {
+        buildMainTimeline(existingGsap);
+      } else {
+        let attempts = 0;
+        const timer = setInterval(function () {
+          attempts++;
+          const g = window.gsap || globalThis.gsap;
+          if (g && typeof g.timeline === 'function') {
+            clearInterval(timer);
+            buildMainTimeline(g);
+          } else if (attempts > 500) {
+            clearInterval(timer);
+          }
+        }, 10);
+      }
+    })();
   </script>
 </body>
 </html>
